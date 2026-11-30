@@ -203,6 +203,7 @@ class Lectura(QObject):
         self._global: dict | None = None        # el mapa de toda la biblioteca (§9.19), al pedirlo
         self._cobertura: dict | None = None     # y lo que falta por tema
         self._red: dict | None = None           # el grafo con los temas dentro (§9.21)
+        self._filtro_mapa = ""                  # lo que se busca en el grafo (§9.22)
         self._origen = ""
         self._vigia = None
         self._espera = QTimer(self)
@@ -475,12 +476,25 @@ class Lectura(QObject):
     @Property("QVariantMap", notify=cambiado)
     def red(self) -> dict:
         """El grafo del área Mapa (§9.21): los conceptos y, como nodos propios, los temas de los libros de donde
-        salieron, para ver por qué parte de la biblioteca anda cada uno."""
+        salieron, para ver por qué parte de la biblioteca anda cada uno. Si hay algo buscado, solo lo que casa y sus
+        vecinos (§9.22)."""
+        from biblioteca_app.servicios import mapa_lectura
         if self._red is None:
-            from biblioteca_app.servicios import mapa_lectura
             libros = self._libros.libros if self._libros is not None else []
             self._red = mapa_lectura.red(libros, self._mapa_global())
-        return self._red
+        return mapa_lectura.filtrar(self._red, self._filtro_mapa)
+
+    @Property(str, notify=cambiado)
+    def filtroMapa(self) -> str:
+        return self._filtro_mapa
+
+    @Slot(str)
+    def buscarEnMapa(self, texto: str) -> None:
+        """Lo que se busca en el grafo (§9.22): la red se reduce a lo que casa y sus vecinos."""
+        texto = (texto or "").strip()
+        if texto != self._filtro_mapa:
+            self._filtro_mapa = texto
+            self.cambiado.emit()
 
     @Property("QVariantMap", notify=cambiado)
     def cobertura(self) -> dict:

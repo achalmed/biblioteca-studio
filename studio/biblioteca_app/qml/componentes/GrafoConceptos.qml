@@ -46,6 +46,8 @@ Item {
                 const r = Math.min(anchoFicticio, altoFicticio) / 3.2
                 return {
                     termino: c.termino, tema: !!c.tema, veces: c.veces || 1,
+                    // con el buscador puesto (§9.22), lo que casa va al frente y el vecindario queda de contexto
+                    casa: c.casa === undefined ? true : !!c.casa,
                     x: anchoFicticio / 2 + r * Math.cos(ang), y: altoFicticio / 2 + r * Math.sin(ang),
                     vx: 0, vy: 0, fijo: false,
                     radio: Kirigami.Units.smallSpacing * (2.2 + 2.4 * Math.sqrt((c.veces || 1) / maxVeces))
@@ -215,7 +217,8 @@ Item {
                 const esVecino = apagar && cerca[clave]
                 const esElegido = clave === elegido
                 const color = p.tema ? segundo : acento
-                ctx.globalAlpha = !apagar || esFoco || esVecino ? 1 : 0.2
+                const contexto = !p.casa ? 0.5 : 1      // vecino traído por el filtro: se ve, pero no compite
+                ctx.globalAlpha = (!apagar || esFoco || esVecino ? 1 : 0.2) * contexto
                 ctx.fillStyle = esFoco || esElegido ? color
                                        : Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, color, esVecino ? 0.55 : 0.3)
                 ctx.strokeStyle = color
@@ -224,7 +227,7 @@ Item {
                 if (raiz.escala > 0.45 || esFoco || esVecino) {
                     ctx.fillStyle = texto
                     ctx.textAlign = "center"; ctx.textBaseline = "top"
-                    ctx.font = (esFoco || esElegido ? "600 " : "") + cuerpo + "px '" + Kirigami.Theme.defaultFont.family + "'"
+                    ctx.font = ((esFoco || esElegido) && p.casa ? "600 " : "") + cuerpo + "px '" + Kirigami.Theme.defaultFont.family + "'"
                     ctx.fillText(p.termino, p.x, p.y + p.radio + 3)
                 }
             }

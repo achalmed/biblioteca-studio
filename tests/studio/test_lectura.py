@@ -221,3 +221,25 @@ def test_la_red_suma_los_temas_de_la_biblioteca_a_los_conceptos():
     assert not [x for x in estudia if x[1] == "filosofia"]   # de ese libro no salió ningún concepto
     assert r["temas"] == 2
     assert len(m.red(libros, mapa, tope_temas=1)["conceptos"]) == 3   # con tope, solo el tema que más reúne
+
+
+def test_el_buscador_filtra_el_grafo_con_los_vecinos_del_que_casa():
+    """2026-11-30 (§9.22): el buscador deja en el grafo lo que casa y sus vecinos —un nodo solo no explica nada— y
+    marca `casa` en lo que casó. Sin texto, todo; si nada casa, una red vacía que la vista convierte en aviso."""
+    from biblioteca_app.servicios import mapa_lectura as m
+    red = {"conceptos": [{"termino": "Capital humano"}, {"termino": "Economía de aglomeración"},
+                         {"termino": "Costo de transporte"}, {"termino": "economia"}],
+           "relaciones": [{"de": "Capital humano", "tipo": "parte_de", "a": "Economía de aglomeración"},
+                          {"de": "Capital humano", "tipo": "se_estudia_en", "a": "economia"},
+                          {"de": "Costo de transporte", "tipo": "causa", "a": "Economía de aglomeración"}],
+           "temas": 1}
+    r = m.filtrar(red, "capital")
+    assert [c["termino"] for c in r["conceptos"]] == ["Capital humano", "Economía de aglomeración", "economia"]
+    assert [c["casa"] for c in r["conceptos"]] == [True, False, False]
+    assert len(r["relaciones"]) == 2 and r["casan"] == 1       # la de «Costo de transporte» queda fuera
+    assert r["total"] == 4 and len(r["conceptos"]) == 3        # 3 de los 4 nodos del mapa: se comparan nodos con nodos
+    assert m.filtrar(red, "CAPITAL")["casan"] == 1             # sin mayúsculas
+    assert m.filtrar(red, "economia")["casan"] == 2            # «Economía de aglomeración» y el tema, sin tildes
+    assert len(m.filtrar(red, "   ")["conceptos"]) == 4 and m.filtrar(red, "")["nada"] is False
+    vacia = m.filtrar(red, "zutano")
+    assert vacia["nada"] is True and vacia["conceptos"] == [] and vacia["temas"] == 1

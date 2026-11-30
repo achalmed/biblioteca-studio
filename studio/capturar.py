@@ -15,6 +15,7 @@ biblioteca real: las portadas son las que la muestra genera con el propio Calibr
     /usr/bin/python3 studio/capturar.py salida.png --libro 1 --ficha-obra               # «Nueva ficha» de obra rellena con la de Yachay (§9.13)
     /usr/bin/python3 studio/capturar.py salida.png --area metodo --vista catalogar --catalogar-ia   # catalogar con un chat (§9.15)
     /usr/bin/python3 studio/capturar.py salida.png --area metodo --vista catalogar --filtro-columna 5=alta --sin-panel
+    /usr/bin/python3 studio/capturar.py salida.png --area mapa --buscar capital   # el buscador filtrando el grafo (2026-11-30)
     /usr/bin/python3 studio/capturar.py salida.png --agrupar coleccion --orden serie --orden-colecciones nombre   # 2026-11-22
 
 Antes de capturar corre de verdad una operación que solo lee la muestra («Validar las fichas» sobre sus fichas): la
@@ -255,7 +256,11 @@ def main() -> int:
         if args.bandeja:
             libros.fijarBandeja(args.bandeja)
         if args.buscar:
-            libros.buscar(args.buscar)
+            if args.area == "mapa":          # en el Mapa, lo buscado filtra el grafo (§9.22)
+                from gui_comun.qt import QObject as _QO
+                QTimer.singleShot(500, lambda: raiz.findChild(_QO, "buscadorMapa").setProperty("text", args.buscar))
+            else:
+                libros.buscar(args.buscar)
         if args.libro:
             libros.fijarId(args.libro)
         if args.filtro:

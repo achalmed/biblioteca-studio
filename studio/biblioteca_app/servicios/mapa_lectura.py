@@ -11,6 +11,8 @@ El mapa de TODA la biblioteca (pedido del autor, 2026-11-24; §9.19), sobre lo m
   reconstruye el mapa de todos los demás (antes era O(n²): un barrido entero por cada libro que se abría).
 - `red(libros)`: el grafo del área (§9.21): los conceptos más los temas de los libros de donde salieron, como nodos
   propios unidos por `se_estudia_en`, para que el mapa muestre por qué parte de la biblioteca anda cada concepto.
+- `filtrar(red, texto)`: la red reducida a lo que casa y sus vecinos (§9.22), para que el buscador del área filtre el
+  grafo en vez de solo señalar dentro de él.
 - `cobertura(libros)`: dónde estoy y qué me falta, por tema, y de qué trata cada tema según OpenAlex (§9.20: las
   materias de la caché de `lib/materias.py`, que la ventana solo lee). Cruza las etiquetas del vocabulario cerrado de Calibre
   (las de `catalogo.leer`, que el área ya tiene) con lo leído en KOReader y con los conceptos del mapa: cuántos libros
@@ -27,6 +29,7 @@ import importlib.util
 import json
 import os
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -188,6 +191,12 @@ def materias_por_libro() -> dict:
         return {}
 
 
+def _clave_texto(texto: str) -> str:
+    """Para comparar: sin tildes, en minúsculas y con los espacios colapsados, como `clave` del contrato."""
+    t = unicodedata.normalize("NFKD", texto or "")
+    return " ".join("".join(c for c in t if not unicodedata.combining(c)).lower().split())
+
+
 def _entero(valor) -> int | None:
     """El calibre_id como número: `catalogo.leer` lo entrega en texto («id»: str) y el mapa lo tiene en número (del
     nombre del diario, `c<calibre_id>.json`). Sin esto no casa ninguno y todo tema diría «0 conceptos»."""
@@ -241,6 +250,32 @@ def red(libros: list[dict], mapa: dict | None = None, tope_temas: int = 24) -> d
             relaciones.append({"de": termino, "tipo": "se_estudia_en", "a": e, "libros": []})
     return {"conceptos": conceptos, "relaciones": relaciones, "temas": len(temas),
             "sesiones": g.get("sesiones", 0), "libros": g.get("libros", 0), "etiquetas": g.get("etiquetas", [])}
+
+
+def filtrar(red: dict, texto: str) -> dict:
+    """La red reducida a lo que casa con `texto` **y sus vecinos** (§9.22, pedido del autor).
+
+    Los vecinos entran porque un nodo solo no dice nada: lo que explica un concepto es con quién se une. Lo que casa
+    se marca `casa: True`, para que el grafo lo encienda y deje el contexto en segundo plano. Sin texto, la red
+    entera; si nada casa, una red vacía con `nada: True`, que la vista convierte en un aviso."""
+    q = _clave_texto(texto)
+    total = len(red["conceptos"])            # nodos del mapa entero: conceptos y temas, que es lo que se compara
+    if not q:
+        return dict(red, filtro="", nada=False, total=total, casan=total)
+    casan = {c["termino"] for c in red["conceptos"] if q in _clave_texto(c["termino"])}
+    if not casan:
+        return dict(red, conceptos=[], relaciones=[], filtro=texto, nada=True, total=total, casan=0)
+    vecinos = set()
+    for r in red["relaciones"]:
+        if r["de"] in casan:
+            vecinos.add(r["a"])
+        if r["a"] in casan:
+            vecinos.add(r["de"])
+    dentro = casan | vecinos
+    conceptos = [dict(c, casa=c["termino"] in casan) for c in red["conceptos"] if c["termino"] in dentro]
+    relaciones = [dict(r) for r in red["relaciones"] if r["de"] in dentro and r["a"] in dentro]
+    return dict(red, conceptos=conceptos, relaciones=relaciones, filtro=texto, nada=False,
+                total=total, casan=len(casan))
 
 
 def cobertura(libros: list[dict], mapa: dict | None = None, materias: dict | None = None) -> dict:

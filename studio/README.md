@@ -84,12 +84,15 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
 - **Bandejas** (Ctrl+8, desde Inicio, el menú Ver o la paleta): pendientes de clasificar (la zona de entrada sin
   catalogar y los libros sin tipo), fichas incompletas, sin clave para citar, sin Zotero y sin portada; cada una con lo
   que tiene y la operación que la vacía.
-- **Mapa** (Ctrl+9, §9.19 y §9.20): el mapa de toda la biblioteca y, sobre todo, dónde estoy y qué me falta. Arriba, las cifras
+- **Mapa** (Ctrl+9, §9.19 a §9.22): el mapa de toda la biblioteca y, sobre todo, dónde estoy y qué me falta. Arriba, las cifras
   (libros, leídos, en curso, sin abrir, conceptos) y el grafo de los conceptos de todas las sesiones guiadas de
   Ñawinchay, con el mismo componente que el mapa de un libro; abajo, los temas del vocabulario cerrado de Calibre, del
   que menos se ha leído al que más, cada uno con su barra (leído · en curso · sin abrir) y sus conceptos. Un tema con
   libros y sin conceptos es un tema que la biblioteca tiene y el lector todavía no. Bajo cada tema, de qué trata
-  según OpenAlex («según N de M», §9.20: la caché de `../lib/materias.py`, que la ventana solo lee). Solo lee.
+  según OpenAlex («según N de M», §9.20: la caché de `../lib/materias.py`, que la ventana solo lee). El grafo es
+  interactivo (§9.21): los nodos se colocan solos y se arrastran, la rueda acerca hacia el puntero, señalar enciende
+  un nodo con sus vecinos, y los temas de la biblioteca entran como nodos propios. El buscador **filtra** el grafo a
+  lo que casa y su vecindario (§9.22). Solo lee.
 
 ![El mapa de la biblioteca: lo estudiado y lo que falta por tema](../docs/figuras/biblioteca-studio-mapa-biblioteca-oscuro.png)
 

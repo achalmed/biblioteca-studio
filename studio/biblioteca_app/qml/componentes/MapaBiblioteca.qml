@@ -49,16 +49,14 @@ QQC2.Control {
             // buscar un concepto o un tema del mapa: lo elige, y el grafo lo enciende con sus vecinos
             QQC2.TextField {
                 id: buscador
+                objectName: "buscadorMapa"           // lo escribe `capturar.py --area mapa --buscar …`
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                placeholderText: "Buscar un concepto o un tema del mapa…"
-                onTextChanged: {
-                    const q = text.trim().toLowerCase()
-                    if (q === "") return
-                    const hallado = (raiz.red.conceptos || []).find(c => c.termino.toLowerCase().indexOf(q) >= 0)
-                    if (hallado) mapa.elegido = hallado.termino
-                }
+                placeholderText: "Buscar en el mapa: deja lo que casa y con quién se une (Esc lo quita)"
+                // el grafo se filtra en Python (§9.22): aquí solo se escribe
+                onTextChanged: raiz.lec.buscarEnMapa(text)
+                Keys.onEscapePressed: text = ""
             }
 
             // el grafo de todo lo estudiado, con el componente del mapa de un libro
@@ -69,11 +67,17 @@ QQC2.Control {
                 Layout.rightMargin: Kirigami.Units.largeSpacing
                 mapa: raiz.red
                 titulo: "Lo que ya estudié"
-                resumen: (raiz.g.conceptos || []).length + " conceptos de " + (raiz.g.libros || 0)
-                         + (raiz.g.libros === 1 ? " libro" : " libros") + " con sesiones guiadas en Ñawinchay, "
-                         + (raiz.red.temas || 0) + " temas de la biblioteca y " + (raiz.red.relaciones || []).length
-                         + " relaciones. Arrastre un concepto, acerque con la rueda; lo propuso la IA: cotéjelo con el texto."
-                vacio: "Todavía no hay conceptos: los arman las sesiones guiadas de Ñawinchay. Los temas de abajo valen igual, salen de la biblioteca."
+                resumen: (raiz.red.filtro || "") !== ""
+                         ? (raiz.red.casan || 0) + (raiz.red.casan === 1 ? " nodo casa" : " nodos casan") + " con «"
+                           + raiz.red.filtro + "»; con sus vecinos se muestran "
+                           + (raiz.red.conceptos || []).length + " de los " + (raiz.red.total || 0) + " del mapa."
+                         : (raiz.g.conceptos || []).length + " conceptos de " + (raiz.g.libros || 0)
+                           + (raiz.g.libros === 1 ? " libro" : " libros") + " con sesiones guiadas en Ñawinchay, "
+                           + (raiz.red.temas || 0) + " temas de la biblioteca y " + (raiz.red.relaciones || []).length
+                           + " relaciones. Arrastre un concepto, acerque con la rueda; lo propuso la IA: cotéjelo con el texto."
+                vacio: raiz.red.nada
+                       ? "Nada en el mapa casa con «" + (raiz.red.filtro || "") + "». Pruebe con otra palabra, o vacíe la búsqueda con Esc."
+                       : "Todavía no hay conceptos: los arman las sesiones guiadas de Ñawinchay. Los temas de abajo valen igual, salen de la biblioteca."
             }
 
             // dónde estoy: los temas, del que más falta al que menos

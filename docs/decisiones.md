@@ -1284,3 +1284,22 @@ de un libro (§9.16) como el de la biblioteca:
   conceptos reúnen: con las 317 no se leería nada. Las píldoras y la tarjeta siguen siendo solo de conceptos, y las
   relaciones con temas van en una línea («Se estudia en: …») en vez de una por una.
 - **Un buscador** sobre el grafo elige el primer concepto o tema que casa, y el grafo lo enciende con sus vecinos.
+
+
+### §9.22 El buscador filtra el grafo, no solo señala dentro de él (2026-11-30)
+
+Pedido del autor, y primero de los pendientes que §9.21 dejó anotados. El buscador del área Mapa elegía el nodo que
+casaba, pero el grafo seguía entero: con muchos nodos, eso es buscar una aguja encendiendo la aguja. Ahora el texto
+**reduce la red**:
+
+- `filtrar(red, texto)` (en el servicio, con su prueba; la vista solo escribe) deja lo que casa **y sus vecinos**. Los
+  vecinos entran porque un nodo solo no dice nada: lo que explica un concepto es con quién se une. Lo que casa va
+  marcado (`casa: True`) y el grafo lo pinta al frente, con el vecindario al 50 % como contexto.
+- Se compara sin tildes ni mayúsculas (`_clave_texto`, la misma regla que el contrato de Ñawinchay usa para agrupar),
+  así que «economia» encuentra «Economía de aglomeración».
+- Sin texto, la red entera. Si no casa nada, una red vacía con `nada: True` que la vista convierte en un aviso con la
+  palabra buscada y cómo salir («Esc lo quita»), en vez de un lienzo en blanco sin explicación.
+- El resumen dice cuántos casan y cuántos nodos se ven **de los del mapa**: el primer intento ponía «6 de 5
+  conceptos», porque contaba nodos (conceptos + temas) contra conceptos. Nodos con nodos.
+- `studio/capturar.py --area mapa --buscar <texto>` escribe en ese buscador (el mismo argumento que en el catálogo
+  busca libros), para poder documentarlo y verlo sin tocar la ventana.
