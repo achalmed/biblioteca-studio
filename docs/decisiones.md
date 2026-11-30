@@ -1238,9 +1238,18 @@ conceptos de 2 libros frente a 4 795. El autor pidió poblarlo sin leer. Lo hace
   la cola los vuelve a tomar.
   **Lo que estaba mal era el código, no la sede**: `traer` seguía pidiendo 4 266 veces algo que la sede ya había
   dicho que no iba a servir. Ahora un 429 **para la corrida en seco**, guarda lo que lleva, lee `Retry-After` y dice
-  cuántos quedan y en cuántas horas volver (`ESPERA`, `sin_presupuesto`; su prueba). Para hacerlo de una vez haría
-  falta una clave de OpenAlex o el «polite pool» con un correo de contacto, que en este repo llegaría por
-  `FUENTES_CORREO_CONTACTO` y nunca escrito en el código (es público).
+  cuántos quedan y en cuántas horas volver (`ESPERA`, `sin_presupuesto`; su prueba).
+- **Lo que cuesta una búsqueda, medido** (2026-11-30): repuesto el cupo, la corrida se paró sola tras **100
+  consultas** por título, no tras las 990 que anunciaba `X-RateLimit-Remaining`. El presupuesto de OpenAlex es en
+  dinero («$0 remaining»), no en peticiones, y **una búsqueda por título cuesta mucho más que un lookup por DOI**:
+  por eso 222 DOI cupieron de sobra y 100 búsquedas agotan el día. Al ritmo anónimo, los 4 166 que quedan son **unos
+  42 días**; la vía por título no se termina sin identificarse. Lo de hoy: 30 coincidencias de 100 (371 libros con
+  materias, 142 de los 317 temas), y la parada en seco funcionó: un solo 429 y a otra cosa.
+- **El «polite pool», que el autor enciende si quiere** (2026-11-30): OpenAlex sube el cupo muy por encima de las
+  1 000 diarias a quien pone un correo de contacto. `cortesia()` lo añade a sus dos consultas **solo** si el entorno
+  trae `FUENTES_CORREO_CONTACTO` (o `CROSSREF_MAILTO`, la que ya usa `verificar_ids`); sin esa variable no se manda
+  nada y la vía por título se reparte en varios días. El correo no se escribe nunca en el repo, que es público: esa
+  es la misma regla de `verificar_ids` con Crossref y Unpaywall, y tiene su prueba.
 - **Lo que hubo que limpiar de Open Library**, con su prueba: los autores que el catálogo guarda como materia
   («Hayek, Friedrich A. von, 1899-1992», reconocidos por el año del encabezado y no por llevar coma, que
   «Economics, Mathematical» sí es materia); los encabezados genéricos (`GENERICAS`: «General», «Fiction - General»…,

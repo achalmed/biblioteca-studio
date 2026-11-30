@@ -20,6 +20,10 @@ Límite: NO ESCRIBE EN NINGUNA BASE — ni en `metadata.db` ni en `zotero.sqlite
   catalogación, es una caché de consulta. El vocabulario cerrado de etiquetas de Calibre es del autor y no se toca:
   las materias viven aparte y en el idioma en que las publica cada catálogo. Sin `--aplicar` no se toca la red.
 
+Cupo: OpenAlex da 1 000 peticiones diarias por IP a quien no se identifica, y muchas más a quien pone un correo de
+contacto. Si el entorno trae `FUENTES_CORREO_CONTACTO` (o `CROSSREF_MAILTO`), se envía; si no, no se manda nada y se
+reparte en varios días. Al llegar al tope la sede contesta 429 y la corrida para sola.
+
     python3 lib/materias.py estado                                   # qué hay y qué falta, por fuente (no consulta)
     python3 lib/materias.py traer [--fuente openalex|openlibrary] [--limite N] [--ids 1,2] [--forzar] [--aplicar] [--json]
 """
@@ -117,6 +121,16 @@ def vigente(entrada: dict | None, hoy: date | None = None) -> bool:
     return (hoy or date.today()) - cuando <= timedelta(days=VIGENCIA[entrada["estado"]])
 
 
+def cortesia() -> str:
+    """`&mailto=…` para el «polite pool» de OpenAlex, SOLO si el autor definió `FUENTES_CORREO_CONTACTO` (o
+    `CROSSREF_MAILTO`, la que ya usa `verificar_ids`) en su entorno. Nunca va escrito aquí: el repo es público.
+
+    Con correo, la sede sube el cupo muy por encima de las 1 000 peticiones diarias por IP de las anónimas, que es lo
+    que obliga a repartir en varios días la vía por título (§9.20)."""
+    correo = (os.environ.get("FUENTES_CORREO_CONTACTO") or os.environ.get("CROSSREF_MAILTO") or "").strip()
+    return "&mailto=" + urllib.parse.quote(correo) if correo else ""
+
+
 def _pedir(url: str, timeout: int = 25):
     """(código HTTP, JSON o None). Un fallo de red da (0, None): nunca se toma por «no está en el catálogo».
 
@@ -159,7 +173,7 @@ def materias_openalex(obra: dict) -> list[dict]:
 
 def consultar_openalex(doi: str, pedir=_pedir) -> dict:
     hoy = date.today().isoformat()
-    codigo, d = pedir(OPENALEX + urllib.parse.quote(doi.strip().lower(), safe="/") + "?select=" + CAMPOS_OA)
+    codigo, d = pedir(OPENALEX + urllib.parse.quote(doi.strip().lower(), safe="/") + "?select=" + CAMPOS_OA + cortesia())
     if codigo == 200 and isinstance(d, dict):
         return {"estado": "hallado", "fecha": hoy, "ref": str(d.get("id") or ""),
                 "titulo": str(d.get("title") or ""), "materias": materias_openalex(d)}
@@ -253,7 +267,7 @@ def consultar_openalex_titulo(titulo: str, autores=(), pedir=_pedir) -> dict:
     if len(busca) < 8:                      # un título de dos palabras encuentra cualquier cosa
         return {"estado": "no_hallado", "fecha": hoy, "materias": []}
     url = (f"https://api.openalex.org/works?filter=title.search:{urllib.parse.quote(busca)}"
-           f"&select={CAMPOS_OA},authorships&per-page={CANDIDATOS}")
+           f"&select={CAMPOS_OA},authorships&per-page={CANDIDATOS}{cortesia()}")
     codigo, d = pedir(url)
     if codigo in (403, 404):
         return {"estado": "no_hallado", "fecha": hoy, "materias": []}

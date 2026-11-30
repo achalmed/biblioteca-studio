@@ -176,3 +176,18 @@ def test_al_acabarse_el_presupuesto_del_dia_se_para_en_seco(mat, monkeypatch, tm
     assert len(pedidos) == 3 and r["consultados"] == 3        # pidió una vez más y paró; no gastó las cinco
     assert r["hallados"] == 2
     assert mat.por_libro(mat.leer_cache()) == {1: ["X"], 2: ["X"]}   # lo consultado antes del tope no se pierde
+
+
+def test_el_correo_de_cortesia_solo_sale_si_el_entorno_lo_trae(mat, monkeypatch):
+    """2026-11-30 (§9.20): con correo, OpenAlex sube el cupo muy por encima de las 1 000 diarias por IP. El correo es
+    del autor y vive en su entorno, nunca en el repo, que es público; sin él no se manda nada."""
+    monkeypatch.delenv("FUENTES_CORREO_CONTACTO", raising=False)
+    monkeypatch.delenv("CROSSREF_MAILTO", raising=False)
+    assert mat.cortesia() == ""
+    vistas = []
+    mat.consultar_openalex("10.1/a", pedir=lambda u, timeout=25: (vistas.append(u), (404, None))[1])
+    assert "mailto" not in vistas[0]
+    monkeypatch.setenv("FUENTES_CORREO_CONTACTO", "quien@ejemplo.org")
+    assert mat.cortesia() == "&mailto=quien%40ejemplo.org"
+    mat.consultar_openalex("10.1/a", pedir=lambda u, timeout=25: (vistas.append(u), (404, None))[1])
+    assert vistas[1].endswith("&mailto=quien%40ejemplo.org")
