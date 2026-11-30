@@ -14,6 +14,7 @@ QQC2.Control {
     id: raiz
     readonly property var lec: studio.lectura
     readonly property var g: lec.mapaGlobal
+    readonly property var red: lec.red
     readonly property var c: lec.cobertura
     readonly property var temas: c.temas || []
     property bool todos: false
@@ -45,16 +46,33 @@ QQC2.Control {
             }
             Kirigami.Separator { Layout.fillWidth: true }
 
-            // el grafo de todo lo estudiado, con el componente del mapa de un libro
-            MapaLectura {
+            // buscar un concepto o un tema del mapa: lo elige, y el grafo lo enciende con sus vecinos
+            QQC2.TextField {
+                id: buscador
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                mapa: raiz.g
+                placeholderText: "Buscar un concepto o un tema del mapa…"
+                onTextChanged: {
+                    const q = text.trim().toLowerCase()
+                    if (q === "") return
+                    const hallado = (raiz.red.conceptos || []).find(c => c.termino.toLowerCase().indexOf(q) >= 0)
+                    if (hallado) mapa.elegido = hallado.termino
+                }
+            }
+
+            // el grafo de todo lo estudiado, con el componente del mapa de un libro
+            MapaLectura {
+                id: mapa
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing
+                Layout.rightMargin: Kirigami.Units.largeSpacing
+                mapa: raiz.red
                 titulo: "Lo que ya estudié"
-                resumen: (raiz.g.conceptos || []).length + " conceptos · " + (raiz.g.relaciones || []).length
-                         + " relaciones · de " + (raiz.g.libros || 0) + (raiz.g.libros === 1 ? " libro" : " libros")
-                         + " con sesiones guiadas en Ñawinchay. Lo propuso la IA: cotéjelo con el texto."
+                resumen: (raiz.g.conceptos || []).length + " conceptos de " + (raiz.g.libros || 0)
+                         + (raiz.g.libros === 1 ? " libro" : " libros") + " con sesiones guiadas en Ñawinchay, "
+                         + (raiz.red.temas || 0) + " temas de la biblioteca y " + (raiz.red.relaciones || []).length
+                         + " relaciones. Arrastre un concepto, acerque con la rueda; lo propuso la IA: cotéjelo con el texto."
                 vacio: "Todavía no hay conceptos: los arman las sesiones guiadas de Ñawinchay. Los temas de abajo valen igual, salen de la biblioteca."
             }
 

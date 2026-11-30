@@ -1259,3 +1259,28 @@ conceptos de 2 libros frente a 4 795. El autor pidió poblarlo sin leer. Lo hace
   por etiqueta y se queda con las tres que más se repiten). El «según N de M» va porque con 222 libros repartidos en
   317 temas una materia puede apoyarse en un solo libro: `gestion_publica` sale hoy como «Municipal Solid Waste
   Management» según 1 de 236. Es un indicio, no el tema, y la vista lo dice.
+
+
+### §9.21 El mapa, interactivo: nodos que se colocan solos y temas dentro del grafo (2026-11-30)
+
+El autor miró el área Mapa de §9.19 y dijo que la esperaba «mucho más moderna y avanzada», que se veía «hecha sin
+ganas» y que la quería «interactiva e intuitiva». Tenía razón: era un lienzo estático con los conceptos repartidos en
+un círculo, sin arrastre, sin acercar y sin exploración. El dibujo pasa a `GrafoConceptos.qml`, que usan tanto el mapa
+de un libro (§9.16) como el de la biblioteca:
+
+- **Los nodos se colocan solos** con una simulación de fuerzas (se repelen, las relaciones tiran como resortes, el
+  centro recoge) que se enfría sola. **Se asienta en frío antes del primer dibujo** —160 pasos sin pintar— para que
+  quien abre el área vea el mapa hecho y no el baile; al terminar un movimiento se vuelve a encuadrar.
+- **Se explora**: arrastrar un concepto (queda fijo mientras se sujeta y recalienta la simulación al soltarlo), mover
+  el lienzo desde el fondo, acercar con la rueda **hacia donde apunta el ratón** —no hacia el centro, que es lo que
+  desorienta—, y doble clic para volver a encuadrar. Una línea en la esquina lo dice, y se va al primer gesto.
+- **Se apaga el resto solo al señalar con el ratón**: el nodo y sus vecinos quedan encendidos y lo demás baja a 0,2.
+  Lo *elegido* se marca (relleno sólido, borde grueso) pero no apaga a nadie: el primer intento dejaba el mapa en
+  penumbra nada más abrirlo, porque el concepto elegido al cargar hacía de foco. El rótulo de cada relación aparece
+  al señalar, no siempre: con los diecisiete puestos a la vez no se lee ninguno.
+- **Los temas entran en el grafo** (`red()` en el servicio): las etiquetas del vocabulario cerrado de los libros de
+  donde salió cada concepto son nodos propios, de otro color, unidos con `se_estudia_en`. Así el mapa deja de ser una
+  isla de conceptos y muestra por qué parte de la biblioteca anda cada uno. Se toman las 24 etiquetas que más
+  conceptos reúnen: con las 317 no se leería nada. Las píldoras y la tarjeta siguen siendo solo de conceptos, y las
+  relaciones con temas van en una línea («Se estudia en: …») en vez de una por una.
+- **Un buscador** sobre el grafo elige el primer concepto o tema que casa, y el grafo lo enciende con sus vecinos.

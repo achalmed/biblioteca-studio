@@ -202,6 +202,7 @@ class Lectura(QObject):
         self._mapa: dict | None = None
         self._global: dict | None = None        # el mapa de toda la biblioteca (§9.19), al pedirlo
         self._cobertura: dict | None = None     # y lo que falta por tema
+        self._red: dict | None = None           # el grafo con los temas dentro (§9.21)
         self._origen = ""
         self._vigia = None
         self._espera = QTimer(self)
@@ -258,7 +259,7 @@ class Lectura(QObject):
 
     def _leer_libro(self) -> None:
         self._mapa = None                 # el mapa de lo leído se lee al pedirlo
-        self._global = self._cobertura = None   # y el de toda la biblioteca, que cambia cuando cambian los diarios
+        self._global = self._cobertura = self._red = None   # y el de toda la biblioteca, que cambia con los diarios
         self._libro = consulta.libro(self._id, self.ruta()) if self._id >= 0 else {}
         if self._libro and not self._libro.get("titulo") and self._libros is not None and str(self._libros.id) == str(self._id):
             self._libro["titulo"] = self._libros.titulo
@@ -470,6 +471,16 @@ class Lectura(QObject):
     def mapaGlobal(self) -> dict:
         """El mapa de toda la biblioteca: los conceptos y relaciones de todos los diarios de Ñawinchay (§9.19)."""
         return self._mapa_global()
+
+    @Property("QVariantMap", notify=cambiado)
+    def red(self) -> dict:
+        """El grafo del área Mapa (§9.21): los conceptos y, como nodos propios, los temas de los libros de donde
+        salieron, para ver por qué parte de la biblioteca anda cada uno."""
+        if self._red is None:
+            from biblioteca_app.servicios import mapa_lectura
+            libros = self._libros.libros if self._libros is not None else []
+            self._red = mapa_lectura.red(libros, self._mapa_global())
+        return self._red
 
     @Property("QVariantMap", notify=cambiado)
     def cobertura(self) -> dict:

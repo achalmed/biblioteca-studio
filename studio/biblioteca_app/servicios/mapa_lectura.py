@@ -9,6 +9,8 @@ El mapa de TODA la biblioteca (pedido del autor, 2026-11-24; §9.19), sobre lo m
 - `mapa_global()`: un solo barrido de los diarios, con caché por la huella de la carpeta (`_sello`). Cada concepto sabe
   en qué libros aparece y cada relación, de qué libros sale. `mapa_libro` se arma de aquí, así que ver un libro ya no
   reconstruye el mapa de todos los demás (antes era O(n²): un barrido entero por cada libro que se abría).
+- `red(libros)`: el grafo del área (§9.21): los conceptos más los temas de los libros de donde salieron, como nodos
+  propios unidos por `se_estudia_en`, para que el mapa muestre por qué parte de la biblioteca anda cada concepto.
 - `cobertura(libros)`: dónde estoy y qué me falta, por tema, y de qué trata cada tema según OpenAlex (§9.20: las
   materias de la caché de `lib/materias.py`, que la ventana solo lee). Cruza las etiquetas del vocabulario cerrado de Calibre
   (las de `catalogo.leer`, que el área ya tiene) con lo leído en KOReader y con los conceptos del mapa: cuántos libros
@@ -204,6 +206,41 @@ def estado_lectura(libro: dict) -> str:
     if estado or (progreso is not None and progreso > 0):
         return EN_CURSO
     return SIN_ABRIR
+
+
+def red(libros: list[dict], mapa: dict | None = None, tope_temas: int = 24) -> dict:
+    """{conceptos, relaciones}: el grafo del área Mapa (§9.21), con dos clases de nodo.
+
+    A los conceptos de Ñawinchay se les suman, como nodos propios (`tema: True`), las etiquetas del vocabulario
+    cerrado de los libros de donde salieron, unidas a cada concepto con `se_estudia_en`. Así el mapa deja de ser una
+    isla de conceptos sueltos y se ve por qué parte de la biblioteca anda cada uno. Se toman las `tope_temas`
+    etiquetas con más conceptos: con las 317 enteras no se leería nada."""
+    g = mapa if mapa is not None else mapa_global()
+    etiquetas_de: dict[int, list[str]] = {}
+    for libro in libros:
+        b = _entero(libro.get("id"))
+        if b is not None:
+            etiquetas_de[b] = list(libro.get("etiquetas") or [])
+
+    cuenta: dict[str, int] = {}
+    por_concepto: dict[str, set] = {}
+    for c in g["conceptos"]:
+        suyas = {e for b in c["libros"] for e in etiquetas_de.get(b, [])}
+        por_concepto[c["termino"]] = suyas
+        for e in suyas:
+            cuenta[e] = cuenta.get(e, 0) + 1
+
+    temas = [e for e, _ in sorted(cuenta.items(), key=lambda x: (-x[1], x[0]))[:tope_temas]]
+    conceptos = [dict(c, tema=False) for c in g["conceptos"]]
+    conceptos += [{"termino": e, "veces": cuenta[e], "tema": True, "definiciones": [], "lugares": [],
+                   "etiquetas": [], "libros": [], "nlibros": 0, "otros": 0} for e in temas]
+    relaciones = [dict(r) for r in g["relaciones"]]
+    vivos = set(temas)
+    for termino, suyas in por_concepto.items():
+        for e in sorted(suyas & vivos):
+            relaciones.append({"de": termino, "tipo": "se_estudia_en", "a": e, "libros": []})
+    return {"conceptos": conceptos, "relaciones": relaciones, "temas": len(temas),
+            "sesiones": g.get("sesiones", 0), "libros": g.get("libros", 0), "etiquetas": g.get("etiquetas", [])}
 
 
 def cobertura(libros: list[dict], mapa: dict | None = None, materias: dict | None = None) -> dict:

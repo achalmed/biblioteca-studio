@@ -200,3 +200,24 @@ def test_la_cobertura_dice_de_que_trata_cada_tema_segun_openalex():
     legislacion = next(t for t in c["temas"] if t["tema"] == "legislacion")
     assert legislacion["con_materias"] == 0 and legislacion["materias"] == []
     assert c["con_materias"] == 2
+
+
+def test_la_red_suma_los_temas_de_la_biblioteca_a_los_conceptos():
+    """2026-11-30 (§9.21): los temas de los libros de donde salió cada concepto entran como nodos propios, unidos con
+    `se_estudia_en`, y se toman los que más conceptos reúnen: con las 317 etiquetas no se leería nada."""
+    from biblioteca_app.servicios import mapa_lectura as m
+    libros = [{"id": "1", "etiquetas": ["economia", "ciudades"]}, {"id": "2", "etiquetas": ["economia"]},
+              {"id": "3", "etiquetas": ["filosofia"]}]
+    mapa = {"conceptos": [{"termino": "Aglomeración", "veces": 3, "libros": [1], "nlibros": 1},
+                          {"termino": "Capital humano", "veces": 2, "libros": [1, 2], "nlibros": 2}],
+            "relaciones": [{"de": "Capital humano", "tipo": "parte_de", "a": "Aglomeración"}], "sesiones": 3, "libros": 2}
+    r = m.red(libros, mapa)
+    nodos = {c["termino"]: c for c in r["conceptos"]}
+    assert nodos["economia"]["tema"] is True and nodos["Aglomeración"]["tema"] is False
+    assert "filosofia" not in nodos                        # ningún concepto salió de ese libro
+    assert nodos["economia"]["veces"] == 2                 # los dos conceptos pasan por «economia»
+    estudia = [(x["de"], x["a"]) for x in r["relaciones"] if x["tipo"] == "se_estudia_en"]
+    assert ("Aglomeración", "economia") in estudia and ("Capital humano", "ciudades") in estudia
+    assert not [x for x in estudia if x[1] == "filosofia"]   # de ese libro no salió ningún concepto
+    assert r["temas"] == 2
+    assert len(m.red(libros, mapa, tope_temas=1)["conceptos"]) == 3   # con tope, solo el tema que más reúne
