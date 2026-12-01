@@ -50,7 +50,7 @@ CATEGORIAS = ["Concepto/definición", "Teoría o enfoque", "Idea principal", "Id
 
 # Nombre de archivo por tipo (§2). `<clave>` = clave_bibtex tal como está en el .bib (Better BibTeX admite mayúsculas y
 # guion bajo: `contraloriaPanama2005`, `dl1186_2015`); NNN = página impresa con tres dígitos, o sN-M-… (sección, artículo; tantos niveles como la obra numere, p. ej. s3-4-7-1-1).
-CLAVE = r"[A-Za-z0-9_.:]+"
+CLAVE = r"[A-Za-z0-9_.:+-]+"   # con guion y más: Better BibTeX los deja en la clave (lay-son…, lib/ingresar.py clave_bbt)
 PATRON_NOMBRE = {
     "ficha_catalogacion": r"^\d+_[a-z0-9-]+\.md$",
     "ficha_fuente": rf"^{CLAVE}-fuente\.md$",
