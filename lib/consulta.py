@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""lib/consulta.py — la biblioteca para los otros programas (LaTeX Studio, Datafw Studio): buscar un libro, las fichas de un escrito, citar un libro en un escrito, en qué escritos se usa un libro, fichar desde el PDF y los prompts del ecosistema; en JSON.
+"""lib/consulta.py — la biblioteca para los otros programas (LaTeX Studio, Ñawinchay, Datafw Studio): buscar un libro, las fuentes que declara un escrito (su mesa de trabajo), las fichas de un escrito, citar un libro en un escrito, en qué escritos se usa un libro, fichar desde el PDF y los prompts del ecosistema; en JSON.
 
 Objetivo: que quien escribe en LaTeX Studio cite cualquier libro de la biblioteca (no solo lo que ya está en su
   `.bib`), inserte una ficha textual con su página y abra el PDF o el libro en Biblioteca Studio, y que Biblioteca
   Studio diga en qué escritos se usa cada libro (decisiones §9.1).
-Método: `buscar` y `usos` SOLO LEEN: el índice compartido (`lib/indice.py`, `$XDG_STATE_HOME/biblioteca/indice.json`),
+  `fuentes` (2026-12-01, §9.24) da la **mesa de trabajo** de un escrito —lo que su manifiesto declara, resuelto— para que
+  Ñawinchay la abra como un estante y LaTeX Studio la muestre junto al documento: leer las fuentes de un trabajo no
+  debería obligar a buscar cada obra por número o por autor. `mesas` y `mesa` (2026-12-01, §9.25) hacen lo mismo con las
+  mesas que el autor arma a mano cuando lo que estudia todavía no es el `.bib` de ningún escrito (las normas de un
+  proyecto de ley): las guarda `lib/mesas.py` fuera del repo y salen por el MISMO resolvedor, así que quien las pinta no
+  distingue una mesa propia de la mesa de un escrito.
+Método: `buscar`, `fuentes` y `usos` SOLO LEEN: el índice compartido (`lib/indice.py`, `$XDG_STATE_HOME/biblioteca/indice.json`),
   el año de `metadata.db` en modo lectura y los `fuentes.yml` y `fuentes/fichas/` de escritura. `fichas` lee las fichas
   de un proyecto con el lector único (`fichas/lib/ficha.py`). `citar` es la única que escribe, y solo en el proyecto:
   añade el libro a su `fuentes/fuentes.yml` con la clave de Better BibTeX (Zotero manda) y regenera su `references.bib`
@@ -16,6 +22,9 @@ Límite: un libro sin clave de Zotero recibe la que arma el manifiesto (`apellid
 
     python3 lib/consulta.py buscar "economía regional" [--limite 40]
     python3 lib/consulta.py fichas <carpeta del proyecto>
+    python3 lib/consulta.py fuentes <carpeta del proyecto>              # su mesa de trabajo: lo que declara fuentes.yml, resuelto
+    python3 lib/consulta.py mesas                                       # las mesas de trabajo propias que hay guardadas
+    python3 lib/consulta.py mesa <slug>                                 # una mesa propia, con la misma forma que `fuentes`
     python3 lib/consulta.py citar <carpeta del proyecto> <calibre_id> [--aplicar]
     python3 lib/consulta.py usos <calibre_id>
     python3 lib/consulta.py escritos                                    # todos los escritos de escritura
@@ -205,6 +214,118 @@ def citar(carpeta: str | Path, calibre_id: int, aplicar: bool = False) -> dict:
     _texto, res = B.generar(fuentes, None, True)
     clave = next((e["clave_bibtex"] for e in M.cargar(fuentes, recargar=True)["fuentes"] if str(e.get("calibre_id")) == str(calibre_id)), "")
     return {"clave": clave, "nueva": True, "escrito": True, "bib": str(res["bib"]), "insertar": _cita(clave)}
+
+
+def _fichas_por_libro(proyecto: Path) -> dict[int, int]:
+    """Cuántas fichas lleva ya cada libro en este escrito, de una sola pasada por `fuentes/fichas/`. Sin la ficha de
+    fuente (`<clave>-fuente.md`), que es el índice de las derivadas y no una ficha más."""
+    cuenta: dict[int, int] = {}
+    for f in sorted((proyecto / "fuentes" / "fichas").glob("*.md")):
+        if f.name.endswith("-fuente.md") or f.name.startswith("00-") or f.name == "README.md":
+            continue
+        try:
+            cabeza = f.read_text(encoding="utf-8", errors="replace")[:600]
+        except OSError:
+            continue
+        m = re.search(r"^calibre_id:\s*(\d+)\s*$", cabeza, re.M)
+        if m:
+            cuenta[int(m.group(1))] = cuenta.get(int(m.group(1)), 0) + 1
+    return cuenta
+
+
+def _resolver(declaradas: list[dict], cuenta: dict[int, int] | None = None) -> list[dict]:
+    """Una lista de obras declaradas —el `fuentes.yml` de un escrito o las `obras` de una mesa propia— resuelta contra el
+    índice. Es el CONTRATO que consumen Ñawinchay y LaTeX Studio (`docs/consumidores.md`), y por eso vive en un solo
+    sitio: una mesa propia y la mesa de un escrito salen con la misma forma, y quien las pinta no las distingue.
+
+    Por obra: `orden · calibre_id · clave · clave_zotero · discrepa_clave · titulo · autores · anio · archivo · portada ·
+    uso · nota · anexo · fichas · insertar · falta`. El orden es el declarado (el que armó quien escribe), nunca
+    alfabético. Nada se inventa: lo declarado que el índice ya no tiene sale con `falta: true`, y lo que está en la
+    biblioteca sin archivo, con `archivo: ""`. `fichas` son las fichas de esa obra EN ESE contexto (0 en una mesa que no
+    sirve a un escrito). SOLO LEE: el índice compartido y `metadata.db` en `mode=ro`.
+    """
+    ind = _indice()
+    biblioteca = Path(ind.get("biblioteca") or "")
+    libros = ind.get("libros") or {}
+    cuenta = cuenta or {}
+
+    def _id(e) -> int | None:
+        v = str(e.get("calibre_id") or "").strip()
+        return int(v) if v.isdigit() else None
+
+    anios = _anios(Path(_env().CALIBRE_DB), [i for i in (_id(e) for e in declaradas) if i])
+    salida = []
+    for n, e in enumerate(declaradas, 1):
+        cid = _id(e)
+        d = libros.get(str(cid)) or {} if cid is not None else {}
+        formatos = d.get("formatos") or []
+        archivo = next((f for f in formatos if f.lower().endswith(".pdf")), "") or (formatos[0] if formatos else "")
+        portada = (biblioteca / d.get("carpeta", "") / "cover.jpg") if d.get("carpeta") else None
+        clave = str(e.get("clave_bibtex") or "") or d.get("clave", "")   # la que compila ESTE escrito (su .bib)
+        clave_zotero = str(d.get("clave") or "")                       # la de Better BibTeX (Zotero manda, §1.6)
+        autores = d.get("autores") or ([str(e["autores"])] if e.get("autores") else [])
+        salida.append({"orden": n, "calibre_id": cid, "clave": clave, "clave_zotero": clave_zotero,
+                       "discrepa_clave": bool(clave and clave_zotero and clave != clave_zotero),
+                       "titulo": d.get("titulo") or str(e.get("titulo") or ""), "autores": autores,
+                       "anio": anios.get(cid, "") if cid is not None else "",
+                       "archivo": str(biblioteca / archivo) if archivo else "",
+                       "portada": str(portada) if portada and portada.is_file() else "",
+                       "uso": str(e.get("uso") or ""), "nota": str(e.get("nota") or ""),
+                       "anexo": str(e.get("anexo") or ""), "fichas": cuenta.get(cid, 0) if cid is not None else 0,
+                       "insertar": _cita(clave) if clave else "", "falta": cid is None or not d})
+    return salida
+
+
+def fuentes(carpeta: str | Path) -> list[dict]:
+    """La mesa de trabajo de un escrito (decisiones §9.24): las obras que declara su `fuentes/fuentes.yml`, en el orden
+    del manifiesto, resueltas contra el índice —título, autores, año, clave para citar, el archivo que abre un lector,
+    la portada—, con el porqué que el manifiesto guarda (`uso`, `nota`) y cuántas fichas lleva ya cada una aquí.
+
+    Para que Ñawinchay abra las fuentes de un escrito como un estante y LaTeX Studio las muestre al lado del documento,
+    sin que ninguno abra las bases ni busque libro por libro por número o por autor.
+    SOLO LEE: el manifiesto, el índice compartido y `metadata.db` en `mode=ro`. Nada se inventa: lo que el manifiesto
+    declara y el índice ya no tiene sale con `falta: true`, y lo que está en la biblioteca sin archivo, con `archivo: ""`.
+    Dos claves, porque hoy no coinciden (pendiente del 2026-10-06, `manifiesto bib`): `clave` es la del manifiesto, la
+    que compila este escrito, y la que va en `insertar`; `clave_zotero` es la de Better BibTeX, que manda por norma
+    (§1.6). Si difieren, `discrepa_clave`: citar con la de Zotero rompería el `.bib` del escrito hasta regenerarlo.
+    """
+    import yaml
+    proyecto = _proyecto(carpeta)
+    y = proyecto / "fuentes" / "fuentes.yml"
+    if not y.is_file():
+        return []
+    try:                       # el YAML se lee como en `usos`, no con `manifiesto/lib/manifiesto.py`: su `from lib
+        data = yaml.safe_load(y.read_text(encoding="utf-8")) or {}      # import …` choca con el paquete `lib` de este
+    except (OSError, yaml.YAMLError):                                   # repo en cuanto algo lo importó (pytest)
+        return []
+    declaradas = [e for e in (data.get("fuentes") or []) if isinstance(e, dict)]
+    return _resolver(declaradas, _fichas_por_libro(proyecto))
+
+
+def _mesas():
+    return _modulo("biblioteca_mesas", RAIZ / "lib" / "mesas.py")
+
+
+def mesas() -> list[dict]:
+    """Las mesas de trabajo propias guardadas (decisiones §9.25), la última tocada primero: nombre, título, cuántas
+    obras, de qué entrada salieron y a qué escrito sirven. Las escribe solo `lib/mesas.py`; aquí solo se leen."""
+    return _mesas().listar()
+
+
+def mesa(nombre: str) -> list[dict]:
+    """Una mesa propia, resuelta con la MISMA forma que `fuentes`: para Ñawinchay y LaTeX Studio, la mesa que el autor
+    armó a mano (de un `.bib`, de un manifiesto de normas o del catálogo) y la que un escrito declara son lo mismo."""
+    m = _mesas().leer(nombre)
+    if m is None:
+        raise LookupError(f"no hay ninguna mesa «{nombre}»")
+    cuenta: dict[int, int] = {}
+    escrito = str(m.get("escrito") or "")
+    if escrito:                 # si la mesa sirve a un escrito, `fichas` cuenta las de ese escrito
+        rutas = _modulo("biblioteca_rutas", RAIZ / "lib" / "rutas.py")
+        carpeta = Path(rutas.docs_root()) / escrito
+        if (carpeta / "fuentes").is_dir():
+            cuenta = _fichas_por_libro(carpeta)
+    return _resolver(m.get("obras") or [], cuenta)
 
 
 def usos(calibre_id: int) -> list[dict]:
@@ -455,6 +576,9 @@ def main(argv=None) -> int:
     f = sub.add_parser("fichas"); f.add_argument("proyecto")
     c = sub.add_parser("citar"); c.add_argument("proyecto"); c.add_argument("calibre_id", type=int); c.add_argument("--aplicar", action="store_true")
     u = sub.add_parser("usos"); u.add_argument("calibre_id", type=int)
+    fu = sub.add_parser("fuentes"); fu.add_argument("proyecto")
+    sub.add_parser("mesas")
+    me = sub.add_parser("mesa"); me.add_argument("mesa")
     sub.add_parser("escritos")
     sub.add_parser("destinos")
     sub.add_parser("formulario")
@@ -483,6 +607,10 @@ def main(argv=None) -> int:
 
 
 def _orden(a):
+    if a.orden == "mesas":
+        return mesas()
+    if a.orden == "mesa":
+        return mesa(a.mesa)
     if a.orden == "escritos":
         return escritos()
     if a.orden == "destinos":
@@ -513,6 +641,8 @@ def _orden(a):
         return buscar(a.texto, a.limite)
     if a.orden == "fichas":
         return fichas(a.proyecto)
+    if a.orden == "fuentes":
+        return fuentes(a.proyecto)
     if a.orden == "citar":
         return citar(a.proyecto, a.calibre_id, a.aplicar)
     return usos(a.calibre_id)

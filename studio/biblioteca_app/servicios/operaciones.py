@@ -174,6 +174,24 @@ ETAPAS = (
           ("manifiesto/main.py", "generar"), entrada="carpeta", etiqueta="carpeta del proyecto"),
         O("manifiesto_bib", "Bibliografía de un proyecto", "Su references.bib desde Calibre y Zotero.",
           ("manifiesto/main.py", "bib"), entrada="carpeta", etiqueta="carpeta del proyecto"),
+        # las mesas de trabajo propias (decisiones §9.25): leer varias obras juntas sin buscarlas una por una. El
+        # botón «Guardar lo elegido como mesa» queda pendiente (necesita la selección del catálogo); la CLI ya toma --ids
+        O("mesas_listar", "Las mesas de trabajo", "Las mesas propias guardadas, la última tocada primero: de qué entrada "
+          "salieron y cuántas obras tienen. Ñawinchay y LaTeX Studio las leen por lib/consulta.py mesa <nombre>.",
+          ("lib/mesas.py", "listar"), aplicar=None),
+        O("mesa_normas", "Mesa desde un manifiesto de normas", "Las normas de un manifiesto, en una mesa que se abre de "
+          "una vez: el puente al libro es el nombre del archivo en ingesta.tsv. Lo que no está catalogado se informa y "
+          "no entra (es trabajo del Método Documental).", ("lib/mesas.py", "crear"), entrada="texto",
+          etiqueta="nombre de la mesa y el manifiesto",
+          defecto='marco-legal --titulo "Marco legal" --manifiesto manifiestos/marco_legal/manifiesto.tsv'),
+        O("mesa_bib", "Mesa desde un .bib", "Cada entrada del .bib se resuelve por su clave de Better BibTeX contra el "
+          "índice y, si no, por su título exacto; lo que no está en la biblioteca se informa con su título.",
+          ("lib/mesas.py", "crear"), entrada="texto", etiqueta="nombre de la mesa y el .bib",
+          defecto='lectura --titulo "Lo que toca leer" --bib entrada/referencias.bib'),
+        O("mesa_escrito", "Mesa desde las fuentes de un escrito", "Lo que el fuentes.yml de un escrito declara, con el "
+          "uso y la nota de cada obra, guardado como mesa para poder seguir añadiéndole.", ("lib/mesas.py", "crear"),
+          entrada="texto", etiqueta="nombre de la mesa y la carpeta del escrito",
+          defecto='senado --escrito ../escritura/reports/2026-07-31-analisis-reglamento-senado'),
     )),
     Etapa("sincronizar", "Sincronizar", "folder-sync", "Calibre ⇄ Zotero ⇄ KOReader: las comprobaciones de coherencia y los "
           "sincronizadores; cada uno simula y reporta, aplicar escribe por la puerta", (

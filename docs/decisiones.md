@@ -120,7 +120,7 @@ la papelera tras verificarlos contra el SSD.
 **Al SSD externo (2026-10-25, pedido de Edison).** El disco interno tiene unos 15 GB libres y los timers respaldan
 `metadata.db` cada media hora (12 MB cada uno): `PUERTA_RESPALDOS` es ahora `$RESPALDOS_DIR/biblioteca/puerta`
 cuando el SSD está montado (`mountpoint`). Sin el SSD, la escritura no se detiene: el respaldo cae en
-`$XDG_STATE_HOME/biblioteca/respaldos` con un aviso por stderr. Los 392 MB que había en el disco interno se
+`$XDG_STATE_HOME/biblioteca/respaldos` con un aviso por stderr (superado por §2.16: sin el SSD ya no hay respaldo local). Los 392 MB que había en el disco interno se
 movieron al SSD, verificados con `sha256sum -c`. Las pruebas fijan `ARCHDISK_DIR` a una carpeta sin montar.
 
 ### §2.7 Calibre se escribe por su API o por `calibredb`, nunca por SQL (ola 2a, K3, 2026-10-05)
@@ -251,6 +251,18 @@ Reglas: **lo que ya está en Zotero no se reescribe** (Zotero manda en metadatos
 `--incluir-dudosos`, tras revisarlas; **no cataloga**: una obra sin libro en Calibre entra en Zotero sin archivo. En
 Biblioteca Studio es «Fusionar e importar a Zotero» (Método › Entrada), con los archivos elegidos en el diálogo de KDE y el
 resumen del plan en la pestaña Plan.
+
+### §2.16 Ningún respaldo en la laptop: sin el SSD, la puerta no se abre (2026-11-21)
+
+Hasta hoy la puerta respaldaba en el SSD (`$RESPALDOS_DIR/biblioteca/puerta`) y, si no estaba montado, caía al estado de
+usuario (`~/.local/state/biblioteca/respaldos`) con un aviso. Allí se habían juntado 259 MB en un disco casi lleno (93 %),
+y el autor pidió no tener ningún respaldo en la laptop. Desde hoy `raiz_respaldos` (`lib/escribir.py`) y `_puerta_raiz`
+(`lib/escribir.sh`) **no tienen respaldo local**: sin el SSD montado salen con 75, el mismo código de la puerta ocupada,
+así que los timers se saltan esa corrida y nada se escribe sin respaldo. `PUERTA_RESPALDOS` sigue mandando (las pruebas lo
+fijan a un temporal). Pasan por la misma función los respaldos de la base de lectura (§9.6), del repaso (§9.9) y de las
+exportaciones a KOReader y Okular. Los de `koreader/main.sh --migrar-sdr` van a la misma carpeta del SSD y, sin él,
+tampoco corren. Biblioteca Studio lista los respaldos desde el SSD y no muestra ninguno si no está montado. Lo que había
+en la laptop se movió al SSD con su suma verificada. Pruebas: `tests/calibre/test_escribir.py` (`test_sin_el_ssd_*`).
 
 ## 3. KOReader
 
@@ -1106,6 +1118,7 @@ concepto (definiciones, lugares, en cuántos otros libros aparece) y los temas.
 - Alternativa descartada: exportar notas a Obsidian (lo pidió y lo retiró el autor) y llevar los conceptos a la base de
   lectura (no son anotaciones; si un día hacen falta en otro lector, se decide con Ñawinchay).
 
+
 ### §9.17 El catálogo ordenado como lo piensa el autor y lo que se sincroniza solo (2026-11-22)
 
 El autor pidió, con capturas: que la cabecera «Colección» no se pierda al recorrer sus más de 300 colecciones, elegir el
@@ -1303,3 +1316,119 @@ casaba, pero el grafo seguía entero: con muchos nodos, eso es buscar una aguja 
   conceptos», porque contaba nodos (conceptos + temas) contra conceptos. Nodos con nodos.
 - `studio/capturar.py --area mapa --buscar <texto>` escribe en ese buscador (el mismo argumento que en el catálogo
   busca libros), para poder documentarlo y verlo sin tocar la ventana.
+
+### §9.23 La capa de texto se mide por densidad, no en la portada (2026-11-30)
+
+Al catalogar el *Manual de Calidad Legislativa* (11284) la ingesta lo marcó «OCR pendiente» teniendo 260 390
+caracteres de texto nativo: `texto_primeras(p, n=2)` servía a la vez para clasificar y para decidir si hacía falta OCR,
+y en los PDF del Congreso la portada y los créditos son imágenes. El recuento del día: de las 94 fichas que decían «SIN
+TEXTO», **68 lo decían de documentos con texto**, una con 1 638 144 caracteres. El riesgo no es cosmético: la regla del
+repo manda pasar los PDF del Congreso por `ocrmypdf -l spa`, y hacerlo sobre texto nativo lo degrada.
+
+Ahora son dos preguntas distintas (`ingesta/lib/identificar.py`):
+
+- `texto_primeras` sigue dando **la portada**, que es lo que se clasifica (título, norma, institución). Intacta.
+- `tiene_capa_de_texto(p, paginas)` mide **caracteres por página** en una muestra repartida (el documento entero si
+  tiene seis páginas o menos) y pide más de 150. OCR es cosa de PDF: un `.docx` ya no sale con «OCR pendiente».
+
+El criterio llegó a su forma en tres vueltas, cada una corrigiendo lo que la biblioteca real desmintió, y las tres
+quedaron fijadas como prueba en `tests/fuentes/test_ingesta.py`:
+
+1. *Mirar más adentro y sumar la muestra*: daba por legible el 10352, un escaneado de 20 hojas con 411 caracteres en la
+   última y nada en las 19 anteriores, y también las migajas de un membrete por hoja.
+2. *Exigir que la mitad de las páginas muestreadas traiga texto*: los informes largos llevan portada, contraportada y
+   separadores en blanco, así que salían «SIN TEXTO» el informe anual de la Defensoría (1 760 173 caracteres), la
+   Memoria 2025 y el manual de identidad visual del Congreso.
+3. *Densidad media de la muestra*: coincide con la densidad real del documento completo en los 94 casos (69 corregidos,
+   25 confirmados, 0 discrepancias), midiendo seis páginas en vez de las 174 del manual.
+
+Las 68 fichas ya escritas conservan el «SIN TEXTO» falso: regenerarlas es una campaña aparte, con su simulación.
+
+### §9.24 La mesa de trabajo: abrir las fuentes de un trabajo sin buscarlas una por una (2026-12-01)
+
+Pedido del autor: «seleccionar varios documentos, digamos los de un `.bib`, y abrir un perfil de trabajo en Ñawinchay
+para leer esas referencias, sin perder tiempo buscando cada libro en la biblioteca; sirve también para las normas que
+estamos analizando: me pierdo buscando por número, por autor». Hoy, para leer las seis fuentes de un informe hay que
+buscar seis veces en un catálogo de 11 000 libros, sabiendo de antemano cuáles son. Lo que falta no es un buscador
+mejor: es un **sustantivo compartido**, una lista nombrada de obras con el porqué de cada una, que un programa escriba
+y los otros abran. Se llama **mesa de trabajo** (decidido con el autor el 2026-12-01).
+
+Se hace en dos niveles, y el primero no inventa ningún artefacto:
+
+- **Nivel A, el escrito ya es una mesa** (hecho hoy). Cada escrito declara qué usa en su `fuentes/fuentes.yml` (§8.2 y
+  §8.5), con `calibre_id`, `clave_bibtex`, `uso` y `nota`: eso *es* una lista curada, con su porqué, y de ella sale su
+  `references.bib`. Así que no hay nada que guardar: basta publicarla resuelta. `lib/consulta.py fuentes <escrito>`
+  (SOLO LEE: el manifiesto, el índice compartido y `metadata.db` en `mode=ro`) da, en el orden del manifiesto, cada obra
+  con su título y autores de la biblioteca, su año, el **archivo que abre un lector**, su portada, su `uso`, cuántas
+  fichas lleva ya en ese escrito y lo que se inserta para citarla. Ñawinchay la pintará como un estante (`escrito:<id>`,
+  junto a `curso:…` y `serie:…`, que ya existen) y LaTeX Studio, al lado del documento.
+- **Nivel B, mesas propias** (hecho el mismo día: §9.25, que corrige tres de las previsiones de este párrafo).
+  Las que no son un escrito: «las normas que estoy analizando ahora». Un YAML
+  por mesa en `$XDG_DATA_HOME/biblioteca/mesas/<slug>.yml` —fuera de los repos, porque este es público y una mesa puede
+  nombrar obras del despacho—, con un solo escritor (`lib/mesas.py`) que **no es una puerta**: no toca `metadata.db` ni
+  `zotero.sqlite`, con la misma guarda de rutas que `lectura_base/lib/base.py` y `lib/repaso.py` (§9.6, §9.9) y su
+  entrada en `PROPIAS` de `test_puerta.py`. Sin rutas físicas: la ruta la da el índice. Cuatro puertas de entrada, las
+  cuatro aprobadas por el autor: lo elegido en el catálogo (la selección múltiple y su barra existen desde el
+  2026-11-23), un `.bib` (cada entrada se resuelve **por su clave contra el índice**, que ya publica la de Better
+  BibTeX: no hay que cotejar títulos; lo que no resuelva pasa por `lib/lista_referencias.py` y queda como «no está en la
+  biblioteca», rumbo al Método Documental y no a la cita), un manifiesto de normas
+  (`manifiestos/marco_legal/manifiesto.tsv`, que ya es una tabla de normas con su `calibre_id`) y el `fuentes.yml` de un
+  escrito, congelado como mesa editable.
+
+Dos decisiones del nivel A que conviene no redescubrir:
+
+- **Dos claves, porque hoy no coinciden.** `clave` es la del manifiesto, con la que compila *ese* escrito, y es la que
+  va en `insertar`; `clave_zotero` es la de Better BibTeX, que manda por norma (§1.6). En el informe del Reglamento del
+  Senado **las seis discrepan**, lo que confirma el pendiente del 2026-10-06 (`manifiesto bib` escribe claves propias):
+  citar con la de Zotero rompería el `.bib` hasta regenerarlo. La mesa publica las dos y marca `discrepa_clave`, así que
+  es el primer sitio donde la divergencia se ve en vez de morder al compilar.
+- **El `fuentes.yml` se lee con `yaml.safe_load`, como en `usos`**, y no con `manifiesto/lib/manifiesto.py`: su
+  `from lib import …` resuelve al paquete `lib` de este repo en cuanto algo lo importó (pytest, por ejemplo), no a
+  `manifiesto/lib/`. Dos carpetas llamadas `lib` en el mismo `sys.path`. `citar` tiene ese mismo `from lib import` y
+  solo se salva cuando `manifiesto/` entra antes en el path: queda anotado en `estado.md`.
+
+Nada se inventa: lo que el manifiesto declara y el índice ya no tiene sale con `falta: true`; lo que está en la
+biblioteca sin archivo, con `archivo` vacío; y una fuente sin `calibre_id` (un documento todavía sin catalogar) sale sin
+id, que es su verdad: pertenece al paso 02 del Método Documental, no a la cita.
+
+### §9.25 Las mesas de trabajo propias: el nivel B, y las tres cosas que §9.24 previó mal (2026-12-01)
+
+El nivel B de §9.24, hecho: las mesas que el autor arma a mano, para cuando lo que estudia todavía no es el `.bib` de
+ningún escrito —«las normas que estoy analizando ahora»—. Un YAML por mesa en `$XDG_DATA_HOME/biblioteca/mesas/<slug>.yml`
+(o `MESAS_DIR`), con un solo escritor, `lib/mesas.py`, y cuatro entradas: `--ids` (lo elegido en el catálogo), `--bib`,
+`--manifiesto` y `--escrito`. `lib/consulta.py mesas` las lista y `lib/consulta.py mesa <slug>` las resuelve **por el
+mismo resolvedor que `fuentes`** (`_resolver`, un solo sitio), así que Ñawinchay y LaTeX Studio no distinguen una mesa
+propia de la mesa de un escrito: una forma, dos orígenes. Fuera de los repos porque este es público y una mesa puede
+nombrar obras del despacho (normativa 6.1); sin ninguna ruta física, porque las da el índice al leer, y así una mesa
+sigue valiendo cuando un libro cambia de carpeta.
+
+Tres previsiones de §9.24 que el contacto con los datos corrigió, y conviene no volver a creer:
+
+- **El manifiesto de normas no tiene `calibre_id`.** `manifiestos/marco_legal/manifiesto.tsv` es dato de descarga
+  (`carpeta`, `archivo`, `url`, `fuente`, `nota`): nunca supo de Calibre. El puente al libro es el **nombre del archivo**
+  en `ingesta/ingesta.tsv`, que sí lleva `calibre_id`: resuelve 190 de las 195 filas. Por `sha256` (manifiesto →
+  `fuentes_descargadas.tsv` → ingesta) resuelve 1, porque el ledger de descargas nació después del manifiesto; queda
+  como segundo intento, no como el primero. De las 195 filas: 188 obras en la mesa, 2 repetidas y 5 informadas —y una de
+  esas cinco es un hallazgo: la catalogación dejó el `calibre_id` 10180 (`inei_evolucion_pobreza_monetaria_2016_2025.pdf`)
+  y ese libro ya no está en la biblioteca.
+- **La clave sola no resuelve un `.bib`: el del propio autor resolvió 0 de 6.** Un `.bib` exportado de Zotero trae
+  claves de Better BibTeX y resuelve entero con una búsqueda de diccionario contra el índice, como §9.24 suponía. Pero el
+  `.bib` que genera `manifiesto bib` trae las suyas, y las seis del informe del Senado —las mismas seis que marcan
+  `discrepa_clave`— no están en el índice. Entonces hay un segundo paso: el **título normalizado** (sin tildes, sin
+  mayúsculas, sin puntuación) contra el índice. Si hay UNA obra con ese título, entra, y su nota dice que entró por el
+  título y con qué clave venía; si hay varias, se informa y no entra. Emparejar un título exacto no es adivinar; adivinar
+  sería elegir la más parecida de dos. Es un puente, no la cura: la cura sigue siendo decidir el pendiente de las claves.
+- **`lib/mesas.py` NO entra en `PROPIAS` de `test_puerta.py`.** `PROPIAS` es la lista de bases propias en SQLite a las
+  que el barrido de la puerta perdona su `sqlite3.connect` de escritura (la de lectura, §9.6, y la de repaso, §9.9), y
+  exige a cambio que lleven `comprobar_ruta` y `RutaProhibida`. Una mesa es un YAML: `lib/mesas.py` no abre ninguna base,
+  así que el barrido no tiene nada que perdonarle y sí algo que vigilar —si alguien le añade un `UPDATE` o un `calibredb
+  add`, la prueba de la puerta lo tumba—. Sí reusa `comprobar_ruta` de la base de lectura, y le suma una regla propia:
+  tampoco dentro de este repo.
+
+Lo demás, por disciplina y no por invención: simular es la regla (sin `--aplicar` no se crea ni la carpeta); una mesa que
+existe no se pisa (`crear` falla y manda a `anadir`, o `--rehacer` la reemplaza conservando su fecha de creación);
+`quitar` y `borrar` también simulan; añadir no duplica ni pisa el `uso` que el autor escribió. **Sin respaldo junto a la
+mesa**: los respaldos van al SSD o a ninguna parte, y la red de seguridad de una mesa es que se rehace con la misma orden
+que la creó. En Biblioteca Studio las tres entradas que piden una ruta o un nombre son operaciones del catálogo
+(`servicios/operaciones.py`, etapa «Manifiestos»: F5 simula, Ctrl+Intro aplica); la cuarta, «Guardar lo elegido como
+mesa», necesita la selección del catálogo y queda pendiente, con la CLI ya lista (`--ids`).
