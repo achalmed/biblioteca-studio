@@ -373,8 +373,17 @@ def usos(calibre_id: int) -> list[dict]:
     return salida
 
 
+TIPO_DE_FAMILIA = {"reports": "informe", "theses": "tesis", "monographs": "monografia", "essays": "ensayo",
+                   "articles": "articulo", "books": "libro"}
+
+
 def escritos() -> list[dict]:
-    """Todos los escritos de escritura (las familias de `usos`), con su título y su documento principal."""
+    """Todos los escritos de escritura (las familias de `usos`), con su título, su documento principal y su **tipo**.
+
+    `tipo` sale del `proyecto.yaml` de cada escrito, que ya lo declara con vocabulario cerrado (tesis · monografia ·
+    ensayo · articulo · informe · libro); si no lo declara, lo da su familia de carpetas. Se publica desde el 2026-12-02
+    (§9.26) para que quien pinta una columna de escritos o de mesas los agrupe por tipo sin cortar rutas: el tipo lo
+    declara el escrito, no la carpeta, y deducirlo del prefijo sería repetir aquí un dato que ya existe allá."""
     import yaml
     env = _env()
     escritura = Path(os.environ.get("WRITING_DIR") or env.WRITING_DIR)
@@ -389,7 +398,8 @@ def escritos() -> list[dict]:
             principal = ((ficha.get("productos") or {}).get("documento")) or next(
                 (n for n in ("informe.tex", "main.tex", "tesis.tex") if (proyecto / n).is_file()), "")
             salida.append({"proyecto": f"{fam}/{proyecto.name}", "carpeta": str(proyecto), "titulo": ficha.get("titulo") or proyecto.name,
-                           "principal": str(proyecto / principal) if principal else ""})
+                           "principal": str(proyecto / principal) if principal else "",
+                           "tipo": str(ficha.get("tipo") or TIPO_DE_FAMILIA.get(fam, ""))})
     return salida
 
 

@@ -62,6 +62,10 @@ __all__ = ["RutaProhibida", "carpeta_mesas", "comprobar_carpeta", "slug", "lista
 
 CAMPOS_OBRA = ("calibre_id", "clave_bibtex", "titulo", "uso", "nota", "anexo", "anadida")
 ORIGENES = ("catalogo", "bib", "manifiesto", "escrito", "mano")
+# el tipo agrupa la columna de quien lee (§9.26): los seis de `proyecto.yaml` más los que solo una mesa puede ser
+TIPOS = ("tesis", "monografia", "ensayo", "articulo", "informe", "libro", "normas", "lectura")
+TIPO_DE_FAMILIA = {"reports": "informe", "theses": "tesis", "monographs": "monografia", "essays": "ensayo",
+                   "articles": "articulo", "books": "libro"}
 # el nombre del archivo en el ledger de ingesta lleva a su libro; `retirado` no entra en una mesa
 ESTADOS_FUERA = ("retirado",)
 
@@ -88,6 +92,18 @@ def slug(texto: str) -> str:
     """Un nombre de archivo estable y sin tildes para la mesa; «» si no queda nada que nombrar."""
     s = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60].strip("-")
+
+
+def tipo_de_escrito(carpeta) -> str:
+    """El `tipo` que declara el `proyecto.yaml` de un escrito (tesis · monografia · ensayo · articulo · informe ·
+    libro); si no lo declara, el de su familia de carpetas; «» si no hay ni lo uno ni lo otro."""
+    import yaml
+    p = Path(carpeta).expanduser().resolve()
+    try:
+        ficha = yaml.safe_load((p / "proyecto.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        ficha = {}
+    return str(ficha.get("tipo") or TIPO_DE_FAMILIA.get(p.parent.name, ""))
 
 
 def _ruta(nombre: str) -> Path:
@@ -154,7 +170,8 @@ def listar() -> list[dict]:
         except ValueError:
             continue
         salida.append({"mesa": m.get("mesa") or ruta.stem, "titulo": str(m.get("titulo") or ruta.stem),
-                       "obras": len(m.get("obras") or []), "origen": str(m.get("origen") or ""),
+                       "tipo": str(m.get("tipo") or ""), "obras": len(m.get("obras") or []),
+                       "origen": str(m.get("origen") or ""),
                        "nota": str(m.get("nota") or ""), "escrito": str(m.get("escrito") or ""),
                        "creada": str(m.get("creada") or ""), "actualizada": str(m.get("actualizada") or "")})
     salida.sort(key=lambda m: (m["actualizada"], m["mesa"]), reverse=True)
@@ -245,6 +262,21 @@ def _ledger(ruta: Path) -> list[dict]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+COLUMNAS_MANIFIESTO = ("carpeta", "archivo", "url", "fuente", "nota")
+
+
+def _filas_manifiesto(ruta: Path) -> list[dict]:
+    """Las filas de un manifiesto de normas, lleve cabecera o no: `manifiestos/marco_legal/manifiesto.tsv` la lleva y
+    sus parciales no (su primera línea ya es dato), con las mismas cinco columnas. Si la primera línea no nombra la
+    columna `archivo`, se leen con los nombres fijos para no perder esa fila."""
+    with ruta.open(encoding="utf-8", newline="") as f:
+        primera = f.readline()
+        f.seek(0)
+        if "archivo" in [c.strip() for c in primera.split("\t")]:
+            return list(csv.DictReader(f, delimiter="\t"))
+        return list(csv.DictReader(f, delimiter="\t", fieldnames=list(COLUMNAS_MANIFIESTO)))
+
+
 def desde_manifiesto(ruta) -> tuple[list[dict], list[dict]]:
     """Un manifiesto de normas (`manifiestos/marco_legal/manifiesto.tsv` y sus parciales: carpeta, archivo, url, fuente,
     nota). El manifiesto es dato de descarga y no lleva `calibre_id`: el puente es el nombre del archivo en
@@ -254,7 +286,7 @@ def desde_manifiesto(ruta) -> tuple[list[dict], list[dict]]:
     p = Path(ruta).expanduser()
     if not p.is_file():
         raise ValueError(f"{p} no existe")
-    filas = _ledger(p)
+    filas = _filas_manifiesto(p)
     if filas and "archivo" not in filas[0]:
         raise ValueError(f"{p.name} no parece un manifiesto de normas (sin columna «archivo»)")
     ruta_ingesta, ruta_descargas = _rutas_ledgers()
@@ -337,7 +369,7 @@ def guardar(mesa: dict, aplicar: bool = False) -> Path:
     if not aplicar:
         return ruta
     carpeta.mkdir(parents=True, exist_ok=True)
-    orden = ("mesa", "titulo", "creada", "actualizada", "origen", "escrito", "nota", "obras")
+    orden = ("mesa", "titulo", "tipo", "creada", "actualizada", "origen", "escrito", "nota", "obras")
     limpia = {k: mesa[k] for k in orden if mesa.get(k) not in (None, "", [])}
     limpia["obras"] = [{k: o[k] for k in CAMPOS_OBRA if o.get(k) not in (None, "")} for o in mesa.get("obras") or []]
     ruta.write_text(yaml.safe_dump(limpia, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
@@ -363,7 +395,7 @@ def _plan(accion: str, mesa: dict, ruta: Path, aplicado: bool, **extra) -> dict:
 
 
 def crear(nombre: str, titulo: str = "", nuevas=None, sin_resolver=None, origen: str = "mano", nota: str = "",
-          escrito: str = "", rehacer: bool = False, aplicar: bool = False) -> dict:
+          escrito: str = "", tipo: str = "", rehacer: bool = False, aplicar: bool = False) -> dict:
     """Una mesa nueva. Si ya existe, falla y manda a `anadir` (o `--rehacer`, que la reemplaza entera)."""
     s = slug(nombre)
     if not s:
@@ -375,7 +407,7 @@ def crear(nombre: str, titulo: str = "", nuevas=None, sin_resolver=None, origen:
     obras, anadidas, repetidas = _unir([], list(nuevas or []))   # una sola regla de duplicados, aquí y en `anadir`
     mesa = {"mesa": s, "titulo": titulo or (antes or {}).get("titulo") or nombre, "creada": (antes or {}).get("creada") or hoy,
             "actualizada": hoy, "origen": origen if origen in ORIGENES else "mano", "escrito": escrito,
-            "nota": nota, "obras": obras}
+            "tipo": tipo if tipo in TIPOS else (antes or {}).get("tipo", ""), "nota": nota, "obras": obras}
     ruta = guardar(mesa, aplicar)
     return _plan("crear" if not antes else "rehacer", mesa, ruta, aplicar, anadidas=anadidas,
                  ya_estaban=repetidas, sin_resolver=list(sin_resolver or []))
@@ -419,20 +451,23 @@ def borrar(nombre: str, aplicar: bool = False) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------- CLI
-def _entrada(a) -> tuple[list[dict], list[dict], str, str]:
-    """(obras, sin_resolver, origen, escrito) de la única entrada que trae la orden."""
+def _entrada(a) -> dict:
+    """{obras, fuera, origen, escrito, tipo} de la única entrada que trae la orden. El tipo se deduce de la entrada
+    —un manifiesto de normas da `normas`, el `fuentes.yml` de un escrito da el suyo, el catálogo y un `.bib` dan
+    `lectura`— y `--tipo` lo manda si se da."""
     dadas = [bool(a.ids), bool(a.bib), bool(a.manifiesto), bool(a.escrito)]
     if sum(dadas) != 1:
         raise ValueError("hace falta UNA entrada: --ids, --bib, --manifiesto o --escrito")
+    pedido = str(getattr(a, "tipo", "") or "")
     if a.ids:
         d, f = desde_ids(re.split(r"[,\s]+", a.ids.strip()))
-        return d, f, "catalogo", ""
+        return {"obras": d, "fuera": f, "origen": "catalogo", "escrito": "", "tipo": pedido or "lectura"}
     if a.bib:
         d, f = desde_bib(a.bib)
-        return d, f, "bib", ""
+        return {"obras": d, "fuera": f, "origen": "bib", "escrito": "", "tipo": pedido or "lectura"}
     if a.manifiesto:
         d, f = desde_manifiesto(a.manifiesto)
-        return d, f, "manifiesto", ""
+        return {"obras": d, "fuera": f, "origen": "manifiesto", "escrito": "", "tipo": pedido or "normas"}
     d, f = desde_escrito(a.escrito)
     rutas = None
     try:                     # la referencia al escrito se guarda relativa a DOCS_ROOT (normativa 5.1, lib/rutas.py)
@@ -443,7 +478,8 @@ def _entrada(a) -> tuple[list[dict], list[dict], str, str]:
     except Exception:        # noqa: BLE001 — sin lib/rutas, la mesa no guarda el escrito
         pass
     rel = rutas.a_texto(Path(a.escrito).expanduser().resolve()) if rutas else ""
-    return d, f, "escrito", rel
+    return {"obras": d, "fuera": f, "origen": "escrito", "escrito": rel,
+            "tipo": pedido or tipo_de_escrito(a.escrito)}
 
 
 def _puertas(p):
@@ -451,6 +487,7 @@ def _puertas(p):
     p.add_argument("--bib", default="", help="un .bib, por la clave de Better BibTeX")
     p.add_argument("--manifiesto", default="", help="un manifiesto de normas (TSV con columna «archivo»)")
     p.add_argument("--escrito", default="", help="la carpeta de un escrito, por su fuentes/fuentes.yml")
+    p.add_argument("--tipo", default="", choices=("", *TIPOS), help="el tipo con que se agrupa la mesa (se deduce de la entrada)")
 
 
 def main(argv=None) -> int:
@@ -470,11 +507,12 @@ def main(argv=None) -> int:
         elif a.orden == "ver":
             r = leer(a.mesa) or {"error": f"no hay ninguna mesa «{slug(a.mesa)}»"}
         elif a.orden == "crear":
-            obras, fuera, origen, escrito = _entrada(a)
-            r = crear(a.mesa, a.titulo, obras, fuera, origen, a.nota, escrito, a.rehacer, a.aplicar)
+            e = _entrada(a)
+            r = crear(a.mesa, a.titulo, e["obras"], e["fuera"], e["origen"], a.nota, e["escrito"], e["tipo"],
+                      a.rehacer, a.aplicar)
         elif a.orden == "anadir":
-            obras, fuera, _origen, _escrito = _entrada(a)
-            r = anadir(a.mesa, obras, fuera, a.aplicar)
+            e = _entrada(a)
+            r = anadir(a.mesa, e["obras"], e["fuera"], a.aplicar)
         elif a.orden == "quitar":
             r = quitar(a.mesa, re.split(r"[,\s]+", a.ids.strip()), a.aplicar)
         else:

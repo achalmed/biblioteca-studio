@@ -124,6 +124,16 @@ def test_un_escrito_sin_manifiesto_da_una_mesa_vacia(mesa, tmp_path):
     assert consulta.fuentes(otro) == []
 
 
+def test_los_escritos_publican_su_tipo(mesa):
+    """Lo que necesita quien agrupa una columna por tipo (§9.26): el tipo lo declara el `proyecto.yaml` del escrito, y
+    `escritos` lo publica, para que nadie lo deduzca cortando el prefijo de la carpeta."""
+    d, consulta = mesa
+    todos = consulta.escritos()
+    suyo = next(e for e in todos if e["proyecto"].endswith(d.name))
+    assert suyo["tipo"] == "informe", "el que declara su proyecto.yaml"
+    assert consulta.TIPO_DE_FAMILIA["monographs"] == "monografia"
+
+
 def test_la_mesa_no_escribe_nada_en_el_escrito(mesa):
     """`fuentes` SOLO LEE: ni toca el manifiesto ni crea nada (la única que escribe en el proyecto es `citar`)."""
     d, consulta = mesa

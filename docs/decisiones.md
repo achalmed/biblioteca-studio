@@ -1432,3 +1432,36 @@ mesa**: los respaldos van al SSD o a ninguna parte, y la red de seguridad de una
 que la creó. En Biblioteca Studio las tres entradas que piden una ruta o un nombre son operaciones del catálogo
 (`servicios/operaciones.py`, etapa «Manifiestos»: F5 simula, Ctrl+Intro aplica); la cuarta, «Guardar lo elegido como
 mesa», necesita la selección del catálogo y queda pendiente, con la CLI ya lista (`--ids`).
+
+### §9.26 El tipo se publica, no se deduce: agrupar las mesas por monografía, tesis o ley (2026-12-02)
+
+Pedido del autor sobre una captura de Ñawinchay: «esta sección de mesa de trabajo quiero poder agrupar por tipo,
+monografías, leyes, tesis… etc y no estoy viendo de las leyes, ya quiero ver las leyes en la mesa de trabajo». La columna
+le salía como una lista plana de unas 22 entradas donde no distinguía una monografía de un informe, y las normas no
+estaban porque nadie las había puesto: la entrada `--manifiesto` existía desde §9.25, pero el 2026-12-01 el autor pidió
+mesas solo de monografías, tesis y proyectos de ley.
+
+Lo que cambia aquí es un dato, no una vista. **El tipo ya existe y lo declara el escrito**: cada `proyecto.yaml` trae
+`tipo` con vocabulario cerrado (tesis · monografia · ensayo · articulo · informe · libro), y hoy son 61 monografías, 23
+informes, 3 tesis, 3 ensayos y 1 artículo. Así que `lib/consulta.py escritos` lo publica, y `mesas` publica el de cada
+mesa. La alternativa —que la ventana cortara el prefijo de `proyecto` (`monographs/…`)— habría puesto el mismo dato en
+dos sitios con dos autoridades: hoy coinciden, y el día que un escrito viva en otra carpeta o declare otra cosa, la
+columna mentiría. El tipo lo dice quien lo sabe; los rótulos («Monografías», «Leyes») los pone quien pinta.
+
+El tipo de una mesa **se deduce de su entrada** y no se pregunta: un manifiesto de normas da `normas`, el `fuentes.yml`
+de un escrito da el que declara su `proyecto.yaml`, y el catálogo o un `.bib` dan `lectura`; `--tipo` manda si se da, y
+un valor fuera de `TIPOS` no se guarda. El autor no debería etiquetar a mano lo que la entrada ya dice.
+
+Dos cosas que costó descubrir, las dos de los datos y no del código:
+
+- **Los parciales de `manifiestos/marco_legal/` no llevan cabecera**: su primera línea ya es dato, con las mismas cinco
+  columnas que el manifiesto principal, que sí la lleva. Leídos con `csv.DictReader` a secas, la primera norma de cada
+  parcial se perdía en silencio y el resto se desalineaba. `_filas_manifiesto` mira si la primera línea nombra la columna
+  `archivo` y, si no, usa los nombres fijos. De ahí salió la mesa `delegacion-facultades-2026` (31 obras).
+- **El manifiesto principal no cubre a sus parciales, pero casi**: 194 archivos frente a 19 nombres que solo están en los
+  parciales, y buena parte de esos 19 no son nombres de archivo sino referencias («Ley N.° 31410», «2018744»), así que no
+  resuelven y se informan. El corpus sólido es el principal: 188 obras, 5 informadas.
+
+Quedan creadas `marco-legal` (188 obras, `normas`) y `delegacion-facultades-2026` (31, `normas`), que no vienen de ningún
+escrito y por tanto se listan siempre. Agrupar la columna por tipo y hacer ajustables las dos columnas laterales es de
+Ñawinchay, no de aquí.

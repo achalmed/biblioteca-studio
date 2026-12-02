@@ -183,6 +183,55 @@ def test_del_escrito_lo_que_no_esta_en_calibre_no_entra(mundo):
     assert "ya no está en la biblioteca" in porques[0] and "sin calibre_id" in porques[1]
 
 
+def test_el_tipo_de_una_mesa_sale_de_su_entrada(mundo, tmp_path):
+    """El tipo agrupa la columna de quien lee (§9.26) y se deduce de por dónde entró la mesa: un manifiesto de normas da
+    `normas`, el `fuentes.yml` de un escrito da el que declara su `proyecto.yaml`, y el catálogo o un `.bib`, `lectura`.
+    Se deduce, no se pregunta: el autor no debería tener que etiquetar lo que la entrada ya dice."""
+    mesas, tmp, _ind = mundo
+    d = tmp / "escritura" / "monographs" / "2026-12-02-muestra"
+    (d / "fuentes").mkdir(parents=True)
+    (d / "proyecto.yaml").write_text("titulo: Muestra\ntipo: monografia\n", encoding="utf-8")
+    (d / "fuentes" / "fuentes.yml").write_text("fuentes:\n- calibre_id: 10118\n", encoding="utf-8")
+    assert mesas.tipo_de_escrito(d) == "monografia"
+
+    sin_declarar = tmp / "escritura" / "theses" / "2026-12-02-otra"
+    (sin_declarar / "fuentes").mkdir(parents=True)
+    (sin_declarar / "proyecto.yaml").write_text("titulo: Sin tipo\n", encoding="utf-8")
+    assert mesas.tipo_de_escrito(sin_declarar) == "tesis", "sin declararlo, lo da su familia de carpetas"
+
+    class Orden:                 # lo que arma la CLI, sin pasar por argparse
+        ids = bib = manifiesto = escrito = tipo = ""
+    o = Orden(); o.manifiesto = str(_manifiesto(tmp))
+    assert mesas._entrada(o)["tipo"] == "normas"
+    o = Orden(); o.ids = "10118"
+    assert mesas._entrada(o)["tipo"] == "lectura"
+    o = Orden(); o.ids = "10118"; o.tipo = "informe"
+    assert mesas._entrada(o)["tipo"] == "informe", "--tipo manda sobre lo deducido"
+
+
+def test_el_tipo_se_guarda_y_se_lista(mundo):
+    """Lo que lee la columna: `mesas` publica el tipo de cada mesa, y un tipo fuera del vocabulario no se guarda."""
+    mesas, tmp, _ind = mundo
+    obras, _f = mesas.desde_ids(["10118"])
+    mesas.crear("normas-del-proyecto", "Normas", obras, origen="manifiesto", tipo="normas", aplicar=True)
+    mesas.crear("inventado", "Inventado", obras, tipo="loquesea", aplicar=True)
+    por_mesa = {m["mesa"]: m["tipo"] for m in mesas.listar()}
+    assert por_mesa["normas-del-proyecto"] == "normas"
+    assert por_mesa["inventado"] == "", "un tipo que no está en TIPOS no entra"
+    assert "tipo: normas" in (tmp / "mesas" / "normas-del-proyecto.yml").read_text(encoding="utf-8")
+
+
+def test_un_manifiesto_sin_cabecera_se_lee_igual(mundo, tmp_path):
+    """`manifiestos/marco_legal/manifiesto.tsv` lleva cabecera y sus parciales no: su primera línea ya es dato, con las
+    mismas cinco columnas. Si se leyera como cabecera se perdería esa norma sin decir nada."""
+    mesas, tmp, _ind = mundo
+    sin_cabecera = tmp / "parcial.tsv"
+    sin_cabecera.write_text("01\tconstitucion_2025.pdf\thttps://x/1\tSPIJ-MINJUS\t21a edición oficial\n"
+                            "02\tcodigo_civil.pdf\thttps://x/2\tSPIJ-MINJUS\t16a edición\n", encoding="utf-8")
+    dentro, _fuera = mesas.desde_manifiesto(sin_cabecera)
+    assert [o["calibre_id"] for o in dentro] == [10118, 10131], "las dos filas, incluida la primera"
+
+
 # --------------------------------------------------------------------------------------- simular, no pisar, guardar
 def test_simular_no_escribe_nada(mundo):
     """Simular es la regla (normativa 5.10): sin `--aplicar` la mesa no existe en el disco."""
