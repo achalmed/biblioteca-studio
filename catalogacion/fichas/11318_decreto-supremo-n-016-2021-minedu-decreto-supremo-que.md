@@ -1,7 +1,7 @@
 ---
 tipo: ficha_catalogacion
 calibre_id: 11318
-zotero_key:
+zotero_key: KVJHLN8E
 clave_bibtex: decreto_supremo_016-2021-minedu
 proyecto: 
 verificacion:
@@ -44,4 +44,7 @@ verificacion:
 | #item_type | Statute |
 
 ## Notas
-- Metadatos tomados del `.bib` del proyecto ``; la clave BibTeX es la del trabajo (Better BibTeX la conserva).
+- Metadatos tomados del `.bib` del proyecto; `clave_bibtex` es la del trabajo, **no** la de Zotero.
+- Ficha de Zotero creada el 2026-12-03 por `lib/importar_zotero.py` (§9.30), con la clave de Better BibTeX
+  `ministeriodeeducacionDecretoSupremoNdeg2021`, que es la que manda al citar (`docs/citar.md`, §1.6): la fórmula la calcula del título y no
+  conserva la del `.bib`. Es el pendiente abierto del 2026-12-01 sobre las claves del manifiesto.
