@@ -1688,3 +1688,23 @@ análisis fue leer el mensaje del error en vez de la aguja de la aserción, just
 las comprobaciones: tener recién confirmado un mecanismo es lo que hace atractivo atribuirle el siguiente síntoma. Es la
 cuarta vez en el día que una conclusión se corrige, y las cuatro por la misma razón, mirando los datos para confirmar lo
 que ya se esperaba.
+
+**Los dos textos del 11285 ya dejaron rastro en la base de lectura, y eso amplía la decisión pendiente.** Buscando en
+solo lectura un pasaje duplicado que otra sesión mencionó, salieron cinco grupos de anotaciones vivas repetidas y **tres
+son de este libro**. No las dejó el re-apuntado del diario de hoy, que no vuelca: las cuatro parejas se crearon el
+2026-11-30 en dos volcados separados por 49 minutos, y la diferencia entre ellos lo dice todo. El de las 22:06 ancla en
+hojas 1, 9, 22 y 27 con `pagina` igual a `hoja`, o sea sin cotejar, y 27 hojas solo caben en el texto sistematizado del
+SPIJ (28 páginas). El de las 22:55 ancla en hojas 1, 4, 9 y 11 con páginas 4, 7, 12 y 14, que son las de la publicación
+oficial de El Peruano (11 páginas) y las que tiene el diario de hoy. Son los **mismos cuatro pasajes leídos sobre dos
+documentos distintos**, y la base no pudo unirlos porque su huella difiere: cambió la posición.
+
+Así que la decisión de §Por hacer no es solo qué original se queda en la entrada: hay que decidir también **qué pasa con
+las cuatro glosas hechas sobre el texto que no quedó**. Si el libro es la publicación oficial, esas cuatro apuntan a
+páginas que ese PDF no tiene, y citarlas daría una página falsa, que es peor que no tenerlas. No se tocan aquí: la base
+de lectura solo la escribe `lectura_base/lib/base.py` y cuál de las dos lecturas sobrevive es editorial. Los otros dos
+grupos no son de este trabajo: el del libro 10126 se creó hoy a las 19:47 y es el que su sesión reconoció, y el del
+1052 es anterior.
+
+De paso, una trampa de esa base para quien la consulte: **`borrada` es una marca de tiempo, no un booleano** (NULL
+mientras la anotación vive). Un `where borrada = 0` no casa con nada y devuelve «0 anotaciones», que parece una base
+vacía y es una consulta mal escrita; de sus 664 anotaciones, 369 están vivas.
