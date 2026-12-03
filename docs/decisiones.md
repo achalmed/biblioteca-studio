@@ -1640,3 +1640,27 @@ prueba en rojo igual que una ruta de verdad**, porque `test_ningun_archivo_rastr
 literal, no un patrón con el nombre del usuario (el propio archivo de la prueba lo parte en tres para no contarse a sí
 mismo). Documentar un defecto de rutas sin nombrar la ruta se hace diciendo «la carpeta de inicio del usuario, y luego
 tal cosa», que además es lo que hay que escribir en un repo público.
+
+**Tercera trampa, y la más fácil de confundir con un defecto: dos sesiones no pueden medir a la vez.** La sesión del
+PL-2026-008 midió `tests/fuentes` entera y le dio 4 fallidas y 188 pasadas, cuando a esta le había dado 1 y 195 un rato
+antes; corriéndolas solas, las tres de diferencia fallaban 2 de 3, o sea intermitentes. La causa no es el azar: las tres
+son `test_candado_ocupado_sale_75_y_no_escribe[catalogar|ocr|paquetes]`, que ocupan el candado y esperan **su** mensaje,
+y reciben el de «Calibre está abierto (o corre otro calibredb)». Está en el orden de las dos puertas, comprobado:
+`lib/escribir.sh:110` llama a `calibre_abierto` antes de tomar el candado, y `lib/escribir.py:149` comprueba
+`_app_abierta(r"^calibre")` antes de `candado("calibre")`. Así que la suite de `tests/calibre` de una sesión, que lanza
+`calibredb`, hace fallar las pruebas de candado de la otra. **Un recuento de rojas medido mientras otra sesión corre
+estas suites no vale**, y conviene decir cuándo se mide.
+
+Lo que lo hace traicionero es que `CLAUDE.md` ya avisa de lo vecino —«si corre otro `calibre*`, las pruebas de escritura
+de `fuentes` se saltan (75)»— y eso tranquiliza: saltarse no es fallar. Las de candado no se saltan, fallan, porque
+afirman sobre el texto del error y el error que llega es el de la comprobación anterior. Descontadas esas tres, las dos
+sesiones coinciden: las rojas reproducibles del árbol son dos, `test_codigo_sin_lib_comun_ni_reparaciones` (por el
+`Path.home() / "Downloads"` de `studio/biblioteca_app/controladores/libros.py:927`, que además es inalcanzable porque
+`core/env.py:77` define `DESCARGAS_DIR` siempre: el arreglo es borrar ese respaldo, no sustituirlo) y
+`test_register_aplica_por_la_puerta` (la k5 del SSD). Ninguna de las dos está en HEAD; las dos son de cambios sin
+comitear de otras sesiones.
+
+Las tres trampas del día son la misma: **el verificador que uno se inventa confirma lo que uno espera.** El regex propio
+más estrecho que el de la prueba, el `COLLATE NOCASE` que convierte una discrepancia en un cero, y un recuento tomado
+mientras otro mide. Se arreglan igual: con el patrón que usa la prueba, comparando donde la comparación no miente, y
+sabiendo quién más está corriendo.
