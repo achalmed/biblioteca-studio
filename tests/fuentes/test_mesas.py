@@ -377,6 +377,60 @@ def test_anadir_no_duplica_ni_pierde_el_uso(mundo):
     assert obras[0]["uso"] == "base del análisis", "añadir no pisa lo que ya había"
 
 
+def test_editar_pone_el_porque_a_mano_y_deja_de_ser_prestado(mundo, monkeypatch):
+    """La última puerta que faltaba (§9.28): `anadir` no pisa una obra que ya está y `crear --rehacer` se lleva todos los
+    porqués por delante. Un porqué escrito a mano borra `heredado`, o la ventana seguiría diciendo que es de otro escrito."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Art. 79")])
+    obras, _f = mesas.desde_ids(["10118", "10131"])
+    mesas.crear("normas", "Normas", obras, origen="catalogo", tipo="normas", aplicar=True)
+    assert mesas.leer("normas")["obras"][0].get("heredado") == "reports/2026-11-03-pae"
+
+    plan = mesas.editar("normas", 10118, uso="Arts. 13 a 17", aplicar=True)
+    assert plan["cambios"] == {"uso": "Arts. 13 a 17"} and plan["calibre_id"] == 10118
+    o = mesas.leer("normas")["obras"]      # un campo vacío no se guarda (YAML terso): se lee con `.get`
+    assert o[0]["uso"] == "Arts. 13 a 17" and not o[0].get("heredado"), "escrito a mano: ya no es prestado"
+    assert o[1]["calibre_id"] == 10131 and len(o) == 2, "lo demás de la mesa no se toca"
+
+
+def test_editar_simula_y_no_escribe_cuando_nada_cambia(mundo):
+    """Simula como todas; y si el porqué que se pide es el que ya está, no hay nada que escribir."""
+    mesas, tmp, _ind = mundo
+    obras, _f = mesas.desde_ids(["10118"], heredar=False)
+    mesas.crear("normas", "Normas", obras, aplicar=True)
+    assert mesas.editar("normas", 10118, uso="algo")["aplicado"] is False
+    assert not mesas.leer("normas")["obras"][0].get("uso"), "simular no escribió"
+    mesas.editar("normas", 10118, uso="algo", aplicar=True)
+    plan = mesas.editar("normas", 10118, uso="algo", aplicar=True)
+    assert plan["cambios"] == {} and plan["aplicado"] is False, "pedir lo que ya está no es un cambio"
+    assert mesas.editar("normas", 10118, uso="", aplicar=True)["cambios"] == {"uso": ""}, "«» vacía el porqué"
+
+
+def test_editar_se_niega_con_una_obra_que_no_esta_en_la_mesa(mundo):
+    """No añade por la puerta de atrás: para poner una obra está `anadir`."""
+    mesas, _tmp, _ind = mundo
+    obras, _f = mesas.desde_ids(["10118"], heredar=False)
+    mesas.crear("normas", "Normas", obras, aplicar=True)
+    with pytest.raises(ValueError, match="no está en la mesa"):
+        mesas.editar("normas", 10131, uso="algo")
+    with pytest.raises(ValueError, match="no es un número"):
+        mesas.editar("normas", "diez mil", uso="algo")
+
+
+def test_el_porque_escrito_a_mano_sobrevive_a_heredar(mundo, monkeypatch):
+    """Lo que el autor escribe manda sobre lo que declaró cualquier escrito, también después."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Art. 79")])
+    obras, _f = mesas.desde_ids(["10118"], heredar=False)
+    mesas.crear("normas", "Normas", obras, aplicar=True)
+    mesas.editar("normas", 10118, uso="lo que de verdad me importa", aplicar=True)
+    mesas.heredar("normas", aplicar=True)
+    o = mesas.leer("normas")["obras"][0]
+    assert o["uso"] == "lo que de verdad me importa" and not o.get("heredado")
+
+
 def test_quitar_y_borrar_simulan(mundo):
     """Las dos órdenes que destruyen también simulan por omisión."""
     mesas, _tmp, _ind = mundo

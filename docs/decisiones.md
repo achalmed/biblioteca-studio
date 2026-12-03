@@ -1502,3 +1502,26 @@ Dos defectos que trajo la misma sesión, de los que solo uno era defecto:
 - **`consulta.mesa(<slug>)` lanza `LookupError` en vez de devolver `{"error": …}`.** Eso no se cambia: lo que devuelve
   `{"error": …}` es la CLI, que convierte la excepción, y las demás funciones del módulo también lanzan. Lo que faltaba
   era decirlo en `docs/consumidores.md`, para quien lo carga como módulo y no por la terminal.
+
+### §9.28 Escribir el porqué a mano: la última puerta que le faltaba a una mesa (2026-12-02)
+
+El autor pidió poder escribir el porqué de una obra desde la ventana de Ñawinchay. Hacía falta de verdad y la razón está
+medida: de las 19 obras de su mesa de derechos de los estudiantes, 6 —el núcleo del tema: la Ley 30512 y su reglamento,
+el D.S. 011-2012-ED, la Ley 32304, el Código de los Niños y Adolescentes y la Convención sobre los derechos del niño— no
+tienen nada que heredar, porque ningún escrito suyo las declara: ese trabajo todavía no existe como escrito. Para ellas
+el porqué solo puede escribirlo él.
+
+Y no había puerta. `anadir` no pisa una obra que ya está en la mesa —y hace bien: `_unir` protege justamente el porqué que
+el autor escribió— y `crear --rehacer` rehace la mesa entera, llevándose todos los porqués por delante. Ñawinchay no podía
+ofrecer «editar el porqué de esta fila» sin saltarse su regla de escribir solo por esta CLI (§2.21 de su repo), y no se la
+saltó: la pidió. De ahí `editar <slug> <calibre_id> --uso "…" [--nota "…"]`, que cambia esa obra y nada más, simula como
+todas, y no escribe si lo que se pide es lo que ya estaba.
+
+Dos cosas que conviene no redescubrir:
+
+- **Un porqué escrito a mano deja de ser prestado**: `editar --uso` borra `heredado`. Si no, la ventana seguiría diciendo
+  «el porqué es de tal escrito» sobre una frase que acaba de escribir el autor. Y por el mismo motivo, lo escrito a mano
+  sobrevive a `heredar`, que solo rellena lo vacío.
+- **Un campo vacío no se guarda.** `guardar` escribe solo los campos con valor, para que el YAML se lea y se edite a mano,
+  así que una obra sin porqué **no trae la clave `uso`**: los campos de una obra se leen con `.get` y no con `[…]`. Tres
+  pruebas nuevas murieron con `KeyError` antes de que lo recordara.

@@ -32,6 +32,7 @@ a ninguna parte): la red de seguridad es que toda mesa se rehace con la orden qu
     python3 lib/mesas.py ver <slug>
     python3 lib/mesas.py crear <slug> --titulo "…" (--ids … | --bib … | --manifiesto … | --escrito …) [--nota …] [--rehacer] [--aplicar]
     python3 lib/mesas.py anadir <slug> (--ids … | --bib … | --manifiesto … | --escrito …) [--aplicar]
+    python3 lib/mesas.py editar <slug> <calibre_id> --uso "arts. 13 a 17" [--nota …] [--aplicar]   # el porqué, a mano
     python3 lib/mesas.py heredar <slug> [--de <escrito>] [--aplicar]   # el porqué que ya escribió un escrito, para lo vacío
     python3 lib/mesas.py quitar <slug> --ids 11285 [--aplicar]
     python3 lib/mesas.py borrar <slug> [--aplicar]
@@ -59,7 +60,7 @@ if str(RAIZ / "lib") not in sys.path:
 from lectura_base.lib.base import RutaProhibida, comprobar_ruta, env  # noqa: E402  (la misma guarda que la base de lectura)
 
 __all__ = ["RutaProhibida", "carpeta_mesas", "comprobar_carpeta", "slug", "listar", "leer", "guardar",
-           "crear", "anadir", "quitar", "borrar", "heredar", "porques_declarados",
+           "crear", "anadir", "editar", "quitar", "borrar", "heredar", "porques_declarados",
            "desde_ids", "desde_bib", "desde_manifiesto", "desde_escrito"]
 
 CAMPOS_OBRA = ("calibre_id", "clave_bibtex", "titulo", "uso", "nota", "anexo", "heredado", "anadida")
@@ -148,7 +149,10 @@ def _por_titulo(ind: dict) -> dict[str, list[int]]:
 
 
 def leer(nombre: str) -> dict | None:
-    """La mesa tal como está guardada, o None si no existe."""
+    """La mesa tal como está guardada, o None si no existe.
+
+    Un campo vacío no se guarda (`guardar` solo escribe lo que tiene valor, para que el YAML se lea y se edite a mano),
+    así que los campos de una obra se leen con `.get` y no con `[…]`: una obra sin porqué no trae la clave `uso`."""
     import yaml
     ruta = _ruta(nombre)
     if not ruta.is_file():
@@ -496,6 +500,41 @@ def anadir(nombre: str, nuevas=None, sin_resolver=None, aplicar: bool = False) -
                  sin_resolver=list(sin_resolver or []), **_heredado_en(mesa["obras"]))
 
 
+def editar(nombre: str, calibre_id, uso=None, nota=None, aplicar: bool = False) -> dict:
+    """Cambia el porqué (`uso`) o la `nota` de UNA obra que ya está en la mesa, sin tocar nada más (§9.28).
+
+    Faltaba una puerta para esto y era la última: `anadir` no pisa una obra que ya está —y hace bien, `_unir` protege el
+    porqué que el autor escribió— y `crear --rehacer` rehace la mesa entera y se lleva todos los porqués por delante. Sin
+    esta orden, Ñawinchay no puede ofrecer editar el porqué de una fila, porque desde §2.21 de su repo escribe solo por
+    esta CLI. Y hace falta de verdad: las 6 obras del núcleo de la mesa de derechos de los estudiantes no las declara
+    ningún escrito —ese trabajo todavía no existe como escrito—, así que para ellas no hay nada que heredar y el porqué lo
+    tiene que escribir él.
+
+    Un porqué escrito a mano deja de ser prestado: `heredado` se borra, o la ventana seguiría diciendo que ese porqué es
+    de otro escrito. `--uso ""` lo vacía; no pasarlo no lo toca. Simula sin `--aplicar`, y si nada cambia no escribe."""
+    mesa = leer(nombre)
+    if mesa is None:
+        raise ValueError(f"no hay ninguna mesa «{slug(nombre)}»")
+    v = str(calibre_id).strip()
+    if not v.isdigit():
+        raise ValueError(f"«{calibre_id}» no es un número de libro")
+    obra = next((o for o in mesa.get("obras") or [] if o.get("calibre_id") == int(v)), None)
+    if obra is None:
+        raise ValueError(f"el libro {v} no está en la mesa «{mesa['mesa']}»: ponlo primero con «anadir»")
+    cambios = {}
+    if uso is not None and str(uso) != str(obra.get("uso") or ""):
+        obra["uso"], obra["heredado"] = str(uso), ""      # escrito a mano: ya no es el porqué de otro escrito
+        cambios["uso"] = str(uso)
+    if nota is not None and str(nota) != str(obra.get("nota") or ""):
+        obra["nota"] = str(nota)
+        cambios["nota"] = str(nota)
+    if cambios:
+        mesa["actualizada"] = date.today().isoformat()
+    ruta = guardar(mesa, aplicar and bool(cambios))
+    return _plan("editar", mesa, ruta, aplicar and bool(cambios), calibre_id=int(v), cambios=cambios,
+                 titulo_obra=str(obra.get("titulo") or ""), sin_resolver=[])
+
+
 def quitar(nombre: str, ids, aplicar: bool = False) -> dict:
     """Quita obras de la mesa por su `calibre_id`; simula sin `--aplicar`."""
     mesa = leer(nombre)
@@ -605,6 +644,9 @@ def main(argv=None) -> int:
     c.add_argument("--rehacer", action="store_true"); c.add_argument("--aplicar", action="store_true"); _puertas(c)
     n = sub.add_parser("anadir"); n.add_argument("mesa"); n.add_argument("--aplicar", action="store_true"); _puertas(n)
     q = sub.add_parser("quitar"); q.add_argument("mesa"); q.add_argument("--ids", required=True); q.add_argument("--aplicar", action="store_true")
+    ed = sub.add_parser("editar"); ed.add_argument("mesa"); ed.add_argument("calibre_id")
+    ed.add_argument("--uso", default=None, help="el porqué de esa obra en esta mesa; «» lo vacía")
+    ed.add_argument("--nota", default=None); ed.add_argument("--aplicar", action="store_true")
     hr = sub.add_parser("heredar"); hr.add_argument("mesa"); hr.add_argument("--aplicar", action="store_true")
     hr.add_argument("--de", default="", help="el escrito del que se quiere el porqué (p. ej. reports/2026-11-03-…)")
     b = sub.add_parser("borrar"); b.add_argument("mesa"); b.add_argument("--aplicar", action="store_true")
@@ -621,6 +663,8 @@ def main(argv=None) -> int:
         elif a.orden == "anadir":
             e = _entrada(a, str((leer(a.mesa) or {}).get("escrito") or ""))
             r = anadir(a.mesa, e["obras"], e["fuera"], a.aplicar)
+        elif a.orden == "editar":
+            r = editar(a.mesa, a.calibre_id, a.uso, a.nota, a.aplicar)
         elif a.orden == "heredar":
             r = heredar(a.mesa, a.de, a.aplicar)
         elif a.orden == "quitar":
