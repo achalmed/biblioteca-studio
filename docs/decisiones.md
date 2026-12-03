@@ -1623,3 +1623,20 @@ De paso, la misma clase de deriva que el literal muerto, en los dos generadores 
 citaba `scripts_for_fuentes/manifiesto/main.py`, el nombre anterior del repo, en 30 archivos ya rastreados de `escritura`
 y `datafw`. Ahora dice `biblioteca-studio/manifiesto/main.py`; esos 30 lo tomarán cuando se regeneren, que es su camino
 normal («no se edita a mano: se corrige en Calibre y se regenera»).
+
+**Coda, el mismo día: la ruta absoluta volvió, y el escritor sí estaba identificable.** Mientras se escribía esto, una
+fila nueva del ledger (11322, `ley_27037.pdf`, de la sesión del paso 0 del PL de exoneraciones, que comparte este
+checkout) entró con el `origen` absoluto, lo que puso en rojo dos pruebas de `tests/fuentes/test_privacidad_rutas.py` en
+un repo público. No era el dato lo que había que arreglar, como en `5a4e5cd`: `identificar.py` resuelve bien el origen
+(líneas 348 y 349, relativo a `CIL_DIR` o por `R.a_texto`), y el que escribía absoluto era `lib/ingresar.py:552`, que se
+relativizaba a mano contra `datos.parent` y, si no casaba, guardaba la ruta tal cual en vez de usar `lib/rutas.py::a_texto`,
+la única función del ecosistema para las rutas de un ledger (F5, RQ-SEC-01). Lo arregló la sesión del informe de la
+Sunat en cuanto se le dijo, y las dos líneas ya escritas las corrigió la sesión que las había puesto: el ledger no tiene
+hoy ninguna ruta absoluta. La lección es la de `5a4e5cd` al revés: corregir las filas a mano y no al escritor solo
+compra tiempo hasta la siguiente norma que entre por esa puerta.
+
+Y una trampa pequeña que costó un rato: **escribir `/` + `home` + `/` como marcador en un archivo rastreado pone la
+prueba en rojo igual que una ruta de verdad**, porque `test_ningun_archivo_rastreado_lleva_home_ni_correo` busca el
+literal, no un patrón con el nombre del usuario (el propio archivo de la prueba lo parte en tres para no contarse a sí
+mismo). Documentar un defecto de rutas sin nombrar la ruta se hace diciendo «la carpeta de inicio del usuario, y luego
+tal cosa», que además es lo que hay que escribir en un repo público.
