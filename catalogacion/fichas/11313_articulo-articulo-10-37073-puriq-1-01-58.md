@@ -32,16 +32,17 @@ verificacion:
 | Campo | Valor |
 |---|---|
 | Title | 50 años de la gesta huantina por la gratuidad de la educación |
-| Authors | Gutiérrez Gómez, Edgar |
+| Authors | Edgar, Gutiérrez Gómez |
 | Publisher | Puriq (Universidad Nacional Autónoma de Huanta), vol. 1, núm. 1 |
 | Pubdate | 2019 |
 | Languages | spa |
-| Identifiers |  |
+| Identifiers | doi:10.37073/puriq.1.01.58, issn:2664-4029 |
 | Series |  [0] |
 | Tags | documento_oficial |
 | #clasificador | Artículo de revista |
 | #item_type | journalArticle |
 
 ## Notas
+- Grafía del autor corregida en Calibre el 2026-12-03: había entrado como «Apellidos, Nombre» y la convención de la biblioteca es «Nombre, Apellidos»; con la forma invertida toda cita APA salía mal («Yllich, E. S.» por «Escamilla Santiago, Y.»). El renombre movió la carpeta del libro.
 - Revisión del PL-2026-008 (2026-12-03): obra citada en la exposición de motivos; metadatos tomados de la portada del artículo y de Crossref, no de la heurística del nombre del archivo.
 - Heurística: sin número de norma detectado; institución: no detectada.

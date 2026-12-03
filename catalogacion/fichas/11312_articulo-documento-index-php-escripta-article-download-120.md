@@ -32,16 +32,17 @@ verificacion:
 | Campo | Valor |
 |---|---|
 | Title | El movimiento estudiantil de Huanta, un eco andino del 68 |
-| Authors | Escamilla Santiago, Yllich |
+| Authors | Yllich, Escamilla Santiago |
 | Publisher | Escripta. Revista de Historia (Universidad Autónoma de Sinaloa), vol. 1, núm. 2 |
 | Pubdate | 2019 |
 | Languages | spa |
-| Identifiers |  |
+| Identifiers | issn:2594-2891, url:https://revistas.uas.edu.mx/index.php/ESCRIPTA/article/view/120 |
 | Series |  [0] |
 | Tags | documento_oficial |
 | #clasificador | Artículo de revista |
 | #item_type | journalArticle |
 
 ## Notas
+- Grafía del autor corregida en Calibre el 2026-12-03: había entrado como «Apellidos, Nombre» y la convención de la biblioteca es «Nombre, Apellidos»; con la forma invertida toda cita APA salía mal («Yllich, E. S.» por «Escamilla Santiago, Y.»). El renombre movió la carpeta del libro.
 - Revisión del PL-2026-008 (2026-12-03): obra citada en la exposición de motivos; metadatos tomados de la portada del artículo y de Crossref, no de la heurística del nombre del archivo.
 - Heurística: sin número de norma detectado; institución: no detectada.

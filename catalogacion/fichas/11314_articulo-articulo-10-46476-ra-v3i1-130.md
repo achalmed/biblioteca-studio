@@ -32,16 +32,17 @@ verificacion:
 | Campo | Valor |
 |---|---|
 | Title | Huanta, Pamplona y Cobriza: tres casos de represión en el gobierno militar de Velasco Alvarado (1968-1971) |
-| Authors | Santistevan, Alejandro |
+| Authors | Alejandro, Santistevan |
 | Publisher | Argumentos (Instituto de Estudios Peruanos), vol. 3, núm. 1 |
 | Pubdate | 2022 |
 | Languages | spa |
-| Identifiers |  |
+| Identifiers | doi:10.46476/ra.v3i1.130, issn:2076-7722 |
 | Series |  [0] |
 | Tags | documento_oficial |
 | #clasificador | Artículo de revista |
 | #item_type | journalArticle |
 
 ## Notas
+- Grafía del autor corregida en Calibre el 2026-12-03: había entrado como «Apellidos, Nombre» y la convención de la biblioteca es «Nombre, Apellidos»; con la forma invertida toda cita APA salía mal («Yllich, E. S.» por «Escamilla Santiago, Y.»). El renombre movió la carpeta del libro.
 - Revisión del PL-2026-008 (2026-12-03): obra citada en la exposición de motivos; metadatos tomados de la portada del artículo y de Crossref, no de la heurística del nombre del archivo.
 - Heurística: sin número de norma detectado; institución: no detectada.

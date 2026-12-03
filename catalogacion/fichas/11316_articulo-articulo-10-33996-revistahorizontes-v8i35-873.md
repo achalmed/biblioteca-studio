@@ -32,16 +32,17 @@ verificacion:
 | Campo | Valor |
 |---|---|
 | Title | La defensa de la enseñanza pública gratuita en Perú, 1969 |
-| Authors | Sánchez-Villagómez, Marté & Navarro-Navarro, Bertha |
+| Authors | Marté, Sánchez-Villagómez, Bertha, Navarro-Navarro |
 | Publisher | Horizontes. Revista de Investigación en Ciencias de la Educación, vol. 8, núm. 35 |
 | Pubdate | 2024 |
 | Languages | spa |
-| Identifiers |  |
+| Identifiers | doi:10.33996/revistahorizontes.v8i35.873, issn:2616-7964 |
 | Series |  [0] |
 | Tags | documento_oficial |
 | #clasificador | Artículo de revista |
 | #item_type | journalArticle |
 
 ## Notas
+- Grafía del autor corregida en Calibre el 2026-12-03: había entrado como «Apellidos, Nombre» y la convención de la biblioteca es «Nombre, Apellidos»; con la forma invertida toda cita APA salía mal («Yllich, E. S.» por «Escamilla Santiago, Y.»). El renombre movió la carpeta del libro.
 - Revisión del PL-2026-008 (2026-12-03): obra citada en la exposición de motivos; metadatos tomados de la portada del artículo y de Crossref, no de la heurística del nombre del archivo.
 - Heurística: sin número de norma detectado; institución: no detectada.
