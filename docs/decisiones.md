@@ -1708,3 +1708,21 @@ grupos no son de este trabajo: el del libro 10126 se creó hoy a las 19:47 y es 
 De paso, una trampa de esa base para quien la consulte: **`borrada` es una marca de tiempo, no un booleano** (NULL
 mientras la anotación vive). Un `where borrada = 0` no casa con nada y devuelve «0 anotaciones», que parece una base
 vacía y es una consulta mal escrita; de sus 664 anotaciones, 369 están vivas.
+
+**Corrección al párrafo anterior: son tres grupos, no cuatro, y el reparto importa.** Lo contó la sesión del informe de
+la Sunat y aquí se comprobó: cada volcado dejó cuatro anotaciones, pero el cuarto de cada uno es un pasaje distinto (la
+del 22:06 cita a la Sunedu en la hoja 22; la del 22:55, la potestad sancionadora en la hoja 9), así que no emparejan.
+Lo que se contó mal fue anotaciones por volcado, llamándolas parejas. Los tres grupos vivos del 11285, agrupando por
+pasaje (`group by calibre_id, texto_normal having count(*) > 1` sobre `borrada is null`), son:
+
+- **563 y 570**, «regular la creación, gestión institucional y pedagógica»: **misma huella** (las dos en la hoja 1), o
+  sea un duplicado simple, sin nada editorial que decidir. Pero no da igual cuál se queda: la 563 trae `pagina` «1», que
+  es su hoja sin cotejar, y la 570 trae «4», la página impresa del texto oficial. Se queda la cotejada.
+- **564 y 571** y **566 y 573**: **huellas distintas**, el mismo pasaje en la hoja 9 contra la 4 y en la 27 contra la 11.
+  Ahí está la decisión editorial, porque son dos documentos.
+
+Y la consecuencia práctica, que es de esa sesión y aquí no se había sacado: **una puerta que reúna duplicados agrupando
+por huella se deja fuera justo los que necesitan decisión**, porque la huella incluye la posición y lo que hay que
+detectar es el mismo pasaje anclado en dos ediciones. Por huella salen tres grupos en toda la base; por pasaje, cinco.
+Quien la construya tiene que agrupar por el texto y mirar la huella después, para saber si lo que tiene delante es un
+volcado repetido o dos lecturas.
