@@ -1726,3 +1726,21 @@ por huella se deja fuera justo los que necesitan decisión**, porque la huella i
 detectar es el mismo pasaje anclado en dos ediciones. Por huella salen tres grupos en toda la base; por pasaje, cinco.
 Quien la construya tiene que agrupar por el texto y mirar la huella después, para saber si lo que tiene delante es un
 volcado repetido o dos lecturas.
+
+**Y el alcance es mayor: la lectura del SPIJ está exportada a tres lectores.** Lo avisó la sesión del informe de la
+Sunat, que vio su propio duplicado exportado por el ciclo de los 30 minutos, y en el 11285 se comprobó mirando
+`presencias`. De las cuatro anotaciones del volcado de las 22:06, las del texto sistematizado, siguen vivas **4 en
+Okular, 4 en Yachay y 2 en Zotero** (`563` → `3NNWYMY5`, `564` → `UAECRVQP`; las de las hojas 22 y 27 no llegaron a
+Zotero), con los identificadores `okular-c78ddc12e847a738`, `okular-2bcb2e3e0c8f1082`, `okular-4765d794ffa67ec1`,
+`okular-654eff8a5fc5cb5b` y Yachay 262 a 265. **Ñawinchay sí las retiró**: sus cuatro presencias quedaron `ausente` a
+las 22:55:20, justo cuando entró el volcado del texto oficial, que es el comportamiento correcto. Lo que no se deshizo
+fue la exportación a los otros tres.
+
+Así que la decisión pendiente no toca 4 filas de la base: toca **4 filas y 10 presencias vivas en tres herramientas**,
+todas ancladas a páginas que el PDF del libro no tiene. Nada de eso se arregla aquí ni a mano en cada herramienta: la
+base la escribe solo `lectura_base/lib/base.py` y lo que va a Zotero pasa por la puerta.
+
+De paso, la misma trampa de esa base **dos veces en la misma tabla**: `ausente` de `presencias` también es una marca de
+tiempo, no un booleano (301 con valor, 1 345 en NULL). Un recuento con `ausente is not 1` cuenta como vivas las que
+están retiradas, y así salió primero que Ñawinchay conservaba las cuatro del SPIJ, que es lo contrario de lo que pasa.
+Lo correcto es `ausente is null`, igual que `borrada is null` en `anotaciones`.
