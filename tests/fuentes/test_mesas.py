@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[2]
 CARPETA = "Congreso de la República/Constitucion politica del Peru (10118)"
 # las claves del contrato que consumen Ñawinchay y LaTeX Studio (docs/consumidores.md)
 CLAVES_CONTRATO = {"orden", "calibre_id", "clave", "clave_zotero", "discrepa_clave", "titulo", "autores", "anio",
-                   "archivo", "portada", "uso", "nota", "anexo", "fichas", "insertar", "falta"}
+                   "archivo", "portada", "uso", "nota", "anexo", "heredado", "fichas", "insertar", "falta"}
 
 
 def _cargar(nombre, ruta):
@@ -230,6 +230,113 @@ def test_un_manifiesto_sin_cabecera_se_lee_igual(mundo, tmp_path):
                             "02\tcodigo_civil.pdf\thttps://x/2\tSPIJ-MINJUS\t16a edición\n", encoding="utf-8")
     dentro, _fuera = mesas.desde_manifiesto(sin_cabecera)
     assert [o["calibre_id"] for o in dentro] == [10118, 10131], "las dos filas, incluida la primera"
+
+
+def _escrito_que_declara(tmp, familia, nombre, entradas):
+    """Un escrito con su `fuentes.yml`, para que haya un porqué que heredar."""
+    d = tmp / "escritura" / familia / nombre
+    (d / "fuentes").mkdir(parents=True)
+    (d / "proyecto.yaml").write_text(f"titulo: {nombre}\n", encoding="utf-8")
+    cuerpo = "fuentes:\n" + "".join(f"- calibre_id: {cid}\n  uso: '{uso}'\n" for cid, uso in entradas)
+    (d / "fuentes" / "fuentes.yml").write_text(cuerpo, encoding="utf-8")
+    return d
+
+
+def test_una_mesa_del_catalogo_hereda_el_porque_ya_escrito(mundo, monkeypatch):
+    """Pedido del autor por Ñawinchay (2026-12-02): `--ids` era la única entrada que perdía el porqué, y para muchas obras
+    ya está escrito en el `fuentes.yml` de algún escrito. Entra con él y con `heredado`, que dice de dónde salió: así no
+    parece escrito a mano para esta mesa."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada: arts. 1 a 14")])
+    dentro, _fuera = mesas.desde_ids(["10118", "10131"])
+    assert dentro[0]["uso"] == "Norma analizada: arts. 1 a 14"
+    assert dentro[0]["heredado"] == "reports/2026-11-03-pae"
+    assert dentro[1]["uso"] == "" and dentro[1]["heredado"] == "", "lo que nadie declaró no se inventa"
+
+
+def test_el_porque_en_disputa_no_se_elige_por_el_autor(mundo, monkeypatch):
+    """Dos escritos que declaran la misma obra con porqués distintos: la obra entra SIN porqué y la disputa sale en el
+    plan. Elegir uno sería ponerle al autor, en esta mesa, una razón que escribió para otro trabajo."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada: arts. 1 a 14")])
+    _escrito_que_declara(tmp, "monographs", "2026-09-29-parrafo", [(10118, "Fuente de contraste")])
+    dentro, _f = mesas.desde_ids(["10118"])
+    assert dentro[0]["uso"] == "" and dentro[0]["heredado"] == ""
+    assert sorted(dentro[0]["_disputa"]) == ["Fuente de contraste", "Norma analizada: arts. 1 a 14"]
+    plan = mesas.crear("en-disputa", "En disputa", dentro, aplicar=True)
+    assert plan["heredadas"] == 0 and plan["en_disputa"][0]["calibre_id"] == 10118
+    guardada = (tmp / "mesas" / "en-disputa.yml").read_text(encoding="utf-8")
+    assert "_disputa" not in guardada, "la disputa es del plan, no del YAML"
+
+
+def test_el_porque_del_escrito_al_que_sirve_la_mesa_manda(mundo, monkeypatch):
+    """Si la mesa sirve a un escrito y ese escrito declara la obra, su porqué gana aunque otro declare otra cosa: no hay
+    disputa cuando hay contexto."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada: arts. 1 a 14")])
+    _escrito_que_declara(tmp, "monographs", "2026-09-29-parrafo", [(10118, "Fuente de contraste")])
+    dentro, _f = mesas.desde_ids(["10118"], escrito="escritura/monographs/2026-09-29-parrafo")
+    assert dentro[0]["uso"] == "Fuente de contraste"
+    assert dentro[0]["heredado"] == "monographs/2026-09-29-parrafo"
+
+
+def test_heredar_rellena_lo_vacio_y_no_pisa_lo_escrito_a_mano(mundo, monkeypatch):
+    """La orden para una mesa que ya existe (las armadas con `--ids` antes de que esto existiera, y las de un manifiesto
+    de normas). Solo rellena lo vacío, y simula sin `--aplicar`."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada: arts. 1 a 14"),
+                                                            (10131, "Supletorio")])
+    mesas.crear("normas", "Normas", [mesas._obra(10118), mesas._obra(10131, uso="lo escribí yo")],
+                origen="manifiesto", tipo="normas", aplicar=True)
+    plan = mesas.heredar("normas")
+    assert plan["heredadas"] == 1 and plan["aplicado"] is False
+    assert not (o := mesas.leer("normas")["obras"])[0].get("uso"), "simular no escribió"
+    mesas.heredar("normas", aplicar=True)
+    o = mesas.leer("normas")["obras"]
+    assert o[0]["uso"] == "Norma analizada: arts. 1 a 14" and o[0]["heredado"] == "reports/2026-11-03-pae"
+    assert o[1]["uso"] == "lo escribí yo" and not o[1].get("heredado"), "lo escrito a mano no se pisa"
+
+
+def test_decir_de_que_escrito_se_quiere_el_porque_deshace_la_disputa(mundo, monkeypatch):
+    """`--de` hace más falta de lo que parecía: medido sobre las mesas del autor, 36 obras tenían porqués distintos en dos
+    o más escritos —12 de las 19 de la mesa de derechos de los estudiantes—, así que sin decir de cuál la herencia casi no
+    daba nada. Diciéndolo, esas 12 pasaron a 0 en disputa y 13 heredadas."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada: arts. 1 a 14")])
+    _escrito_que_declara(tmp, "monographs", "2026-09-29-parrafo", [(10118, "Fuente de contraste")])
+    mesas.crear("normas", "Normas", [mesas._obra(10118)], origen="manifiesto", tipo="normas", aplicar=True)
+    assert mesas.heredar("normas")["heredadas"] == 0, "sin decir de cuál, no se elige"
+    plan = mesas.heredar("normas", de="reports/2026-11-03-pae", aplicar=True)
+    assert plan["heredadas"] == 1 and plan["en_disputa"] == []
+    o = mesas.leer("normas")["obras"][0]
+    assert o["uso"] == "Norma analizada: arts. 1 a 14" and o["heredado"] == "reports/2026-11-03-pae"
+
+
+def test_sin_heredar_deja_la_mesa_como_antes(mundo, monkeypatch):
+    """La herencia se puede apagar: una lista de lectura nueva no siempre quiere el porqué que otro trabajo le puso."""
+    mesas, tmp, _ind = mundo
+    monkeypatch.setenv("WRITING_DIR", str(tmp / "escritura"))
+    _escrito_que_declara(tmp, "reports", "2026-11-03-pae", [(10118, "Norma analizada")])
+    dentro, _f = mesas.desde_ids(["10118"], heredar=False)
+    assert dentro[0]["uso"] == "" and dentro[0]["heredado"] == ""
+
+
+def test_una_mesa_ilegible_sale_en_la_lista_con_su_error(mundo):
+    """Lo halló Ñawinchay escribiendo un YAML a mano: la mesa simplemente no existía, sin aviso en ninguna parte. Un
+    archivo editable a mano se rompe a mano, así que la lista lo dice en vez de saltárselo."""
+    mesas, tmp, _ind = mundo
+    obras, _f = mesas.desde_ids(["10118"], heredar=False)
+    mesas.crear("buena", "La buena", obras, aplicar=True)
+    (tmp / "mesas" / "rota.yml").write_text("obras: [\n  - calibre_id: 1\n", encoding="utf-8")
+    por_mesa = {m["mesa"]: m for m in mesas.listar()}
+    assert por_mesa["buena"]["error"] == ""
+    assert "rota" in por_mesa, "una mesa rota no desaparece"
+    assert por_mesa["rota"]["error"] and por_mesa["rota"]["obras"] == 0
 
 
 # --------------------------------------------------------------------------------------- simular, no pisar, guardar

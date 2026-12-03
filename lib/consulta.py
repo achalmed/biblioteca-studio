@@ -239,7 +239,8 @@ def _resolver(declaradas: list[dict], cuenta: dict[int, int] | None = None) -> l
     sitio: una mesa propia y la mesa de un escrito salen con la misma forma, y quien las pinta no las distingue.
 
     Por obra: `orden · calibre_id · clave · clave_zotero · discrepa_clave · titulo · autores · anio · archivo · portada ·
-    uso · nota · anexo · fichas · insertar · falta`. El orden es el declarado (el que armó quien escribe), nunca
+    uso · nota · anexo · heredado · fichas · insertar · falta`. `heredado` dice de qué escrito se copió el `uso` de esa
+    obra (§9.27), vacío si lo escribió quien armó la lista. El orden es el declarado (el que armó quien escribe), nunca
     alfabético. Nada se inventa: lo declarado que el índice ya no tiene sale con `falta: true`, y lo que está en la
     biblioteca sin archivo, con `archivo: ""`. `fichas` son las fichas de esa obra EN ESE contexto (0 en una mesa que no
     sirve a un escrito). SOLO LEE: el índice compartido y `metadata.db` en `mode=ro`.
@@ -271,7 +272,8 @@ def _resolver(declaradas: list[dict], cuenta: dict[int, int] | None = None) -> l
                        "archivo": str(biblioteca / archivo) if archivo else "",
                        "portada": str(portada) if portada and portada.is_file() else "",
                        "uso": str(e.get("uso") or ""), "nota": str(e.get("nota") or ""),
-                       "anexo": str(e.get("anexo") or ""), "fichas": cuenta.get(cid, 0) if cid is not None else 0,
+                       "anexo": str(e.get("anexo") or ""), "heredado": str(e.get("heredado") or ""),
+                       "fichas": cuenta.get(cid, 0) if cid is not None else 0,
                        "insertar": _cita(clave) if clave else "", "falta": cid is None or not d})
     return salida
 

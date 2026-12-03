@@ -32,6 +32,7 @@ a ninguna parte): la red de seguridad es que toda mesa se rehace con la orden qu
     python3 lib/mesas.py ver <slug>
     python3 lib/mesas.py crear <slug> --titulo "…" (--ids … | --bib … | --manifiesto … | --escrito …) [--nota …] [--rehacer] [--aplicar]
     python3 lib/mesas.py anadir <slug> (--ids … | --bib … | --manifiesto … | --escrito …) [--aplicar]
+    python3 lib/mesas.py heredar <slug> [--de <escrito>] [--aplicar]   # el porqué que ya escribió un escrito, para lo vacío
     python3 lib/mesas.py quitar <slug> --ids 11285 [--aplicar]
     python3 lib/mesas.py borrar <slug> [--aplicar]
   Las leen `lib/consulta.py mesas` y `lib/consulta.py mesa <slug>`, que las resuelven contra el índice con la MISMA
@@ -55,12 +56,13 @@ if str(RAIZ) not in sys.path:
 if str(RAIZ / "lib") not in sys.path:
     sys.path.insert(0, str(RAIZ / "lib"))
 
-from lectura_base.lib.base import RutaProhibida, comprobar_ruta  # noqa: E402  (la misma guarda que la base de lectura)
+from lectura_base.lib.base import RutaProhibida, comprobar_ruta, env  # noqa: E402  (la misma guarda que la base de lectura)
 
 __all__ = ["RutaProhibida", "carpeta_mesas", "comprobar_carpeta", "slug", "listar", "leer", "guardar",
-           "crear", "anadir", "quitar", "borrar", "desde_ids", "desde_bib", "desde_manifiesto", "desde_escrito"]
+           "crear", "anadir", "quitar", "borrar", "heredar", "porques_declarados",
+           "desde_ids", "desde_bib", "desde_manifiesto", "desde_escrito"]
 
-CAMPOS_OBRA = ("calibre_id", "clave_bibtex", "titulo", "uso", "nota", "anexo", "anadida")
+CAMPOS_OBRA = ("calibre_id", "clave_bibtex", "titulo", "uso", "nota", "anexo", "heredado", "anadida")
 ORIGENES = ("catalogo", "bib", "manifiesto", "escrito", "mano")
 # el tipo agrupa la columna de quien lee (§9.26): los seis de `proyecto.yaml` más los que solo una mesa puede ser
 TIPOS = ("tesis", "monografia", "ensayo", "articulo", "informe", "libro", "normas", "lectura")
@@ -161,33 +163,92 @@ def leer(nombre: str) -> dict | None:
 
 
 def listar() -> list[dict]:
-    """Las mesas guardadas, la última tocada primero: su nombre, título, cuántas obras y de dónde salieron."""
+    """Las mesas guardadas, la última tocada primero: su nombre, título, tipo, cuántas obras y de dónde salieron.
+
+    Una mesa que no se puede leer **sale igual**, con `error` y cero obras: es un YAML editable a mano, y saltársela en
+    silencio hacía que una mesa mal escrita simplemente no existiera, sin aviso en ninguna parte."""
     carpeta = carpeta_mesas()
     salida = []
     for ruta in sorted(carpeta.glob("*.yml")) if carpeta.is_dir() else []:
         try:
             m = leer(ruta.stem) or {}
-        except ValueError:
+        except ValueError as e:     # un YAML roto a mano dejaba la mesa sin existir y sin aviso (Ñawinchay, 2026-12-02)
+            salida.append({"mesa": ruta.stem, "titulo": ruta.stem, "tipo": "", "obras": 0, "origen": "", "nota": "",
+                           "escrito": "", "creada": "", "actualizada": "", "error": str(e)})
             continue
         salida.append({"mesa": m.get("mesa") or ruta.stem, "titulo": str(m.get("titulo") or ruta.stem),
                        "tipo": str(m.get("tipo") or ""), "obras": len(m.get("obras") or []),
                        "origen": str(m.get("origen") or ""),
                        "nota": str(m.get("nota") or ""), "escrito": str(m.get("escrito") or ""),
-                       "creada": str(m.get("creada") or ""), "actualizada": str(m.get("actualizada") or "")})
+                       "creada": str(m.get("creada") or ""), "actualizada": str(m.get("actualizada") or ""),
+                       "error": ""})
     salida.sort(key=lambda m: (m["actualizada"], m["mesa"]), reverse=True)
     return salida
 
 
 # ----------------------------------------------------------------------------------------------- las cuatro entradas
-def _obra(cid, clave="", titulo="", uso="", nota="", anexo="") -> dict:
+def porques_declarados() -> dict[int, list[dict]]:
+    """{calibre_id: [{proyecto, uso}]}: el porqué que algún escrito ya declaró de cada obra, de UNA sola pasada por los
+    `fuentes/fuentes.yml` de escritura, los escritos más nuevos primero.
+
+    La pasada vive aquí y no en `lib/consulta.py usos`, que responde lo mismo libro por libro: `consulta` carga a `mesas`
+    y no al revés, así que importarlo sería un círculo. Y libro por libro serían 19 recorridos de 91 escritos. SOLO LEE."""
+    import yaml
+    raiz = Path(os.environ.get("WRITING_DIR") or env("WRITING_DIR") or "")
+    salida: dict[int, list[dict]] = {}
+    if not raiz.is_dir():
+        return salida
+    for fam in TIPO_DE_FAMILIA:
+        for y in sorted((raiz / fam).glob("*/fuentes/fuentes.yml")):
+            try:
+                data = yaml.safe_load(y.read_text(encoding="utf-8")) or {}
+            except (OSError, yaml.YAMLError):
+                continue
+            proyecto = f"{fam}/{y.parent.parent.name}"
+            for e in (data.get("fuentes") or []):
+                if not isinstance(e, dict):
+                    continue
+                v, uso = str(e.get("calibre_id") or "").strip(), str(e.get("uso") or "").strip()
+                if v.isdigit() and uso:
+                    salida.setdefault(int(v), []).append({"proyecto": proyecto, "uso": uso})
+    for lista in salida.values():      # el nombre de un escrito empieza por su fecha: el más nuevo, primero
+        lista.sort(key=lambda c: c["proyecto"].rsplit("/", 1)[-1], reverse=True)
+    return salida
+
+
+def _porque_para(candidatos: list[dict], escrito: str = "") -> tuple[str, str, list[str]]:
+    """(uso, de qué escrito salió, los porqués en disputa). Por orden: el del escrito al que sirve la mesa, si lo
+    declara; si no, el único porqué distinto que haya (que varios escritos digan lo mismo no es una disputa); y si hay
+    varios distintos, ninguno —se informan y la obra entra sin porqué, porque elegir uno sería inventarle al autor una
+    razón que él escribió para otro trabajo—."""
+    if not candidatos:
+        return "", "", []
+    if escrito:
+        suyo = next((c for c in candidatos if escrito.endswith(c["proyecto"])), None)
+        if suyo:
+            return suyo["uso"], suyo["proyecto"], []
+    distintos = list(dict.fromkeys(c["uso"] for c in candidatos))
+    if len(distintos) == 1:
+        return candidatos[0]["uso"], candidatos[0]["proyecto"], []
+    return "", "", distintos
+
+
+def _obra(cid, clave="", titulo="", uso="", nota="", anexo="", heredado="") -> dict:
     return {"calibre_id": int(cid), "clave_bibtex": str(clave or ""), "titulo": str(titulo or ""),
-            "uso": str(uso or ""), "nota": str(nota or ""), "anexo": str(anexo or ""), "anadida": date.today().isoformat()}
+            "uso": str(uso or ""), "nota": str(nota or ""), "anexo": str(anexo or ""),
+            "heredado": str(heredado or ""), "anadida": date.today().isoformat()}
 
 
-def desde_ids(ids) -> tuple[list[dict], list[dict]]:
-    """Lo elegido en el catálogo de Biblioteca Studio: una lista de `calibre_id`."""
+def desde_ids(ids, escrito: str = "", heredar: bool = True) -> tuple[list[dict], list[dict]]:
+    """Lo elegido en el catálogo de Biblioteca Studio: una lista de `calibre_id`.
+
+    Hereda el porqué (pedido del autor, 2026-12-02, §9.27): era la única de las cuatro entradas que lo perdía, y para
+    muchas obras ya está escrito en el `fuentes.yml` de algún escrito suyo. La obra entra con ese `uso` y con `heredado`
+    diciendo de dónde salió, para que no parezca escrito a mano para esta mesa. Una obra cuyo porqué está en disputa
+    entra sin él y la disputa sale en el plan (`_disputa`, que no llega al YAML: `guardar` solo escribe CAMPOS_OBRA)."""
     ind = _indice()
     libros = ind.get("libros") or {}
+    porques = porques_declarados() if heredar else {}
     dentro, fuera = [], []
     for v in ids:
         s = str(v).strip()
@@ -198,7 +259,11 @@ def desde_ids(ids) -> tuple[list[dict], list[dict]]:
         if not d:
             fuera.append({"referencia": s, "porque": "no está en el índice de la biblioteca"})
             continue
-        dentro.append(_obra(int(s), d.get("clave", ""), d.get("titulo", "")))
+        uso, de_donde, disputa = _porque_para(porques.get(int(s), []), escrito)
+        o = _obra(int(s), d.get("clave", ""), d.get("titulo", ""), uso=uso, heredado=de_donde)
+        if disputa:
+            o["_disputa"] = disputa
+        dentro.append(o)
     return dentro, fuera
 
 
@@ -394,6 +459,12 @@ def _plan(accion: str, mesa: dict, ruta: Path, aplicado: bool, **extra) -> dict:
             "obras": len(mesa.get("obras") or []), "archivo": str(ruta), **extra}
 
 
+def _heredado_en(obras: list[dict]) -> dict:
+    """Lo que el plan cuenta de la herencia: cuántos porqués se heredaron y cuáles quedaron en disputa."""
+    return {"heredadas": sum(1 for o in obras if o.get("heredado")),
+            "en_disputa": [{"calibre_id": o.get("calibre_id"), "porques": o["_disputa"]} for o in obras if o.get("_disputa")]}
+
+
 def crear(nombre: str, titulo: str = "", nuevas=None, sin_resolver=None, origen: str = "mano", nota: str = "",
           escrito: str = "", tipo: str = "", rehacer: bool = False, aplicar: bool = False) -> dict:
     """Una mesa nueva. Si ya existe, falla y manda a `anadir` (o `--rehacer`, que la reemplaza entera)."""
@@ -410,7 +481,7 @@ def crear(nombre: str, titulo: str = "", nuevas=None, sin_resolver=None, origen:
             "tipo": tipo if tipo in TIPOS else (antes or {}).get("tipo", ""), "nota": nota, "obras": obras}
     ruta = guardar(mesa, aplicar)
     return _plan("crear" if not antes else "rehacer", mesa, ruta, aplicar, anadidas=anadidas,
-                 ya_estaban=repetidas, sin_resolver=list(sin_resolver or []))
+                 ya_estaban=repetidas, sin_resolver=list(sin_resolver or []), **_heredado_en(mesa["obras"]))
 
 
 def anadir(nombre: str, nuevas=None, sin_resolver=None, aplicar: bool = False) -> dict:
@@ -422,7 +493,7 @@ def anadir(nombre: str, nuevas=None, sin_resolver=None, aplicar: bool = False) -
     mesa["actualizada"] = date.today().isoformat()
     ruta = guardar(mesa, aplicar)
     return _plan("anadir", mesa, ruta, aplicar, anadidas=anadidas, ya_estaban=repetidas,
-                 sin_resolver=list(sin_resolver or []))
+                 sin_resolver=list(sin_resolver or []), **_heredado_en(mesa["obras"]))
 
 
 def quitar(nombre: str, ids, aplicar: bool = False) -> dict:
@@ -439,6 +510,36 @@ def quitar(nombre: str, ids, aplicar: bool = False) -> dict:
     return _plan("quitar", mesa, ruta, aplicar, quitadas=quitadas, sin_resolver=[])
 
 
+def heredar(nombre: str, de: str = "", aplicar: bool = False) -> dict:
+    """Rellena el `uso` vacío de una mesa que ya existe con el que algún escrito ya declaró (§9.27).
+
+    Para las mesas armadas con `--ids` antes de que la herencia existiera, y para las de un manifiesto de normas, cuyas
+    obras suelen estar citadas en algún informe con el artículo que de verdad importa. **Nunca pisa un porqué escrito a
+    mano**: solo rellena lo vacío. Lo que está en disputa entre dos escritos se informa y se queda vacío. Simula sin
+    `--aplicar`.
+
+    `de` es el escrito del que se quiere el porqué, y hace falta más de lo que parecía: medido el 2026-12-02 sobre las
+    mesas del autor, 36 obras tenían porqués distintos en dos o más escritos —12 de las 19 de la mesa de derechos de los
+    estudiantes—, así que sin decir de cuál la herencia casi no da nada. Con `de`, el de ese escrito gana y deja de haber
+    disputa; sin él, manda el del escrito al que sirve la mesa, si lo sirve."""
+    mesa = leer(nombre)
+    if mesa is None:
+        raise ValueError(f"no hay ninguna mesa «{slug(nombre)}»")
+    porques = porques_declarados()
+    escrito = de or str(mesa.get("escrito") or "")
+    for o in mesa.get("obras") or []:
+        if str(o.get("uso") or "").strip():
+            continue                       # lo que el autor escribió manda sobre lo heredado
+        uso, de_donde, disputa = _porque_para(porques.get(o.get("calibre_id"), []), escrito)
+        if uso:
+            o["uso"], o["heredado"] = uso, de_donde
+        elif disputa:
+            o["_disputa"] = disputa
+    mesa["actualizada"] = date.today().isoformat()
+    ruta = guardar(mesa, aplicar)
+    return _plan("heredar", mesa, ruta, aplicar, sin_resolver=[], **_heredado_en(mesa["obras"]))
+
+
 def borrar(nombre: str, aplicar: bool = False) -> dict:
     """Borra la mesa entera; simula sin `--aplicar`."""
     mesa = leer(nombre)
@@ -451,16 +552,18 @@ def borrar(nombre: str, aplicar: bool = False) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------- CLI
-def _entrada(a) -> dict:
+def _entrada(a, contexto: str = "") -> dict:
     """{obras, fuera, origen, escrito, tipo} de la única entrada que trae la orden. El tipo se deduce de la entrada
     —un manifiesto de normas da `normas`, el `fuentes.yml` de un escrito da el suyo, el catálogo y un `.bib` dan
-    `lectura`— y `--tipo` lo manda si se da."""
+    `lectura`— y `--tipo` lo manda si se da. `contexto` es el escrito al que sirve la mesa a la que se añade, para que
+    la herencia del porqué prefiera el suyo."""
     dadas = [bool(a.ids), bool(a.bib), bool(a.manifiesto), bool(a.escrito)]
     if sum(dadas) != 1:
         raise ValueError("hace falta UNA entrada: --ids, --bib, --manifiesto o --escrito")
     pedido = str(getattr(a, "tipo", "") or "")
     if a.ids:
-        d, f = desde_ids(re.split(r"[,\s]+", a.ids.strip()))
+        d, f = desde_ids(re.split(r"[,\s]+", a.ids.strip()), escrito=str(getattr(a, "de", "") or "") or contexto,
+                         heredar=not getattr(a, "sin_heredar", False))
         return {"obras": d, "fuera": f, "origen": "catalogo", "escrito": "", "tipo": pedido or "lectura"}
     if a.bib:
         d, f = desde_bib(a.bib)
@@ -488,6 +591,9 @@ def _puertas(p):
     p.add_argument("--manifiesto", default="", help="un manifiesto de normas (TSV con columna «archivo»)")
     p.add_argument("--escrito", default="", help="la carpeta de un escrito, por su fuentes/fuentes.yml")
     p.add_argument("--tipo", default="", choices=("", *TIPOS), help="el tipo con que se agrupa la mesa (se deduce de la entrada)")
+    p.add_argument("--sin-heredar", action="store_true", dest="sin_heredar",
+                   help="no heredar el porqué que algún escrito ya declaró de esas obras")
+    p.add_argument("--de", default="", help="el escrito del que se quiere heredar el porqué, cuando varios lo declaran")
 
 
 def main(argv=None) -> int:
@@ -499,6 +605,8 @@ def main(argv=None) -> int:
     c.add_argument("--rehacer", action="store_true"); c.add_argument("--aplicar", action="store_true"); _puertas(c)
     n = sub.add_parser("anadir"); n.add_argument("mesa"); n.add_argument("--aplicar", action="store_true"); _puertas(n)
     q = sub.add_parser("quitar"); q.add_argument("mesa"); q.add_argument("--ids", required=True); q.add_argument("--aplicar", action="store_true")
+    hr = sub.add_parser("heredar"); hr.add_argument("mesa"); hr.add_argument("--aplicar", action="store_true")
+    hr.add_argument("--de", default="", help="el escrito del que se quiere el porqué (p. ej. reports/2026-11-03-…)")
     b = sub.add_parser("borrar"); b.add_argument("mesa"); b.add_argument("--aplicar", action="store_true")
     a = ap.parse_args(argv)
     try:
@@ -511,8 +619,10 @@ def main(argv=None) -> int:
             r = crear(a.mesa, a.titulo, e["obras"], e["fuera"], e["origen"], a.nota, e["escrito"], e["tipo"],
                       a.rehacer, a.aplicar)
         elif a.orden == "anadir":
-            e = _entrada(a)
+            e = _entrada(a, str((leer(a.mesa) or {}).get("escrito") or ""))
             r = anadir(a.mesa, e["obras"], e["fuera"], a.aplicar)
+        elif a.orden == "heredar":
+            r = heredar(a.mesa, a.de, a.aplicar)
         elif a.orden == "quitar":
             r = quitar(a.mesa, re.split(r"[,\s]+", a.ids.strip()), a.aplicar)
         else:

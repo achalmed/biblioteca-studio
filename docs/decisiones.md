@@ -1465,3 +1465,40 @@ Dos cosas que costó descubrir, las dos de los datos y no del código:
 Quedan creadas `marco-legal` (188 obras, `normas`) y `delegacion-facultades-2026` (31, `normas`), que no vienen de ningún
 escrito y por tanto se listan siempre. Agrupar la columna por tipo y hacer ajustables las dos columnas laterales es de
 Ñawinchay, no de aquí.
+
+### §9.27 Una mesa hereda el porqué que ya estaba escrito, y no elige por el autor (2026-12-02)
+
+Pedido del autor, llegado por la sesión de Ñawinchay: «que una mesa herede el “porqué” de cada obra cuando ya está
+declarado». De las cuatro entradas de §9.25, `--ids` era la única que lo perdía: construía la obra con el número, la clave
+y el título, y nada más. Se vio armando su mesa de derechos de los estudiantes no universitarios: entró con 19 normas y
+ninguna con `uso`, cuando para buena parte el porqué ya estaba escrito por él en el `fuentes.yml` de su informe del
+Programa de Alimentación Escolar («Arts. 4 y 13 c: alimentación escolar obligatoria en inicial y primaria»). Ñawinchay
+enseña ese porqué delante del detalle de cada fila (§2.18), así que la mesa salía muda.
+
+Ahora `--ids` hereda, y `heredar <slug>` rellena una mesa que ya existe (las armadas antes, y las de un manifiesto de
+normas, cuyas obras suelen estar citadas en algún informe con el artículo que de verdad importa). Nunca pisa un porqué
+escrito a mano: solo rellena lo vacío. Y cada obra guarda `heredado`, el escrito del que se copió, que `_resolver`
+publica: sin eso, un porqué heredado parecería escrito para esta mesa, y en los datos del autor se ve por qué importa —la
+Ley 29973 llegó a la mesa de los estudiantes con «apartados 8», que él escribió en su monografía de anomalías genéticas.
+
+**La regla para elegir fue lo difícil, y el diseño cambió al medirla.** La primera versión se negaba a elegir cuando dos
+escritos declaraban la misma obra con porqués distintos: la obra entraba sin porqué y la disputa salía en el plan, porque
+poner en esta mesa una razón que el autor escribió para otro trabajo es inventarle una intención. Correcto, y casi
+inútil: sobre sus nueve mesas, 38 porqués se heredaban y **36 quedaban en disputa**, 12 de las 19 de la mesa de los
+estudiantes. Sus normas más usadas —la Constitución, la Ley General de Educación— están citadas en varios informes, que es
+justo lo que las hace útiles. De ahí `--de <escrito>`: el autor dice de qué trabajo quiere el porqué y la disputa
+desaparece. Con `--de reports/2026-11-03-programa-alimentacion-escolar-pae`, esas 12 pasaron a 0 y heredó 13 de 19. El
+orden de preferencia quedó: lo que diga `--de`, si no el escrito al que sirve la mesa, si no el único porqué distinto que
+haya (que varios digan lo mismo no es disputa), y si no, ninguno.
+
+En total se recuperaron 50 porqués ya escritos: 13 en la mesa de los estudiantes, 34 en `marco-legal` y 3 en la de
+delegación de facultades.
+
+Dos defectos que trajo la misma sesión, de los que solo uno era defecto:
+
+- **Una mesa con el YAML roto no existía, y nadie lo decía.** `listar()` se saltaba en silencio el archivo que no podía
+  leer, así que una mesa mal escrita a mano desaparecía sin aviso. Ahora sale en la lista con `error` y cero obras: un
+  archivo pensado para editarse a mano se rompe a mano, y esconderlo es peor que mostrarlo roto.
+- **`consulta.mesa(<slug>)` lanza `LookupError` en vez de devolver `{"error": …}`.** Eso no se cambia: lo que devuelve
+  `{"error": …}` es la CLI, que convierte la excepción, y las demás funciones del módulo también lanzan. Lo que faltaba
+  era decirlo en `docs/consumidores.md`, para quien lo carga como módulo y no por la terminal.
