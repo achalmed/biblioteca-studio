@@ -1525,3 +1525,63 @@ Dos cosas que conviene no redescubrir:
 - **Un campo vacío no se guarda.** `guardar` escribe solo los campos con valor, para que el YAML se lea y se edite a mano,
   así que una obra sin porqué **no trae la clave `uso`**: los campos de una obra se leen con `.get` y no con `[…]`. Tres
   pruebas nuevas murieron con `KeyError` antes de que lo recordara.
+
+### §9.30 La ruta que caduca y el refresco que llevaba un mes callado: el paso 03 de las normas del PL-2026-010 (2026-12-03)
+
+Cerrando el paso 03 de las seis normas que sustentan el proyecto de ley de derechos de los estudiantes de educación
+superior no universitaria, tres leyes del Congreso salían como «copia de Calibre ausente» al simular el archivado: la fe
+de erratas de la Ley 32304 (11286), la Ley 29394 (11317) y la Ley 27942 (11320). El archivo estaba, en su sitio y byte a
+byte idéntico al original de la zona de entrada. Lo que apuntaba mal era la fila, y por una razón que el código ya
+preveía: **Calibre renombra la carpeta del libro cuando cambian su título o su autor**, y una pasada editorial canonizó
+el autor de «Congreso de la Republica» a «Congreso de la Republica del Peru». Los tres decretos del MINEDU se salvaron
+por casualidad, no por estar mejor registrados: su autor no cambió, así que su ruta vieja sigue siendo la buena.
+
+**Lo grave es por qué el refresco no lo arregló, que es para lo único que existe.** `archivar.py` pide a Calibre la ruta
+actual de cada libro con `calibredb list -s "id:N or id:M or …"`. Con los 1220 ids del ledger esa consulta mide 14 603
+caracteres y revienta el analizador de búsquedas de Calibre, que es recursivo (`RecursionError` con 973 marcos
+repetidos): sale con `rc=1` y la salida vacía. Y como la salida se leía con `json.loads(out.stdout or "[]")`, la cadena
+vacía se volvía una lista vacía **sin lanzar nada**: ningún `except`, ningún aviso, ninguna ruta refrescada. El
+mecanismo llevaba callado desde que el ledger pasó de unos 970 ids, en noviembre, y nadie podía notarlo porque su único
+síntoma es un aviso que parece decir otra cosa («la copia no está» cuando la copia sí está y la fila no sabe dónde).
+Ahora el refresco se pide por lotes de 100 ids, 13 llamadas sobre el ledger de hoy, y un lote que falle lo dice con su
+`rc` y la última línea de su error. La medida de que estaba callado: al arreglarlo, la simulación del lote entero pasó
+de 4 documentos archivables a 43, y de 4 copias ausentes a ninguna.
+
+**`archivar` acepta `--solo REGEX`**, como `catalogar` desde siempre y como `identificar` desde §9.29. No es simetría por
+simetría: `archivar --aplicar` sin acotar **retira los originales de todas las filas catalogadas**, también los de otras
+sesiones que dejaron sus PDF en la zona de entrada. Hoy habría retirado el informe de gastos tributarios de la Sunat de
+otra sesión junto con nuestras seis normas. Filtra por la ruta de origen, como `catalogar`; si el regex no casa con
+nada sale con error en vez de archivar todo, y en una corrida acotada **no corre el barrido global de enlaces rotos**,
+porque acotar tiene que acotar de verdad. Con `--solo`, nuestras seis piezas se archivaron (modo manifiesto: la entrada
+queda en `entrada/fuentes.yml` y el original se borra) y las 1234 filas restantes del ledger quedaron intactas,
+comprobado comparando el ledger con su respaldo: 7 líneas cambiadas, ninguna ajena.
+
+**El cuarto caso no es el mismo, y por eso no se tocó.** La Ley 32304 en sí (11285) también apuntaba mal, y al refrescar
+su ruta apareció lo de debajo: el PDF que guarda Calibre **no es el original de la zona de entrada**. En la biblioteca
+está la publicación oficial de El Peruano (11 páginas, 17 de abril de 2025, 2 592 163 bytes) y en la entrada quedó el
+texto sistematizado del SPIJ con sus concordancias (28 páginas, 3 836 592 bytes, generado con jsPDF el 30 de noviembre).
+`archivar` se niega con «difiere del original (¿convertido?)» y hace bien: borrar ese original sería perder un documento
+distinto, no una copia. Cuál de los dos textos debe estar en la biblioteca, o si el sistematizado entra como segundo
+formato del mismo libro, es una decisión editorial y está en `estado.md` §Por hacer.
+
+Dos cosas que se vieron y **no** se cambiaron:
+
+- **`en_entrada` busca `/scripts_for_fuentes/entrada/`, el nombre anterior de este repo.** Hoy la ruta dice
+  `biblioteca-studio/entrada/`, así que la comprobación da falso y lo archivado desde la zona de aterrizaje **sí** deja
+  su entrada en un manifiesto. Parece un defecto y no lo es: `entrada/fuentes.yml` existe desde el 4 de noviembre, pesa
+  130 KB y 93 filas ya se archivaron así. El comentario de arriba del borrado explica por qué el registro va antes
+  (dos PDF de una tesis se borraron sin quedar registrados el 11 de septiembre, cuando el orden era el inverso), y
+  registrar de más en la zona de aterrizaje es el lado seguro. Cambiarlo ahora sería dejar de registrar, no arreglar
+  nada.
+- **La columna `zotero_key` del ledger no la escribe nadie.** El puente real es `#zotero_key` de Calibre, que es lo que
+  `ris.py` consulta para no volver a exportar una obra ya enlazada, de modo que nada se duplica. Pero `main.sh estado`
+  cuenta «pendientes de Zotero» con la columna del ledger, así que las siete normas de hoy seguirán saliendo como
+  pendientes aunque tengan su ficha. Es un informe que miente, no un dato que falte: se arregla en `estado`, leyendo
+  el puente donde está.
+
+Las siete normas quedaron con su ficha en Zotero por `lib/importar_zotero.py --aplicar` (7 nuevas, 0 dudosas, ninguna ya
+estaba), cada una con su clave de Better BibTeX, su adjunto enlazado al archivo de Calibre (`linkMode=2`, relativo a la
+raíz de la biblioteca como las otras 4 569) y su colección del lote; después la puerta escribió las siete
+`#zotero_key` en Calibre. Dos claves salieron pobres, `ministeriodeeducacionDecretoSupremoNdeg2021` y la de 2019, porque
+la fórmula toma las primeras palabras del título y en un decreto supremo esas palabras son «Decreto Supremo N.°»: son
+únicas y válidas, y Zotero manda en la clave (§1.6), así que se quedan.

@@ -2,9 +2,12 @@
 # archivar.py — retira el original de la zona de entrada una vez que su copia está en Calibre (idéntica por cmp y
 # 'catalogado' en el ledger). Modo «manifiesto» (FD4, por defecto): se borra y queda registrado en el fuentes.yml de su
 # proyecto; «enlace»: se sustituye por un enlace simbólico (anterior a FD4); «mover»: solo se borra (zona de aterrizaje).
-import csv, filecmp, importlib.util, json, os, sys
+# Uso: archivar.py <cfg_json> [--aplicar] [--mover] [--solo REGEX]   (REGEX sobre la ruta de origen)
+import csv, filecmp, importlib.util, json, os, re, sys
 from pathlib import Path
 cfg = json.loads(sys.argv[1]); aplicar = "--aplicar" in sys.argv; modo = "mover" if "--mover" in sys.argv else cfg.get("ARCHIVAR_MODO", "manifiesto")
+solo_txt = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else ""
+solo = re.compile(solo_txt) if solo_txt else None
 LED = Path(cfg["LEDGER"]); CIL = Path(cfg["CIL_DIR"]); n = 0
 if cfg.get("MANIFIESTO_DIR"):
     sys.path.insert(0, cfg["MANIFIESTO_DIR"]); from lib import manifiesto as MAN   # noqa: E402
@@ -17,36 +20,57 @@ _E = Path(__file__).resolve().parents[2] / "lib" / "escribir.py"   # la puerta d
 _s = importlib.util.spec_from_file_location("escribir", _E); E = importlib.util.module_from_spec(_s); _s.loader.exec_module(E)
 rows = list(csv.reader(open(LED, encoding="utf-8"), delimiter="\t"))
 
+# `--solo REGEX` acota la corrida a las filas cuyo origen case, como en `catalogar.py` y, desde §9.29, en
+# `identificar`: con 1200 filas en el ledger, archivar «el lote» es retirar también los originales de otras
+# sesiones. Si el regex no casa con nada se sale con error en vez de archivar todo, que es el accidente que la
+# opción viene a evitar (2026-12-03).
+elegidas = [r for r in rows[1:] if len(r) >= 14 and (solo is None or solo.search(r[2]))]
+if solo is not None:
+    if not elegidas:
+        print(f"  [ERROR] ninguna fila del ledger casa con --solo «{solo_txt}»"); sys.exit(1)
+    print(f"  {len(elegidas)} fila(s) de {len(rows) - 1} por --solo «{solo_txt}»")
+
 # Calibre renombra la carpeta del libro cuando cambian título o autor: la ruta del ledger (y los enlaces
 # que apuntan a ella) caducan. Antes de archivar se refrescan las rutas por id y se reparan los enlaces rotos.
-ids = sorted({r[10] for r in rows[1:] if len(r) > 10 and r[10].isdigit()})
+# El refresco se pide POR LOTES de 100 ids: el analizador de búsquedas de Calibre es recursivo y un `id:N or …`
+# con los 1220 ids del ledger lo revienta (rc=1 y salida vacía). Como `json.loads(out.stdout or "[]")` convertía
+# esa salida vacía en una lista vacía sin lanzar, el fallo pasaba en silencio y NINGUNA ruta se refrescaba desde
+# que el ledger pasó de unos 970 ids: así quedaron tres leyes apuntando a la carpeta de autor anterior a su
+# canonización («Congreso de la Republica» → «… del Peru»), que `archivar` daba por copia ausente (2026-12-03).
+ids = sorted({r[10] for r in elegidas if r[10].isdigit()})
 actual = {}
-if ids:
-    out = E.calibredb(cfg["BIBLIOTECA"], "list", "-s", " or ".join(f"id:{i}" for i in ids), "-f", "formats", "--for-machine")
+for _i in range(0, len(ids), 100):
+    lote = ids[_i:_i + 100]
+    out = E.calibredb(cfg["BIBLIOTECA"], "list", "-s", " or ".join(f"id:{i}" for i in lote), "-f", "formats", "--for-machine")
+    if out.returncode != 0 or not (out.stdout or "").strip():
+        ultima = ((out.stderr or "").strip().splitlines() or [""])[-1]
+        print(f"  [WARN] no se refrescaron las rutas de {len(lote)} id(s) desde Calibre (rc={out.returncode}): {ultima}"); continue
     try:
-        for b in json.loads(out.stdout or "[]"):
+        for b in json.loads(out.stdout):
             fm = [f for f in (b.get("formats") or []) if f.lower().endswith(".pdf")] or (b.get("formats") or [])
             if fm: actual[str(b["id"])] = R.a_texto(fm[0])   # relativa a DOCS_ROOT (F5)
     except Exception as e:
         print(f"  [WARN] no se pudieron refrescar las rutas desde Calibre: {e}")
-rep = 0
-for r in rows[1:]:
-    if len(r) < 14 or r[10] not in actual: continue
-    if r[11] != actual[r[10]]: r[11] = actual[r[10]]
+rep = ref = 0
+for r in elegidas:
+    if r[10] not in actual: continue
+    if r[11] != actual[r[10]]: r[11] = actual[r[10]]; ref += 1
     src = R.resolver(r[2], CIL)
     if src.is_symlink() and not src.exists():          # enlace roto → se vuelve a apuntar a la copia actual
         if aplicar: src.unlink(); os.symlink(R.resolver(r[11], CIL), src)
         rep += 1; print(f"  [↻] enlace {'reparado' if aplicar else 'a reparar'}: {r[2][-70:]}")
+if ref: print(f"  {ref} ruta(s) de Calibre {'refrescada(s)' if aplicar else 'por refrescar'} en el ledger")
 if rep: print(f"  rutas refrescadas; {rep} enlace(s) roto(s) {'reparado(s)' if aplicar else 'por reparar'}")
 
 # Enlaces rotos hacia la biblioteca en CUALQUIER raíz de entrada (también los de adjuntos en data/): se reapuntan por el id de la carpeta «(NNNN)»
-import re, sqlite3
+import sqlite3
 BIB = Path(cfg["BIBLIOTECA"]); raices = [CIL] + [Path(r) for r in (cfg.get("INBOX_RAICES") or "").split("\n") if r.strip()]
 try:
     con = sqlite3.connect(f"file:{BIB / 'metadata.db'}?mode=ro", uri=True); paths = {r[0]: r[1] for r in con.execute("select id, path from books")}; con.close()
 except Exception: paths = {}
 gen = 0
-for root in raices:
+if solo is not None: print("  barrido de enlaces rotos omitido: la corrida está acotada por --solo")
+for root in (() if solo is not None else raices):
     if not root.is_dir(): continue
     for p in root.rglob("*"):
         if not p.is_symlink() or p.exists(): continue
@@ -61,8 +85,8 @@ for root in raices:
             if aplicar: p.unlink(); os.symlink(nuevo, p)
             gen += 1
 if gen: print(f"  {gen} enlace(s) roto(s) hacia la biblioteca {'reapuntado(s)' if aplicar else 'por reapuntar'} por id de libro")
-for r in rows[1:]:
-    if len(r) < 14 or r[13] != "catalogado": continue
+for r in elegidas:
+    if r[13] != "catalogado": continue
     # El origen es relativo al CIL, o absoluto si vino de una raíz externa
     # (datafw). En ambos casos el enlace queda EN SU SITIO: nada se mueve.
     src, dst = R.resolver(r[2], CIL), R.resolver(r[11], CIL)

@@ -6,7 +6,7 @@ set -euo pipefail
 #   ./main.sh identificar             clasifica + extrae metadatos → pendientes.tsv + fichas/
 #   ./main.sh catalogar [--aplicar] [--solo REGEX]   alta en Calibre (calibredb add + columnas) + registro en la suite de catalogación
 #   ./main.sh zotero                  .ris para importar en Zotero (+ alta directa si el conector responde)
-#   ./main.sh archivar [--aplicar]    retira el original y lo registra en el fuentes.yml de su proyecto (modo manifiesto; enlace/mover por compatibilidad)
+#   ./main.sh archivar [--aplicar] [--solo REGEX]   retira el original y lo registra en el fuentes.yml de su proyecto (modo manifiesto; enlace/mover por compatibilidad)
 #   ./main.sh bib <ref.bib> --serie … paso 02 de un trabajo de escritura: pendientes.tsv + fichas desde el .bib (archivos entrada/<clave>.pdf)
 #   ./main.sh ocr [--aplicar]         cada X.ocr.pdf pasa a ser el FORMATO del libro de X.pdf (texto buscable); ambos al manifiesto
 #   ./main.sh paquetes [--aplicar]    adjuntos de un paquete → carpeta data/ de su entrada (registrados en el manifiesto)
@@ -88,8 +88,11 @@ cmd_ocr() {
   python3 "$SCRIPT_DIR/lib/ocr_formatos.py" "$(cfg_json)" "${extra[@]}" -- "${ocrs[@]}"
 }
 
+# `--solo REGEX` acota la corrida a esas filas del ledger: archivar el lote entero retira también los originales
+# de otras sesiones, y con más de mil filas eso no se ve venir (2026-12-03).
 cmd_archivar() {
   local extra=(); $APPLY_CHANGES && extra+=(--aplicar); [[ "$ARCHIVAR_MODO" == "mover" ]] && extra+=(--mover)
+  [[ -n "${SOLO:-}" ]] && extra+=(--solo "$SOLO")
   python3 "$SCRIPT_DIR/lib/archivar.py" "$(cfg_json)" "${extra[@]}"
 }
 
