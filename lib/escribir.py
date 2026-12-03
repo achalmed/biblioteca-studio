@@ -265,6 +265,15 @@ def aplicar_campana(biblioteca, plan_json) -> int:
     if renombres:   # la fila del autor misma (P2a): Calibre reutiliza la fila existente al escribir los autores de un libro
         api.rename_items("authors", renombres)
         n += len(renombres)
+    # `autores_sort` ({id: orden}): al renombrar un autor, Calibre recalcula su `sort` con su propio criterio, que no
+    # entiende la barra con que guarda la coma del nombre («Alejandro| Santistevan» → «Santistevan, Alejandro|», con
+    # la barra colgando). La convención de esta biblioteca es `sort` = el nombre con la barra vuelta coma (1519 de los
+    # 1526 autores con barra), así que quien renombra deja también el orden (2026-12-03, tras corregir la grafía de
+    # los autores del PL-2026-008).
+    ordenes = {int(i): s for i, s in (plan.get("autores_sort") or {}).items()}
+    if ordenes:
+        api.set_sort_for_authors(ordenes)
+        n += len(ordenes)
     enumeracion(legacy, plan.get("enum_despues"))
     for etiqueta in plan.get("columnas_borrar") or []:
         legacy.delete_custom_column(label=etiqueta.lstrip("#"))
