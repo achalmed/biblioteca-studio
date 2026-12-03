@@ -1566,13 +1566,25 @@ formato del mismo libro, es una decisión editorial y está en `estado.md` §Por
 
 Dos cosas que se vieron y **no** se cambiaron:
 
-- **`en_entrada` busca `/scripts_for_fuentes/entrada/`, el nombre anterior de este repo.** Hoy la ruta dice
-  `biblioteca-studio/entrada/`, así que la comprobación da falso y lo archivado desde la zona de aterrizaje **sí** deja
-  su entrada en un manifiesto. Parece un defecto y no lo es: `entrada/fuentes.yml` existe desde el 4 de noviembre, pesa
-  130 KB y 93 filas ya se archivaron así. El comentario de arriba del borrado explica por qué el registro va antes
-  (dos PDF de una tesis se borraron sin quedar registrados el 11 de septiembre, cuando el orden era el inverso), y
-  registrar de más en la zona de aterrizaje es el lado seguro. Cambiarlo ahora sería dejar de registrar, no arreglar
-  nada.
+- **`en_entrada` busca `/scripts_for_fuentes/entrada/`, el nombre anterior de este repo**, así que la comprobación da
+  falso y lo archivado desde la zona de aterrizaje deja su entrada en un manifiesto, que es lo contrario de lo que el
+  comentario de esa línea declara. **Aquí se dijo que no era un defecto, y lo es**: lo corrigió el mismo día la sesión
+  del informe de la Sunat, comparando contra `CIL` (la zona de entrada de la configuración) y no contra el nombre de
+  nadie, y de paso arregló que la simulación rotulara «manifiesto» una fila que iba a borrarse. El error de este
+  análisis fue leer mal la prueba: `entrada/fuentes.yml` **no** lo escribió esta deriva, lo generó a propósito
+  `manifiesto/main.py generar` el 4 de noviembre (lo dice su propia cabecera, con `proyecto: ingesta` y 285 entradas),
+  y de las 93 filas archivadas desde la zona de aterrizaje, 28 lo fueron en septiembre y octubre, cuando el literal aún
+  casaba y no se registraba nada. Así que el archivo no probaba nada sobre `archivar`. Lo que no se midió es el daño que
+  viene: los 41 documentos que quedan por archivar están en **nueve subcarpetas** de la zona de entrada
+  (`2026-11-30-anomalias-geneticas` con 20, `flujo-de-conocimiento-2026-11-18` con 14, `2026-11-19-lectura-guiada-adjuntos`
+  con 11…), y como `raiz_de` no tiene regla para `entrada/` devuelve la carpeta del archivo, de modo que archivarlos
+  habría creado **ocho `fuentes.yml` nuevos**, uno por lote, ninguno de un proyecto. Las seis normas de este trabajo
+  estaban directamente en `entrada/`, donde ese manifiesto hecho a propósito ya existía, así que se añadieron a él y
+  nada se dispersó: se vio el único caso en que la deriva es inocua. Y no se pierde nada por no registrar, que era el
+  miedo: el ledger ya guarda origen, SHA-256 y `calibre_id`, y los ledgers son la verdad. Las seis entradas que este
+  trabajo dejó en `entrada/fuentes.yml` se quedan: borrar un registro de procedencia para cuadrar con una regla que
+  dice no escribirlo es destruir información por simetría. El argumento del repo público, en cambio, no se sostiene por
+  ningún lado: `.gitignore` lleva `entrada/*` desde siempre, así que ese `fuentes.yml` nunca llegó a publicarse.
 - **La columna `zotero_key` del ledger no la escribe nadie.** El puente real es `#zotero_key` de Calibre, que es lo que
   `ris.py` consulta para no volver a exportar una obra ya enlazada, de modo que nada se duplica. Pero `main.sh estado`
   cuenta «pendientes de Zotero» con la columna del ledger, así que las siete normas de hoy seguirán saliendo como
