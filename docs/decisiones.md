@@ -1597,3 +1597,29 @@ raíz de la biblioteca como las otras 4 569) y su colección del lote; después 
 `#zotero_key` en Calibre. Dos claves salieron pobres, `ministeriodeeducacionDecretoSupremoNdeg2021` y la de 2019, porque
 la fórmula toma las primeras palabras del título y en un decreto supremo esas palabras son «Decreto Supremo N.°»: son
 únicas y válidas, y Zotero manda en la clave (§1.6), así que se quedan.
+
+**Y la contradicción de fondo tampoco hay que decidirla: se mide.** Quedaba en pie que el código declara que la zona de
+aterrizaje no lleva manifiesto mientras en el disco hay un `entrada/fuentes.yml` deliberado, con 285 entradas. Ni es un
+índice que `archivar` deba alimentar ni un residuo que haya que retirar: es un **índice derivado**, y lo dicen dos
+hechos. Primero, `CIL_DIR` está en `RAICES_VIGILADAS` de `manifiesto/config.py`, así que la zona de entrada es una raíz
+que la suite del manifiesto vigila a propósito, y `manifiesto/main.py todo` la recorre con las otras dos. Segundo, al
+simular `manifiesto/main.py generar entrada` hoy saldrían **1 244 entradas**: 0 de enlaces, **1 039 del ledger** y 285
+del archivo previo. O sea que el índice se reconstruye del ledger, que es la verdad de la procedencia. De ahí que
+`archivar` no tenga que escribirlo, y no deba, porque lo dispersaría por lote, y que no haya nada que retirar: el
+archivo se regenera cuando se quiera y lo que dice ya está en el ledger. Lo único que estaba mal era el literal muerto.
+
+**La canonización de un autor invalida todo almacén que guarde la ruta, y hay más de uno.** Mover la carpeta de
+«Congreso de la Republica» a «Congreso de la Republica del Peru» dejó dos rastros apuntando a la vieja, no uno: las
+filas del ledger, que es lo que arrancó esto, y el **diario de Ñawinchay del libro 11285, con siete glosas detrás de una
+ruta muerta** (`<datos>/diario/c11285.json` guarda `libro.ruta`). Las glosas estaban intactas; lo que no resolvía era el
+camino, así que el lector las habría dado por perdidas. Se comprobó primero que fueran del mismo documento, porque el
+`md5` parcial del diario es el del PDF que Calibre tiene hoy y no el del texto sistematizado del SPIJ que quedó en la
+entrada, y se re-apuntó por la API del propio lector (`Libro` + `Diario.abrir` + `guardar`, nunca el JSON a mano): una
+sola línea distinta y las siete anotaciones en su sitio. Lo encontró la sesión del PL-2026-008 al avisar de que a ella
+le había pasado con cinco. Quien renombre un autor en Calibre tiene que mirar, además del ledger, el diario de
+Ñawinchay y los enlaces `attachments:` de Zotero.
+
+De paso, la misma clase de deriva que el literal muerto, en los dos generadores del manifiesto: la cabecera que escriben
+citaba `scripts_for_fuentes/manifiesto/main.py`, el nombre anterior del repo, en 30 archivos ya rastreados de `escritura`
+y `datafw`. Ahora dice `biblioteca-studio/manifiesto/main.py`; esos 30 lo tomarán cuando se regeneren, que es su camino
+normal («no se edita a mano: se corrige en Calibre y se regenera»).

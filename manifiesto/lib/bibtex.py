@@ -266,7 +266,7 @@ def generar(raiz, bib_path=None, aplicar=False):
         if not (d.get("pubdate") or "")[:4].isdigit() or (d.get("pubdate") or "")[:4] in ("0101", "0000", "1970"):
             sin_anio.append(e["clave_bibtex"])
         entradas.append(entrada(e, d, e["clave_bibtex"]))
-    bloque = (f"{INICIO} — generado por `scripts_for_fuentes/manifiesto/main.py bib` desde fuentes.yml y Calibre "
+    bloque = (f"{INICIO} — generado por `biblioteca-studio/manifiesto/main.py bib` desde fuentes.yml y Calibre "
               f"({date.today().isoformat()}); no se edita a mano: se corrige en Calibre y se regenera.\n\n"
               + "\n".join(entradas) + f"\n{FIN}\n")
     previo = bib_path.read_text(encoding="utf-8") if bib_path.exists() else ""

@@ -167,7 +167,7 @@ def guardar(raiz, data):
         ordenadas.append({k: ("" if e.get(k) is None else e.get(k)) for k in config.CLAVES_ENTRADA})
     data["fuentes"] = ordenadas
     cab = ("# fuentes.yml — manifiesto de fuentes documentales del proyecto (Método Documental, paso 09; FD4).\n"
-           "# Generado por ~/Documents/scripts_for_fuentes/manifiesto/main.py generar; se conservan clave_bibtex, uso y nota.\n"
+           "# Generado por biblioteca-studio/manifiesto/main.py generar; se conservan clave_bibtex, uso y nota.\n"
            "# No lleva rutas físicas: la ruta la da `manifiesto/main.py ruta <carpeta> <origen|calibre_id>` (resolutor de Calibre).\n")
     f.write_text(cab + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
     return f
