@@ -11,8 +11,11 @@ import subprocess
 
 import calibre_apoyo as ap
 
+# Un valor de ejemplo nuevo en una prueba se añade AQUÍ o esta falla: la lista es manual, y por eso
+# `quien@ejemplo.org` la dejó roja desde que entró en `tests/fuentes/test_materias.py` (§9.20, 2026-12-03).
 PERMITIDOS = {"zoterostyle@polygon.org",   # id del complemento Ethereal Style de Zotero, no un correo
-              "contacto@ejemplo.org"}     # dominio de ejemplo: el valor de prueba de tests/fuentes/test_privacidad_rutas.py
+              "contacto@ejemplo.org",      # dominio de ejemplo: el valor de prueba de tests/fuentes/test_privacidad_rutas.py
+              "quien@ejemplo.org"}         # ídem, el del «polite pool» de OpenAlex en tests/fuentes/test_materias.py
 CORREO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")   # ERE: git grep -E
 
 
