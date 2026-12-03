@@ -1664,3 +1664,27 @@ Las tres trampas del día son la misma: **el verificador que uno se inventa conf
 más estrecho que el de la prueba, el `COLLATE NOCASE` que convierte una discrepancia en un cero, y un recuento tomado
 mientras otro mide. Se arreglan igual: con el patrón que usa la prueba, comparando donde la comparación no miente, y
 sabiendo quién más está corriendo.
+
+**Corrección a la tercera trampa: la causa que se escribió arriba era falsa.** Aquí se atribuyeron las tres rojas de
+`test_candado_ocupado_sale_75_y_no_escribe` a que la suite de una sesión, al lanzar `calibredb`, hacía fallar las
+pruebas de candado de la otra. El mecanismo existe —el orden de las dos puertas es el que se comprobó, con
+`calibre_abierto` antes del candado— pero **no era lo que pasaba**, y la prueba de que no lo era estaba en la propia
+aserción que la otra sesión citó: `assert 'reintenta' in '… ciérrelo y reintente luego (salida 75)'`. Lo que falla ahí
+es la aguja, no la rama. La aserción de HEAD (`tests/fuentes/test_puerta.py:50`) busca **«reintenta»**, en tuteo, y
+todos los mensajes de la puerta tratan de **usted** («ciérrelo y reintente luego», «conéctelo y reintente», «reintente
+luego»): falla sola, en un árbol limpio, sin nadie midiendo al lado, y por el mismo motivo con el mensaje del candado
+que con el de la aplicación abierta. Es un desfase de HEAD, de la fusión, y lo arregló la sesión del informe de la Sunat
+comparando la raíz («reintent») con el porqué escrito al lado.
+
+Y la intermitencia, que fue lo que hizo creíble la historia de la colisión, tiene su propia causa, también medida por
+esa sesión: las pruebas de la puerta **se saltan** cuando no hay base de Calibre que copiar (`conftest.py:154`), y la
+caché de pytest, 1,2 GB en un disco al 96 %, las hacía **errar** con `sqlite3.OperationalError: disk I/O error` antes de
+llegar a su aserción. Con `--basetemp` limpio fallan las tres, siempre. De ahí su lección, que es mejor que la de
+arriba: **una prueba que se salta no es una prueba verde.**
+
+Lo que queda en pie de la trampa: el orden de las dos puertas es real y conviene conocerlo, y dos sesiones midiendo a la
+vez sigue siendo mala idea. Lo que no queda en pie es que fuera la explicación de estos tres fallos. El error de este
+análisis fue leer el mensaje del error en vez de la aguja de la aserción, justo después de haber verificado el orden de
+las comprobaciones: tener recién confirmado un mecanismo es lo que hace atractivo atribuirle el siguiente síntoma. Es la
+cuarta vez en el día que una conclusión se corrige, y las cuatro por la misma razón, mirando los datos para confirmar lo
+que ya se esperaba.
