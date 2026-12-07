@@ -75,6 +75,14 @@ app cerrada, el candado (`LOCK_CALIBRE`, `LOCK_ZOTERO` de `core/env.sh`) y un re
 biblioteca (`biblioteca/`), ni el gestor de citas (Zotero), ni adquiere datos (eso es `datafw/connectors`).
 Dónde está el repo hoy: [`estado.md`](estado.md).
 
+![La ficha de una obra: lectura, notas y citas](docs/figuras/biblioteca-studio-estudio-obra.png)
+
+![El mapa de la biblioteca](docs/figuras/biblioteca-studio-mapa-biblioteca-oscuro.png)
+
+![Las bandejas del Método Documental](docs/figuras/biblioteca-studio-bandejas.png)
+
+![La importación desde Zotero](docs/figuras/biblioteca-studio-importar-zotero.png)
+
 ## Uso
 
 Todo simula por defecto; `--aplicar` escribe. Lo que escribe en Calibre exige Calibre cerrado (y Zotero cerrado lo
