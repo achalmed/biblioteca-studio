@@ -43,6 +43,7 @@ se lee para saber por qué, no para saber cómo.
 |---|---|---|---|
 | [ampliar.md](ampliar.md) | `procedimiento` | `activo` | Ampliar: una fuente, una raíz de entrada, un paquete de anexos, una sigla o una suite |
 | [arquitectura.md](arquitectura.md) | `doc` | `activo` | Arquitectura: dos adquisiciones, el recorrido de un documento y las piezas que lo mueven |
+| [capturas.md](capturas.md) | `doc` | `activo` | Capturas de biblioteca-studio |
 | [citar.md](citar.md) | `doc` | `activo` | Citar en el ecosistema: Zotero manda en citas y metadatos, Calibre en los archivos |
 | [consumidores.md](consumidores.md) | `doc` | `activo` | Consumidores de biblioteca-studio: lo que otros repos usan de aquí y lo que no se cambia sin avisarles |
 | [decisiones.md](decisiones.md) | `decision` | `activo` | Decisiones de biblioteca-studio: autoridad de los datos, escritura segura, organización y Método Documental |
@@ -55,5 +56,5 @@ se lee para saber por qué, no para saber cómo.
 | [historial/procedencia-de-las-carpetas.md](historial/procedencia-de-las-carpetas.md) | `bitacora` | `hecho` | Procedencia de las carpetas: de dónde vino cada suite del único lugar de fuentes |
 | [historial/refactorizacion-modular.md](historial/refactorizacion-modular.md) | `bitacora` | `hecho` | Refactorización modular de metadatos_calibre y catalogacion_biblioteca: los defectos del código original y cómo se corrigieron |
 
-<sub>Bloque generado por `core/docs.py indice` desde el frontmatter de docs/ (2026-11-02); no se edita a mano.</sub>
+<sub>Bloque generado por `core/docs.py indice` desde el frontmatter de docs/ (2026-12-06); no se edita a mano.</sub>
 <!-- docs:fin -->

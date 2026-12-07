@@ -83,6 +83,8 @@ Dónde está el repo hoy: [`estado.md`](estado.md).
 
 ![La importación desde Zotero](docs/figuras/biblioteca-studio-importar-zotero.png)
 
+Todas las capturas del proyecto, en [docs/capturas.md](docs/capturas.md).
+
 ## Uso
 
 Todo simula por defecto; `--aplicar` escribe. Lo que escribe en Calibre exige Calibre cerrado (y Zotero cerrado lo
