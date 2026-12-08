@@ -7,7 +7,7 @@ estado: activo
 <!-- suite:inicio -->
 **Suite `lectura_base`** · objetivo *biblioteca* · estado *activo* · python · interfaz cli
 
-Una sola base de lectura (fuera de Calibre y de Zotero) con los subrayados, notas, sesiones, horas y progreso de KOReader, Zotero, Okular, Yachay y Ñawinchay, y la ficha de obra de Yachay, sin duplicados entre ellos, con su cola de cambios y la vuelta a Zotero por la puerta y a Yachay por su API.
+Una sola base de lectura (fuera de Calibre y de Zotero) con los subrayados, notas, sesiones, horas y progreso de KOReader, Zotero, Okular y Yachay, y la ficha de obra de Yachay, sin duplicados entre ellos, con su cola de cambios y la vuelta a Zotero por la puerta y a Yachay por su API.
 
 - Escribe en: archivos, zotero · simula por defecto: sí
 - Entrada: KOReader (metadata.*.lua, statistics.sqlite3), zotero.sqlite (copia), Okular (docdata), Yachay (su API)
@@ -27,7 +27,7 @@ main.py ficha 48                     # la ficha de obra de Yachay de un libro, c
 main.py ficha-a-yachay 48 <json> [--leida] [--sobre N] [--aplicar]   # la vuelta de la ficha de obra (§9.13)
 ```
 
-<sub>Bloque generado desde `suite.yml` por `core/suites.py generar` (2026-11-19); no se edita a mano.</sub>
+<sub>Bloque generado desde `suite.yml` por `core/suites.py generar` (2026-12-07); no se edita a mano.</sub>
 <!-- suite:fin -->
 
 Edison lee en KOReader, en Zotero, en Okular y en el lector de Yachay. Esta suite junta lo que cada uno guarda en **una

@@ -6,7 +6,7 @@ comandos que no escriben. Ninguna prueba toca la biblioteca real: la caja de are
 import csv
 import sqlite3
 
-from conftest import pdf_minimo, saltar_si_calibre
+from conftest import pdf_minimo, pdf_paginas, saltar_si_calibre
 
 
 def _filas(ruta):
@@ -31,11 +31,84 @@ def test_estado_cuenta_el_ledger(caja):
     assert "en zona de entrada sin catalogar: 0" in r.stdout + r.stderr
 
 
-def _documento_en_entrada(caja, nombre="informe_prueba_ingesta.pdf", texto="Informe de prueba de la ingesta"):
-    destino = caja.repo / "entrada" / "programa-prueba" / nombre
+def _documento_en_entrada(caja, nombre="informe_prueba_ingesta.pdf", texto="Informe de prueba de la ingesta",
+                          datos=None, carpeta="programa-prueba"):
+    """`carpeta` relativa a `entrada/`; las raíces solo barren PDF, las de INBOX_DIRS también docx (config.sh)."""
+    destino = caja.repo / "entrada" / carpeta / nombre
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_bytes(pdf_minimo(texto))
+    destino.write_bytes(datos if datos is not None else pdf_minimo(texto))
     return destino
+
+
+def _pendiente(caja, doc):
+    """La fila de pendientes.tsv de ese documento y el texto de su ficha provisional."""
+    filas = [f for f in _filas(caja.repo / "ingesta" / "pendientes.tsv") if doc.name in f["origen"]]
+    assert len(filas) == 1, filas
+    ficha = (caja.repo / "ingesta" / "fichas" / filas[0]["ficha"]).read_text(encoding="utf-8")
+    return filas[0], ficha
+
+
+def test_conftest_pdf_paginas(caja):
+    """El PDF de una página sigue siendo el de siempre: ninguna huella de las pruebas cambia."""
+    assert pdf_paginas(["Documento de prueba"]) == pdf_minimo("Documento de prueba")
+
+
+def test_portada_sin_texto_no_pide_ocr(caja):
+    """El 11284 (Manual de Calidad Legislativa) entró con «OCR pendiente» y 260 390 caracteres de texto.
+
+    Su portada y sus créditos son imágenes, y el detector miraba solo las dos primeras páginas. Pasarlo
+    por `ocrmypdf` habría degradado un texto nativo (2026-11-30).
+    """
+    doc = _documento_en_entrada(caja, "manual_con_portada_escaneada.pdf",
+                                datos=pdf_paginas(["", "", "Cuerpo del manual con texto de verdad. " * 30,
+                                                   "Sigue el cuerpo del manual. " * 30]))
+    assert caja.ingesta("identificar").returncode == 0
+    fila, ficha = _pendiente(caja, doc)
+    assert "OCR pendiente" not in fila["nota"], fila["nota"]
+    assert "con texto" in ficha and "SIN TEXTO" not in ficha
+
+
+def test_escaneado_sin_texto_sigue_pidiendo_ocr(caja):
+    """Lo que de verdad no trae capa de texto tiene que seguir señalándose."""
+    doc = _documento_en_entrada(caja, "escaneado_sin_texto.pdf", datos=pdf_paginas(["", "", "", ""]))
+    assert caja.ingesta("identificar").returncode == 0
+    fila, ficha = _pendiente(caja, doc)
+    assert "OCR pendiente" in fila["nota"]
+    assert "SIN TEXTO" in ficha
+
+
+def test_escaneado_con_una_hoja_digital_pide_ocr(caja):
+    """Una sola página con texto no hace legible un escaneado: lo que decide es la densidad.
+
+    Es el 10352 de la biblioteca (Proyecto de Ley 00098/2026-CD): 411 caracteres en la página 20 y
+    nada en las 19 anteriores. Dándolo por bueno, nadie lo manda a OCR y su texto nunca se busca.
+    """
+    doc = _documento_en_entrada(caja, "escaneado_con_hoja_digital.pdf",
+                                datos=pdf_paginas(["", "", "", "", "", "", "",
+                                                   "Sello de mesa de partes y cargo de recepción. " * 6]))
+    assert caja.ingesta("identificar").returncode == 0
+    fila, ficha = _pendiente(caja, doc)
+    assert "OCR pendiente" in fila["nota"]
+    assert "SIN TEXTO" in ficha
+
+
+def test_migajas_de_sellos_en_cada_hoja_piden_ocr(caja):
+    """Un membrete en cada hoja suma caracteres, pero no es texto: la densidad por página sigue siendo baja."""
+    doc = _documento_en_entrada(caja, "escaneado_con_sellos.pdf",
+                                datos=pdf_paginas(["Expediente 123-2026", "Folio 2", "Folio 3",
+                                                   "Sello de mesa de partes", "Folio 5", "Folio 6"]))
+    assert caja.ingesta("identificar").returncode == 0
+    fila, _ = _pendiente(caja, doc)
+    assert "OCR pendiente" in fila["nota"]
+
+
+def test_un_docx_no_pide_ocr(caja):
+    """OCR es cosa de PDF: un .docx no se escanea."""
+    doc = _documento_en_entrada(caja, "oficio_prueba.docx", datos=b"PK\x03\x04 docx de prueba",
+                                carpeta="02_investigacion/informes")
+    assert caja.ingesta("identificar").returncode == 0
+    fila, _ = _pendiente(caja, doc)
+    assert "OCR pendiente" not in fila["nota"], fila["nota"]
 
 
 def test_identificar_escribe_pendientes_y_ficha_provisional(caja):

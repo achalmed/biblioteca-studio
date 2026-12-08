@@ -1526,6 +1526,89 @@ Dos cosas que conviene no redescubrir:
   así que una obra sin porqué **no trae la clave `uso`**: los campos de una obra se leen con `.get` y no con `[…]`. Tres
   pruebas nuevas murieron con `KeyError` antes de que lo recordara.
 
+
+### §9.29 Traer UN documento con 1617 en la cola: `--solo` en `identificar` y el archivado que no revienta (2026-12-03)
+
+Trayendo el informe de gastos tributarios de la Sunat para el proyecto de ley de derogatoria de exoneraciones
+aparecieron dos cosas que solo se ven cuando hace falta **un** documento y la zona de entrada tiene 1617 esperando.
+
+**`identificar` acepta `--solo REGEX`**, como `catalogar` desde siempre. Sin eso, traer uno obligaba a identificar los
+1617, que además de costar una eternidad toca el trabajo de otras sesiones que dejaron sus PDF en `entrada/`. Si el
+regex no casa con nada, sale con error en vez de identificar todo: es el accidente que la opción viene a evitar, y por
+eso no se deja pasar en silencio. Dice cuántos eligió de cuántos, para que quien lo corre vea que filtró.
+
+**`archivar` ya no revienta por una fila mal registrada.** 64 filas del ledger están catalogadas sin su
+`ruta_calibre` (de los ensayos del flujo de conocimiento de noviembre): `R.resolver` devuelve `None` y el
+`dst.is_file()` de `archivar.py` lanzaba `AttributeError`, de modo que **una** fila impedía archivar **todas** las
+demás, y el paso 03 del Método Documental estaba caído desde entonces sin que nadie lo notara. Ahora avisa de la fila
+y sigue. Al volver a funcionar quedaron a la vista tres documentos de otra sesión listos para archivar y tres leyes
+catalogadas cuya copia en Calibre no está en su carpeta, que es un hallazgo aparte.
+
+**Lo que NO se cambió, y es la parte interesante**: el clasificador tomó el informe por una ley del Congreso (autor
+«Congreso de la República», tipo `Statute`, identificador `norma:ley_27269`, editorial «Diario Oficial El Peruano»)
+porque el PDF lleva al pie la mención de la Ley 27269, de Firmas y Certificados Digitales, con que la SUNAT firma sus
+documentos electrónicos. La ficha se corrigió a mano antes de catalogar, que es exactamente para lo que el Método
+Documental deja ese borrador. No se tocó el clasificador: un informe firmado digitalmente que cita la ley de firmas es
+un caso, no una regla, y una heurística nueva por cada caso es como se arruina un clasificador que acierta en 1617.
+
+**El renombrado del repo había dejado muerta la zona de aterrizaje** (misma sesión, al cerrar el paso 03 del informe).
+`archivar.py` decidía si un documento está en la zona de aterrizaje —donde el original se borra sin escribir
+manifiesto, porque el proyecto hace el suyo con `--bib`— comparando la ruta contra el literal
+`"/scripts_for_fuentes/entrada/"`. Desde que el repo se llama `biblioteca-studio` esa comparación **no casaba nunca**,
+así que un documento de `entrada/` se trataba como documento de proyecto. Se vio simulando antes de aplicar, que es
+para lo que la simulación existe. Ahora se compara contra `CIL`, que es la zona de entrada de la configuración
+(`CIL_DIR`) y no el nombre de nadie.
+
+**Qué rompía, con el motivo medido y no el que se escribió primero.** Aquí se dijo que el `fuentes.yml` «caía dentro
+de este repo, que es público», y eso daba a entender que se publicaba: no es así, `.gitignore` lleva `entrada/*` y git
+no rastrea nada de ahí (`git check-ignore` lo confirma). Lo que la deriva rompe es la regla de **un manifiesto por
+proyecto**: `raiz_de` no tiene regla para `entrada/` y devuelve la carpeta del archivo, y las filas catalogadas
+pendientes están repartidas en **nueve subcarpetas de lote** (20 en `2026-11-30-anomalias-geneticas`, 14 en
+`flujo-de-conocimiento-2026-11-18`, 11 en `2026-11-19-lectura-guiada-adjuntos`, 8 en `2026-11-19-lectura-guiada`, 8 en
+`scripts-biblioteca/entrada`, 7 en `2026-11-19-flujo-pdf`, 3 en `2026-11-23-radiografia-jne`, 3 en
+`2026-11-23-aprender-ensenar` y 1 en `2026-11-18-datafw-metodos`), así que archivarlas habría dejado **un `fuentes.yml`
+suelto por lote, ninguno de un proyecto**: justo lo que las `REGLAS_RAIZ` existen para evitar. Y el argumento limpio de
+que la zona de aterrizaje no necesita manifiesto es que **no se pierde nada**: el ledger ya guarda origen, sha256 y
+`calibre_id` de cada documento, y los ledgers son la verdad de la procedencia. Las 54 filas que están directamente en
+`entrada/` son el único caso inocuo, porque ahí el manifiesto existe a propósito (`proyecto: ingesta`, 285 entradas,
+hecho con `manifiesto/main.py generar`) y una entrada más se añade a él. Afecta a los documentos que el arreglo del
+refresco de rutas (§9.30) acaba de volver archivables, no solo al de esta sesión. El motivo corregido con la sesión
+que trabajó las normas del PL-2026-010, que midió las carpetas.
+
+**Y la simulación decía «manifiesto» cuando iba a borrar.** El rótulo salía del modo global, no de lo que la fila iba
+a recibir, así que la única pantalla donde se decide si aplicar mostraba lo contrario de lo que pasaría. Ahora dice
+«borrar (zona de aterrizaje)», y la línea de la aplicación usa el mismo rótulo: las dos cuentan lo mismo.
+
+**El escritor que metía la carpeta de inicio en el ledger, arreglado en su origen.** `5a4e5cd` corrigió a mano cuatro
+filas con `origen` absoluto y `6a97a88` dejó el pendiente; la quinta llegó con la Ley 27037 (11322) porque el escritor
+seguía igual. `lib/ingresar.py` se relativizaba a mano contra la carpeta de datos y, cuando no casaba, guardaba
+`str(a["ruta"])`, es decir la ruta absoluta, en vez de `lib/rutas.py::a_texto`, que es la única función del ecosistema
+para las rutas de un ledger (F5, RQ-SEC-01) y deja la ruta relativa a `DOCS_ROOT`. Ya usa `a_texto`, cargado con el
+`_cargar` que el módulo ya aplica al resto. `identificar.py` nunca fue el culpable: resuelve bien desde sus líneas 348
+y 349. Y el pendiente de `estado.md` tenía un efecto de segundo orden digno de contarse: **escribió la ruta absoluta
+como ejemplo**, de modo que documentar el problema reproducía el problema y `test_privacidad_rutas.py` marcaba
+`estado.md`. Se retiró al cumplirse, y con él el hallazgo.
+
+**La Ley 27037, legible.** El PDF que sirve el portal del Congreso es el escaneo de *El Peruano* de 1998 con la
+codificación de fuentes rota: `pdftotext` y QtPdf devuelven glifos basura, así que la norma entraba a Calibre pero no
+se podía glosar ni indexar, y las glosas son el sustento de las citas por página. Pasó por la puerta `ocr` del repo
+(`ocrmypdf -l spa`), y hay un detalle que cuesta: **`--redo-ocr` no sirve aquí**, porque conserva el texto que
+considera válido y el texto válido ES la basura; hace falta `--force-ocr`, que rasteriza la página y rehace el OCR
+desde la imagen. Con eso el texto sale limpio (0 glifos irreconocibles en 442 líneas) y el numeral 14.1, que exonera a
+Loreto, Ucayali y Madre de Dios, se lee. `./main.sh ocr --aplicar` dejó el formato buscable en el libro y cerró el
+tránsito de los dos archivos.
+
+**Y al montarse el disco de respaldos salieron a la luz dos rojos que llevaban escondidos.** Las pruebas de la puerta
+se **saltan** cuando no hay base de Calibre que copiar (`tests/fuentes/conftest.py`, línea 154), y la caché de pytest
+—1,5 GB en un disco al 96 %— las hacía erra con `sqlite3.OperationalError: disk I/O error` antes de llegar a la
+aserción. Con `--basetemp` limpio se ejecutan, y entonces `test_candado_ocupado_sale_75_y_no_escribe` falla en los
+tres comandos que escriben en Calibre **por gramática y no por comportamiento**: la puerta devuelve 75 y no escribe,
+que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente luego») y la aserción buscaba el tuteo
+(«reintenta»). Los dos están en HEAD desde la fusión, así que el desfase es viejo. La aserción pasa a comprobar la
+**raíz** («reintent»), que es lo que la prueba quiere decir: que el mensaje pida reintentar, no en qué persona lo
+pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
+disco la convierte en un rojo con fecha de caducidad.
+
 ### §9.30 La ruta que caduca y el refresco que llevaba un mes callado: el paso 03 de las normas del PL-2026-010 (2026-12-03)
 
 Cerrando el paso 03 de las seis normas que sustentan el proyecto de ley de derechos de los estudiantes de educación

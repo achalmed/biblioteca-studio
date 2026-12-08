@@ -48,7 +48,8 @@ VentanaBase {
             switch (nombre) {
             case "buscar": busqueda.forceActiveFocus(); busqueda.selectAll(); break
             case "filtros": espacio.fijarArea("catalogo"); catalogo.mostrarFiltros = !catalogo.mostrarFiltros; break
-            case "seleccionar_todo": { const e = espacioActual(); const t = e ? e.tabla() : null; if (t && t.seleccionarTodo) t.seleccionarTodo(); break }
+            case "seleccionar_todo": { if (area === "catalogo") { libros.marcarTodos(); break }
+                                       const e = espacioActual(); const t = e ? e.tabla() : null; if (t && t.seleccionarTodo) t.seleccionarTodo(); break }
             case "seleccionar_fila": { const e = espacioActual(); const t = e ? e.tabla() : null; if (t && datos.fila >= 0) t.seleccionarFila(datos.fila, true); break }
             case "aplicar": dialogoAplicar.abrir(); break
             case "pestana": { const e = espacioActual(); if (e) e.mostrarPestana(datos.indice); break }

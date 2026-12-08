@@ -2,6 +2,8 @@
 // el título, autor · año · serie · tipo, lo leído según la base de lectura («83 % · 4 subrayados · 1 h 13 min», o las
 // páginas si aún no se lee; 2026-11-22: antes, la clave para citar, que sigue en la ficha con su botón de copiar), la
 // lectura de KOReader (su barra, de su color: §9.9) y la marca de Zotero.
+// 2026-11-23: la selección múltiple (Ctrl+clic alterna, Mayús+clic elige un rango; la casilla aparece al pasar el ratón
+// o cuando ya hay algo elegido) para copiar los PDF a Descargas.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -14,10 +16,15 @@ QQC2.ItemDelegate {
     required property int index
     required property var model
     property bool actual: false
+    property bool marcado: false
+    property bool enSeleccion: false           // hay libros elegidos: la casilla se ve en todas las filas
     signal elegida(int indice)
     signal abierta(int indice)
+    signal marcada(int indice, string modo)    // «alternar» (Ctrl+clic o la casilla) o «rango» (Mayús+clic)
 
-    highlighted: actual
+    highlighted: actual || marcado
+    TapHandler { acceptedModifiers: Qt.ControlModifier; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: fila.marcada(fila.index, "alternar") }
+    TapHandler { acceptedModifiers: Qt.ShiftModifier; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: fila.marcada(fila.index, "rango") }
     // la elegida teñida con su marca (FondoSeleccion de la base), no el bloque lleno del acento (en Lliphi Oscuro, el rojo de los errores)
     background: FondoSeleccion { elegida: fila.highlighted; sobre: fila.hovered; pulsada: fila.pressed; foco: fila.visualFocus }
     onClicked: elegida(index)
@@ -28,6 +35,17 @@ QQC2.ItemDelegate {
 
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing
+        QQC2.CheckBox {
+            visible: !fila.model.otro
+            opacity: fila.marcado || fila.enSeleccion || fila.hovered ? 1 : 0
+            checked: fila.marcado
+            onToggled: { fila.marcada(fila.index, "alternar"); checked = Qt.binding(() => fila.marcado) }
+            focusPolicy: Qt.NoFocus
+            Accessible.name: "Elegir " + fila.model.titulo
+            QQC2.ToolTip.text: "Elegir (Ctrl+clic; Mayús+clic, un rango; Ctrl+A, todo lo visible)"
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+        }
         Item {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 1.6
             Layout.preferredHeight: Kirigami.Units.gridUnit * 2.3

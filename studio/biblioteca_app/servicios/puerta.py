@@ -48,14 +48,12 @@ def candado_ocupado(ruta: str | os.PathLike) -> bool:
 
 
 def raiz_respaldos() -> Path:
-    """La misma regla que `lib/escribir.raiz_respaldos`, sin avisos: PUERTA_RESPALDOS; el SSD si está montado; si no,
-    el estado de usuario."""
+    """La misma regla que `lib/escribir.raiz_respaldos`, sin avisos ni salida: PUERTA_RESPALDOS o el SSD (§2.16; sin el
+    SSD montado la carpeta no existe y no hay respaldos que listar: ninguno queda en la laptop)."""
     if os.environ.get("PUERTA_RESPALDOS"):
         return Path(os.environ["PUERTA_RESPALDOS"])
     ssd = Path(os.environ.get("ARCHDISK_DIR") or Path("/run/media") / (os.environ.get("USER") or getpass.getuser()) / "ARCHDISK")
-    if os.path.ismount(ssd):
-        return Path(os.environ.get("RESPALDOS_DIR") or ssd / "respaldos") / "biblioteca" / "puerta"
-    return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "biblioteca" / "respaldos"
+    return Path(os.environ.get("RESPALDOS_DIR") or ssd / "respaldos") / "biblioteca" / "puerta"
 
 
 def respaldos(raiz: Path | None = None) -> list[dict]:

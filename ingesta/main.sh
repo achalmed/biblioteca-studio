@@ -3,7 +3,7 @@ set -euo pipefail
 # main.sh — scripts_for_fuentes/ingesta (antes scripts_for_fuentes/ingesta; migrado el 2026-09-06). ingesta documental de Inteligencia Legislativa (orquestación únicamente).
 #
 #   ./main.sh recibir                 lista lo que hay en la zona de entrada y no está en el ledger
-#   ./main.sh identificar             clasifica + extrae metadatos → pendientes.tsv + fichas/
+#   ./main.sh identificar [--solo REGEX]   clasifica + extrae metadatos → pendientes.tsv + fichas/
 #   ./main.sh catalogar [--aplicar] [--solo REGEX]   alta en Calibre (calibredb add + columnas) + registro en la suite de catalogación
 #   ./main.sh zotero                  .ris para importar en Zotero (+ alta directa si el conector responde)
 #   ./main.sh archivar [--aplicar] [--solo REGEX]   retira el original y lo registra en el fuentes.yml de su proyecto (modo manifiesto; enlace/mover por compatibilidad)
@@ -61,7 +61,19 @@ cmd_recibir() {
   log_info "recibir: $n documento(s) en la zona de entrada sin catalogar"
 }
 
-cmd_identificar() { mapfile -t files < <(candidatos); python3 "$SCRIPT_DIR/lib/identificar.py" "$(cfg_json)" "${files[@]}"; }
+# `--solo` existía en `catalogar` y faltaba aquí (2026-12-03): con más de mil documentos esperando en la zona de
+# entrada, identificarlos todos para traer UNO cuesta una eternidad y toca el trabajo de otros. Si el regex no casa con
+# nada se sale con error en vez de identificar todo, que es el accidente que esto viene a evitar.
+cmd_identificar() {
+  if [[ -n "${SOLO:-}" ]]; then
+    mapfile -t files < <(candidatos | grep -E -- "$SOLO" || true)
+    [[ ${#files[@]} -gt 0 ]] || { log_error "identificar: ningún documento de la zona de entrada casa con --solo «$SOLO»"; return 1; }
+    log_info "identificar: ${#files[@]} documento(s) de $(candidatos | wc -l) por --solo «$SOLO»"
+  else
+    mapfile -t files < <(candidatos)
+  fi
+  python3 "$SCRIPT_DIR/lib/identificar.py" "$(cfg_json)" "${files[@]}"
+}
 
 cmd_catalogar() {
   [[ -f "$PENDIENTES" ]] || { log_error "no hay pendientes.tsv: corra 'identificar'"; return 1; }

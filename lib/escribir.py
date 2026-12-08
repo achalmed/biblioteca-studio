@@ -117,7 +117,8 @@ def _respaldo_calibre(db, carpeta, conservar: int) -> str:
 
 def raiz_respaldos() -> Path:
     """La misma regla que `_puerta_raiz` de lib/escribir.sh: PUERTA_RESPALDOS si viene en el entorno; si no, el SSD
-    externo ($RESPALDOS_DIR/biblioteca/puerta) cuando está montado; si no, el estado de usuario, con aviso."""
+    externo ($RESPALDOS_DIR/biblioteca/puerta). Sin el SSD montado la puerta no se abre (sale 75, como ocupada): nada
+    se escribe y nada se respalda en el disco de la laptop (§2.16, pedido del autor del 2026-11-21)."""
     if os.environ.get("PUERTA_RESPALDOS"):
         return Path(os.environ["PUERTA_RESPALDOS"])
     ssd = Path(os.environ.get("ARCHDISK_DIR") or Path("/run/media") / (os.environ.get("USER") or getpass.getuser()) / "ARCHDISK")
@@ -128,9 +129,9 @@ def raiz_respaldos() -> Path:
             return destino
         except OSError:
             pass
-    local = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "biblioteca" / "respaldos"
-    print(f"[AVISO] puerta: el SSD externo no está montado; el respaldo queda en el disco interno ({local})", file=sys.stderr)
-    return local
+    print(f"[puerta] el SSD de respaldos no está montado ({ssd}): no se escribe, y no se respalda en la laptop en su "
+          f"lugar; conéctelo y reintente (salida {SALIDA_CERRADA})", file=sys.stderr)
+    raise SystemExit(SALIDA_CERRADA)
 
 
 @contextmanager

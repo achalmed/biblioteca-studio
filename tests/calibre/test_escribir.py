@@ -46,7 +46,8 @@ def mundo(tmp_path):
         f.chmod(0o755)
     env = {
         "PATH": f"{binf}:{os.environ['PATH']}", "HOME": str(tmp_path / "home"),
-        "XDG_STATE_HOME": str(tmp_path / "estado"), "ARCHDISK_DIR": str(tmp_path / "sin-ssd"), "LOCK_CALIBRE": str(tmp_path / "estado" / "calibre.lock"),
+        "XDG_STATE_HOME": str(tmp_path / "estado"), "ARCHDISK_DIR": str(tmp_path / "sin-ssd"),
+        "PUERTA_RESPALDOS": str(tmp_path / "estado" / "biblioteca" / "respaldos"), "LOCK_CALIBRE": str(tmp_path / "estado" / "calibre.lock"),
         "LOCK_ZOTERO": str(tmp_path / "estado" / "zotero.lock"), "BIBLIOTECA_DIR": str(bib),
         "CALIBRE_DB": str(bib / "metadata.db"), "ZOTERO_DB": str(zot), "PS_CALIBRE": str(tmp_path / "calibre-abierto"),
     }
@@ -140,3 +141,33 @@ def test_respaldo_rota_y_conserva_n(tmp_path):
         escribir.respaldar(db, tmp_path / "r", "zotero", 2)
         time.sleep(1.05)   # el nombre lleva la hora al segundo
     assert len(list((tmp_path / "r").glob("zotero_*"))) == 2
+
+
+# ---------------------------------------------------------------- §2.16: ningún respaldo en la laptop
+
+def test_sin_el_ssd_la_puerta_no_respalda_en_la_laptop(tmp_path, monkeypatch, capsys):
+    """Sin PUERTA_RESPALDOS y sin el SSD montado, raiz_respaldos sale con 75 (como ocupada) en lugar de caer al
+    estado de usuario; con el SSD (o PUERTA_RESPALDOS) da su carpeta."""
+    monkeypatch.delenv("PUERTA_RESPALDOS", raising=False)
+    monkeypatch.setenv("ARCHDISK_DIR", str(tmp_path / "sin-montar"))
+    monkeypatch.setenv("RESPALDOS_DIR", str(tmp_path / "sin-montar" / "respaldos"))
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    with pytest.raises(SystemExit) as salida:
+        escribir.raiz_respaldos()
+    assert salida.value.code == escribir.SALIDA_CERRADA == 75
+    assert "no se respalda en la laptop" in capsys.readouterr().err
+    assert not (tmp_path / "state").exists()
+    monkeypatch.setenv("PUERTA_RESPALDOS", str(tmp_path / "elegida"))
+    assert escribir.raiz_respaldos() == tmp_path / "elegida"
+
+
+def test_sin_el_ssd_la_puerta_de_bash_sale_75(tmp_path):
+    """La gemela de Bash: `_puerta_raiz` sin SSD sale 75 y no deja nada en el estado de usuario."""
+    env = {**os.environ, "ARCHDISK_DIR": str(tmp_path / "sin-montar"), "RESPALDOS_DIR": str(tmp_path / "sin-montar" / "r"),
+           "XDG_STATE_HOME": str(tmp_path / "state")}
+    env.pop("PUERTA_RESPALDOS", None)
+    r = subprocess.run(["bash", "-c", f'source "{REPO}/lib/escribir.sh"; _puerta_raiz; echo "$PUERTA_RESPALDOS"'],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 75, r.stdout + r.stderr
+    assert "no se respalda en la laptop" in r.stderr
+    assert not (tmp_path / "state").exists()

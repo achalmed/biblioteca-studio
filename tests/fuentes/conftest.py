@@ -61,14 +61,41 @@ def sha256(p: Path) -> str:
 
 def pdf_minimo(texto: str = "Documento de prueba") -> bytes:
     """Un PDF de una página con texto extraíble (pdftotext lo lee); offsets del xref calculados."""
-    flujo = f"BT /F1 12 Tf 72 720 Td ({texto}) Tj ET".encode("latin-1")
+    return pdf_paginas([texto])
+
+
+def _flujo(texto, ancho=70) -> bytes:
+    """El contenido de una página. Parte el texto en renglones: lo que se sale del ancho no se extrae."""
+    if not texto:
+        return b""
+    palabras, renglones, actual = texto.split(), [], ""
+    for w in palabras:
+        if actual and len(actual) + 1 + len(w) > ancho:
+            renglones.append(actual); actual = w
+        else:
+            actual = f"{actual} {w}".strip()
+    renglones.append(actual)
+    cuerpo = f" Td ({renglones[0]}) Tj" + "".join(f" 0 -14 Td ({r}) Tj" for r in renglones[1:])
+    return f"BT /F1 12 Tf 72 720{cuerpo} ET".encode("latin-1")
+
+
+def pdf_paginas(textos) -> bytes:
+    """Un PDF de varias páginas: `""` deja la página sin texto extraíble, como una portada escaneada.
+
+    Con un solo texto sale byte a byte el PDF de `pdf_minimo` (lo fija test_conftest_pdf_paginas).
+    """
+    n = len(textos) or 1
+    kids = " ".join(f"{3 + i} 0 R" for i in range(n))
+    fuente = 3 + 2 * n
+    flujos = [_flujo(t) for t in textos]
     objetos = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
-        b"<< /Length " + str(len(flujo)).encode() + b" >>\nstream\n" + flujo + b"\nendstream",
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        f"<< /Type /Pages /Kids [{kids}] /Count {n} >>".encode(),
     ]
+    objetos += [f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {3 + n + i} 0 R "
+                f"/Resources << /Font << /F1 {fuente} 0 R >> >> >>".encode() for i in range(n)]
+    objetos += [b"<< /Length " + str(len(f)).encode() + b" >>\nstream\n" + f + b"\nendstream" for f in flujos]
+    objetos += [b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
     salida = bytearray(b"%PDF-1.4\n")
     offsets = []
     for i, o in enumerate(objetos, 1):
@@ -168,6 +195,8 @@ class Caja:
             "ZOTERO_DIR": str(base / "Zotero"),
             "ZOTERO_DB": str(base / "Zotero" / "zotero.sqlite"),
             "ARCHDISK_DIR": str(base / "archdisk"),
+            # sin SSD montado la puerta ya no cae al estado de usuario (§2.16): la caja fija su carpeta de respaldos
+            "PUERTA_RESPALDOS": str(self.respaldos_puerta),
             "RESPALDOS_DIR": str(self.respaldos),
             "LOCK_CALIBRE": str(self.lock_calibre),
             "LOCK_ZOTERO": str(base / "estado" / "biblioteca" / "zotero.lock"),

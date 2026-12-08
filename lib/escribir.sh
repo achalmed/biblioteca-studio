@@ -46,14 +46,15 @@ _puerta_core() {
 _puerta_core
 
 # _puerta_raiz — fija PUERTA_RESPALDOS la primera vez que se respalda: el SSD externo si está montado y se puede
-# escribir; si no, el estado de usuario, con un aviso (el disco interno es escaso). Lo que traiga el entorno manda.
+# escribir. Sin él la puerta no se abre (sale 75, como ocupada): nada se escribe y nada se respalda en el disco de la
+# laptop (§2.16, pedido del autor del 2026-11-21). Lo que traiga el entorno manda.
 _puerta_raiz() {
     [ -n "${PUERTA_RESPALDOS:-}" ] && return 0
     if mountpoint -q "$ARCHDISK_DIR" 2>/dev/null && mkdir -p "$RESPALDOS_DIR/biblioteca/puerta" 2>/dev/null; then
         PUERTA_RESPALDOS="$RESPALDOS_DIR/biblioteca/puerta"
     else
-        PUERTA_RESPALDOS="${XDG_STATE_HOME:-$HOME/.local/state}/biblioteca/respaldos"
-        echo "[AVISO] puerta: el SSD externo no está montado; el respaldo queda en el disco interno ($PUERTA_RESPALDOS)" >&2
+        echo "[puerta] el SSD de respaldos no está montado ($ARCHDISK_DIR): no se escribe, y no se respalda en la laptop en su lugar; conéctelo y reintente (salida 75)" >&2
+        exit 75
     fi
     export PUERTA_RESPALDOS
 }

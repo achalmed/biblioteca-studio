@@ -549,7 +549,13 @@ def aplicar(planes: list[dict], env, lote: str, hoy: str | None = None, proyecto
             continue
         bid = ids.get(p["clave"], "")
         a = archivos.get(p["clave"]) or {}
-        origen = (str(Path(a["ruta"]).relative_to(datos.parent)) if Path(a["ruta"]).is_relative_to(datos.parent) else str(a["ruta"])) if a.get("ruta") else ""
+        # El respaldo de un origen que no cae bajo la carpeta de datos NO es la ruta absoluta: es `rutas.a_texto`,
+        # la única función del ecosistema para las rutas de un ledger (F5, RQ-SEC-01), que la deja relativa a
+        # DOCS_ROOT. Escribirla absoluta mete la carpeta de inicio del usuario en un repo público y pone en rojo
+        # `tests/fuentes/test_privacidad_rutas.py`; pasó con la fila 11322 y antes con otras cuatro, que se
+        # corrigieron a mano sin tocar al escritor que las producía (2026-12-03).
+        origen = (str(Path(a["ruta"]).relative_to(datos.parent)) if Path(a["ruta"]).is_relative_to(datos.parent)
+                  else _cargar("biblioteca_rutas", RAIZ / "lib" / "rutas.py").a_texto(a["ruta"])) if a.get("ruta") else ""
         if p["accion"] in ("nueva", "calibre") and bid:
             nombre, texto = _ficha_catalogacion(bid, p, origen, a.get("sha256", ""), zkeys.get(p["clave"], ""), hoy, lote, proyecto, motivo)
             (fichas / nombre).write_text(texto, encoding="utf-8")

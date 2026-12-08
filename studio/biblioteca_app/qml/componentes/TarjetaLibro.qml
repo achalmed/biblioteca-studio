@@ -2,6 +2,7 @@
 // `image://portadas/<id>`; sin portada, un sustituto con el título y el autor en los colores del tema), la barra de
 // lectura de KOReader bajo la portada, del color de KOReader (BarraLectura, §9.9), el título, el autor y el año, y las
 // marcas de Zotero y de la clave.
+// 2026-11-23: la selección múltiple (Ctrl+clic, Mayús+clic): la elegida lleva el anillo y una palomita en la esquina.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -13,8 +14,12 @@ QQC2.ItemDelegate {
     required property int index
     required property var model
     property bool actual: false
+    property bool marcado: false
     signal elegida(int indice)
     signal abierta(int indice)
+    signal marcada(int indice, string modo)    // «alternar» (Ctrl+clic) o «rango» (Mayús+clic)
+    TapHandler { acceptedModifiers: Qt.ControlModifier; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tarjeta.marcada(tarjeta.index, "alternar") }
+    TapHandler { acceptedModifiers: Qt.ShiftModifier; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tarjeta.marcada(tarjeta.index, "rango") }
 
     padding: Kirigami.Units.smallSpacing
     bottomPadding: Kirigami.Units.largeSpacing
@@ -23,9 +28,20 @@ QQC2.ItemDelegate {
     onClicked: elegida(index)
     background: Rectangle {
         radius: Kirigami.Units.cornerRadius * 2
-        color: tarjeta.hovered ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent"
-        border.width: tarjeta.actual ? 2 : 0
+        color: tarjeta.marcado ? Qt.alpha(Kirigami.Theme.highlightColor, 0.16) : (tarjeta.hovered ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent")
+        border.width: tarjeta.actual || tarjeta.marcado ? 2 : 0
         border.color: Kirigami.Theme.highlightColor
+        Kirigami.Icon {
+            visible: tarjeta.marcado
+            source: "checkbox"
+            anchors.top: parent.top
+            anchors.right: parent.right
+            anchors.margins: Kirigami.Units.smallSpacing
+            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+            implicitHeight: implicitWidth
+            z: 3
+            Accessible.name: "Elegido"
+        }
     }
     onDoubleClicked: abierta(index)
     Accessible.name: model.titulo + ", " + model.autores + (model.año ? ", " + model.año : "")

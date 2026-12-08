@@ -7,6 +7,8 @@
 // 2026-11-22 (pedido del autor): «Agrupar» (colección, autor, tipo, década) con títulos de grupo en la lista, aparte del
 // orden (que suma «Colección (índice)»); y «Sincronizar»: qué se sigue solo (Calibre al momento; de Zotero, las claves al
 // momento y los metadatos con «Zotero ⇄ Calibre») y los dos botones para hacerlo ya.
+// 2026-11-23 (pedido del autor): la selección múltiple —Ctrl+clic alterna, Mayús+clic elige un rango, Ctrl+A todo lo
+// visible, Esc la quita— y su barra, con «Copiar los PDF a Descargas» (Ctrl+Mayús+D).
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -31,7 +33,8 @@ QQC2.SplitView {
         if (raiz.l.enLista) lista.positionViewAtIndex(i, ListView.Contain); else rejilla.positionViewAtIndex(i, GridView.Contain)
         raiz.mostrarFicha = true
     }
-    function elegir(i) { raiz.l.fijarFila(i); rejilla.currentIndex = i; lista.currentIndex = i; raiz.mostrarFicha = true }
+    function elegir(i) { raiz.l.marcar(i, "solo"); raiz.l.fijarFila(i); rejilla.currentIndex = i; lista.currentIndex = i; raiz.mostrarFicha = true }
+    function marcar(i, modo) { raiz.l.marcar(i, modo); raiz.l.fijarFila(i); rejilla.currentIndex = i; lista.currentIndex = i }
     function abrir(i) { elegir(i); studio.acciones.accion("libro.archivo").disparar() }
     Connections { target: raiz.l; function onSeleccionar(i) { raiz.irA(i) } }
 
@@ -158,6 +161,42 @@ QQC2.SplitView {
                 onClicked: { raiz.l.limpiarFiltros(); raiz.l.buscar("") }
             }
         }
+        // la selección múltiple: cuántos y qué se hace con ellos
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: Kirigami.Units.smallSpacing
+            Layout.rightMargin: Kirigami.Units.smallSpacing
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            visible: raiz.l.nMarcados > 0
+            Kirigami.Icon { source: "checkbox"; implicitWidth: Kirigami.Units.iconSizes.small; implicitHeight: implicitWidth }
+            QQC2.Label {
+                text: raiz.l.nMarcados === 1 ? "1 libro elegido" : raiz.l.nMarcados + " libros elegidos"
+                font.weight: Font.DemiBold
+            }
+            QQC2.Button {
+                icon.name: "folder-download"
+                text: raiz.l.copiando ? "Copiando…" : "Copiar los PDF a Descargas"
+                enabled: !raiz.l.copiando
+                onClicked: studio.acciones.accion("libro.descargas").disparar()
+                QQC2.ToolTip.text: "Ctrl+Mayús+D · el PDF (o, sin él, el primer formato) de cada uno; no sobrescribe nada"
+                QQC2.ToolTip.visible: hovered
+            }
+            QQC2.ToolButton {
+                icon.name: "edit-select-all"
+                text: "Todo lo visible"
+                onClicked: raiz.l.marcarTodos()
+                QQC2.ToolTip.text: "Ctrl+A"
+                QQC2.ToolTip.visible: hovered
+            }
+            QQC2.ToolButton {
+                icon.name: "edit-select-none"
+                text: "Quitar la selección"
+                onClicked: raiz.l.limpiarMarcas()
+                QQC2.ToolTip.text: "Esc"
+                QQC2.ToolTip.visible: hovered
+            }
+            Item { Layout.fillWidth: true }
+        }
         Kirigami.Separator { Layout.fillWidth: true }
         Item {
             Layout.fillWidth: true
@@ -183,10 +222,13 @@ QQC2.SplitView {
                     width: rejilla.cellWidth
                     height: rejilla.cellHeight
                     actual: model.id === raiz.l.id
+                    marcado: (raiz.l.versionMarcas, raiz.l.marcado(model.id))
+                    onMarcada: (i, modo) => raiz.marcar(i, modo)
                     onElegida: i => raiz.elegir(i)
                     onAbierta: i => raiz.abrir(i)
                 }
                 Keys.onReturnPressed: raiz.abrir(currentIndex)
+                Keys.onEscapePressed: ev => { if (raiz.l.nMarcados > 0) raiz.l.limpiarMarcas(); else ev.accepted = false }
                 onCurrentIndexChanged: if (activeFocus && currentIndex >= 0) raiz.l.fijarFila(currentIndex)
             }
             ListView {
@@ -215,10 +257,14 @@ QQC2.SplitView {
                 delegate: FilaLibro {
                     width: lista.width
                     actual: model.id === raiz.l.id
+                    marcado: (raiz.l.versionMarcas, raiz.l.marcado(model.id))
+                    enSeleccion: raiz.l.nMarcados > 0
+                    onMarcada: (i, modo) => raiz.marcar(i, modo)
                     onElegida: i => raiz.elegir(i)
                     onAbierta: i => raiz.abrir(i)
                 }
                 Keys.onReturnPressed: raiz.abrir(currentIndex)
+                Keys.onEscapePressed: ev => { if (raiz.l.nMarcados > 0) raiz.l.limpiarMarcas(); else ev.accepted = false }
                 onCurrentIndexChanged: if (activeFocus && currentIndex >= 0) raiz.l.fijarFila(currentIndex)
             }
             Kirigami.PlaceholderMessage {

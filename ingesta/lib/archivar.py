@@ -90,11 +90,27 @@ for r in elegidas:
     # El origen es relativo al CIL, o absoluto si vino de una raíz externa
     # (datafw). En ambos casos el enlace queda EN SU SITIO: nada se mueve.
     src, dst = R.resolver(r[2], CIL), R.resolver(r[11], CIL)
+    # Una fila catalogada puede no haber registrado su ruta en Calibre (64 del ledger, de los ensayos del flujo de
+    # conocimiento de noviembre): `resolver` devuelve None y el `dst.is_file()` de abajo reventaba con AttributeError,
+    # de modo que UNA fila mal registrada impedía archivar todas las demás (2026-12-03).
+    if src is None or dst is None:
+        print(f"  [WARN] fila del ledger sin ruta de origen o de Calibre: {r[2]}"); continue
     if src.is_symlink() or not src.is_file(): continue
     if not dst.is_file(): print(f"  [WARN] copia de Calibre ausente: {dst}"); continue
     if not filecmp.cmp(src, dst, shallow=False): print(f"  [WARN] difiere del original (¿convertido?): {r[2]}"); continue
-    if not aplicar: print(f"  SIM  {r[2]} → {modo} → {dst.relative_to(cfg['BIBLIOTECA']) if str(dst).startswith(cfg['BIBLIOTECA']) else dst}"); n += 1; continue
-    en_entrada = "/scripts_for_fuentes/entrada/" in str(src)      # zona de aterrizaje: se borra sin manifiesto (el proyecto hace el suyo con --bib)
+    # Zona de aterrizaje: se borra sin manifiesto (el proyecto hace el suyo con --bib). Se compara contra `CIL`, que
+    # es la zona de entrada de la configuración, y no contra el nombre del repo: desde que `scripts_for_fuentes` pasó
+    # a llamarse `biblioteca-studio` esta comprobación no casaba nunca y un documento de la zona de aterrizaje se
+    # registraba en un manifiesto (2026-12-03). Lo que eso rompe no es la publicación —`.gitignore` lleva
+    # `entrada/*`, así que nada de ahí llega a git— sino la regla de un manifiesto por PROYECTO: `raiz_de` no tiene
+    # regla para `entrada/` y devuelve la carpeta del archivo, y las filas pendientes están repartidas en nueve
+    # subcarpetas de lote, así que archivarlas habría dejado un `fuentes.yml` suelto por lote, ninguno de un
+    # proyecto. Y no se pierde nada por no registrarlos: el ledger ya guarda origen, sha256 y calibre_id de cada uno,
+    # y es la verdad de la procedencia.
+    en_entrada = src.is_relative_to(CIL)
+    # La simulación dice lo que de verdad va a pasar: en la zona de aterrizaje no se escribe manifiesto.
+    efectivo = "borrar (zona de aterrizaje)" if en_entrada and modo == "manifiesto" else modo
+    if not aplicar: print(f"  SIM  {r[2]} → {efectivo} → {dst.relative_to(cfg['BIBLIOTECA']) if str(dst).startswith(cfg['BIBLIOTECA']) else dst}"); n += 1; continue
     # PRIMERO el manifiesto, DESPUES el borrado: si registrar falla, el original
     # sigue en su sitio (el 2026-09-11 dos PDF de una tesis se borraron sin quedar
     # registrados porque el orden era el inverso).
@@ -102,7 +118,7 @@ for r in elegidas:
         raiz = MAN.raiz_de(src); MAN.agregar(raiz, MAN.origen_de(raiz, src), int(r[10]), sha=r[1]); raices_tocadas.add(raiz)
     src.unlink()
     if modo == "enlace": os.symlink(dst, src)
-    r[13] = "archivado"; n += 1; print(f"  [✓] {modo}: {r[2]}")
+    r[13] = "archivado"; n += 1; print(f"  [✓] {efectivo}: {r[2]}")
 if aplicar: csv.writer(open(LED, "w", encoding="utf-8", newline=""), delimiter="\t", lineterminator="\n").writerows(rows)
 for raiz in sorted(raices_tocadas): print(f"  manifiesto actualizado: {raiz / MAN.config.NOMBRE}")
 print(f"[archivar] {n} documento(s) · {'APLICADO' if aplicar else 'simulación'}")

@@ -75,8 +75,36 @@ def pdfinfo(p):
     return d
 
 def texto_primeras(p, n=2):
+    """Las primeras páginas, de donde salen título, norma e institución: es la portada lo que se clasifica."""
     r = subprocess.run(["pdftotext", "-l", str(n), "-layout", str(p), "-"], capture_output=True, text=True, errors="replace")
     return r.stdout
+
+
+def tiene_capa_de_texto(p, paginas=0, umbral=150):
+    """¿El PDF trae texto, o hay que pasarlo por OCR? Lo dice la densidad, no una página.
+
+    Se mide el texto por página en una muestra repartida por el documento (entero si es corto). Las
+    tres formas de equivocarse, las tres vistas en la biblioteca el 2026-11-30:
+
+    - *mirar solo la portada*: la portada y los créditos del Congreso son imágenes y el cuerpo es texto
+      nativo. El Manual de Calidad Legislativa (11284) entró con «OCR pendiente» teniendo 260 390
+      caracteres, y pasarlo por `ocrmypdf` habría degradado ese texto; de las 94 fichas que decían
+      «SIN TEXTO», 68 lo decían de documentos con texto, una con 1 638 144 caracteres.
+    - *bastar con una página*: el 10352 es un escaneado de 20 hojas con 411 caracteres en la última y
+      nada en las 19 anteriores. Por bueno, nadie lo manda a OCR y su texto nunca se busca.
+    - *exigir la mitad de las páginas*: un informe largo trae portada, contraportada y separadores en
+      blanco, así que la muestra nunca da la mitad; con esa regla salían «SIN TEXTO» el informe anual
+      de la Defensoría (1 760 173 caracteres), la Memoria 2025 y el manual de identidad del Congreso.
+    """
+    total = max(paginas, 1)
+    muestra = (list(range(1, total + 1)) if total <= 6
+               else sorted({1} | {max(1, total * i // 5) for i in range(1, 5)} | {total}))
+    hallado = 0
+    for pag in muestra:
+        r = subprocess.run(["pdftotext", "-f", str(pag), "-l", str(pag), str(p), "-"],
+                           capture_output=True, text=True, errors="replace")
+        hallado += len(r.stdout.strip())
+    return hallado / len(muestra) > umbral
 
 RE_NORMA = re.compile(r"\b(LEY|DECRETO LEGISLATIVO|DECRETO SUPREMO|DECRETO DE URGENCIA|DECRETO LEY|RESOLUCI[ÓO]N (?:MINISTERIAL|SUPREMA|LEGISLATIVA))\s*N[°º.o]*\s*([\d-]+)", re.I)
 INSTITUCIONES = ["Instituto Nacional de Estadística e Informática", "Banco Central de Reserva del Perú", "Instituto Nacional Penitenciario", "Ministerio de Economía y Finanzas",
@@ -334,7 +362,8 @@ for a in archivos:
         carpeta = str(p.parent); origen = R.a_texto(p)
     info = pdfinfo(p) if p.suffix.lower() == ".pdf" else {}
     txt = texto_primeras(p) if p.suffix.lower() == ".pdf" else ""
-    tiene_texto = len(txt.strip()) > 200
+    # el texto de la portada clasifica; la capa de texto se busca en todo el documento (OCR es cosa de PDF)
+    tiene_texto = tiene_capa_de_texto(p, int(info.get("Pages") or 0)) if p.suffix.lower() == ".pdf" else True
     f = clasificar(p.name, info, txt, carpeta)
     fila = dict(sha256=sha, origen=origen, autores=f["autores"], titulo=f["titulo"], tipo_zotero=f["tipo_zotero"], clasificador=f["clasificador"],
                 item_type=f["item_type"], editorial=f["editorial"], fecha=f["fecha"], identificador=f["identificador"], idioma=f["idioma"], tags=f["tags"], confianza=f["confianza"], serie=f["serie"], serie_index=f["serie_index"],

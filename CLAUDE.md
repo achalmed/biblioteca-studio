@@ -68,8 +68,8 @@ biblioteca-studio/systemd/instalar.sh --verificar        # ¿lo instalado = las 
 ( cd biblioteca-studio && python3 manifiesto/main.py todo )   # todos los fuentes.yml vigilados, simula
 ```
 
-Deshacer una escritura: copiar el respaldo de `$RESPALDOS_DIR/biblioteca/puerta/<suite>/` (el SSD; sin él,
-`$XDG_STATE_HOME/biblioteca/respaldos/<suite>/`) sobre la base, con la app cerrada.
+Deshacer una escritura: copiar el respaldo de `$RESPALDOS_DIR/biblioteca/puerta/<suite>/` (el SSD; sin él montado la
+puerta no se abre y sale 75: ningún respaldo en la laptop, §2.16) sobre la base, con la app cerrada.
 
 ## Detalles que cuesta redescubrir
 

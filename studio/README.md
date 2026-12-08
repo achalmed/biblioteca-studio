@@ -39,7 +39,10 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
 - **Catálogo**: las portadas de Calibre en miniatura (o la lista compacta, Ctrl+G), con su orden y la barra de lectura
   de KOReader; la búsqueda (Ctrl+F) por palabras o por campo (`titulo:`, `autor:`, `año:2010` o `año:1990-2000`,
   `serie:`, `etiqueta:`, `id:` con el ISBN, el DOI o el número de Calibre, `clave:`); los filtros por colección (la serie),
-  autor, década y tipo con sus cuentas (F9), y arriba la fila de los puestos, que se quitan de un toque; y la **ficha
+  autor, década y tipo con sus cuentas (F9), y arriba la fila de los puestos, que se quitan de un toque; la **selección
+  múltiple** (Ctrl+clic alterna, Mayús+clic elige un rango, Ctrl+A todo lo visible, Esc la quita) con su barra y
+  «Copiar los PDF a Descargas» (Ctrl+Mayús+D: el PDF —o, sin él, el primer formato— de cada uno a `DESCARGAS_DIR`, sin
+  sobrescribir; solo lee la biblioteca); y la **ficha
   editorial** del libro: la portada, el título, el autor y el año, la clave para citar (Ctrl+Mayús+C), lo leído y los
   subrayados, «Abrir», «Nueva ficha», «Estudiar con la IA» y «Citar en LaTeX», «Usado en», Dolphin, Calibre y Zotero, y
   debajo su estado en Zotero, su lectura en KOReader, su nota, identificadores, etiquetas, descripción y fichas canónicas.

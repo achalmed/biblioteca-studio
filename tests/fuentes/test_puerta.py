@@ -47,7 +47,12 @@ def test_candado_ocupado_sale_75_y_no_escribe(caja, comando):
     with CandadoOcupado(caja.lock_calibre):
         r = caja.ingesta(*comando)
     assert r.returncode == 75, r.stdout + r.stderr
-    assert "reintenta" in (r.stdout + r.stderr).lower()
+    # La raíz, no la forma: los mensajes de la puerta tratan de usted («ciérrelo y reintente luego») y la
+    # aserción buscaba el tuteo, así que fallaba por gramática y no por comportamiento. El código de salida, que
+    # es el contrato, ya se comprobó arriba. Estaba oculto porque estas pruebas se saltan cuando no se puede
+    # copiar la base de Calibre (conftest, línea 154), y con la caché de pytest llena erraban antes de llegar
+    # aquí (2026-12-03).
+    assert "reintent" in (r.stdout + r.stderr).lower()
     assert _foto(caja) == antes
 
 

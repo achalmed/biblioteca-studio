@@ -179,6 +179,10 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
                        operacion="lectura", descripcion="El primer formato del libro con su aplicación")
     acciones.registrar("libro.dolphin", "Mostrar en &Dolphin", "system-file-manager", None, "Libro", habilitada=False, al_disparar=libros.mostrarEnDolphin,
                        operacion="lectura", descripcion="El documento del libro señalado en su carpeta de la biblioteca")
+    acciones.registrar("libro.descargas", "Copiar los PDF a Desca&rgas", "folder-download", "Ctrl+Shift+D", "Libro", habilitada=False,
+                       al_disparar=lambda *_: libros.copiarADescargas(), operacion="lectura",
+                       descripcion="El PDF (o, sin él, el primer formato) de cada libro elegido —Ctrl+clic, Mayús+clic, Ctrl+A— o del de la ficha, "
+                                   "a tu carpeta de descargas; no sobrescribe nada y no toca la biblioteca")
     acciones.registrar("libro.nota", "&Nota de lectura", "document-edit", None, "Libro", habilitada=False, al_disparar=libros.abrirNota,
                        descripcion="La nota enlazada en «apuntes» o la de Zotero Integration (notas/<clave>.md), si existe")
     acciones.registrar("libro.copiar_clave", "Copiar la c&lave para citar", "edit-copy", "Ctrl+Shift+C", "Libro", habilitada=False,
@@ -281,6 +285,7 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
         acciones.habilitar("libro.zotero", hay_libro and bool(libros.zoteroKey))
         acciones.habilitar("libro.archivo", hay_libro and bool(libros.ruta_archivo()))
         acciones.habilitar("libro.dolphin", hay_libro and bool(libros.rutaCarpeta))
+        acciones.habilitar("libro.descargas", en_libros and not libros.copiando and (libros.nMarcados > 0 or bool(libros.ruta_archivo())))
         acciones.marcar("ver.forma", libros.enLista)
         acciones.habilitar("libro.nota", hay_libro and libros.hayNota)
         acciones.habilitar("libro.copiar_clave", hay_libro and bool(libros.clave))
@@ -321,6 +326,7 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
     espacio.areaCambiada.connect(vista_cambiada)
     libros.filtroCambiado.connect(disponibilidad)
     libros.actualCambiado.connect(disponibilidad)
+    libros.marcasCambiadas.connect(disponibilidad)
     libros.cambiado.connect(lambda: (disponibilidad(), barra_estado()))
     etapas.elementoCambiado.connect(disponibilidad)
     operaciones.cambiado.connect(lambda: (disponibilidad(), barra_estado()))

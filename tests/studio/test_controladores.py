@@ -229,6 +229,50 @@ def test_ficha_editorial_y_enlace(piezas, muestra):
 
 
 @requiere_binding
+def test_seleccion_multiple_y_copia_a_descargas(piezas, muestra, tmp_path):
+    """2026-11-23: Ctrl+clic alterna (y suma el libro de la ficha), Mayús+clic elige un rango, Ctrl+A lo visible; la copia
+    lleva el PDF de cada uno a la carpeta de descargas sin sobrescribir nada."""
+    from biblioteca_app.controladores.libros import copiar_archivos
+    l = piezas["libros"]
+    n = l.modelo.rowCount()
+    assert n >= 3 and l.nMarcados == 0
+    l.fijarFila(0)
+    l.marcar(2, "alternar")                                   # el de la ficha entra con el primer Ctrl+clic
+    assert l.marcados == [_visible(l, 0)["id"], _visible(l, 2)["id"]] and l.marcado(_visible(l, 2)["id"])
+    l.marcar(2, "alternar")
+    assert l.marcados == [_visible(l, 0)["id"]]
+    l.marcar(0, "solo")                                       # un clic simple vacía la selección y fija el ancla
+    assert l.nMarcados == 0
+    l.marcar(2, "rango")
+    assert l.marcados == [_visible(l, i)["id"] for i in range(3)]
+    l.marcarTodos()
+    assert l.nMarcados == n
+    l.buscar("autor:quispe")
+    l.recargar()                                              # releer no pierde lo elegido que sigue en la biblioteca
+    assert l.nMarcados == n
+    l.limpiarMarcas()
+    l.buscar("")
+    assert l.nMarcados == 0 and not l.marcado(_visible(l, 0)["id"])
+    # sin marcas, el libro de la ficha; con marcas, las marcas
+    l.fijarFila(0)
+    assert [t for t, _r in l.archivos_elegidos()] == [l.titulo]
+    l.marcarTodos()
+    elegidos = l.archivos_elegidos()
+    con_archivo = [(t, r) for t, r in elegidos if r is not None and r.is_file()]
+    assert len(elegidos) == n and con_archivo and all(r.suffix == ".pdf" for _t, r in con_archivo if r.with_suffix(".pdf").is_file())
+    destino = tmp_path / "Descargas"
+    r = copiar_archivos(elegidos, destino)
+    assert len(r["copiados"]) == len(con_archivo) and all(p.is_file() for p in r["copiados"])
+    assert len(r["faltan"]) == n - len(con_archivo)
+    otra = copiar_archivos(elegidos, destino)                 # otra vez: ya estaban, nada se duplica
+    assert otra["copiados"] == [] and len(otra["estaban"]) == len(con_archivo)
+    titulo, ruta = con_archivo[0]
+    (destino / ruta.name).write_bytes(b"otro")                # uno distinto con ese nombre: la copia lleva « (2)»
+    tercera = copiar_archivos([(titulo, ruta)], destino)
+    assert tercera["copiados"] == [destino / f"{ruta.stem} (2){ruta.suffix}"] and (destino / ruta.name).read_bytes() == b"otro"
+
+
+@requiere_binding
 def test_bandejas(piezas, muestra):
     l = piezas["libros"]
     nombres = [b["clave"] for b in l.bandejas]

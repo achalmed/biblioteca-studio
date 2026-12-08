@@ -13,8 +13,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPORTES_DIR="$SCRIPT_DIR/reportes"
 # Respaldos de metadata.db: los hace la puerta (lib/escribir.sh), fuera del repo; el candado es
 # LOCK_CALIBRE de core/env, compartido con los demás escritores. Los de --migrar-sdr (config y .sdr
-# de KOReader) van también al estado de usuario:
-BACKUPS_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/biblioteca/respaldos/koreader_estudio/koreader"
+# de KOReader) van también al SSD, junto a los de la puerta; sin él, --migrar-sdr --aplicar no corre (§2.16):
+BACKUPS_DIR="$RESPALDOS_DIR/biblioteca/puerta/koreader_estudio/koreader"
 
 # --- Columnas de Calibre (labels sin #) ------------------------------------
 # Existentes (creadas por el plugin KOReader Sync) que este script POBLA:

@@ -104,6 +104,11 @@ accion_migrar() {
     comprobar_entorno
     exigir_koreader_cerrado
     if [ "$MODO" = "aplicar" ]; then
+        # sin el SSD de respaldos no se migra: no se respalda en la laptop en su lugar (§2.16)
+        if ! mountpoint -q "$ARCHDISK_DIR" 2>/dev/null; then
+            echo "✗ El SSD de respaldos no está montado ($ARCHDISK_DIR): conéctalo para migrar con respaldo." >&2
+            exit 75
+        fi
         mkdir -p "$BACKUPS_DIR"
         local ts; ts="$(date +%Y%m%d_%H%M%S)"
         tar czf "$BACKUPS_DIR/koreader_premigracion_${ts}_config.tar.gz" \

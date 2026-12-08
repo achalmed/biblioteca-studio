@@ -15,6 +15,7 @@ biblioteca real: las portadas son las que la muestra genera con el propio Calibr
     /usr/bin/python3 studio/capturar.py salida.png --libro 1 --ficha-obra               # «Nueva ficha» de obra rellena con la de Yachay (§9.13)
     /usr/bin/python3 studio/capturar.py salida.png --area metodo --vista catalogar --catalogar-ia   # catalogar con un chat (§9.15)
     /usr/bin/python3 studio/capturar.py salida.png --area metodo --vista catalogar --filtro-columna 5=alta --sin-panel
+    /usr/bin/python3 studio/capturar.py salida.png --lista --marcar 0,2,3          # la selección múltiple y su barra (2026-11-23)
     /usr/bin/python3 studio/capturar.py salida.png --area mapa --buscar capital   # el buscador filtrando el grafo (2026-11-30)
     /usr/bin/python3 studio/capturar.py salida.png --agrupar coleccion --orden serie --orden-colecciones nombre   # 2026-11-22
 
@@ -147,6 +148,7 @@ def main() -> int:
     parser.add_argument("--orden", default="", help="el orden del catálogo: titulo · autor · año · añadido · serie")
     parser.add_argument("--orden-colecciones", default="", help="el orden de las colecciones del filtro: n · nombre · reciente")
     parser.add_argument("--ficha-al-final", action="store_true", help="con --libro: la ficha editorial desplazada hasta abajo (las etiquetas)")
+    parser.add_argument("--marcar", default="", help="filas visibles elegidas en la selección múltiple, p. ej. «0,2,3» (2026-11-23)")
     parser.add_argument("--bandeja", default="", help="clasificar · fichas · sin_clave · sin_zotero · sin_portada")
     parser.add_argument("--operacion", default="", help="la operación elegida (id del catálogo)")
     parser.add_argument("--fila", type=int, default=0, help="en una etapa, la fila seleccionada de la tabla (−1 ninguna)")
@@ -263,6 +265,8 @@ def main() -> int:
                 libros.buscar(args.buscar)
         if args.libro:
             libros.fijarId(args.libro)
+        for i in [int(x) for x in args.marcar.split(",") if x.strip()]:
+            libros.marcar(i, "alternar")
         if args.filtro:
             piezas["fichas"].fijarFiltro(args.filtro)
         if args.repaso:

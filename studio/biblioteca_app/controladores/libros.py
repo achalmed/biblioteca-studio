@@ -59,6 +59,29 @@ def fila(l: dict, seccion: str = "", grupo: str = "") -> dict:
             "otro": False, "detalle": "", "nivel": "", "grupo": grupo, "paginas": l.get("paginas") or 0}
 
 
+def copiar_archivos(elegidos: list[tuple[str, Path | None]], destino: Path) -> dict:
+    """Copia cada archivo a `destino` con su nombre de Calibre. Si ya hay uno igual (mismo nombre y tamaño), no lo
+    repite; si hay otro distinto con ese nombre, la copia lleva « (2)», « (3)»…; nunca se sobrescribe nada."""
+    import shutil
+    destino.mkdir(parents=True, exist_ok=True)
+    copiados, estaban, faltan = [], [], []
+    for titulo, ruta in elegidos:
+        if ruta is None or not ruta.is_file():
+            faltan.append(titulo)
+            continue
+        final = destino / ruta.name
+        if final.exists() and final.stat().st_size == ruta.stat().st_size:
+            estaban.append(final)
+            continue
+        n = 2
+        while final.exists():
+            final = destino / f"{ruta.stem} ({n}){ruta.suffix}"
+            n += 1
+        shutil.copy2(ruta, final)
+        copiados.append(final)
+    return {"copiados": copiados, "estaban": estaban, "faltan": faltan, "error": ""}
+
+
 ESPERA_DB_MS = 1500
 ESPERA_ZOTERO_MS = 20_000              # Zotero escribe a ráfagas mientras se edita: el índice se rehace cuando se calma
 ENTRE_INDICES_S = 120                  # y no más de una vez cada dos minutos (Zotero también escribe al sincronizar)
@@ -104,6 +127,8 @@ class Libros(QObject):
     _leido = Signal(object)             # la relectura en segundo plano terminó (llega al hilo de la ventana)
     _indiceListo = Signal(int, str)     # el índice rehecho en un hilo (código, última línea)
     sincroniaCambiada = Signal()
+    marcasCambiadas = Signal()          # la selección múltiple (o la copia a Descargas en curso)
+    _copiado = Signal(object, str)      # la copia a Descargas terminó (llega al hilo de la ventana)
 
     def __init__(self, espacio, consola, env, ruta_indice: Path | None = None, escritorio=None, repo: Path = datos.REPO,
                  portadas=None, parent=None):
@@ -144,6 +169,12 @@ class Libros(QObject):
         self._entrada: list[dict] = []
         self._fichas_meta: list[dict] = []
         self._actual: dict = {}
+        self._marcas: list[str] = []            # la selección múltiple, en el orden en que se eligió
+        self._marcas_set: set[str] = set()
+        self._version_marcas = 0
+        self._ancla = -1
+        self._copiando = False
+        self._copiado.connect(self._copia_lista)
         self._filas = ModeloLista(ROLES, parent=self)
         self._modelo = ModeloFiltrado(self._filas, parent=self)
         self._modelo.aceptar_con(self._acepta)
@@ -231,6 +262,7 @@ class Libros(QObject):
             if self._error:
                 self.consola.registrar("error", self._error)
             self._por_id = {l["id"]: l for l in self._libros}
+            self._poner_marcas(self._marcas)          # lo elegido que ya no está en la biblioteca sale de la selección
             self._planos = r["planos"]
             if self.portadas is not None:
                 self.portadas.fijar_rutas({l["id"]: l["ruta_portada"] for l in self._libros if l["portada"]})
@@ -823,6 +855,130 @@ class Libros(QObject):
     def abrirFicha(self, ruta: str) -> None:
         if ruta:
             self._escritorio("abrirConAplicacion", ruta)
+
+    # ----------------------------------------------------------- la selección múltiple y la copia a Descargas
+    # 2026-11-23 (pedido del autor): elegir varios libros (Ctrl+clic, Mayús+clic, Ctrl+A) y copiar sus PDF a Descargas.
+    # Copiar solo lee la biblioteca (como abrir el documento): no toca metadata.db y no pasa por la puerta.
+    def _id_visible(self, fila_visible: int) -> str:
+        if 0 <= fila_visible < self._modelo.rowCount():
+            return str(self._filas.fila(self._modelo.filaOrigen(fila_visible)).get("id", ""))
+        return ""
+
+    def _poner_marcas(self, ids) -> None:
+        nuevos = [i for i in dict.fromkeys(str(x) for x in ids) if i in self._por_id]
+        if nuevos != self._marcas:
+            self._marcas = nuevos
+            self._marcas_set = set(nuevos)
+            self._version_marcas += 1
+            self.marcasCambiadas.emit()
+
+    @Slot(int, str)
+    def marcar(self, fila_visible: int, modo: str = "alternar") -> None:
+        """«alternar» (Ctrl+clic) suma o quita ese libro; «rango» (Mayús+clic), del último marcado hasta él; «solo»
+        (clic simple) deja la selección vacía y fija el ancla. El libro de la ficha cuenta como elegido al empezar."""
+        bid = self._id_visible(fila_visible)
+        if not bid:
+            return
+        if modo == "solo":
+            self._ancla = fila_visible
+            self._poner_marcas([])
+            return
+        if modo == "rango":
+            ancla = self._ancla if 0 <= self._ancla < self._modelo.rowCount() else self.filaDe(self.id)
+            if ancla < 0:
+                ancla = fila_visible
+            a, b = sorted((ancla, fila_visible))
+            self._poner_marcas([self._id_visible(i) for i in range(a, b + 1)])
+            return
+        marcas = list(self._marcas)
+        if not marcas and self.id and self.id != bid and self.filaDe(self.id) >= 0:
+            marcas.append(self.id)               # el que ya estaba en la ficha entra con el primer Ctrl+clic
+        marcas = [m for m in marcas if m != bid] if bid in self._marcas_set else marcas + [bid]
+        self._ancla = fila_visible
+        self._poner_marcas(marcas)
+
+    @Slot()
+    def marcarTodos(self) -> None:
+        """Ctrl+A en el catálogo: todo lo visible (tras la búsqueda y los filtros)."""
+        self._poner_marcas([self._id_visible(i) for i in range(self._modelo.rowCount())])
+
+    @Slot()
+    def limpiarMarcas(self) -> None:
+        self._ancla = -1
+        self._poner_marcas([])
+
+    @Slot(str, result=bool)
+    def marcado(self, libro_id: str) -> bool:
+        return str(libro_id) in self._marcas_set
+
+    @Property(int, notify=marcasCambiadas)
+    def versionMarcas(self) -> int:
+        return self._version_marcas
+
+    @Property(int, notify=marcasCambiadas)
+    def nMarcados(self) -> int:
+        return len(self._marcas)
+
+    @Property("QVariantList", notify=marcasCambiadas)
+    def marcados(self) -> list:
+        return list(self._marcas)
+
+    def destino_descargas(self) -> Path:
+        return Path(getattr(self.env, "DESCARGAS_DIR", "") or os.environ.get("DESCARGAS_DIR") or Path.home() / "Downloads")
+
+    def archivos_elegidos(self) -> list[tuple[str, Path | None]]:
+        """(título, ruta del PDF o, sin él, del primer formato) de cada libro marcado o, sin marcas, del de la ficha."""
+        ids = self._marcas or ([self.id] if self.id else [])
+        salida = []
+        for bid in ids:
+            l = self._por_id.get(bid)
+            if not l:
+                continue
+            formatos = l.get("formatos") or []
+            f = next((x for x in formatos if str(x.get("formato", "")).upper() == "PDF"), formatos[0] if formatos else None)
+            ruta = self._biblioteca() / l["carpeta"] / f["nombre"] if f and l.get("carpeta") else None
+            salida.append((l["titulo"], ruta))
+        return salida
+
+    @Property(bool, notify=marcasCambiadas)
+    def copiando(self) -> bool:
+        return self._copiando
+
+    @Slot()
+    def copiarADescargas(self) -> None:
+        """Los PDF de lo elegido a la carpeta de descargas del escritorio (DESCARGAS_DIR de core/env), en un hilo."""
+        if self._copiando:
+            return
+        elegidos = self.archivos_elegidos()
+        if not elegidos:
+            self.aviso.emit("Elige uno o más libros (Ctrl+clic, Mayús+clic o Ctrl+A).", "aviso")
+            return
+        destino = self.destino_descargas()
+        self._copiando = True
+        self.marcasCambiadas.emit()
+
+        def trabajo():
+            try:
+                r = copiar_archivos(elegidos, destino)
+            except OSError as e:
+                r = {"copiados": [], "estaban": [], "faltan": [], "error": str(e)}
+            self._copiado.emit(r, str(destino))
+        threading.Thread(target=trabajo, name="descargas", daemon=True).start()
+
+    def _copia_lista(self, r: dict, destino: str) -> None:
+        self._copiando = False
+        self.marcasCambiadas.emit()
+        if r.get("error"):
+            self.aviso.emit(f"No se pudo copiar a {destino}: {r['error']}", "error")
+            return
+        n, e, f = len(r["copiados"]), len(r["estaban"]), r["faltan"]
+        partes = [f"{n} copiado{'s' if n != 1 else ''} a {destino}"]
+        if e:
+            partes.append(f"{e} ya estaba{'n' if e != 1 else ''}")
+        if f:
+            partes.append(f"sin archivo: {', '.join(f[:3])}{'…' if len(f) > 3 else ''}")
+        self.consola.registrar("info", "Copiados a Descargas: " + "; ".join(str(p) for p in r["copiados"]) if n else "Nada nuevo que copiar a Descargas.")
+        self.aviso.emit(" · ".join(partes), "aviso" if f else "positivo")
 
     # --------------------------------------------------------------------------- paleta
     def entradas_paleta(self, texto: str) -> list[dict]:
