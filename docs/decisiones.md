@@ -1609,6 +1609,16 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.31 `taller`: lo que está en el Taller de Qillqa, para quien pinta una columna de trabajos (2026-12-21)
+
+Edison: los trabajos del Taller de Qillqa «deben estar en sincronización con Biblioteca Studio y Ñawinchay». La lista
+la decide el Taller (Yachay, `api_taller.tablero`) y la deja en `$YACHAY_DIR/taller.json` cada vez que su dueño lo abre;
+`lib/consulta.py taller` la lee y la entrega con lo que un lector necesita: la `carpeta` de cada escrito y de su
+presentación (su mesa es la de `fuentes`) y las obras de cada proyecto de ley y de cada post ya resueltas por
+`_resolver`, la misma forma de una mesa. Una clave de Zotero se lleva a su libro por el índice; la que el índice no
+tiene sale con `falta`. Solo lee, como las demás órdenes salvo `citar`. Aquí no se repite la regla del Taller (qué
+escritos, qué posts): eso sería una segunda fuente de verdad.
+
 ### §9.30 La ruta que caduca y el refresco que llevaba un mes callado: el paso 03 de las normas del PL-2026-010 (2026-12-03)
 
 Cerrando el paso 03 de las seis normas que sustentan el proyecto de ley de derechos de los estudiantes de educación

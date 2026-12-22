@@ -29,6 +29,7 @@ Límite: un libro sin clave de Zotero recibe la que arma el manifiesto (`apellid
     python3 lib/consulta.py usos <calibre_id>
     python3 lib/consulta.py escritos                                    # todos los escritos de escritura
     python3 lib/consulta.py destinos                                    # dónde puede ir una ficha: los escritos y los cursos que se toman
+    python3 lib/consulta.py taller                                      # lo que está en el Taller de Qillqa, con las obras de cada trabajo
     python3 lib/consulta.py formulario                                  # los tipos de ficha, sus secciones y los once rótulos
     python3 lib/consulta.py ficha <proyecto> <archivo>                  # una ficha para editarla, con su huella
     python3 lib/consulta.py nueva_ficha <proyecto> '<json>' [--aplicar]
@@ -405,6 +406,63 @@ def escritos() -> list[dict]:
     return salida
 
 
+def _lista_del_taller() -> Path:
+    """Dónde deja Yachay la lista de trabajos del Taller (`yachay/taller.py::archivo_lista`): `YACHAY_DIR/taller.json`,
+    con `YACHAY_DIR` resuelto como lo resuelve Yachay (`$XDG_CACHE_HOME/qillqa/yachay` por omisión)."""
+    if os.environ.get("YACHAY_DIR"):
+        return Path(os.environ["YACHAY_DIR"]) / "taller.json"
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    return cache / "qillqa" / "yachay" / "taller.json"
+
+
+def taller() -> dict:
+    """Lo que está en el Taller de Qillqa (2026-12-21; Edison: «todos estos deben estar en sincronización con Biblioteca
+    Studio y Ñawinchay»): {generado, tipos: [{tipo, nombre, n}], trabajos: [...]}, en el orden del tablero; {} si Yachay
+    todavía no la dejó (el Taller la escribe cada vez que su dueño lo abre entero).
+
+    Por trabajo: `clase` (escrito · presentacion · ley · post) · `tipo` · `tipo_nombre` · `ref` · `titulo` · `codigo` ·
+    `etapa` · `paso` · `terminado`, y además:
+    - un escrito y su presentación, `proyecto` (`<familia>/<carpeta>`, el de `escritos`) y `carpeta`: su mesa es la de
+      `fuentes <carpeta>`;
+    - un proyecto de ley y un post, `fuentes`: sus obras de la biblioteca ya resueltas con la MISMA forma que `fuentes`
+      (`_resolver`); una clave de Zotero se lleva a su libro por el índice, y la que el índice no tiene sale con `falta`.
+    SOLO LEE: la lista, el índice compartido y `metadata.db` en `mode=ro`. La lista no se edita aquí: la escribe Yachay."""
+    ruta = _lista_del_taller()
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {}
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(datos, dict) or not isinstance(datos.get("trabajos"), list):
+        return {}
+    escritura = Path(os.environ.get("WRITING_DIR") or _env().WRITING_DIR)
+    de_zotero: dict[str, int] | None = None
+    trabajos = []
+    for t in datos["trabajos"]:
+        if not isinstance(t, dict):
+            continue
+        t = dict(t)
+        if t.get("proyecto"):
+            t["carpeta"] = str(escritura / str(t["proyecto"]))
+        if "obras" in t:
+            declaradas = []
+            for o in t.pop("obras") or []:
+                if not isinstance(o, dict):
+                    continue
+                cid = o.get("calibre_id")
+                if cid is None and o.get("zotero_key"):
+                    if de_zotero is None:
+                        de_zotero = {str(x.get("zotero_key")): int(b) for b, x in (_indice().get("libros") or {}).items()
+                                     if x.get("zotero_key")}
+                    cid = de_zotero.get(str(o["zotero_key"]))
+                declaradas.append({"calibre_id": cid, "titulo": "" if cid else f"zotero:{o.get('zotero_key') or '?'}",
+                                   "uso": str(o.get("uso") or "")})
+            vistos: set = set()
+            unicas = [d for d in declaradas if d["calibre_id"] is None or not (d["calibre_id"] in vistos or vistos.add(d["calibre_id"]))]
+            t["fuentes"] = _resolver(unicas) if unicas else []
+        trabajos.append(t)
+    return {"generado": str(datos.get("generado") or ""), "tipos": list(datos.get("tipos") or []), "trabajos": trabajos}
+
+
 def _curso_tomado():
     """`core/py-common/curso_tomado.py` (el contrato de los cursos que se toman), cargado por su ruta; None sin él."""
     ruta = Path(os.environ.get("PY_COMMON") or _env().PY_COMMON) / "curso_tomado.py"
@@ -593,6 +651,7 @@ def main(argv=None) -> int:
     me = sub.add_parser("mesa"); me.add_argument("mesa")
     sub.add_parser("escritos")
     sub.add_parser("destinos")
+    sub.add_parser("taller")
     sub.add_parser("formulario")
     x = sub.add_parser("ficha"); x.add_argument("proyecto"); x.add_argument("archivo")
     n = sub.add_parser("nueva_ficha"); n.add_argument("proyecto"); n.add_argument("datos"); n.add_argument("--aplicar", action="store_true")
@@ -627,6 +686,8 @@ def _orden(a):
         return escritos()
     if a.orden == "destinos":
         return destinos()
+    if a.orden == "taller":
+        return taller()
     if a.orden == "formulario":
         return _fichar().formulario()
     if a.orden == "ficha":

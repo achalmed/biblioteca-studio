@@ -141,3 +141,30 @@ def test_la_mesa_no_escribe_nada_en_el_escrito(mesa):
     consulta.fuentes(d)
     despues = {p: p.stat().st_mtime_ns for p in sorted(d.rglob("*")) if p.is_file()}
     assert antes == despues
+
+
+# --- lo que está en el Taller de Qillqa (`taller`, 2026-12-21) ----------------------------------------------------------
+def test_el_taller_da_cada_trabajo_con_su_mesa(mesa, tmp_path, monkeypatch):
+    """La lista que deja Yachay en `YACHAY_DIR/taller.json`: un escrito sale con su carpeta (su mesa es la de `fuentes`)
+    y un proyecto de ley, con sus obras resueltas por el mismo resolvedor; una clave de Zotero se lleva a su libro por
+    el índice y una repetida no sale dos veces."""
+    import json
+    _d, consulta = mesa
+    monkeypatch.setenv("YACHAY_DIR", str(tmp_path / "yachay"))
+    assert consulta.taller() == {}                                  # sin la lista todavía: nada, sin error
+    (tmp_path / "yachay").mkdir()
+    consulta._indice()["libros"]["2"]["zotero_key"] = "ABCD1234"
+    (tmp_path / "yachay" / "taller.json").write_text(json.dumps({"formato": 1, "generado": "2026-12-21T19:00:00-0500",
+        "tipos": [{"tipo": "informe", "nombre": "Informe", "n": 1}, {"tipo": "proyecto_de_ley", "nombre": "Proyecto de ley", "n": 1}],
+        "trabajos": [
+            {"clase": "ley", "tipo": "proyecto_de_ley", "tipo_nombre": "Proyecto de ley", "ref": "7", "titulo": "Ley de ejemplo",
+             "obras": [{"calibre_id": 1}, {"zotero_key": "ABCD1234"}, {"calibre_id": 1}, {"zotero_key": "NOESTA"}]},
+            {"clase": "escrito", "tipo": "informe", "tipo_nombre": "Informe", "ref": "2026-12-01-muestra",
+             "titulo": "Informe de muestra", "proyecto": "reports/2026-12-01-muestra"}]}), encoding="utf-8")
+    t = consulta.taller()
+    ley, escrito = t["trabajos"]
+    assert [f["calibre_id"] for f in ley["fuentes"]] == [1, 2, None]
+    assert ley["fuentes"][2]["falta"] and ley["fuentes"][2]["titulo"] == "zotero:NOESTA"
+    assert escrito["carpeta"] == str(tmp_path / "escritura" / "reports" / "2026-12-01-muestra")
+    assert [x["calibre_id"] for x in consulta.fuentes(escrito["carpeta"])] == [1, 2, 99, None]
+    assert t["tipos"][0]["nombre"] == "Informe"
