@@ -16,13 +16,18 @@ Método: lee los archivos (RIS por `TY  -`, BibTeX por `@tipo{`, CSL-JSON por su
   `lib/ingresar.py` (los campos válidos de su tipo; DOI e ISBN a Extra si el tipo no los lleva), su clave de cita, sus
   etiquetas, la colección del lote y el adjunto enlazado (`linkMode=2`, `attachments:<ruta en Calibre>`); después, la puerta
   de Calibre escribe `#zotero_key` en cada libro (`set_custom`).
+  UN SOLO RIS (2026-12-22): sin archivos, lee la cola `ingesta/salida_ris/pendientes.ris`, que es lo catalogado sin
+  `#zotero_key` y se rehace desde Calibre antes de leerla y después de aplicar. Para que la cola se vacíe de verdad, lo
+  que YA ESTABA en Zotero pero cuyo libro no tiene puente recibe su `#zotero_key` (solo se escribe en Calibre; el ítem
+  de Zotero no se toca), salvo que esa clave ya sea el puente de otro libro. El RIS de lo que falta es también uno
+  solo (`faltan.ris`, reescrito en cada corrida; los informes sí llevan su sello).
 Fundamento: normativa 9.6 (primero en la biblioteca, después la cita); docs/citar.md y decisiones §1.6 y §1.7 (Zotero manda
   en citas y metadatos: lo que ya existe no se reescribe); §2.5 (una sola puerta); §2.14 (el linkMode nace bien).
 Límite: no crea registros en Calibre (eso es catalogar: `ingesta`, `lib/ingresar.py`); una obra sin libro en Calibre entra
   en Zotero sin archivo. El lector BibTeX entiende lo común (llaves, comillas, `and`, acentos de LaTeX), no macros @string.
   Con Zotero o Calibre abiertos, o un candado ocupado, sale 75 sin escribir.
 
-    python3 lib/importar_zotero.py ARCHIVO… [--coleccion NOMBRE] [--etiqueta X] [--ids 1,2] [--excluir-ids 3,4]
+    python3 lib/importar_zotero.py [ARCHIVO…] [--coleccion NOMBRE] [--etiqueta X] [--ids 1,2] [--excluir-ids 3,4]
                                    [--incluir-dudosos] [--salida DIR] [--json] [--aplicar]
 Salida: 0 · 1 fallo · 2 uso · 75 aplicación abierta o candado ocupado.
 """
@@ -627,6 +632,7 @@ def plan(archivos: list[Path], env, coleccion: str, etiqueta: str = "", incluir_
     solo, fuera = _filtro(ids), _filtro(excluir_ids)
     cal = de_calibre(Path(env.CALIBRE_DB))
     idx_cal = _indice_calibre(cal)
+    con_puente = {d["zotero_key"]: b for b, d in cal.items() if d["zotero_key"]}   # clave de Zotero → su libro
     zot = de_zotero(Path(env.ZOTERO_DB))
     esquema = ing._esquema_zotero(Path(env.ZOTERO_DB))
     usadas = set(zot["claves"])
@@ -658,6 +664,14 @@ def plan(archivos: list[Path], env, coleccion: str, etiqueta: str = "", incluir_
         if estado == "nuevo" and libro and libro["zotero_key"]:
             motivo = f"la #zotero_key de Calibre ({libro['zotero_key']}) no existe en Zotero: se reemplaza"
         p.update(estado=estado, zotero_key=key, motivo=motivo)
+        if estado == "ya" and libro and libro["zotero_key"] != key:
+            # está en Zotero y Calibre no lo sabe: sin su puente seguiría para siempre en el RIS de lo pendiente
+            otro = con_puente.get(key)
+            if otro and otro != libro_id:
+                p["motivo"] += f"; sin puente: esa clave ya es la del libro {otro} de Calibre"
+            else:
+                p["enlazar"] = True
+                con_puente[key] = libro_id
         if estado == "nuevo" or (estado == "dudoso" and incluir_dudosos):
             tipo = o["tipo"] if o["tipo"] in esquema["validos"] else "document"
             clave = o["clave"] if o.get("clave") and o["clave"] not in usadas else ing.unica(
@@ -689,6 +703,7 @@ def plan(archivos: list[Path], env, coleccion: str, etiqueta: str = "", incluir_
     cuentas = {"registros": len(registros), "obras": len(obras), "repetidos": fundidos,
                **{e: sum(1 for p in salida if p["estado"] == e) for e in ("nuevo", "ya", "dudoso", "omitido")},
                "crear": sum(1 for p in salida if p.get("crear")),
+               "enlazar": sum(1 for p in salida if p.get("enlazar")),
                "con_adjunto": sum(1 for p in salida if p.get("crear") and p["adjunto"]),
                "sin_calibre": sum(1 for p in salida if p.get("crear") and not p["calibre_id"])}
     return {"fecha": datetime.now().isoformat(timespec="seconds"), "coleccion": coleccion, "etiqueta": etiqueta,
@@ -728,49 +743,54 @@ def aplicar(pl: dict, env) -> list[dict]:
     sys.path.insert(0, str(RAIZ / "lib"))
     Z = _cargar("escribir_zotero", RAIZ / "lib" / "escribir_zotero.py")
     crear = [p for p in pl["obras"] if p.get("crear")]
-    if not crear:
+    enlazar = [p for p in pl["obras"] if p.get("enlazar")]   # ya estaban en Zotero: solo les falta el puente en Calibre
+    if not crear and not enlazar:
         return []
     puentes = [p for p in crear if p["calibre_id"]]
-    if _app_abierta(r"^zotero") or (puentes and _app_abierta(r"^calibre")):
+    if (crear and _app_abierta(r"^zotero")) or ((puentes or enlazar) and _app_abierta(r"^calibre")):
         raise SystemExit(SALIDA_PUERTA)
     zdb, biblioteca = Path(env.ZOTERO_DB), Path(env.BIBLIOTECA_DIR)
     hechos = []
-    with E.puerta(SUITE, zotero=zdb):
-        con = Z.conexion_zotero(zdb)
-        try:
-            cur = con.cursor()
-            libreria = cur.execute("SELECT libraryID FROM libraries WHERE type='user'").fetchone()[0]
-            col = Z.z_coleccion(cur, libreria, pl["coleccion"])
-            for p in crear:
-                item, key = Z.z_nuevo_item(cur, libreria, p["zotero"]["tipo"], p["zotero"]["campos"], p["zotero"]["creadores"])
-                if p["adjunto"]:
-                    f = p.get("adjunto_formato", "PDF")
-                    Z.z_adjunto_enlazado(cur, libreria, item, p["adjunto"], f, CONTENIDO.get(f.lower(), "application/octet-stream"))
-                if p["etiquetas"]:
-                    Z.z_etiquetar(cur, item, p["etiquetas"])
-                Z.z_en_coleccion(cur, col, item)
-                p["zotero_key"] = key
-                hechos.append({"titulo": p["titulo"], "zotero_key": key, "calibre_id": p["calibre_id"], "adjunto": bool(p["adjunto"]),
-                               "origenes": p["origenes"], "puente": False})
-                print(f"  Zotero {key}: {p['titulo'][:70]}" + (f" · adjunto de Calibre {p['calibre_id']}" if p["adjunto"] else ""))
-            con.commit()
-            bien = con.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and not con.execute("PRAGMA foreign_key_check").fetchall()
-        finally:
-            con.close()
-        if not bien:
-            raise RuntimeError("zotero.sqlite no pasó integrity_check o foreign_key_check: restaure el respaldo de la puerta")
-        print(f"── Zotero: {len(hechos)} ítems nuevos en «{pl['coleccion']}» · integridad ok")
-    if puentes:
+    if crear:
+        with E.puerta(SUITE, zotero=zdb):
+            con = Z.conexion_zotero(zdb)
+            try:
+                cur = con.cursor()
+                libreria = cur.execute("SELECT libraryID FROM libraries WHERE type='user'").fetchone()[0]
+                col = Z.z_coleccion(cur, libreria, pl["coleccion"])
+                for p in crear:
+                    item, key = Z.z_nuevo_item(cur, libreria, p["zotero"]["tipo"], p["zotero"]["campos"], p["zotero"]["creadores"])
+                    if p["adjunto"]:
+                        f = p.get("adjunto_formato", "PDF")
+                        Z.z_adjunto_enlazado(cur, libreria, item, p["adjunto"], f, CONTENIDO.get(f.lower(), "application/octet-stream"))
+                    if p["etiquetas"]:
+                        Z.z_etiquetar(cur, item, p["etiquetas"])
+                    Z.z_en_coleccion(cur, col, item)
+                    p["zotero_key"] = key
+                    hechos.append({"titulo": p["titulo"], "zotero_key": key, "calibre_id": p["calibre_id"], "adjunto": bool(p["adjunto"]),
+                                   "origenes": p["origenes"], "puente": False})
+                    print(f"  Zotero {key}: {p['titulo'][:70]}" + (f" · adjunto de Calibre {p['calibre_id']}" if p["adjunto"] else ""))
+                con.commit()
+                bien = con.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and not con.execute("PRAGMA foreign_key_check").fetchall()
+            finally:
+                con.close()
+            if not bien:
+                raise RuntimeError("zotero.sqlite no pasó integrity_check o foreign_key_check: restaure el respaldo de la puerta")
+            print(f"── Zotero: {len(hechos)} ítems nuevos en «{pl['coleccion']}» · integridad ok")
+    ya = [{"titulo": p["titulo"], "zotero_key": p["zotero_key"], "calibre_id": p["calibre_id"], "adjunto": False,
+           "origenes": p["origenes"], "puente": False, "ya_estaba": True} for p in enlazar]
+    if puentes or enlazar:
         with E.puerta(SUITE, calibre=biblioteca):
-            for p, h in zip(crear, hechos):
+            for p, h in [*zip(crear, hechos), *zip(enlazar, ya)]:
                 if p["calibre_id"]:
                     r = E.calibredb(biblioteca, "set_custom", "zotero_key", str(p["calibre_id"]), p["zotero_key"])
                     h["puente"] = r.returncode == 0
                     if r.returncode:
                         print(f"  [WARN] #zotero_key {p['calibre_id']}: {(r.stdout + r.stderr).strip()[:200]}", file=sys.stderr)
             E.calibredb(biblioteca, "backup_metadata")
-        print(f"── Calibre: {sum(h['puente'] for h in hechos)} #zotero_key escritas")
-    return hechos
+        print(f"── Calibre: {sum(h['puente'] for h in hechos + ya)} #zotero_key escritas"
+              + (f" ({sum(h['puente'] for h in ya)} de obras que ya estaban en Zotero)" if ya else ""))
+    return hechos + ya
 
 
 # ================================================================== informe y CLI
@@ -780,9 +800,29 @@ def carpeta_salida() -> Path:
     return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "biblioteca" / "importar-zotero"
 
 
+def cola() -> Path:
+    """El único RIS de lo pendiente de Zotero (`config.RIS_PENDIENTES`): lo catalogado sin `#zotero_key`."""
+    return Path(os.environ.get("IMPORTAR_ZOTERO_COLA") or RAIZ / "ingesta" / "salida_ris" / "pendientes.ris")
+
+
+def rehacer_cola() -> int:
+    """Reescribe la cola desde Calibre tal como está hoy (`ingesta/lib/ris.py`) y devuelve cuántas obras quedan en ella.
+    No es un registro que crece: es una vista, así que lo que ya tiene su clave de Zotero sale solo."""
+    import subprocess
+
+    ledger = os.environ.get("IMPORTAR_ZOTERO_LEDGER") or RAIZ / "ingesta" / "ingesta.tsv"
+    if not Path(ledger).is_file():
+        return 0
+    r = subprocess.run([sys.executable, str(RAIZ / "ingesta" / "lib" / "ris.py"), str(ledger), str(cola())],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"no se pudo rehacer {cola()}: {(r.stdout + r.stderr).strip()[-300:]}")
+    return len(re.findall(r"^TY  - ", cola().read_text(encoding="utf-8"), re.M))
+
+
 def coleccion_por_defecto(archivos: list[Path], hoy: str) -> str:
     """«ingesta_20261116_canon-de-las-miradas.ris» → «Canon de las miradas»; varios o sin nombre → «Importado <fecha>»."""
-    if len(archivos) == 1:
+    if len(archivos) == 1 and Path(archivos[0]).name != cola().name:   # la cola junta lotes: no da nombre
         t = re.sub(r"^ingesta_\d{8}(?:_\d{6})?_?", "", Path(archivos[0]).stem)
         t = re.sub(r"[-_]+", " ", t).strip()
         if t and not t.isdigit():
@@ -798,7 +838,7 @@ def _publico(p: dict) -> dict:
 def guardar(pl: dict, carpeta: Path, biblioteca: Path) -> tuple[Path, Path]:
     carpeta.mkdir(parents=True, exist_ok=True)
     sello = datetime.now().strftime("%Y%m%d_%H%M%S")
-    ris = carpeta / f"{sello}_faltan.ris"
+    ris = carpeta / "faltan.ris"                    # uno solo, reescrito: el RIS no se multiplica por corrida
     ris.write_text("\n".join(ris_de(p, biblioteca) for p in pl["obras"] if p.get("crear")), encoding="utf-8")
     informe = {**pl, "obras": [_publico(p) for p in pl["obras"]], "ris": str(ris)}
     texto = json.dumps(informe, ensure_ascii=False, indent=1)
@@ -813,6 +853,9 @@ def texto_plan(pl: dict, aplicar_: bool, limite: int = 40) -> str:
          f"{c['obras']} obras" + (f" ({c['repetidos']} repetidos entre archivos, fundidos)" if c["repetidos"] else ""),
          f"  Nuevas {c['nuevo']} · Ya estaban {c['ya']} · Dudosas {c['dudoso']}" + (f" · Omitidas {c['omitido']}" if c["omitido"] else ""),
          f"  Se crearían {c['crear']} en «{pl['coleccion']}»: {c['con_adjunto']} con su archivo de Calibre, {c['sin_calibre']} sin libro en Calibre"]
+    if c.get("enlazar"):
+        l.append(f"  Se enlazaría{'n' if c['enlazar'] != 1 else ''} {c['enlazar']} que ya estaba{'n' if c['enlazar'] != 1 else ''} en Zotero "
+                 "(solo se escribe su #zotero_key en Calibre)")
     l.append("  por archivo:")
     for a in pl["archivos"]:
         l.append(f"    {a['archivo']}: {a['registros']} registros · nuevas {a['nuevo']} · ya {a['ya']} · dudosas {a['dudoso']}"
@@ -836,7 +879,8 @@ def texto_plan(pl: dict, aplicar_: bool, limite: int = 40) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("archivos", nargs="+", type=Path, help="RIS, BibTeX o CSL-JSON")
+    ap.add_argument("archivos", nargs="*", type=Path,
+                    help="RIS, BibTeX o CSL-JSON; sin ninguno, el único RIS de lo pendiente (ingesta/salida_ris/pendientes.ris)")
     ap.add_argument("--coleccion", default="", help="la colección del lote (por omisión, del nombre del archivo)")
     ap.add_argument("--etiqueta", default="", help="una etiqueta más para lo nuevo")
     ap.add_argument("--ids", default="", help="solo los libros de Calibre de esta lista")
@@ -846,6 +890,11 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--aplicar", action="store_true")
     a = ap.parse_args(argv)
+    if not a.archivos:                               # la cola: se rehace antes de leerla, para no importar lo que ya entró
+        if not rehacer_cola():
+            print(f"Nada pendiente para Zotero: {cola()} está vacío (todo lo catalogado tiene su clave).")
+            return 0
+        a.archivos = [cola()]
     faltan = [str(x) for x in a.archivos if not x.is_file()]
     if faltan:
         print(f"✗ no existe: {', '.join(faltan)}", file=sys.stderr)
@@ -870,6 +919,7 @@ def main(argv=None) -> int:
                 return SALIDA_PUERTA
             raise
     informe, ris = guardar(pl, a.salida or carpeta_salida(), Path(env.BIBLIOTECA_DIR))
+    quedan = rehacer_cola() if a.aplicar else None  # lo que entró (o recibió su puente) sale del RIS de lo pendiente
     if a.json:
         print(json.dumps({"cuentas": pl["cuentas"], "archivos": pl["archivos"], "informe": str(informe), "ris": str(ris)}, ensure_ascii=False))
     else:
@@ -880,7 +930,10 @@ def main(argv=None) -> int:
                 print("  Zotero o Calibre abiertos: aplicar saldría 75")
             print(f"· Simulación: --aplicar crearía {pl['cuentas']['crear']} ítems en Zotero por la puerta.")
         else:
-            print(f"✓ {len(pl.get('hechos') or [])} ítems creados en Zotero")
+            hechos = pl.get("hechos") or []
+            print(f"✓ {sum(1 for h in hechos if not h.get('ya_estaba'))} ítems creados en Zotero"
+                  + (f" · {sum(1 for h in hechos if h.get('ya_estaba') and h['puente'])} enlazados que ya estaban" if any(h.get("ya_estaba") for h in hechos) else ""))
+            print(f"Pendientes de Zotero: {quedan} en {cola()}")
     return 0
 
 

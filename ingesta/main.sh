@@ -5,7 +5,7 @@ set -euo pipefail
 #   ./main.sh recibir                 lista lo que hay en la zona de entrada y no está en el ledger
 #   ./main.sh identificar [--solo REGEX]   clasifica + extrae metadatos → pendientes.tsv + fichas/
 #   ./main.sh catalogar [--aplicar] [--solo REGEX]   alta en Calibre (calibredb add + columnas) + registro en la suite de catalogación
-#   ./main.sh zotero                  .ris para importar en Zotero (+ alta directa si el conector responde)
+#   ./main.sh zotero                  rehace el único .ris de lo pendiente de Zotero (salida_ris/pendientes.ris)
 #   ./main.sh archivar [--aplicar] [--solo REGEX]   retira el original y lo registra en el fuentes.yml de su proyecto (modo manifiesto; enlace/mover por compatibilidad)
 #   ./main.sh bib <ref.bib> --serie … paso 02 de un trabajo de escritura: pendientes.tsv + fichas desde el .bib (archivos entrada/<clave>.pdf)
 #   ./main.sh ocr [--aplicar]         cada X.ocr.pdf pasa a ser el FORMATO del libro de X.pdf (texto buscable); ambos al manifiesto
@@ -83,9 +83,9 @@ cmd_catalogar() {
 }
 
 cmd_zotero() {
-  local ris="$RIS_DIR/ingesta_$(date +%Y%m%d_%H%M%S).ris"
+  local ris="$RIS_PENDIENTES"   # el único RIS: lo catalogado sin clave de Zotero, rehecho desde Calibre
   python3 "$SCRIPT_DIR/lib/ris.py" "$LEDGER" "$ris"
-  if curl -s --max-time 3 "$ZOTERO_CONNECTOR/connector/ping" >/dev/null 2>&1; then log_info "Zotero abierto: importe $ris (Archivo → Importar) o use el conector"; else log_info "Zotero cerrado: importe $ris al abrirlo; luego pegue la clave en #zotero_key (ZMI) para que el sync nocturno enlace"; fi
+  if curl -s --max-time 3 "$ZOTERO_CONNECTOR/connector/ping" >/dev/null 2>&1; then log_info "Zotero abierto: ciérrelo y corra python3 lib/importar_zotero.py --aplicar (lee $ris y lo vacía)"; else log_info "para importarlo: python3 lib/importar_zotero.py --aplicar (crea los ítems, escribe #zotero_key y vacía $ris)"; fi
 }
 
 cmd_paquetes() {

@@ -19,6 +19,7 @@
 
 from pathlib import Path
 import importlib.util
+import os
 
 # core/env.py da la raíz y las carpetas por nombre (normativa 5.1-5.2; ola 0): se sube hasta hallarlo.
 _d = Path(__file__).resolve()
@@ -37,6 +38,8 @@ PY_COMMON = env.PY_COMMON
 
 BIBLIOTECA = env.BIBLIOTECA_DIR                      # Calibre: el almacén
 LEDGER_INGESTA = RAIZ / "ingesta" / "ingesta.tsv"    # sha256 → calibre_id de todo lo catalogado por ingesta/
+# El ÚNICO RIS de lo pendiente de Zotero: lo catalogado sin `#zotero_key`, rehecho desde Calibre cada vez (no se acumula).
+RIS_PENDIENTES = Path(os.environ.get("IMPORTAR_ZOTERO_COLA") or RAIZ / "ingesta" / "salida_ris" / "pendientes.ris")
 ENTRADA = RAIZ / "entrada"                           # zona de aterrizaje
 LEDGER = RAIZ / "fuentes_descargadas.tsv"            # procedencia de lo adquirido
 DIR_LOGS = RAIZ / "logs"

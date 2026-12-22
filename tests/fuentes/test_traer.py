@@ -89,7 +89,9 @@ def test_aplicada_en_la_copia_queda_como_norma_con_su_ris(caja, sin_calibre_abie
     assert d["ids"].get("norma") == "ley_28077" and d["ids"].get("url", "").endswith("28077.pdf")
     assert (d["item_type"], d["clasificador"]) == ("Statute", "Normativa")
     assert d["serie"] == "Marco legal 06 - Presupuesto" and d["pubdate"].startswith("2003-09-04")
-    ris = open(p["ris"], encoding="utf-8").read()
+    # el RIS es el único de lo pendiente (ingesta/salida_ris/pendientes.ris): se mira la entrada de este libro
+    assert p["ris"].endswith("salida_ris/pendientes.ris")
+    ris = next(e for e in open(p["ris"], encoding="utf-8").read().split("ER  - ") if f"calibre:{nuevo}\n" in e + "\n")
     assert "TY  - STAT" in ris and "M1  - 28077" in ris and "DA  - 2003/09/04" in ris and "T2  -" not in ris
     led = (caja.repo / "ingesta" / "ingesta.tsv").read_text(encoding="utf-8")
     assert f"\t{nuevo}\t" in led

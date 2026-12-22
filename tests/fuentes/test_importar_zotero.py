@@ -161,3 +161,12 @@ def test_la_coleccion_por_defecto_sale_del_lote(iz):
     assert iz.coleccion_por_defecto([Path("ingesta_20261116_canon-de-las-miradas.ris")], "2026-11-18") == "Canon de las miradas"
     assert iz.coleccion_por_defecto([Path("ingesta_20261004_213412.ris")], "2026-11-18") == "Importado 2026-11-18"
     assert iz.coleccion_por_defecto([Path("a.ris"), Path("b.bib")], "2026-11-18") == "Importado 2026-11-18"
+    assert iz.coleccion_por_defecto([iz.cola()], "2026-11-18") == "Importado 2026-11-18", "la cola no da nombre al lote"
+
+
+def test_un_solo_ris_de_lo_que_falta(iz, tmp_path):
+    """Cada corrida reescribe `faltan.ris`: los informes llevan su sello, el RIS no se multiplica."""
+    pl = {"obras": [], "cuentas": {}, "archivos": []}
+    for _ in range(2):
+        _, ris = iz.guardar(pl, tmp_path, tmp_path)
+    assert ris.name == "faltan.ris" and [x.name for x in tmp_path.glob("*.ris")] == ["faltan.ris"]

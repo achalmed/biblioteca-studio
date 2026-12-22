@@ -78,7 +78,7 @@ accion_enlazar() {
     local ts pares ris=""
     ts="$(date +%Y%m%d_%H%M%S)"
     pares="$REPORTES_DIR/enlazar_${ts}_pares.tsv"
-    [ "$RIS" = 1 ] && ris="$REPORTES_DIR/enlazar_${ts}.ris"
+    [ "$RIS" = 1 ] && ris="$REPORTES_DIR/enlazar.ris"   # uno solo: se reescribe
     QEL_BIBLIOTECA="$BIBLIOTECA" QEL_ZOTERO_DB="$ZOTERO_DB" \
     QEL_REPORTE="$REPORTES_DIR/enlazar_${ts}.tsv" QEL_PARES="$pares" QEL_RIS="$ris" \
         "$CORE_PYTHON" "$SCRIPT_DIR/lib/enlazar_reporte.py"

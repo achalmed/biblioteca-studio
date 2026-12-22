@@ -117,8 +117,12 @@ ETAPAS = (
           ("ingesta/main.sh", "identificar"), aplicar=None),
         O("catalogar", "Catalogar en Calibre", "Añade lo identificado a Calibre, deduplicando por huella y título.",
           ("ingesta/main.sh", "catalogar"), bases=("calibre",)),
-        O("zotero", "Exportar a Zotero", "El RIS de lo catalogado para importarlo en Zotero.", ("ingesta/main.sh", "zotero"),
-          aplicar=None),
+        O("zotero", "Exportar a Zotero", "Rehace el único RIS de lo pendiente: lo catalogado que aún no tiene clave de "
+          "Zotero.", ("ingesta/main.sh", "zotero"), aplicar=None),
+        # decisiones §2.17: un solo RIS (ingesta/salida_ris/pendientes.ris); sin archivos, el importador lo lee y lo vacía
+        O("pendientes_zotero", "Importar a Zotero lo pendiente", "Lleva a Zotero lo catalogado que aún no tiene su clave, "
+          "con el archivo de Calibre enlazado, y enlaza lo que ya estaba. Lo importado sale del RIS de lo pendiente.",
+          ("lib/importar_zotero.py",), bases=("calibre", "zotero"), informe="importar-zotero/ultimo.json"),
         # decisiones §2.15: lo que antes se importaba a mano en Zotero (Archivo › Importar) entra por la puerta
         O("importar_zotero", "Fusionar e importar a Zotero", "Junta RIS, BibTeX o CSL-JSON sin duplicar, los coteja con "
           "Zotero y Calibre y crea en Zotero lo que falta, con su archivo de Calibre enlazado.", ("lib/importar_zotero.py",),

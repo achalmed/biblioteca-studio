@@ -7,8 +7,8 @@
 #                  a entrada/ con hash y procedencia (fuentes_descargadas.tsv)
 #   02 catalogar   ingesta/main.sh bib (la ficha y la fila de pendientes.tsv desde un .bib que se arma aquí) y
 #                  ingesta/main.sh catalogar --aplicar --solo <el archivo> (Calibre cerrado, candado, respaldo)
-#   03 Zotero      ingesta/lib/ris.py solo para ese libro (RIS_IDS); importarlo es de Zotero (Archivo › Importar) y
-#                  cerrar el puente, de `lectura/main.sh --enlazar`
+#   03 Zotero      ingesta/lib/ris.py rehace el único RIS de lo pendiente (ingesta/salida_ris/pendientes.ris), con ese libro;
+#                  importarlo es de lib/importar_zotero.py --aplicar, que escribe la clave en Calibre y lo vacía
 # Simula por omisión: `plan()` no descarga ni escribe nada y dice si la puerta está libre. `aplicar()` vuelve a
 # verificar (por si otra persona la trajo mientras tanto) y sale con 75 sin descargar si Calibre está abierto.
 from __future__ import annotations
@@ -166,7 +166,7 @@ def plan(cita: str, serie: str = "", tags: str = "", titulo: str = "", fecha: st
     pasos.append({"paso": "02", "nombre": "Catalogar en Calibre", "resultado": "por-aplicar",
                   "detalle": f"«{meta['titulo']}» · {meta['autores']} · {meta['fecha']} · {serie or 'sin serie'}"})
     pasos.append({"paso": "03", "nombre": "Pasar a Zotero", "resultado": "por-aplicar",
-                  "detalle": "un .ris de este libro (tipo statute, con su número y su fecha) para importar en Zotero"})
+                  "detalle": "entra al único .ris de lo pendiente (tipo statute, con su número y su fecha) para importar en Zotero"})
     return {"estado": "por-traer", "cita": cita, "norma": norma, "metadatos": meta, "pasos": pasos,
             "series": series_marco_legal(), "puerta": estado_puerta(),
             "ordenes": ordenes(norma, meta)}
@@ -188,7 +188,7 @@ def ordenes(norma: str, meta: dict) -> list[str]:
             f"ingesta/main.sh bib {norma}.bib --serie \"{meta['serie']}\" --indice {meta['serie_indice'] or ''} "
             f"--tags \"{', '.join(meta['tags'])}\" --archivo {norma}={arch}",
             f"ingesta/main.sh catalogar --aplicar --solo '{norma}\\.pdf$'   (Calibre cerrado, candado, respaldo)",
-            "RIS_IDS=<id> ingesta/lib/ris.py → ingesta/salida_ris/traer_<id>.ris"]
+            "ingesta/lib/ris.py → ingesta/salida_ris/pendientes.ris (el único RIS de lo pendiente de Zotero)"]
 
 
 # ------------------------------------------------------------------ aplicar
@@ -239,15 +239,14 @@ def aplicar(cita: str, **cambios) -> tuple[int, dict]:
     if r.returncode or not m:
         return 1, {**p, "estado": "fallo", "mensaje": "La catalogación no terminó.", "salida": salida[-1500:]}
     cid = int(m.group(1) or m.group(2))
-    # 03 — el RIS de este libro
-    ris = config.RAIZ / "ingesta" / "salida_ris" / f"traer_{cid}_{norma}.ris"
-    ris.parent.mkdir(exist_ok=True)
-    rr = _correr(sys.executable, "ingesta/lib/ris.py", config.LEDGER_INGESTA, ris, env={"RIS_IDS": str(cid), "PY_COMMON": str(config.PY_COMMON)})
+    # 03 — el libro entra al único RIS de lo pendiente (se rehace entero: no hay un .ris por norma)
+    ris = config.RIS_PENDIENTES
+    rr = _correr(sys.executable, "ingesta/lib/ris.py", config.LEDGER_INGESTA, ris, env={"PY_COMMON": str(config.PY_COMMON)})
     pasos = [x if x["paso"] in ("00", "01") else {**x, "resultado": "hecho"} for x in p["pasos"]]
     return 0, {**p, "estado": "catalogada", "calibre_id": cid, "pasos": pasos, "ris": str(ris) if ris.exists() else "",
                "salida": (salida + rr.stdout + rr.stderr)[-1500:],
-               "siguiente": ["Abra Zotero y use Archivo › Importar con el .ris (enlazar a los archivos en su ubicación).",
-                             "Después, con Calibre cerrado: lectura/main.sh --enlazar --aplicar (escribe la clave de Zotero en Calibre).",
+               "siguiente": ["Con Zotero y Calibre cerrados: python3 lib/importar_zotero.py --aplicar (crea el ítem con su archivo "
+                             "enlazado, escribe la clave de Zotero en Calibre y lo saca del .ris de lo pendiente).",
                              "El original queda en entrada/ hasta ingesta/main.sh archivar --aplicar."]}
 
 

@@ -134,3 +134,49 @@ def test_candado_de_zotero_ocupado_sale_75_y_no_escribe(corrida, tmp_path):
         ocupante.wait()
     assert r.returncode == 75, r.stdout + r.stderr
     assert _ro(c.zotero).execute("select count(*) from items").fetchone()[0] == antes
+
+
+def _ledger(ruta: Path, libros) -> Path:
+    """Un registro de ingesta de juguete: lo catalogado, sin clave de Zotero anotada."""
+    ruta.write_text("calibre_id\ttitulo\testado\tzotero_key\n" + "".join(f"{b}\t{t}\tcatalogado\t\n" for b, t in libros),
+                    encoding="utf-8")
+    return ruta
+
+
+def test_la_cola_unica_se_vacia_al_importar(corrida, tmp_path):
+    """Sin archivos, el importador lee el único RIS de lo pendiente, lo rehace desde Calibre y, tras aplicar, lo que entró
+    (y lo que ya estaba en Zotero sin su puente) sale de él: un solo `.ris`, que no acumula ni duplica."""
+    c = corrida("importar-cola")
+    (b1, t1), (b2, t2) = _sin_zotero(c)
+    b3, t3, k3 = _con_zotero(c)
+    k = sqlite3.connect(c.calibre)                       # b3 está en Zotero, pero Calibre perdió su puente
+    col = k.execute("select id from custom_columns where label='zotero_key'").fetchone()[0]
+    k.execute(f"delete from custom_column_{col} where book=?", (b3,))
+    k.commit()
+    k.close()
+    cola = tmp_path / "ris" / "pendientes.ris"
+    c.env.update(IMPORTAR_ZOTERO_COLA=str(cola), IMPORTAR_ZOTERO_SALIDA=str(tmp_path / "salida"),
+                 IMPORTAR_ZOTERO_LEDGER=str(_ledger(tmp_path / "ingesta.tsv", [(b1, t1), (b2, t2), (b3, t3)])))
+    antes = _ro(c.zotero).execute("select count(*) from items").fetchone()[0]
+
+    r = _correr(c)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert cola.read_text(encoding="utf-8").count("TY  - ") == 3, "la cola se rehace desde Calibre"
+    assert "Nuevas 2 · Ya estaban 1 · Dudosas 0" in r.stdout and "Se enlazaría 1" in r.stdout, r.stdout
+    assert _ro(c.zotero).execute("select count(*) from items").fetchone()[0] == antes, "la simulación no escribe"
+
+    r = _correr(c, "--aplicar")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "3 #zotero_key escritas" in r.stdout and "Pendientes de Zotero: 0" in r.stdout, r.stdout
+    k = _ro(c.calibre)
+    assert k.execute(f"select value from custom_column_{col} where book=?", (b3,)).fetchone()[0] == k3, "el puente de lo que ya estaba"
+    assert all(k.execute(f"select value from custom_column_{col} where book=?", (b,)).fetchone() for b in (b1, b2))
+    k.close()
+    assert _ro(c.zotero).execute("select count(*) from items").fetchone()[0] == antes + 4, "2 ítems y 2 adjuntos: b3 no se duplica"
+    assert cola.read_text(encoding="utf-8").count("TY  - ") == 0, "lo importado sale de la cola"
+    assert [x.name for x in cola.parent.iterdir()] == ["pendientes.ris"], "un solo RIS"
+    assert [x.name for x in (tmp_path / "salida").glob("*.ris")] == ["faltan.ris"], "y uno solo de lo que falta"
+
+    r = _correr(c, "--aplicar")
+    assert r.returncode == 0 and "Nada pendiente" in r.stdout, r.stdout + r.stderr
+    assert _ro(c.zotero).execute("select count(*) from items").fetchone()[0] == antes + 4

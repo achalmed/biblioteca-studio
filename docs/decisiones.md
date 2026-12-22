@@ -264,6 +264,25 @@ exportaciones a KOReader y Okular. Los de `koreader/main.sh --migrar-sdr` van a 
 tampoco corren. Biblioteca Studio lista los respaldos desde el SSD y no muestra ninguno si no está montado. Lo que había
 en la laptop se movió al SSD con su suma verificada. Pruebas: `tests/calibre/test_escribir.py` (`test_sin_el_ssd_*`).
 
+### §2.17 Un solo RIS de lo pendiente de Zotero, que se vacía al importar (2026-12-22)
+
+`ingesta/salida_ris/` había juntado 59 archivos: cada corrida de `ingesta/main.sh zotero` dejaba un `ingesta_<sello>.ris`
+con todo lo pendiente y cada norma traída su `traer_<id>.ris`. Eran 2523 registros de solo 738 libros, y 614 de ellos ya
+estaban en Zotero: no se sabía cuál importar, y un archivo viejo repetía lo ya importado. El autor pidió uno solo, que se
+actualice y del que salga lo que ya subió. Como el RIS es una vista de Calibre (lo catalogado que aún no tiene
+`#zotero_key`, §6.7), no hace falta añadirle ni quitarle entradas: **se reescribe entero**. Desde hoy hay un único
+`ingesta/salida_ris/pendientes.ris` (`config.RIS_PENDIENTES`), que rehacen `ingesta/main.sh zotero`, `main.py traer` y
+`lib/importar_zotero.py`; este, **sin archivos**, lo rehace, lo lee y, tras `--aplicar`, lo rehace otra vez, de modo que
+lo importado sale solo y el archivo queda vacío cuando no hay nada pendiente. Para que se vacíe de verdad, una obra que
+**ya estaba** en Zotero pero cuyo libro no tenía puente recibe su `#zotero_key` en Calibre (el ítem de Zotero no se toca,
+§1.7), salvo que esa clave ya sea el puente de otro libro: sin esto se quedaría en la cola para siempre. El RIS fusionado
+de lo que falta es también uno solo (`faltan.ris`, reescrito; los informes sí llevan su sello), y el de `lectura/main.sh
+--enlazar --ris`, `enlazar.ris`. `RIS_IDS` de `ingesta/lib/ris.py` se retiró: el RIS de un solo libro, escrito en el
+archivo único, truncaría la cola. En Biblioteca Studio es «Importar a Zotero lo pendiente» (Método › Entrada). Los 57
+archivos sueltos derivados y `obsoletos_2026-09-30/` fueron a la papelera tras comprobar que la cola cubría cada libro;
+el primer vaciado creó 66 ítems y enlazó 18 que ya estaban. Pruebas: `tests/calibre/test_importar_zotero.py`
+(`test_la_cola_unica_se_vacia_al_importar`).
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
@@ -427,8 +446,8 @@ escribir el manifiesto. El orden se invirtió: si registrar falla, el original s
 Los `.ris` que `zotero` generaba desde las columnas del ledger nunca llegaron a importarse y no
 servían: enlazaban rutas que Calibre ya había movido y escribían `AU` en el orden que Zotero lee
 al revés. Desde entonces cada entrada sale de Calibre tal como está (`biblioteca.ris` del
-resolutor). Los antiguos se retiraron, fuera de git, a `ingesta/salida_ris/obsoletos_2026-09-30/`
-con su explicación.
+resolutor). Los antiguos se retiraron, fuera de git, a una carpeta de obsoletos con su explicación,
+que fue a la papelera el 2026-12-22 con los demás `.ris` sueltos (§2.17).
 
 ### §6.8 `ingesta_cursos` se funde en `ingesta cursos` (ola 2, F3, 2026-10-05)
 

@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-22 | **Un solo RIS de lo pendiente de Zotero** (§2.17, pedido del autor): `ingesta/salida_ris/pendientes.ris` se rehace entero desde Calibre (`ingesta/main.sh zotero`, `main.py traer`); `lib/importar_zotero.py` sin archivos lo lee, crea lo que falta, enlaza lo que ya estaba en Zotero sin puente y lo deja vacío. Fuera los 59 `.ris` por corrida y por norma (2523 registros de 738 libros). Primer vaciado: 66 ítems nuevos y 18 enlazados, cola en 0. En la ventana, «Importar a Zotero lo pendiente» | `tests/calibre/test_importar_zotero.py` (3); `docs/decisiones.md` §2.17; `ingesta/README.md` |
 | 2026-12-06 | **El repo de GitHub pasa a llamarse `biblioteca-studio`** (antes `scripts_for_calibre`): el nombre de GitHub dice el nombre real del proyecto. `origin` reapuntado, `meta/workspace.yml` y la documentación al día; GitHub redirige las URL viejas. | `git remote -v`; `meta/workspace.yml` |
 | 2026-12-02 | **Escribir el porqué a mano** (§9.28, pedido del autor por la sesión de Ñawinchay): `editar <slug> <calibre_id> --uso "…" [--nota …]` cambia esa obra y nada más; `anadir` no pisa lo que ya está y `--rehacer` se llevaba todos los porqués. Un porqué escrito a mano borra `heredado` y sobrevive a `heredar`. Hacía falta para las 6 obras del núcleo de la mesa de derechos de los estudiantes, que ningún escrito declara porque ese trabajo aún no existe como escrito | `python3 -m pytest tests/fuentes/test_mesas.py` (29); la ventana lo conecta en cuanto tenga la firma (su §2.21: escribe solo por esta CLI) |
 | 2026-12-02 | **Una mesa hereda el porqué ya escrito** (§9.27, pedido del autor por la sesión de Ñawinchay): `--ids` era la única entrada que lo perdía; ahora hereda el `uso` del `fuentes.yml` de un escrito y guarda `heredado`, de cuál salió. `heredar <slug> [--de <escrito>]` rellena una mesa que ya existe sin pisar lo escrito a mano. `--de` hizo más falta de lo previsto: sin decir de qué trabajo, 36 obras quedaban en disputa (12 de las 19 de la mesa de los estudiantes) porque sus normas más usadas están citadas en varios informes. Y una mesa con el YAML roto **sale en la lista con su `error`** en vez de desaparecer sin aviso | `python3 -m pytest tests/fuentes/test_mesas.py` (25); recuperados 50 porqués ya escritos: 13 en los derechos de los estudiantes, 34 en `marco-legal`, 3 en delegación de facultades |
@@ -101,6 +102,10 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
   de hoy se normalizaron a mano; la fila de la Ley 29947 (2026-12-19, otra sesión) sigue absoluta.
 - 2026-12-22 · dueño: el autor · **Sumar a la colección de Yachay las leyes del lote** (11322, 11408 a 11414), para que
   cada norma del grafo quede unida a su libro: es «Sumar» de Normas › Colección y pide la sesión de un asesor.
+- 2026-12-22 · dueño: el autor · **`ingesta/salida_ris/pl-2026-008_fuentes.ris` no es de la cola**: seis referencias
+  puestas a mano para un proyecto de ley; una («Siren songs…») no está en Calibre ni en Zotero. Se dejó en su sitio:
+  ingresarla por `lib/ingresar.py` o retirar el archivo. Y la ventana de Yachay («Traer una norma») aún dice importar el
+  `.ris` a mano: debe decir que entra por `lib/importar_zotero.py` (repo yachay).
 
 - 2026-12-08 · dueño: el autor · **La ingesta escribió rutas absolutas en `ingesta/ingesta.tsv`**: cinco filas de
   ayer llevaban `/home/<usuario>/…` en la columna `origen`, donde las 1241 anteriores llevan solo el nombre del

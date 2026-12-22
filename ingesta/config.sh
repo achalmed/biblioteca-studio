@@ -83,7 +83,8 @@ EXTENSIONES="pdf|docx|epub|xlsx"
 LEDGER="$SCRIPT_DIR/ingesta.tsv"              # fuente de verdad: qué entró, sha256, calibre_id, zotero_key, destino
 PENDIENTES="$SCRIPT_DIR/pendientes.tsv"       # candidatos identificados (misma columnas que resumen_catalogacion.tsv, sin id)
 FICHAS_DIR="$SCRIPT_DIR/fichas"               # ficha dual por documento (formato prompt_para_zotero_1_catalogacion)
-RIS_DIR="$SCRIPT_DIR/salida_ris"              # .ris por lote para importar en Zotero (mapeo ZMI)
+RIS_DIR="$SCRIPT_DIR/salida_ris"              # el RIS de lo pendiente de Zotero (mapeo ZMI)
+RIS_PENDIENTES="${IMPORTAR_ZOTERO_COLA:-$RIS_DIR/pendientes.ris}"   # uno solo: se rehace entero, no se acumula
 # Respaldo de metadata.db antes de escribir: lo hace la puerta ../lib/escribir.sh fuera del repo
 # (PUERTA_RESPALDOS, por defecto $RESPALDOS_DIR/biblioteca/fuentes/metadata; ola 2, F2).
 REPORTES_DIR="$SCRIPT_DIR/reportes"

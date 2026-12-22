@@ -99,7 +99,8 @@ python3 main.py descargar congreso --lista normas.txt --aplicar # a entrada/, co
 python3 main.py traer "Ley 28077"                    # pasos 00 a 03 de una norma: simula; --aplicar la trae (Calibre cerrado)
 ingesta/main.sh identificar                           # paso 02: pendientes.tsv + ficha provisional
 ingesta/main.sh catalogar --aplicar                   # a Calibre por la puerta
-ingesta/main.sh zotero                                # paso 03: .ris para importar en Zotero
+ingesta/main.sh zotero                                # paso 03: rehace el único .ris de lo pendiente de Zotero
+python3 lib/importar_zotero.py --aplicar              # lo importa por la puerta y lo vacía (Zotero y Calibre cerrados)
 ingesta/main.sh cursos --escanear                     # material externo de los cursos, a TSV
 P="../escritura/reports/<slug>/fuentes"
 python3 fichas/main.py verificar "$P/fichas"          # paso 05: cotejo contra el libro
