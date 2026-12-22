@@ -88,6 +88,20 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
+- 2026-12-22 · dueño: el autor · **Lote «Beneficios tributarios» (Calibre 11332 a 11416, colección de Zotero del mismo
+  nombre): doce obras de acceso abierto quedaron sin archivo** porque su sede no entrega el PDF a un programa (FMI: 11348,
+  11352, 11374, 11375, 11387; OCDE: 11351, 11391, 11399; UNCTAD: 11386; Persée: 11377; AEA: 11405; BCRP: 11416). Se bajan
+  con el navegador y entran con `lib/ingresar.py adjuntar` (`archivo`). Los libros y artículos de pago del lote quedan como
+  registro con su DOI o ISBN.
+- 2026-12-22 · dueño: el autor · **`main.py traer` no localiza las leyes recientes**: el ADLP del Congreso no tiene
+  `<n>-LEY.pdf` de las leyes 31556, 32392, 32434 y 32449, y gob.pe tampoco; las cuatro entraron (11411 a 11414) dándole a
+  `traer.aplicar` la separata de `busquedas.elperuano.pe` (la 31556, el texto de `Texto_Consolidado/<n>-TXM.pdf`). Falta
+  una fuente «El Peruano» en `fuentes/` y el patrón `Texto_Consolidado` en `fuentes/congreso/config.py`. Además `traer`
+  sigue escribiendo la ruta absoluta en `origen` de `ingesta/ingesta.tsv` (el pendiente del 2026-12-08): las siete filas
+  de hoy se normalizaron a mano; la fila de la Ley 29947 (2026-12-19, otra sesión) sigue absoluta.
+- 2026-12-22 · dueño: el autor · **Sumar a la colección de Yachay las leyes del lote** (11322, 11408 a 11414), para que
+  cada norma del grafo quede unida a su libro: es «Sumar» de Normas › Colección y pide la sesión de un asesor.
+
 - 2026-12-08 · dueño: el autor · **La ingesta escribió rutas absolutas en `ingesta/ingesta.tsv`**: cinco filas de
   ayer llevaban `/home/<usuario>/…` en la columna `origen`, donde las 1241 anteriores llevan solo el nombre del
   archivo. Se normalizaron a mano antes de confirmar, porque este repo es público y la N 5.1 no admite la carpeta
