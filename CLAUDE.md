@@ -73,8 +73,7 @@ puerta no se abre y sale 75: ningún respaldo en la laptop, §2.16) sobre la bas
 
 ## Detalles que cuesta redescubrir
 
-- **Calibre se excluye por un socket abstracto por usuario**: dos `calibredb` a la vez fallan; las pruebas corren
-  bajo `unshare -rn`. Si corre otro `calibre*`, las pruebas de escritura de `fuentes` se saltan (75).
+- **Calibre se excluye por un socket abstracto por usuario**: dos `calibredb` a la vez fallan; las pruebas corren bajo `unshare -rn`. Si corre otro `calibre*`, las pruebas de escritura de `fuentes` se saltan (75).
 - **La base de lectura (`lectura_base/`, §9.6) es propia, no una puerta**: vive en `$XDG_DATA_HOME/biblioteca/lectura.sqlite`,
   la escribe solo `lectura_base/lib/base.py` (niega las rutas de Calibre y Zotero; `PROPIAS` en `test_puerta.py`) y lo que
   va a Zotero pasa por la puerta. Sus pruebas: `python3 -m pytest tests/lectura_base`, en un mundo de juguete.
@@ -82,6 +81,7 @@ puerta no se abre y sale 75: ningún respaldo en la laptop, §2.16) sobre la bas
   lectura, su único escritor es `lib/repaso.py`, con la misma guarda de rutas y un respaldo por día. Las pruebas y las
   capturas usan la `REPASO_DB` de la muestra; `tests/studio` y `tests/lectura_base` se corren por separado (sus
   `conftest.py` chocan en una sola llamada).
+- **`lib/texto.py` y `lib/relaciones.py` (§9.33) también son bases propias**: `texto.sqlite` (`TEXTO_DB`, el índice por página: se borra y se rehace) y `relaciones.json` (`RELACIONES_JSON`, del autor: no se rehace). Un solo escritor cada una. Ninguna prueba ni sesión indexa la biblioteca real.
 - **El flujo de conocimiento (§9.10)**: la revisión de un escrito vive en `<escrito>/fuentes/revision.yml` (`lib/revision.py`,
   con la huella; el PRISMA lo compila `lib/prisma.py` con LuaLaTeX); `lib/verificar_ids.py` guarda su caché junto al índice
   y el índice no consulta la red; `lib/ingresar.py` crea ítems de Zotero con `z_nuevo_item` y compañía y se ensaya siempre

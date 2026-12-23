@@ -49,6 +49,8 @@ VentanaBase {
             case "buscar": busqueda.forceActiveFocus(); busqueda.selectAll(); break
             case "subrayados": espacio.fijarArea("lectura"); lectura.buscar(); break
             case "bibliografia": dialogoBibliografia.abrir(); break
+            case "texto": dialogoTexto.abrir(datos.texto || ""); break
+            case "relacionar": dialogoRelacionar.abrir(); break
             case "filtros": espacio.fijarArea("catalogo"); catalogo.mostrarFiltros = !catalogo.mostrarFiltros; break
             case "seleccionar_todo": { if (area === "catalogo") { libros.marcarTodos(); break }
                                        const e = espacioActual(); const t = e ? e.tabla() : null; if (t && t.seleccionarTodo) t.seleccionarTodo(); break }
@@ -72,6 +74,7 @@ VentanaBase {
     Connections { target: studio.lectura; function onAviso(texto, tipo) { ventana.mensajes.mostrar(texto, tipo) } }
     Connections { target: studio.fichas; function onAviso(texto, tipo) { ventana.mensajes.mostrar(texto, tipo) } }
     Connections { target: studio.revision; function onAviso(texto, tipo) { ventana.mensajes.mostrar(texto, tipo) } }
+    Connections { target: studio.texto; function onAviso(texto, tipo) { ventana.mensajes.mostrar(texto, tipo) } }
     Connections { target: studio.catalogado; function onAviso(texto, tipo) { ventana.mensajes.mostrar(texto, tipo) } }
     Connections {
         target: ops
@@ -136,6 +139,7 @@ VentanaBase {
                 QQC2.ToolTip.visible: hovered
                 Accessible.name: "Puerta de escritura: " + puerta.contexto
             }
+            BotonAccion { accion: ventana.accion("editar.texto"); conTexto: false; flat: true }
             BotonAccion { accion: ventana.accion("ver.indice"); conTexto: false; flat: true }
             BotonAccion { accion: ventana.accion("ventana.paleta"); conTexto: false; flat: true }
         }
@@ -184,6 +188,8 @@ VentanaBase {
         }
     }
     DialogoBibliografia { id: dialogoBibliografia; objectName: "dialogoBibliografia" }      // Ctrl+Mayús+B, §9.32
+    DialogoTextoLibros { id: dialogoTexto; objectName: "dialogoTexto" }                          // Ctrl+Mayús+T, §9.33
+    DialogoRelacionar { id: dialogoRelacionar; objectName: "dialogoRelacionar" }            // Ctrl+Mayús+L, §9.33
     DialogoCatalogarIA { id: dialogoCatalogarIA }      // catalogar con un chat (Ctrl+Shift+I, §9.15)
     dialogoAjustes: DialogoAjustesStudio {}
 }

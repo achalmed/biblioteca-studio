@@ -29,6 +29,7 @@ PENDIENTES = {
 PROPIAS = {
     "lectura_base/lib/base.py": "la base de lectura, fuera de Calibre y de Zotero; `comprobar_ruta` niega sus bases y sus carpetas",
     "lib/repaso.py": "el repaso Leitner de las fichas (§9.9), junto a la base de lectura; la misma `comprobar_ruta`",
+    "lib/texto.py": "el índice del texto completo de los libros (§9.33), que se borra y se rehace; la misma `comprobar_ruta`",
 }
 
 SUB_ESCRITURA = (r"add|add_format|remove|remove_format|set_metadata|set_custom|add_custom_column|"

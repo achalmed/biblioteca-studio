@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-23 | **El texto completo, el catálogo en EPUB y los libros relacionados** (§9.33, pedido del autor: «Implementa las que faltan»): Ctrl+Mayús+T busca en las páginas de los libros y abre Ñawinchay en la hoja; el catálogo sale en EPUB; Ctrl+Mayús+L relaciona libros con un porqué. La primera lectura de la biblioteca real no se ha hecho: la empieza el autor con «Leer los libros» | `lib/{texto,relaciones}.py`; `servicios/catalogo_epub.py`; `tests/studio/test_texto_y_relaciones.py` |
 | 2026-12-23 | **Lo que Calibre y Zotero hacen y aquí faltaba** (§9.32, pedido del autor): búsqueda con `-`, `\|`, `=`, comparaciones, `tiene:` y `falta:`; búsquedas guardadas; orden por lectura, avance y páginas; «Parecidos»; bandeja de posibles duplicados; un libro al azar; bibliografía en BibTeX, RIS, CSL-JSON, CSV y APA 7; buscar en los subrayados de todos los libros y sacarlos en Markdown. Solo lee | `docs/comparacion.md`; `servicios/{catalogo,bibliografia}.py`; `tests/studio/` |
 | 2026-12-22 | **Un solo RIS de lo pendiente de Zotero** (§2.17, pedido del autor): `ingesta/salida_ris/pendientes.ris` se rehace entero desde Calibre (`ingesta/main.sh zotero`, `main.py traer`); `lib/importar_zotero.py` sin archivos lo lee, crea lo que falta, enlaza lo que ya estaba en Zotero sin puente y lo deja vacío. Fuera los 59 `.ris` por corrida y por norma (2523 registros de 738 libros). Primer vaciado: 66 ítems nuevos y 18 enlazados, cola en 0. En la ventana, «Importar a Zotero lo pendiente» | `tests/calibre/test_importar_zotero.py` (3); `docs/decisiones.md` §2.17; `ingesta/README.md` |
 | 2026-12-06 | **El repo de GitHub pasa a llamarse `biblioteca-studio`** (antes `scripts_for_calibre`): el nombre de GitHub dice el nombre real del proyecto. `origin` reapuntado, `meta/workspace.yml` y la documentación al día; GitHub redirige las URL viejas. | `git remote -v`; `meta/workspace.yml` |
@@ -90,6 +91,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
+- 2026-12-23 · dueño: Edison · **El espejo diario de `waqaychay` no copia `$XDG_DATA_HOME/biblioteca/` (la base de lectura, el repaso, las mesas y ahora `relaciones.json`)**:
+  `bin/respaldar.sh` lista sus orígenes y esa carpeta no está. Es dato del autor y no se rehace; decidir si entra.
 - 2026-12-22 · dueño: el autor · **Lote «Beneficios tributarios» (Calibre 11332 a 11416, colección de Zotero del mismo
   nombre): doce obras de acceso abierto quedaron sin archivo** porque su sede no entrega el PDF a un programa (FMI: 11348,
   11352, 11374, 11375, 11387; OCDE: 11351, 11391, 11399; UNCTAD: 11386; Persée: 11377; AEA: 11405; BCRP: 11416). Se bajan

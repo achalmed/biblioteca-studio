@@ -20,7 +20,8 @@ sys.path.insert(0, os.environ.get("PY_COMMON") or str(Path(os.environ.get("CORE_
 import biblioteca as bib  # noqa: E402
 
 FORMATOS = (("bibtex", "BibTeX", "bib"), ("ris", "RIS (Zotero, Mendeley, EndNote)", "ris"), ("csl", "CSL-JSON (Pandoc, Quarto)", "json"),
-            ("csv", "Tabla CSV (Excel, Calc)", "csv"), ("apa", "Referencias APA 7 (Markdown)", "md"))
+            ("csv", "Tabla CSV (Excel, Calc)", "csv"), ("apa", "Referencias APA 7 (Markdown)", "md"),
+            ("epub", "Catálogo ilustrado (EPUB)", "epub"))        # lo arma `catalogo_epub`, no `exportar`
 # el código RIS de `bib.RIS_TY` (la correspondencia única del ecosistema) en BibTeX y en CSL; lo que falta, misc y document
 TIPOS = {"BOOK": ("book", "book"), "CHAP": ("incollection", "chapter"), "JOUR": ("article", "article-journal"),
          "MGZN": ("article", "article-magazine"), "NEWS": ("article", "article-newspaper"), "THES": ("phdthesis", "thesis"),

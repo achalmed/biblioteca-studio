@@ -382,6 +382,45 @@ QQC2.Control {
                         onClicked: raiz.l.abrirFicha(modelData.ruta)
                     }
                 }
+                // los relacionados a mano, aquí o en Zotero (§9.33)
+                RowLayout {
+                    Layout.fillWidth: true
+                    Kirigami.Heading { Layout.fillWidth: true; level: 4; type: Kirigami.Heading.Type.Primary; text: "Relacionados" }
+                    BotonAccion { accion: raiz.accion("libro.relacionar"); conTexto: false; flat: true }
+                }
+                QQC2.Label {
+                    visible: unidos.count === 0
+                    text: "Ninguno todavía"
+                    font: Kirigami.Theme.smallFont
+                    color: Kirigami.Theme.disabledTextColor
+                }
+                Repeater {
+                    id: unidos
+                    model: raiz.l.relacionados
+                    delegate: QQC2.ItemDelegate {
+                        id: unido
+                        required property var modelData
+                        Layout.fillWidth: true
+                        onClicked: raiz.l.irA(modelData.id)
+                        Accessible.name: "Libro relacionado: " + modelData.titulo + (modelData.motivo ? ", " + modelData.motivo : "")
+                        contentItem: RowLayout {
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 0
+                                QQC2.Label { Layout.fillWidth: true; text: unido.modelData.titulo; elide: Text.ElideRight; textFormat: Text.PlainText }
+                                QQC2.Label { Layout.fillWidth: true; text: unido.modelData.motivo; elide: Text.ElideRight; font: Kirigami.Theme.smallFont; color: Kirigami.Theme.disabledTextColor; textFormat: Text.PlainText }
+                            }
+                            QQC2.ToolButton {
+                                visible: unido.modelData.propia
+                                icon.name: "edit-delete-remove"
+                                onClicked: raiz.l.separar(unido.modelData.id)
+                                Accessible.name: "Quitar la relación con " + unido.modelData.titulo
+                                QQC2.ToolTip.text: "Quitar la relación (los libros no se tocan)"
+                                QQC2.ToolTip.visible: hovered
+                            }
+                        }
+                    }
+                }
                 // los libros cercanos, con su porqué (§9.32)
                 Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary; text: "Parecidos"; visible: cercanos.count > 0 }
                 Repeater {

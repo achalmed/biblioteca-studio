@@ -151,6 +151,8 @@ def main() -> int:
     parser.add_argument("--marcar", default="", help="filas visibles elegidas en la selección múltiple, p. ej. «0,2,3» (2026-11-23)")
     parser.add_argument("--bandeja", default="", help="clasificar · fichas · sin_clave · sin_zotero · sin_portada · duplicados")
     parser.add_argument("--bibliografia", default="", help="abre «Exportar la bibliografía» en ese formato: bibtex · ris · csl · csv · apa (§9.32)")
+    parser.add_argument("--texto", default="", help="lee los libros de la muestra y abre «Buscar en el texto de los libros» con eso (§9.33)")
+    parser.add_argument("--relacionar", action="store_true", help="con --libro: une ese libro con otros dos y, si se marcaron filas, abre el diálogo (§9.33)")
     parser.add_argument("--subrayados", default="", help="con --area lectura: lo buscado en todos los subrayados (§9.32)")
     parser.add_argument("--guardar-busqueda", default="", help="con --buscar: la guarda con ese nombre (§9.32)")
     parser.add_argument("--operacion", default="", help="la operación elegida (id del catálogo)")
@@ -278,10 +280,21 @@ def main() -> int:
                 raiz.findChild(_QB, "dialogoBibliografia").setProperty("formato", args.bibliografia)
                 interfaz.pedir.emit("bibliografia", {})
             QTimer.singleShot(900, ver_bibliografia)
+        if args.texto:
+            from gui_comun.qt import QObject as _QT
+            interfaz.pedir.emit("texto", {})
+            piezas["texto"].indexar()
+            QTimer.singleShot(1800, lambda: raiz.findChild(_QT, "campoTexto").setProperty("text", args.texto))
         if args.libro:
             libros.fijarId(args.libro)
+            if args.relacionar:
+                otros = [l["id"] for l in libros.libros if l["id"] != args.libro]
+                libros.relacionar(otros[2:3], "la teoría que este libro aplica")
+                libros.relacionar(otros[5:6], "")
         for i in [int(x) for x in args.marcar.split(",") if x.strip()]:
             libros.marcar(i, "alternar")
+        if args.relacionar and args.marcar:
+            QTimer.singleShot(900, lambda: interfaz.pedir.emit("relacionar", {}))
         if args.filtro:
             piezas["fichas"].fijarFiltro(args.filtro)
         if args.repaso:
@@ -340,7 +353,7 @@ def main() -> int:
                 else:
                     llamar("dialogoEstudio", ESTUDIO_DE_MUESTRA)
             QTimer.singleShot(1500, abrir)
-        app.capturar(args.salida, espera_ms=6000 if args.ficha or args.ficha_obra or args.estudio or args.catalogar_ia else 2600)
+        app.capturar(args.salida, espera_ms=6000 if args.texto or args.ficha or args.ficha_obra or args.estudio or args.catalogar_ia else 2600)
 
     QTimer.singleShot(400, correr_siguiente)
     codigo = app.app.exec()

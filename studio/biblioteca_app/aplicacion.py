@@ -37,6 +37,7 @@ from biblioteca_app.controladores.libros import Libros
 from biblioteca_app.controladores.operaciones import Operaciones
 from biblioteca_app.controladores.puerta import Puerta
 from biblioteca_app.controladores.revision import Revision
+from biblioteca_app.controladores.texto import Texto
 from biblioteca_app.servicios import datos
 from biblioteca_app.servicios import operaciones as ops
 from biblioteca_app.controladores.espacio import AREAS, VISTAS_DE
@@ -112,6 +113,7 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
     revision = Revision(fichas, consola)                 # el área Revisión: bitácora, cribado y PRISMA (§9.10)
     catalogado = Catalogado(etapas, operaciones, consola)   # catalogar con un chat: el prompt del paso 02 y su vuelta (§9.15)
     fichado.revisada.connect(lambda r: fichas.recargar() if r.get("escrito") else None)   # una ficha nueva entra a la lista
+    texto = Texto(libros, consola)                       # buscar en el texto completo de los libros (§9.33)
     acciones = Acciones()
     acciones.estandar(NOMBRE, paneles=False)
     pedir = lambda que, **datos_: (lambda *_: interfaz.pedir.emit(que, datos_))
@@ -138,6 +140,8 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
     acciones.registrar("editar.todo", "Seleccionar &todo", "edit-select-all", StandardKey.SelectAll, "Editar", al_disparar=pedir("seleccionar_todo"))
     acciones.registrar("editar.subrayados", "Buscar en los &subrayados", "draw-highlight", "Ctrl+Alt+F", "Editar", al_disparar=pedir("subrayados"),
                        descripcion="En los subrayados y las notas de todos los libros y de todos los lectores (la base de lectura)")
+    acciones.registrar("editar.texto", "Buscar en el &texto de los libros…", "document-preview", "Ctrl+Shift+T", "Editar", al_disparar=pedir("texto"),
+                       descripcion="En todas las páginas de todos los PDF, EPUB y Markdown: en qué libro, en qué hoja y con qué palabras alrededor")
     # --- Ver: las áreas, la forma del catálogo, los filtros y las etapas
     for i, (a, t, icono) in enumerate(AREAS, start=1):
         acciones.registrar(f"ver.area.{a}", f"&{i} {t}", icono, f"Ctrl+{i}", "Ver › Área", marcable=True, al_disparar=lambda *_, n=a: espacio.fijarArea(n))
@@ -190,6 +194,9 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
                        descripcion="BibTeX, RIS, CSL-JSON, CSV o APA 7 de los libros elegidos o de todo lo visible: se ve, se copia o se guarda")
     acciones.registrar("libro.azar", "Un libro al a&zar", "media-playlist-shuffle", "Ctrl+Shift+R", "Libro", habilitada=False,
                        al_disparar=lambda *_: libros.alAzar(), descripcion="Uno cualquiera de los visibles, con la búsqueda y los filtros puestos")
+    acciones.registrar("libro.relacionar", "&Relacionar con otros libros…", "link", "Ctrl+Shift+L", "Libro", habilitada=False,
+                       al_disparar=pedir("relacionar"),
+                       descripcion="Une el libro de la ficha con otros, con un porqué; no es un metadato: no toca Calibre ni Zotero")
     acciones.registrar("libro.nota", "&Nota de lectura", "document-edit", None, "Libro", habilitada=False, al_disparar=libros.abrirNota,
                        descripcion="La nota enlazada en «apuntes» o la de Zotero Integration (notas/<clave>.md), si existe")
     acciones.registrar("libro.copiar_clave", "Copiar la c&lave para citar", "edit-copy", "Ctrl+Shift+C", "Libro", habilitada=False,
@@ -212,12 +219,12 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
 
     acciones.definir_menus([
         ("&Archivo", ["archivo.abrir", "archivo.carpeta", "archivo.copiar", "|", "archivo.entrada", "archivo.terminal", "|", "app.salir"]),
-        ("&Editar", ["editar.filtrar", "editar.subrayados", "editar.todo"]),
+        ("&Editar", ["editar.filtrar", "editar.texto", "editar.subrayados", "editar.todo"]),
         ("&Ver", [f"ver.area.{a}" for a, _t, _i in AREAS] + ["|", "ver.forma", "ver.filtros", "|",
                   ("&Etapa", [f"ver.vista.{e.id}" for e in ops.ETAPAS if e.id != "libros"]), "|", "ver.releer", "ver.indice", "|", "ventana.pantalla_completa"]),
         ("&Método", ["op.simular", "op.aplicar", "op.cancelar", "|", "metodo.catalogar_ia", "|"]
                     + [(f"&{e.nombre}", [f"op.{o.id}" for o in e.operaciones]) for e in ops.ETAPAS if e.operaciones]),
-        ("&Libro", ["libro.archivo", "libro.dolphin", "|", "libro.calibre", "libro.zotero", "libro.nota", "|", "libro.copiar_clave", "libro.bibliografia", "libro.fichas", "|", "libro.azar"]),
+        ("&Libro", ["libro.archivo", "libro.dolphin", "|", "libro.calibre", "libro.zotero", "libro.nota", "|", "libro.copiar_clave", "libro.bibliografia", "libro.fichas", "|", "libro.relacionar", "libro.azar"]),
         ("&Herramientas", ["herr.lanzador", "|", "ventana.paleta"]),
         ("A&justes", ["app.ajustes"]),
         ("Ay&uda", ["ayuda.manual", "ayuda.metodo", "ayuda.operacion", "app.acerca"]),
@@ -295,6 +302,7 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
         acciones.habilitar("libro.descargas", en_libros and not libros.copiando and (libros.nMarcados > 0 or bool(libros.ruta_archivo())))
         acciones.habilitar("libro.bibliografia", en_libros and libros.visibles > 0)
         acciones.habilitar("libro.azar", espacio.area == "catalogo" and libros.visibles > 1)
+        acciones.habilitar("libro.relacionar", hay_libro)
         acciones.marcar("ver.forma", libros.enLista)
         acciones.habilitar("libro.nota", hay_libro and libros.hayNota)
         acciones.habilitar("libro.copiar_clave", hay_libro and bool(libros.clave))
@@ -348,11 +356,12 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
 
     piezas = dict(env=env, consola=consola, tareas=tareas, interfaz=interfaz, ajustes=ajustes, espacio=espacio, puerta=puerta,
                   libros=libros, etapas=etapas, operaciones=operaciones, acciones=acciones, portadas=portadas, fichado=fichado,
-                  catalogado=catalogado, lectura=lectura, fichas=fichas, inicio=inicio, revision=revision)
+                  catalogado=catalogado, lectura=lectura, fichas=fichas, inicio=inicio, revision=revision, texto=texto)
     for nombre, objeto in piezas.items():
         if nombre not in ("env", "portadas"):
             app.exponer(nombre, objeto)
     app.exponer("descripcionStudio", DESCRIPCION)
+    app.app.aboutToQuit.connect(texto.parar)              # lo leído ya está guardado: se sigue la próxima vez
     app._piezas = piezas           # que vivan lo que la aplicación
     return piezas
 

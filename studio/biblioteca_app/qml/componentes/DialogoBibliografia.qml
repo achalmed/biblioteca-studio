@@ -1,6 +1,7 @@
 // DialogoBibliografia — la bibliografía de los libros elegidos o de todo lo visible (Ctrl+Mayús+B, decisiones §9.32):
 // el formato, lo que saldría tal cual, y copiarlo o guardarlo. Solo lee el catálogo (studio.libros.bibliografia); un libro
-// sin clave para citar queda fuera de BibTeX y se dice cuál es.
+// sin clave para citar queda fuera de BibTeX y se dice cuál es. El «Catálogo ilustrado» (EPUB, §9.33) enseña sus capítulos:
+// los grupos en que está agrupado el catálogo (o las colecciones).
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -15,14 +16,14 @@ Kirigami.Dialog {
     property var vista: ({})
     readonly property var infoFormato: l.formatosBibliografia.find(f => f.clave === formato) || {}
 
-    title: "Exportar la bibliografía"
+    title: formato === "epub" ? "Exportar el catálogo" : "Exportar la bibliografía"
     padding: Kirigami.Units.largeSpacing * 2
     preferredWidth: Kirigami.Units.gridUnit * 44
     standardButtons: Kirigami.Dialog.Cancel
     showCloseButton: false              // Cancelar ya está al pie
     customFooterActions: [
-        Kirigami.Action { text: "Copiar"; icon.name: "edit-copy"; enabled: (raiz.vista.n || 0) > 0; onTriggered: { raiz.l.copiarBibliografia(raiz.formato, raiz.alcance); raiz.close() } },
-        Kirigami.Action { text: "Guardar…"; icon.name: "document-save-as"; enabled: (raiz.vista.n || 0) > 0; onTriggered: guardar.abrir(raiz.l.carpetaGuardar, "bibliografia." + raiz.infoFormato.extension) }
+        Kirigami.Action { text: "Copiar"; icon.name: "edit-copy"; enabled: (raiz.vista.n || 0) > 0; visible: raiz.formato !== "epub"; onTriggered: { raiz.l.copiarBibliografia(raiz.formato, raiz.alcance); raiz.close() } },
+        Kirigami.Action { text: "Guardar…"; icon.name: "document-save-as"; enabled: (raiz.vista.n || 0) > 0; onTriggered: guardar.abrir(raiz.l.carpetaGuardar, (raiz.formato === "epub" ? "catalogo." : "bibliografia.") + raiz.infoFormato.extension) }
     ]
 
     function abrir() {
@@ -36,7 +37,7 @@ Kirigami.Dialog {
 
     GuardarComo {
         id: guardar
-        titulo: "Guardar la bibliografía"
+        titulo: raiz.formato === "epub" ? "Guardar el catálogo" : "Guardar la bibliografía"
         sufijo: raiz.infoFormato.extension || ""
         filtros: [(raiz.infoFormato.titulo || "") + " (*." + (raiz.infoFormato.extension || "txt") + ")"]
         conTodos: true

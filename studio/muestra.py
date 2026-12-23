@@ -429,7 +429,9 @@ def crear(raiz: Path, con_calibre: bool | None = None) -> Muestra:
     # NAWINCHAY_DATOS explícito: la captura fija XDG_DATA_HOME al real y el mapa de lo leído no debe leer el de quien la corre
     entorno.update(LECTURA_DB=str(raiz / "datos" / "biblioteca" / "lectura.sqlite"), XDG_DATA_HOME=str(raiz / "datos"),
                    NAWINCHAY_DATOS=str(raiz / "datos" / "nawinchay"),
-                   REPASO_DB=str(raiz / "datos" / "biblioteca" / "repaso.sqlite"))
+                   REPASO_DB=str(raiz / "datos" / "biblioteca" / "repaso.sqlite"),
+                   TEXTO_DB=str(raiz / "datos" / "biblioteca" / "texto.sqlite"),
+                   RELACIONES_JSON=str(raiz / "datos" / "biblioteca" / "relaciones.json"))
     _lectura(Path(entorno["LECTURA_DB"]), libros)
     _diario_nawinchay(raiz / "datos" / "nawinchay" / "diario", libros)
     _repaso(Path(entorno["REPASO_DB"]))

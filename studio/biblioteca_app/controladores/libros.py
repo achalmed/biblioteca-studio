@@ -25,7 +25,7 @@ from gui_comun.qt import QFileSystemWatcher, QObject, QSettings, QTimer, Propert
 
 from biblioteca_app.servicios import bibliografia as biblio
 from biblioteca_app.servicios import catalogo as cat
-from biblioteca_app.servicios import datos
+from biblioteca_app.servicios import catalogo_epub, datos
 
 ROLES = ("id", "titulo", "autores", "año", "serie", "tipo", "portada", "fuente", "zotero", "clave", "koProgreso", "koEstado",
          "fichas", "etiquetas", "seccion", "otro", "detalle", "nivel", "grupo", "paginas")
@@ -33,8 +33,33 @@ FILTROS = (("coleccion", "Colección"), ("autor", "Autor"), ("decada", "Año"), 
 TEXTO_KO = {"reading": "leyendo", "complete": "terminado", "abandoned": "abandonado"}
 
 
+def _relaciones():
+    """`lib/relaciones.py` del repo, el único escritor de los libros relacionados a mano (§9.33)."""
+    if str(datos.REPO / "lib") not in sys.path:
+        sys.path.insert(0, str(datos.REPO / "lib"))
+    import relaciones
+    return relaciones
+
+
 def _hex(nombre: str) -> str:
     return "_hex_-" + nombre.encode("utf-8").hex()
+
+
+def _miniatura(ruta: str) -> bytes | None:
+    """La portada a 300 px de ancho, en JPEG (el catálogo en EPUB); None si no se deja leer."""
+    from gui_comun.qt import QImage, Qt
+    try:
+        from PySide6.QtCore import QBuffer
+    except ImportError:
+        from PyQt6.QtCore import QBuffer
+    img = QImage(ruta)
+    if img.isNull():
+        return None
+    if img.width() > 300:
+        img = img.scaledToWidth(300, Qt.TransformationMode.SmoothTransformation)
+    b = QBuffer()
+    b.open(QBuffer.OpenModeFlag.WriteOnly)
+    return bytes(b.data()) if img.save(b, "JPEG", 80) else None
 
 
 def _bytes(n: int) -> str:
@@ -131,6 +156,8 @@ class Libros(QObject):
     sincroniaCambiada = Signal()
     marcasCambiadas = Signal()          # la selección múltiple (o la copia a Descargas en curso)
     guardadasCambiadas = Signal()       # las búsquedas guardadas (§9.32)
+    relacionesCambiadas = Signal()      # los libros relacionados a mano (§9.33)
+    _catalogoListo = Signal(str, int, str)      # el catálogo en EPUB terminó: ruta, libros, error
     _copiado = Signal(object, str)      # la copia a Descargas terminó (llega al hilo de la ventana)
 
     def __init__(self, espacio, consola, env, ruta_indice: Path | None = None, escritorio=None, repo: Path = datos.REPO,
@@ -210,6 +237,11 @@ class Libros(QObject):
         self._espera_zotero.setInterval(ESPERA_ZOTERO_MS)
         self._espera_zotero.timeout.connect(self._zotero_calmo)
         self._indiceListo.connect(self._indice_listo)
+        self.actualCambiado.connect(self.relacionesCambiadas)
+        self._relaciones: list[dict] = []           # las de lib/relaciones.py y las de Zotero (§9.33)
+        self._de_zotero: dict = {}
+        self._haciendo_catalogo = False
+        self._catalogoListo.connect(self._catalogo_listo)
         self.recargar()
 
     modelo = Property(QObject, lambda self: self._modelo, constant=True)
@@ -255,6 +287,7 @@ class Libros(QObject):
             r["fichas"] = datos.fichas(self.repo)
         except OSError:
             r["entrada"], r["fichas"] = [], []
+        r["relaciones"], r["de_zotero"] = self._leer_relaciones()
         r["bandejas"] = cat.bandejas(r["libros"], r["entrada"], r["fichas"])
         return r
 
@@ -276,6 +309,7 @@ class Libros(QObject):
             if self.portadas is not None:
                 self.portadas.fijar_rutas({l["id"]: l["ruta_portada"] for l in self._libros if l["portada"]})
             self._entrada, self._fichas_meta, self._bandejas = r["entrada"], r["fichas"], r["bandejas"]
+            self._relaciones, self._de_zotero = r["relaciones"], r["de_zotero"]
             self._pintar()
             self._pintar_bandeja()
             self.cambiado.emit()
@@ -837,6 +871,76 @@ class Libros(QObject):
         """Los libros cercanos al de la ficha, con su porqué (autor, colección, etiquetas en común; §9.32)."""
         return cat.parecidos(self._actual, self._libros) if self._actual else []
 
+    # ------------------------------------------------------------------ los relacionados a mano (§9.33)
+    def por_id(self, libro_id) -> dict:
+        return self._por_id.get(str(libro_id), {})
+
+    def _leer_relaciones(self) -> tuple[list[dict], dict]:
+        rel = _relaciones()
+        try:
+            propias = rel.leer()
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            self.consola.registrar("error", f"No se pudieron leer los libros relacionados ({rel.ruta_relaciones()}): {e}")
+            propias = []
+        try:
+            de_zotero = rel.de_zotero(Path(getattr(self.env, "ZOTERO_DB", "") or "no-hay"))
+        except Exception as e:      # noqa: BLE001  sin Zotero siguen las propias
+            self.consola.registrar("aviso", f"No se pudo leer lo «Relacionado» en Zotero: {e}")
+            de_zotero = {}
+        return propias, de_zotero
+
+    @Property("QVariantList", notify=relacionesCambiadas)
+    def relacionados(self) -> list:
+        """[{id, titulo, motivo, propia}]: los libros unidos a mano con el de la ficha, aquí o en Zotero (esos se quitan allá)."""
+        if not self._actual:
+            return []
+        salida = {r["id"]: {"nota": r["nota"], "propia": True} for r in _relaciones().de_libro(self._actual["id"], self._relaciones)}
+        claves = self._de_zotero.get(self._actual["zotero_key"], ()) if self._actual["zotero_key"] else ()
+        if claves:
+            for l in self._libros:
+                if l["zotero_key"] in claves:
+                    salida.setdefault(int(l["id"]), {"nota": "", "propia": False})
+        filas = [{"id": str(i), "titulo": l["titulo"], "propia": d["propia"],
+                  "motivo": " · ".join(x for x in (d["nota"], ", ".join(l["autores"]), "" if d["propia"] else "relacionado en Zotero") if x)}
+                 for i, d in salida.items() if (l := self._por_id.get(str(i)))]
+        return sorted(filas, key=lambda f: cat.natural(f["titulo"]))
+
+    @Slot(str, result="QVariantList")
+    def candidatos(self, texto: str) -> list:
+        """Los libros que se pueden relacionar con el de la ficha, con la misma búsqueda del catálogo; sin texto, los elegidos
+        (Ctrl+clic) o, si no hay, los parecidos."""
+        ya = {r["id"] for r in self.relacionados} | {self.id}
+        if texto.strip():
+            terminos = cat.consulta(texto)
+            ls = [l for l in self._libros if l["id"] not in ya and cat.cumple(l, terminos, self._planos.get(l["id"]))][:40]
+        else:
+            ids = [i for i in self._marcas if i != self.id] or [p["id"] for p in self.parecidos]
+            ls = [self._por_id[i] for i in ids if i in self._por_id and i not in ya]
+        return [{"id": l["id"], "titulo": l["titulo"], "autores": " · ".join([*l["autores"], *([str(l["año"])] if l["año"] else [])])} for l in ls]
+
+    @Slot("QVariantList", str)
+    def relacionar(self, ids: list, nota: str) -> None:
+        if not self._actual or not ids:
+            return
+        try:
+            n = _relaciones().unir(self.id, [str(i) for i in ids], nota)
+        except (OSError, ValueError, KeyError, RuntimeError) as e:
+            self.aviso.emit(f"No se guardó la relación: {e}", "error")
+            return
+        self._relaciones = _relaciones().leer()
+        self.relacionesCambiadas.emit()
+        self.aviso.emit("Libro relacionado." if n == 1 else f"{n} libros relacionados.", "positivo")
+
+    @Slot(str)
+    def separar(self, otro: str) -> None:
+        try:
+            _relaciones().separar(self.id, otro)
+        except (OSError, ValueError, KeyError, RuntimeError) as e:
+            self.aviso.emit(f"No se quitó la relación: {e}", "error")
+            return
+        self._relaciones = _relaciones().leer()
+        self.relacionesCambiadas.emit()
+
     def _biblioteca(self) -> Path:
         return Path(self._indice.get("biblioteca") or self.env.BIBLIOTECA_DIR)
 
@@ -1066,6 +1170,10 @@ class Libros(QObject):
     def bibliografia(self, formato: str, alcance: str) -> dict:
         """{n, muestra, cortada, aviso}: lo que saldría, para verlo antes de copiarlo o guardarlo. `alcance`: «elegidos»
         (lo marcado o el de la ficha) o «visibles»."""
+        if formato == "epub":
+            libros = self._para_bibliografia(alcance)
+            gs = catalogo_epub.grupos(libros, self._agrupar or "coleccion")
+            return {"n": len(libros), "cortada": len(gs) > 60, "aviso": "", "muestra": "\n".join(f"{g} ({len(ls)})" for g, ls in gs[:60])}
         r = biblio.exportar(self._para_bibliografia(alcance), formato)
         s = r["sin_clave"]
         aviso = ""
@@ -1090,6 +1198,9 @@ class Libros(QObject):
         if destino.is_relative_to(self._biblioteca().resolve()):
             self.aviso.emit("La carpeta de la biblioteca es de Calibre: guarda la bibliografía en otro lugar.", "aviso")
             return
+        if formato == "epub":
+            self._hacer_catalogo(self._para_bibliografia(alcance), destino)
+            return
         r = biblio.exportar(self._para_bibliografia(alcance), formato)
         try:
             destino.write_text(r["texto"], encoding="utf-8")
@@ -1097,6 +1208,29 @@ class Libros(QObject):
             self.aviso.emit(f"No se pudo guardar: {e}", "error")
             return
         self.aviso.emit(f"Bibliografía de {r['n']} libro{'s' if r['n'] != 1 else ''} en {destino}", "positivo")
+
+    def _hacer_catalogo(self, libros: list[dict], destino: Path) -> None:
+        """El catálogo en EPUB, en un hilo: achicar miles de portadas toma su rato."""
+        if self._haciendo_catalogo or not libros:
+            return
+        self._haciendo_catalogo = True
+        self.aviso.emit(f"Armando el catálogo de {len(libros)} libros…", "informacion")
+        agrupar = self._agrupar or "coleccion"
+
+        def trabajo():
+            try:
+                n, error = catalogo_epub.escribir(libros, destino, agrupar, miniatura=_miniatura), ""
+            except Exception as e:                  # noqa: BLE001  se dice en la ventana
+                n, error = 0, str(e)
+            self._catalogoListo.emit(str(destino), n, error)
+        threading.Thread(target=trabajo, name="catalogo-epub", daemon=True).start()
+
+    def _catalogo_listo(self, ruta: str, n: int, error: str) -> None:
+        self._haciendo_catalogo = False
+        if error:
+            self.aviso.emit(f"No se pudo guardar el catálogo: {error}", "error")
+        else:
+            self.aviso.emit(f"Catálogo de {n} libro{'s' if n != 1 else ''} en {ruta}", "positivo")
 
     # --------------------------------------------------------------------------- paleta
     def entradas_paleta(self, texto: str) -> list[dict]:

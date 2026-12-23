@@ -1628,6 +1628,25 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.33 El texto completo, el catálogo en EPUB y los libros relacionados (2026-12-23)
+
+Edison: «Implementa las que faltan», ante lo que [comparacion.md](comparacion.md) dejaba como *no está*. Lo del lector, en
+`nawinchay/docs/decisiones.md` §2.26 a §2.29. Las dos bases nuevas son propias, viven en `$XDG_DATA_HOME/biblioteca/` y
+niegan las rutas de Calibre y de Zotero, como la de lectura: no pasan por la puerta porque no tocan nada de ellos.
+
+**El texto completo (`lib/texto.py`, `texto.sqlite`).** El índice de Calibre dice en qué libro está algo; este dice en qué
+hoja, y abre Ñawinchay ahí. Es FTS5 sin guardar el texto: medido en 24 libros al azar, 0,44 GB para los 4739 contra 1,35 GB
+guardándolo; el fragmento que se enseña se lee del archivo al pedirlo. Es incremental y se puede parar. La primera lectura
+la empieza el autor («Leer los libros»), porque ocupa la máquina un buen rato. Un escaneado sin OCR queda anotado como tal.
+No es dato del autor: se borra y se rehace.
+
+**El catálogo en EPUB (`servicios/catalogo_epub.py`)** sale del mismo diálogo que la bibliografía, con lo elegido o lo
+visible, para llevarlo en el lector.
+
+**Los relacionados (`lib/relaciones.py`, `relaciones.json`).** Una relación es del autor, no un metadato del libro: por eso
+no va a Zotero. Las que ya hizo allá se leen y se enseñan junto a estas, y se quitan allá. `relaciones.json` sí es dato del
+autor, a diferencia del índice: no se rehace, y hoy el espejo diario de `waqaychay` no copia su carpeta.
+
 ### §9.32 Lo que Calibre y Zotero hacen y aquí faltaba (2026-12-23)
 
 Edison: revisar «todas sus herramientas, funciones, opciones» de Calibre, Zotero, KOReader y Okular y llevarlas a Biblioteca

@@ -281,8 +281,10 @@ QQC2.SplitView {
                 icon.name: "folder-book"
                 text: raiz.l.total === 0 ? "La biblioteca está vacía o no se pudo leer" : "Ningún libro cumple la búsqueda"
                 explanation: raiz.l.total === 0 ? (raiz.l.error || "Comprueba la biblioteca de Calibre (BIBLIOTECA_DIR) y actualiza el índice (Ctrl+R)")
-                                                : "Prueba con menos palabras o quita los filtros"
-                helpfulAction: Kirigami.Action { text: "Quitar los filtros"; icon.name: "edit-clear-all"; enabled: raiz.l.hayFiltros; onTriggered: raiz.l.limpiarFiltros() }
+                                                : "Prueba con menos palabras, quita los filtros o búscalo dentro de los libros"
+                helpfulAction: raiz.l.busqueda !== "" ? enElTexto : quitarFiltros
+                Kirigami.Action { id: enElTexto; text: "Buscar en el texto de los libros"; icon.name: "document-preview"; onTriggered: studio.interfaz.pedir("texto", { texto: raiz.l.busqueda }) }
+                Kirigami.Action { id: quitarFiltros; text: "Quitar los filtros"; icon.name: "edit-clear-all"; enabled: raiz.l.hayFiltros; onTriggered: raiz.l.limpiarFiltros() }
             }
         }
     }
