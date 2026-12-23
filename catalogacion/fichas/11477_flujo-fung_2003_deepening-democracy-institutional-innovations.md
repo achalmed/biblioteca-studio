@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-participacion-teoria/11477.pdf` · SHA-256 `dbf3197e2f87a003…` · https://ssc.wisc.edu/soc/faculty/pages/wright/Deepening.pdf (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`)
 
 ## Zotero
 | Campo | Valor |
