@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11370.pdf` · SHA-256 `0bf0227d97a5260f…` · https://dash.harvard.edu/bitstream/handle/1/3451296/Barro_GovernmentSpending.pdf (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`)
 
 ## Zotero
 | Campo | Valor |

@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11406.pdf` · SHA-256 `88cdd094589af586…` · https://arxiv.org/pdf/1803.09015 (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`; sin control del año: es el preprint de arXiv del artículo del Journal of Econometrics (2021): su paginación no es la de la revista)
 
 ## Zotero
 | Campo | Valor |

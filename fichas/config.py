@@ -49,13 +49,13 @@ CATEGORIAS = ["Concepto/definición", "Teoría o enfoque", "Idea principal", "Id
               "Argumento", "Contraargumento/limitación", "Hallazgo", "Vacío", "Conclusión"]
 
 # Nombre de archivo por tipo (§2). `<clave>` = clave_bibtex tal como está en el .bib (Better BibTeX admite mayúsculas y
-# guion bajo: `contraloriaPanama2005`, `dl1186_2015`); NNN = página impresa con tres dígitos, o sN-M-… (sección, artículo; tantos niveles como la obra numere, p. ej. s3-4-7-1-1).
+# guion bajo: `contraloriaPanama2005`, `dl1186_2015`); NNN = página impresa con tres dígitos, o sN-M-… (sección, artículo; tantos niveles como la obra numere, p. ej. s3-4-7-1-1), o el folio en romanos de los preliminares (sxviii).
 CLAVE = r"[A-Za-z0-9_.:+-]+"   # con guion y más: Better BibTeX los deja en la clave (lay-son…, lib/ingresar.py clave_bbt)
 PATRON_NOMBRE = {
     "ficha_catalogacion": r"^\d+_[a-z0-9-]+\.md$",
     "ficha_fuente": rf"^{CLAVE}-fuente\.md$",
-    "ficha_textual": rf"^{CLAVE}-(p\d{{3,}}|s\d+(-\d+)*[a-z]?)-textual-[a-z0-9-]+\.md$",
-    "ficha_parafrasis": rf"^{CLAVE}-(p\d{{3,}}|s\d+(-\d+)*[a-z]?)-parafrasis-[a-z0-9-]+\.md$",
+    "ficha_textual": rf"^{CLAVE}-(p\d{{3,}}|s\d+(-\d+)*[a-z]?|s[ivxlcdm]+)-textual-[a-z0-9-]+\.md$",
+    "ficha_parafrasis": rf"^{CLAVE}-(p\d{{3,}}|s\d+(-\d+)*[a-z]?|s[ivxlcdm]+)-parafrasis-[a-z0-9-]+\.md$",
     "ficha_sintesis": r"^sintesis-[a-z0-9-]+\.md$",
     "ficha_obra": rf"^{CLAVE}-obra\.md$",
     "lectura": rf"^{CLAVE}-lectura(-extraida)?\.md$",

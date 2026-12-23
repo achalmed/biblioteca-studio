@@ -136,8 +136,11 @@ def _normal(t: str) -> str:
 
 
 def _titulo_corto(t: str) -> str:
-    """El título sin subtítulo, normalizado (para cotejar «Complex surveys» con «Complex surveys: a guide…»)."""
-    return _normal(re.split(r"[:.?]", t or "", maxsplit=1)[0])
+    """El título sin subtítulo, normalizado (para cotejar «Complex surveys» con «Complex surveys: a guide…»). El punto de
+    la abreviatura «N.°» no abre el subtítulo: con él, todo «Informe N.° …» o «Ley N.° …» de un mismo autor se reducía a
+    «informe n» y el plan lo daba por ya catalogado (los informes anuales de la Sunat, 2026-12-23)."""
+    t = re.sub(r"\b(N|Nro|Núm|Num|No)\.\s*(?=[°ºo]?\s*\d)", r"\1 ", t or "", flags=re.I)
+    return _normal(re.split(r"[:.?]", t, maxsplit=1)[0])
 
 
 def _autores_calibre(autores: list[dict]) -> str:

@@ -127,6 +127,11 @@ def lugar_de(pagina) -> tuple[str, int | str]:
     m = re.match(r"^s?(\d+(?:[.-]\d+)*)$", t)
     if m:
         return "s" + "-".join(re.split(r"[.-]", m.group(1))), t
+    # El folio en romanos de los preliminares («xviii», «p. xiv»): un lugar, no un número de hoja (2026-12-23: el
+    # resumen ejecutivo de un informe del Banco Mundial se quedaba sin ficha teniendo su folio impreso).
+    m = re.match(r"^(?:pp?\.?\s*)?([ivxlcdm]+)$", t, re.I)
+    if m and re.fullmatch(r"m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})", m.group(1).lower()):
+        return "s" + m.group(1).lower(), m.group(1).lower()
     raise ValueError("Escriba la página («12») o el lugar («art. 5», «3.2»): toda ficha lleva dónde está el pasaje.")
 
 

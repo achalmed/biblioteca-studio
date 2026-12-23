@@ -85,6 +85,12 @@ def cotejar(meta, cuerpo, desfase=None, tol=None):
     return r
 
 
+def _folio_en_el_borde(pagina: str, decl: int, renglones: int = 4) -> bool:
+    """¿El número declarado está impreso en la cabecera o en el pie de esa hoja (sus primeros o últimos renglones)?"""
+    ren = [x.strip() for x in (pagina or "").splitlines() if x.strip()]
+    return bool(re.search(rf"(?<!\d){decl}(?!\d)", " \n ".join(ren[:renglones] + ren[-renglones:])))
+
+
 def _cotejar_en(meta, cita, pags, desfase, tol):
     decl_txt = meta.get("pagina")
     frs = fragmentos(cita)
@@ -104,6 +110,12 @@ def _cotejar_en(meta, cita, pags, desfase, tol):
     for d in range(1, tol + 1):
         for cand in (obj - d, obj + d):
             if 1 <= cand <= len(pags) and en_pagina(frs, pags[cand - 1]):
+                # La hoja vecina que trae la cita imprime en su borde el folio declarado: la página es la impresa y el
+                # desfase es solo del PDF (portada y preliminares sin numerar). Antes solo se confirmaba lejos de la
+                # declarada, y un libro con el folio una o dos hojas atrás quedaba «observado» entero (2026-12-23).
+                if _folio_en_el_borde(pags[cand - 1], decl):
+                    return {"estado": "verificada_script", "metodo": config.METODO_SCRIPT,
+                            "detalle": f"p. {decl} (PDF {cand}; paginación impresa confirmada en el borde de la hoja)", "pagina_pdf": cand}
                 return {"estado": "observada", "metodo": config.METODO_SCRIPT,
                         "detalle": f"hallada en la página {cand} del PDF, no en la declarada {decl}{f' (+{desfase})' if desfase else ''}: corrige `pagina` o usa --desfase", "pagina_pdf": cand}
     for i, p in enumerate(pags, 1):

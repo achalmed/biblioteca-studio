@@ -191,3 +191,12 @@ def test_una_ficha_puede_ir_a_un_curso_que_se_toma_y_entra_en_la_cola_de_repaso(
     usos = {u["proyecto"]: u for u in consulta.usos(1)}
     assert usos["cursos/caf_13"]["fichas"] == 2 and usos["cursos/caf_13"]["carpeta"] == str(curso)   # la textual y su fuente
     assert Path(r["archivo"]).stem in [f["nombre"] for f in consulta.fichas(curso) if f["tipo"] == "textual"]
+
+
+def test_el_folio_en_romanos_de_los_preliminares_es_un_lugar():
+    import fichar
+    assert fichar.lugar_de("xviii") == ("sxviii", "xviii") and fichar.lugar_de("p. XIV") == ("sxiv", "xiv")
+    assert fichar.lugar_de("12") == ("p012", 12)
+    for malo in ("iiii", "vx", "mil"):
+        with pytest.raises(ValueError):
+            fichar.lugar_de(malo)

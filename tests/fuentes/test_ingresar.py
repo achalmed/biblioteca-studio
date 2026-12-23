@@ -176,3 +176,13 @@ def test_adjuntar_anota_el_origen_en_la_ficha(ing, tmp_path):
     texto = f.read_text(encoding="utf-8")
     assert "Sin archivo" not in texto and "`entrada/l/11145.pdf` · SHA-256 `ab…`" in texto and "## Zotero" in texto
     assert ing._anotar_ficha(tmp_path, 1, "x") == ""
+
+
+def test_el_punto_de_la_abreviatura_de_numero_no_corta_el_titulo(ing):
+    """Dos informes numerados del mismo autor no son la misma obra (2026-12-23: los informes anuales de la Sunat salían
+    todos como «informe n» y el plan los daba por ya catalogados)."""
+    a = ing._titulo_corto("Informe N.° 000045-2025-SUNAT/1V3000. Estimación de los principales gastos tributarios proyectados al 2026")
+    b = ing._titulo_corto("Informe N.° 000049-2026-SUNAT/1V3000. Gastos tributarios potenciales estimados para el año 2027")
+    assert a != b and "000045" in a and "estimacion" not in a
+    assert "27037" in ing._titulo_corto("Ley N.º 27037. Ley de Promoción de la Inversión en la Amazonía")
+    assert ing._titulo_corto("Complex surveys: a guide to analysis using R") == "complex surveys"
