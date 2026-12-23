@@ -97,6 +97,7 @@ python3 main.py verificar "Ley N.° 31143"             # paso 00: ¿ya está en 
 python3 main.py localizar congreso "Ley N.° 31143"    # paso 01: la URL, sin descargar
 python3 main.py descargar congreso --lista normas.txt --aplicar # a entrada/, con hash y ledger (sin --aplicar, simula)
 python3 main.py traer "Ley 28077"                    # pasos 00 a 03 de una norma: simula; --aplicar la trae (Calibre cerrado)
+python3 main.py traer "STC 0008-2003-AI/TC" --partes "…" --materia "…"   # una sentencia: su PDF de la sede del Tribunal, Calibre (Case) y Zotero (case); otro órgano, con --emisor y --url
 ingesta/main.sh identificar                           # paso 02: pendientes.tsv + ficha provisional
 ingesta/main.sh catalogar --aplicar                   # a Calibre por la puerta
 ingesta/main.sh zotero                                # paso 03: rehace el único .ris de lo pendiente de Zotero
@@ -127,7 +128,7 @@ para `metadatos-pdf`. Qué es automático y qué es manual: [`docs/operacion.md`
 
 | carpeta | qué es | dueño / generador |
 |---|---|---|
-| `main.py`, `config.py`, `fuentes/` | suite `fuentes`: `verificar` (paso 00), `localizar` y `descargar` (paso 01), `traer` (pasos 00 a 03 de una norma, `lib/traer.py`), un conector por fuente de documentos (`congreso`, `gobpe`, `articulo`); ledger `fuentes_descargadas.tsv` | a mano |
+| `main.py`, `config.py`, `fuentes/` | suite `fuentes`: `verificar` (paso 00), `localizar` y `descargar` (paso 01), `traer` (pasos 00 a 03 de una norma o de una sentencia, `lib/traer.py`), un conector por fuente de documentos (`congreso`, `gobpe`, `tc`, `articulo`); ledger `fuentes_descargadas.tsv` | a mano |
 | `entrada/` | zona de aterrizaje de lo descargado, fuera de git | runtime |
 | `ingesta/` | de la entrada a Calibre y Zotero: identificar, catalogar, RIS, archivar, OCR, paquetes, cursos; ledger `ingesta.tsv` | a mano |
 | `catalogacion/` | aplica `resumen_catalogacion.tsv` a Calibre; `fichas/` y el TSV son el registro canónico (los escribe `ingesta catalogar`) | a mano |

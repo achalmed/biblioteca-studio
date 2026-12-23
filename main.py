@@ -7,6 +7,8 @@
 #   descargar <fuente> <ref>…      simula; con --aplicar descarga a entrada/ con hash y procedencia
 #   estado                         qué se ha adquirido
 #   traer <cita> [--aplicar]       pasos 00 a 03 para UNA norma peruana (lib/traer.py): simula; --aplicar trae
+#                                  una sentencia u otra decisión («STC 0008-2003-AI/TC», «Casación …», «Laudo …», «RTF …»)
+#                                  entra por lib/ingresar.py con su tipo `sentencia` (decisiones §9.34)
 #
 # La división del ecosistema (directiva de Edison, 2026-09-06):
 #   · DATOS       → los conectores de datafw (series, microdatos, APIs) → data/raw
@@ -161,12 +163,15 @@ def cmd_verificar(a):
 
 def cmd_traer(a):
     """Pasos 00–03 del Método Documental para una norma: verificar, localizar y descargar, catalogar y su RIS.
+    Una cita que empieza como una decisión (STC, Sentencia, Exp., Auto, Casación, Laudo, RTF) entra como sentencia: su
+    registro de Calibre y su ítem `case` de Zotero, por `lib/ingresar.py` (Calibre y Zotero cerrados).
 
     Simula por omisión (no descarga ni escribe). `--aplicar` escribe por la puerta: 75 si Calibre está abierto o la
     biblioteca ocupada, sin descargar nada. `--json` da el plan o el resultado para Inteligencia Legislativa (Qillqa).
     """
     from lib import traer
-    cambios = {k: getattr(a, k) or "" for k in ("serie", "tags", "titulo", "fecha", "emisor")}
+    cambios = {k: getattr(a, k) or "" for k in ("serie", "tags", "titulo", "fecha", "emisor", "url", "partes", "materia",
+                                                "etiqueta", "coleccion")}
     cita = " ".join(a.cita)
     if a.aplicar:
         codigo, r = traer.aplicar(cita, **cambios)
@@ -209,10 +214,16 @@ def main():
     for o in ("--titulo", "--autor", "--isbn", "--doi", "--norma", "--archivo"):
         p.add_argument(o)
     p.add_argument("--paginas", type=int); p.add_argument("--json", action="store_true")
-    p = sub.add_parser("traer", help="pasos 00 a 03 para una norma peruana (simula; --aplicar trae)")
-    p.add_argument("cita", nargs="+", help="Ley 28077, D.S. 005-2002-EF, Decreto Legislativo 1440…")
+    p = sub.add_parser("traer", help="pasos 00 a 03 para una norma peruana o una sentencia (simula; --aplicar trae)")
+    p.add_argument("cita", nargs="+", help="Ley 28077, D.S. 005-2002-EF, Decreto Legislativo 1440, STC 0008-2003-AI/TC…")
     for o in ("--serie", "--tags", "--titulo", "--fecha", "--emisor"):
         p.add_argument(o, help="reemplaza lo que propone la fuente")
+    for o, h in (("--url", "el PDF en la sede del órgano (obligatorio si no es del Tribunal Constitucional)"),
+                 ("--partes", "quién demanda o las partes: va entre paréntesis en el título"),
+                 ("--materia", "de qué trata, en pocas palabras: va tras las partes"),
+                 ("--etiqueta", "la etiqueta de Calibre y Zotero (por omisión, derecho)"),
+                 ("--coleccion", "la colección de Zotero (por omisión, Jurisprudencia)")):
+        p.add_argument(o, help=f"solo para una sentencia: {h}")
     p.add_argument("--aplicar", action="store_true"); p.add_argument("--json", action="store_true")
     a = ap.parse_args()
     return {"fuentes": cmd_fuentes, "localizar": cmd_localizar, "descargar": cmd_descargar,

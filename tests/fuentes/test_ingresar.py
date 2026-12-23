@@ -228,3 +228,79 @@ def test_los_registros_del_duplicado_pasan_al_que_queda(ing, tmp_path):
     assert filas[1].startswith("1\tSunat") and "fundido con 2" in filas[1] and filas[2].startswith("7\t")
     led = (tmp_path / "ingesta" / "ingesta.tsv").read_text(encoding="utf-8").splitlines()[1].split("\t")
     assert (led[10], led[12]) == ("1", "ZCON") and (r["resumen"], r["ingesta"]) == (1, 1)
+
+
+# ------------------------------------------------------------------ sentencias y otras decisiones (decisiones §9.34)
+ESQUEMA_CASE = {"validos": {**ESQUEMA["validos"], "case": {"caseName", "court", "dateDecided", "docketNumber", "shortTitle", "url",
+                                                            "language", "citationKey", "extra", "accessDate"}},
+                "base": {**ESQUEMA["base"], ("case", "title"): "caseName", ("case", "date"): "dateDecided", ("case", "number"): "docketNumber"},
+                "roles": {**ESQUEMA["roles"], "case": {"author", "contributor", "counsel"}}}
+STC = {"ref": "STC 0008-2003-AI/TC", "tipo": "sentencia", "expediente": "Exp. N.° 0008-2003-AI/TC", "fecha": "2003-11-11",
+       "partes": "Roberto Nesta Brero y más de cinco mil ciudadanos", "materia": "economía social de mercado",
+       "materias": ["derecho"], "pdf_oa": {"url": "https://www.tc.gob.pe/jurisprudencia/2003/00008-2003-AI.pdf", "sede": "tc.gob.pe"}}
+
+
+def _ex_tc():
+    return {"cal": {11024: {"titulo": "Sentencia del Tribunal Constitucional. Expediente N.° 014-2002-AI/TC (Colegio de Abogados del Cusco; "
+                                      "reforma total de la Constitución)", "doi": "", "isbn": ""},
+                    11490: {"titulo": "Sentencia del Tribunal Constitucional 374/2022. Expediente N.° 00001-2022-PI/TC (caso de la regulación "
+                                      "del referéndum; Ley 31399)", "doi": "", "isbn": ""}},
+            "zot": {"tribunalconstitucionalSentenciaTribunalConstitucional2003": {
+                "zotero_key": "STC00014", "titulo": "Sentencia del Tribunal Constitucional. Expediente N.° 014-2002-AI/TC", "doi": "", "isbn": ""}},
+            "autor_cal": {11024: "Tribunal Constitucional", 11490: "Tribunal Constitucional"}, "rutas": {},
+            "claves": {"tribunalconstitucionalSentenciaTribunalConstitucional2003"}}
+
+
+def test_una_sentencia_entra_con_la_grafia_de_las_que_ya_estan(ing):
+    p = ing.plan([STC], _ex_tc(), ESQUEMA_CASE, "regimen-economico-constitucional", "Régimen económico constitucional", hoy="2026-12-23")[0]
+    assert p["accion"] == "nueva", "otro expediente del mismo tribunal no es la misma obra"
+    c = p["calibre"]
+    assert c["title"] == ("Sentencia del Tribunal Constitucional. Expediente N.° 0008-2003-AI/TC (Roberto Nesta Brero y más de cinco mil "
+                          "ciudadanos; economía social de mercado)")
+    assert (c["authors"], c["publisher"], c["#item_type"], c["#clasificador"]) == ("Tribunal Constitucional", "Tribunal Constitucional", "Case", "Normativa")
+    assert c["pubdate"] == "2003-11-11" and c["languages"] == "spa" and c["tags"] == "derecho, regimen-economico-constitucional"
+    assert c["identifiers"] == "norma:stc_00008-2003-ai,url:https://www.tc.gob.pe/jurisprudencia/2003/00008-2003-AI.pdf", "como la 11024"
+    z = p["zotero"]
+    assert z["campos"]["url"].endswith("00008-2003-AI.pdf") and z["campos"]["accessDate"] == "2026-12-23 00:00:00"
+    assert z["tipo"] == "case" and z["campos"]["caseName"] == c["title"] and z["campos"]["court"] == "Tribunal Constitucional"
+    assert z["campos"]["docketNumber"] == "0008-2003-AI/TC" and z["campos"]["dateDecided"] == "2003-11-11 2003-11-11"
+    assert z["campos"]["shortTitle"] == "STC 0008-2003-AI/TC" and z["creadores"] == [{"apellido": "Tribunal Constitucional", "nombre": "", "modo": 1, "rol": "author"}]
+    assert p["clave"] == "tribunalconstitucionalSentenciaTribunalConstitucional2003a", "la fórmula de siempre, con su letra si se repite"
+    assert p["pdf"].endswith("00008-2003-AI.pdf") and p["expediente"] == "0008-2003-AI/TC"
+    assert ing._fecha_calibre(c["pubdate"]).startswith("2003-11-11") and ing._fecha_calibre("2003").startswith("2003-01-01")
+
+
+def test_la_misma_sentencia_se_reconoce_por_su_expediente(ing):
+    ex = _ex_tc()
+    # ceros a la izquierda y la sigla de antes o la de hoy: el mismo expediente
+    p = ing.plan([{"tipo": "sentencia", "expediente": "00014-2002-PI/TC", "fecha": "2003"}], ex, ESQUEMA_CASE, "e", "c")[0]
+    assert p["accion"] == "enlazar" and p["calibre_existente"] == 11024 and p["zotero_existente"] == "STC00014"
+    assert p["clave"] == "tribunalconstitucionalSentenciaTribunalConstitucional2003", "la clave que Zotero ya le dio"
+    p = ing.plan([{"tipo": "sentencia", "expediente": "0001-2022-AI/TC"}], ex, ESQUEMA_CASE, "e", "c")[0]
+    assert p["accion"] == "zotero" and p["calibre_existente"] == 11490
+    assert ing.plan([{"tipo": "sentencia", "expediente": "014-2002-AA/TC"}], ex, ESQUEMA_CASE, "e", "c")[0]["accion"] == "nueva", "otro proceso"
+    sin = ing.plan([{"tipo": "sentencia", "ref": "sin número"}], ex, ESQUEMA_CASE, "e", "c")[0]
+    assert sin["accion"] == "omitir" and "expediente" in sin["motivo"]
+
+
+def test_un_laudo_y_una_casacion_llevan_su_organo_y_su_rotulo(ing):
+    laudo = {"tipo": "sentencia", "clase": "laudo", "tribunal": "CIADI", "expediente": "ARB/20/14", "fecha": "2024-05-17",
+             "partes": "SMM Cerro Verde Netherlands B.V. c. República del Perú"}
+    o = ing.de_sentencia(laudo)
+    assert o["titulo"] == "Laudo del CIADI. Caso N.° ARB/20/14 (SMM Cerro Verde Netherlands B.V. c. República del Perú)"
+    assert o["identificadores"] == [] and o["titulo_corto"] == "Laudo ARB/20/14" and o["tipo_zotero"] == "case"
+    cas = ing.de_sentencia({"clase": "casacion", "tribunal": "Corte Suprema de Justicia de la República", "expediente": "1234-2019-Lima"})
+    assert cas["titulo"] == "Casación de la Corte Suprema de Justicia de la República. Expediente N.° 1234-2019-Lima"
+    ex = {**_ex_tc(), "cal": {5: {"titulo": o["titulo"], "doi": "", "isbn": ""}, 6: {"titulo": "Laudo del CIADI. Caso N.° ARB/20/140", "doi": "", "isbn": ""}}, "zot": {}}
+    assert ing.cotejar(o, ex)["calibre"] == [5], "el caso ARB/20/14 no es el ARB/20/140"
+    assert ing.de_sentencia({**laudo, "titulo": "Un título propio"})["titulo"] == "Un título propio"
+
+
+def test_el_pdf_de_una_sentencia_se_reconoce_por_su_expediente(ing, tmp_path):
+    sys.path.insert(0, str(REPO / "tests" / "fuentes"))
+    from conftest import pdf_minimo
+    pdf = tmp_path / "s.pdf"
+    pdf.write_bytes(pdf_minimo("TRIBUNAL CONSTITUCIONAL EXP. N.° 0008-2003-AI/TC LIMA sentencia de 2004"))
+    titulo = ing.de_sentencia(STC)["titulo"]
+    assert ing.es_la_obra(pdf, titulo, "2003-11-11", "0008-2003-AI/TC") == "", "el título lo arma la biblioteca: basta el expediente"
+    assert "expediente" in ing.es_la_obra(pdf, titulo, "2003", "0009-2003-AI/TC")
