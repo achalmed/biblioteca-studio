@@ -1628,6 +1628,34 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.32 Lo que Calibre y Zotero hacen y aquí faltaba (2026-12-23)
+
+Edison: revisar «todas sus herramientas, funciones, opciones» de Calibre, Zotero, KOReader y Okular y llevarlas a Biblioteca
+Studio y a Ñawinchay, para que sean «más completas, avanzadas y complementarias». El inventario completo, con lo que ya
+estaba, lo nuevo y lo que se deja fuera, está en [comparacion.md](comparacion.md); lo del lector, en
+`nawinchay/docs/decisiones.md` §2.25.
+
+**El criterio.** Entra lo que ayuda a encontrar, comparar o sacar algo de la biblioteca, porque solo lee. No entra lo que
+edita, convierte, borra o funde: Zotero manda en metadatos y citas (N 9.6), Calibre en los archivos, y las escrituras van
+por la puerta.
+
+**La búsqueda.** Una sola gramática en `servicios/catalogo.py` para el campo de búsqueda y para las guardadas: `-` niega,
+`|` separa alternativas, `=` pide el valor exacto, `>`, `<` y los rangos valen en los campos numéricos, y `tiene:` y
+`falta:` miran si un dato está. Una búsqueda guardada es ese texto con un nombre, en QSettings: no crea nada en Calibre.
+
+**Posibles duplicados.** Una bandeja los agrupa por ISBN o DOI y por título y primer autor; los tomos de una colección con
+distinto número no cuentan. Solo señala.
+
+**Parecidos.** Por autor, colección y etiquetas en común; una etiqueta que llevan pocos libros acerca más que una que llevan
+todos. Cada uno dice su motivo.
+
+**La bibliografía.** `servicios/bibliografia.py` da BibTeX, RIS, CSL-JSON, CSV y APA 7 de lo elegido o de lo visible, sin
+tocar ninguna base. En BibTeX un libro sin clave queda fuera y se dice: la clave es la de Better BibTeX y no se inventa. El
+`references.bib` de un escrito sigue saliendo de Zotero y de su marco.
+
+**Los subrayados.** Se busca en los de todos los libros y todos los lectores (`lectura_base/lib/consulta.py buscar`, en solo
+lectura) y los de un libro se copian o se guardan en Markdown.
+
 ### §9.31 `taller`: lo que está en el Taller de Qillqa, para quien pinta una columna de trabajos (2026-12-21)
 
 Edison: los trabajos del Taller de Qillqa «deben estar en sincronización con Biblioteca Studio y Ñawinchay». La lista

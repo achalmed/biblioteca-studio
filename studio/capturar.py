@@ -149,7 +149,10 @@ def main() -> int:
     parser.add_argument("--orden-colecciones", default="", help="el orden de las colecciones del filtro: n · nombre · reciente")
     parser.add_argument("--ficha-al-final", action="store_true", help="con --libro: la ficha editorial desplazada hasta abajo (las etiquetas)")
     parser.add_argument("--marcar", default="", help="filas visibles elegidas en la selección múltiple, p. ej. «0,2,3» (2026-11-23)")
-    parser.add_argument("--bandeja", default="", help="clasificar · fichas · sin_clave · sin_zotero · sin_portada")
+    parser.add_argument("--bandeja", default="", help="clasificar · fichas · sin_clave · sin_zotero · sin_portada · duplicados")
+    parser.add_argument("--bibliografia", default="", help="abre «Exportar la bibliografía» en ese formato: bibtex · ris · csl · csv · apa (§9.32)")
+    parser.add_argument("--subrayados", default="", help="con --area lectura: lo buscado en todos los subrayados (§9.32)")
+    parser.add_argument("--guardar-busqueda", default="", help="con --buscar: la guarda con ese nombre (§9.32)")
     parser.add_argument("--operacion", default="", help="la operación elegida (id del catálogo)")
     parser.add_argument("--fila", type=int, default=0, help="en una etapa, la fila seleccionada de la tabla (−1 ninguna)")
     parser.add_argument("--pestana", type=int, default=-1, help="en una etapa, el lado: 0 Elemento · 1 Operación · 2 Plan · 3 Registro · 4 Salida")
@@ -263,6 +266,18 @@ def main() -> int:
                 QTimer.singleShot(500, lambda: raiz.findChild(_QO, "buscadorMapa").setProperty("text", args.buscar))
             else:
                 libros.buscar(args.buscar)
+                if args.guardar_busqueda:
+                    libros.guardarBusqueda(args.guardar_busqueda)
+        if args.subrayados:
+            from gui_comun.qt import QObject as _QS
+            QTimer.singleShot(500, lambda: raiz.findChild(_QS, "buscaSubrayados").setProperty("text", args.subrayados))
+        if args.bibliografia:
+            from gui_comun.qt import QObject as _QB
+
+            def ver_bibliografia():
+                raiz.findChild(_QB, "dialogoBibliografia").setProperty("formato", args.bibliografia)
+                interfaz.pedir.emit("bibliografia", {})
+            QTimer.singleShot(900, ver_bibliografia)
         if args.libro:
             libros.fijarId(args.libro)
         for i in [int(x) for x in args.marcar.split(",") if x.strip()]:

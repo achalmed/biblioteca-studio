@@ -40,6 +40,31 @@ def test_lectura_resumen_libros_y_subrayados(app, entorno, muestra):
 
 
 @requiere_binding
+def test_buscar_en_todos_los_subrayados_y_exportar_los_de_un_libro(app, entorno, muestra, tmp_path):
+    """§9.32: todas las palabras, sin tildes ni mayúsculas, en el texto o en la nota; y los de un libro, en Markdown."""
+    from biblioteca_app.controladores.lectura import Lectura
+    db = Path(muestra.entorno["LECTURA_DB"])
+    antes = db.stat().st_mtime_ns
+    lec = Lectura(None, vigilar=False)
+    lec.buscarSubrayados("conectividad CREDITO")
+    assert lec.totalHallados == 1 and lec.hallados[0]["titulo"].startswith("Economía") and lec.hallados[0]["id"] == lec.libros[0]["id"]
+    lec.buscarSubrayados("dato del crédito")                       # está en la nota de Okular, no en el texto
+    assert [h["origen"] for h in lec.hallados] == ["Okular"]
+    lec.buscarSubrayados("nada de esto")
+    assert lec.hallados == [] and lec.totalHallados == 0
+    lec.buscarSubrayados("")
+    assert lec.busquedaSubrayados == "" and lec.hallados == []
+    md = lec.subrayados_markdown()
+    assert md.startswith("# Economía") and "> Las ciudades" in md and "> — p. 12" in md and "la idea central" in md
+    lec.fijarOrigen("okular")
+    assert "Las ciudades" not in lec.subrayados_markdown()
+    lec.exportarSubrayados(str(tmp_path / "s.md"))
+    assert (tmp_path / "s.md").read_text(encoding="utf-8") == lec.subrayados_markdown()
+    assert lec.nombreExportar.endswith(" - subrayados.md") and "/" not in lec.nombreExportar
+    assert db.stat().st_mtime_ns == antes
+
+
+@requiere_binding
 def test_lectura_sin_base(app, entorno, muestra, monkeypatch, tmp_path):
     from biblioteca_app.controladores.lectura import Lectura
     monkeypatch.setenv("LECTURA_DB", str(tmp_path / "no-existe" / "lectura.sqlite"))

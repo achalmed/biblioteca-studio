@@ -181,6 +181,13 @@ QQC2.SplitView {
                 QQC2.ToolTip.text: "Ctrl+Mayús+D · el PDF (o, sin él, el primer formato) de cada uno; no sobrescribe nada"
                 QQC2.ToolTip.visible: hovered
             }
+            QQC2.Button {
+                icon.name: "document-export"
+                text: "Bibliografía…"
+                onClicked: studio.acciones.accion("libro.bibliografia").disparar()
+                QQC2.ToolTip.text: "Ctrl+Mayús+B · BibTeX, RIS, CSL-JSON, CSV o APA 7 de lo elegido"
+                QQC2.ToolTip.visible: hovered
+            }
             QQC2.ToolButton {
                 icon.name: "edit-select-all"
                 text: "Todo lo visible"

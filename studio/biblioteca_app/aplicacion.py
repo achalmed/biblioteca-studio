@@ -134,8 +134,10 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
                        al_disparar=lambda *_: espacio.abrirTerminal(str(REPO)), descripcion="Una terminal en biblioteca-studio/: las mismas órdenes que corre la ventana")
     # --- Editar
     acciones.registrar("editar.filtrar", "&Buscar", "edit-find", StandardKey.Find, "Editar", al_disparar=pedir("buscar"),
-                       descripcion="En el catálogo, título:, autor:, año: (o 1990-2000), serie:, etiqueta:, id:, clave:; en una etapa, filtra su tabla")
+                       descripcion="En el catálogo, título:, autor:, año: (o 1990-2000), serie:, etiqueta:, id:, clave:, tiene:, falta:, - para negar y | para alternativas; en una etapa, filtra su tabla")
     acciones.registrar("editar.todo", "Seleccionar &todo", "edit-select-all", StandardKey.SelectAll, "Editar", al_disparar=pedir("seleccionar_todo"))
+    acciones.registrar("editar.subrayados", "Buscar en los &subrayados", "draw-highlight", "Ctrl+Alt+F", "Editar", al_disparar=pedir("subrayados"),
+                       descripcion="En los subrayados y las notas de todos los libros y de todos los lectores (la base de lectura)")
     # --- Ver: las áreas, la forma del catálogo, los filtros y las etapas
     for i, (a, t, icono) in enumerate(AREAS, start=1):
         acciones.registrar(f"ver.area.{a}", f"&{i} {t}", icono, f"Ctrl+{i}", "Ver › Área", marcable=True, al_disparar=lambda *_, n=a: espacio.fijarArea(n))
@@ -183,6 +185,11 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
                        al_disparar=lambda *_: libros.copiarADescargas(), operacion="lectura",
                        descripcion="El PDF (o, sin él, el primer formato) de cada libro elegido —Ctrl+clic, Mayús+clic, Ctrl+A— o del de la ficha, "
                                    "a tu carpeta de descargas; no sobrescribe nada y no toca la biblioteca")
+    acciones.registrar("libro.bibliografia", "E&xportar la bibliografía…", "document-export", "Ctrl+Shift+B", "Libro", habilitada=False,
+                       al_disparar=pedir("bibliografia"), operacion="lectura",
+                       descripcion="BibTeX, RIS, CSL-JSON, CSV o APA 7 de los libros elegidos o de todo lo visible: se ve, se copia o se guarda")
+    acciones.registrar("libro.azar", "Un libro al a&zar", "media-playlist-shuffle", "Ctrl+Shift+R", "Libro", habilitada=False,
+                       al_disparar=lambda *_: libros.alAzar(), descripcion="Uno cualquiera de los visibles, con la búsqueda y los filtros puestos")
     acciones.registrar("libro.nota", "&Nota de lectura", "document-edit", None, "Libro", habilitada=False, al_disparar=libros.abrirNota,
                        descripcion="La nota enlazada en «apuntes» o la de Zotero Integration (notas/<clave>.md), si existe")
     acciones.registrar("libro.copiar_clave", "Copiar la c&lave para citar", "edit-copy", "Ctrl+Shift+C", "Libro", habilitada=False,
@@ -205,12 +212,12 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
 
     acciones.definir_menus([
         ("&Archivo", ["archivo.abrir", "archivo.carpeta", "archivo.copiar", "|", "archivo.entrada", "archivo.terminal", "|", "app.salir"]),
-        ("&Editar", ["editar.filtrar", "editar.todo"]),
+        ("&Editar", ["editar.filtrar", "editar.subrayados", "editar.todo"]),
         ("&Ver", [f"ver.area.{a}" for a, _t, _i in AREAS] + ["|", "ver.forma", "ver.filtros", "|",
                   ("&Etapa", [f"ver.vista.{e.id}" for e in ops.ETAPAS if e.id != "libros"]), "|", "ver.releer", "ver.indice", "|", "ventana.pantalla_completa"]),
         ("&Método", ["op.simular", "op.aplicar", "op.cancelar", "|", "metodo.catalogar_ia", "|"]
                     + [(f"&{e.nombre}", [f"op.{o.id}" for o in e.operaciones]) for e in ops.ETAPAS if e.operaciones]),
-        ("&Libro", ["libro.archivo", "libro.dolphin", "|", "libro.calibre", "libro.zotero", "libro.nota", "|", "libro.copiar_clave", "libro.fichas"]),
+        ("&Libro", ["libro.archivo", "libro.dolphin", "|", "libro.calibre", "libro.zotero", "libro.nota", "|", "libro.copiar_clave", "libro.bibliografia", "libro.fichas", "|", "libro.azar"]),
         ("&Herramientas", ["herr.lanzador", "|", "ventana.paleta"]),
         ("A&justes", ["app.ajustes"]),
         ("Ay&uda", ["ayuda.manual", "ayuda.metodo", "ayuda.operacion", "app.acerca"]),
@@ -286,6 +293,8 @@ def construir(app: Aplicacion, cache: Path | None = None, vigilar_puerta: bool =
         acciones.habilitar("libro.archivo", hay_libro and bool(libros.ruta_archivo()))
         acciones.habilitar("libro.dolphin", hay_libro and bool(libros.rutaCarpeta))
         acciones.habilitar("libro.descargas", en_libros and not libros.copiando and (libros.nMarcados > 0 or bool(libros.ruta_archivo())))
+        acciones.habilitar("libro.bibliografia", en_libros and libros.visibles > 0)
+        acciones.habilitar("libro.azar", espacio.area == "catalogo" and libros.visibles > 1)
         acciones.marcar("ver.forma", libros.enLista)
         acciones.habilitar("libro.nota", hay_libro and libros.hayNota)
         acciones.habilitar("libro.copiar_clave", hay_libro and bool(libros.clave))

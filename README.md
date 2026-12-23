@@ -66,7 +66,7 @@ la escritura en `metadata.db` sin compartir código. Hace dos cosas:
   los metadatos bibliográficos (`docs/citar.md` §1): cada sistema solo rellena lo vacío del otro, y los relojes de lectura de KOReader y de Zotero nunca
   se copian entre sí: Calibre los suma en `#tiempo_estudio`.
 - **Biblioteca Studio** (`studio/`): un gestor bibliográfico (QML + Kirigami, `gui-comun` 3.0): catálogo con portadas,
-  búsqueda por campo, ficha editorial, bandejas y la misma cadena de etapas, con F5 (simular) y Ctrl+Intro (aplicar con
+  búsqueda por campo y búsquedas guardadas, ficha editorial, bibliografía en cinco formatos, bandejas y la misma cadena de etapas, con F5 (simular) y Ctrl+Intro (aplicar con
   los seis pasos de la puerta a la vista); y los complementos «Ecosistema» de Calibre, KOReader y Zotero, que llevan de
   un libro a las otras dos aplicaciones, a su clave y a su nota (`docs/decisiones.md` §2.10, §2.12, §2.13).
 

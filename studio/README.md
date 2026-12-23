@@ -38,7 +38,10 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
   fuentes nuevas en LaTeX Studio, las bandejas con algo). Lo que no tiene datos no se muestra.
 - **Catálogo**: las portadas de Calibre en miniatura (o la lista compacta, Ctrl+G), con su orden y la barra de lectura
   de KOReader; la búsqueda (Ctrl+F) por palabras o por campo (`titulo:`, `autor:`, `año:2010` o `año:1990-2000`,
-  `serie:`, `etiqueta:`, `id:` con el ISBN, el DOI o el número de Calibre, `clave:`); los filtros por colección (la serie),
+  `serie:`, `etiqueta:`, `id:` con el ISBN, el DOI o el número de Calibre, `clave:`, `editorial:`, `idioma:`, `formato:`,
+  `paginas:>300`, `leido:`, `añadido:`, `estado:`), con `-` para negar, `|` para alternativas, `=` para el valor exacto y
+  `tiene:` o `falta:` para lo que está o no (§9.32); las búsquedas se guardan con nombre; «Un libro al azar»
+  (Ctrl+Mayús+R) y «Exportar la bibliografía» (Ctrl+Mayús+B: BibTeX, RIS, CSL-JSON, CSV o APA 7); los filtros por colección (la serie),
   autor, década y tipo con sus cuentas (F9), y arriba la fila de los puestos, que se quitan de un toque; la **selección
   múltiple** (Ctrl+clic alterna, Mayús+clic elige un rango, Ctrl+A todo lo visible, Esc la quita) con su barra y
   «Copiar los PDF a Descargas» (Ctrl+Mayús+D: el PDF —o, sin él, el primer formato— de cada uno a `DESCARGAS_DIR`, sin

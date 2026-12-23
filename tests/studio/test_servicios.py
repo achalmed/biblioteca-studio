@@ -179,6 +179,71 @@ def test_consulta_por_campo():
         assert cat.cumple(libro, cat.consulta(consulta)) is esperado, consulta
 
 
+def _libro(i, titulo, autores, **mas):
+    """Un libro completo del catálogo (las claves de `cat.leer`), con lo que cada prueba cambie."""
+    base = {"id": str(i), "titulo": titulo, "autores": autores, "carpeta": f"x/{i}", "año": 2020, "serie": "", "serie_indice": None, "etiquetas": [],
+            "editorial": "", "idiomas": ["spa"], "identificadores": {}, "descripcion": "", "tipo": "Book", "paginas": None, "formatos": [],
+            "portada": True, "orden_titulo": titulo, "orden_autor": "", "añadido": "", "ko_progreso": None, "ko_estado": "", "ko_minutos": 0,
+            "ko_ultima": "", "zotero_key": "", "clave": "", "fichas": [], "nota": ""}
+    return {**base, **mas}
+
+
+def test_la_busqueda_avanzada_niega_alterna_y_mide():
+    """§9.32: lo de la búsqueda avanzada de Calibre y de Zotero, sin cambiar lo que ya se escribía."""
+    assert cat.consulta("-etiqueta:tesis -ley") == [("-etiqueta", "tesis"), ("-", "ley")]
+    assert cat.consulta("autor:a | autor:b") == [("|", [[("autor", "a")], [("autor", "b")]])]
+    assert cat.consulta("quispe |") == [("", "quispe")] and cat.consulta("|") == []        # a medio escribir
+    libro = _libro(1, "Economía urbana", ["Rosa, Quispe"], etiquetas=["desarrollo", "ciudades"], editorial="Fondo Editorial", paginas=320,
+                   identificadores={"doi": "10.1/x"}, formatos=[{"formato": "PDF"}], ko_progreso=0.5, ko_estado="reading", portada=False,
+                   descripcion="<p>Sobre la región</p>", **{"añadido": "2026-11-05"})
+    for consulta, esperado in (("-economia", False), ("-ley", True), ("autor:sen | autor:quispe", True), ("ley | tesis", False),
+                               ("autor:quispe -etiqueta:ciudades | año:2020", True), ("etiqueta:=desarrollo", True), ("etiqueta:=desarroll", False),
+                               ("tiene:doi", True), ("falta:doi", False), ("falta:portada", True), ("tiene:pdf", True), ("tiene:epub", False),
+                               ("-tiene:epub", True), ("tiene:cosa", False), ("falta:cosa", False), ("formato:pdf", True), ("editorial:fondo", True),
+                               ("idioma:spa", True), ("descripcion:region", True), ("paginas:>300", True), ("paginas:100-200", False),
+                               ("paginas:320", True), ("leido:>=50", True), ("leido:50%", True), ("leido:<50", False), ("estado:leyendo", True),
+                               ("estado:terminado", False), ("añadido:2026-11", True), ("añadido:>2026-11", False), ("añadido:>=2026-11", True),
+                               ("año:>2019", True), ("año:<2020", False), ("paginas:muchas", False)):
+        assert cat.cumple(libro, cat.consulta(consulta)) is esperado, consulta
+    assert cat.cumple(_libro(2, "X", []), cat.consulta("paginas:<999")) is False          # sin dato no cumple ninguna medida
+
+
+def test_duplicados_y_parecidos():
+    libros = [_libro(1, "Pobreza y desigualdad", ["Rosa, Quispe"], año=2010), _libro(2, "Pobreza y Desigualdad.", ["Quispe, Rosa"], año=2018),
+              _libro(3, "Otro", ["Ana, Ríos"], identificadores={"isbn": "978-612-0000011"}), _libro(4, "Otro (2.ª ed.)", ["A. Ríos"], identificadores={"isbn": "9786120000011"}),
+              _libro(5, "Curso", ["Luis, Paz"], serie="Curso", serie_indice=1.0), _libro(6, "Curso", ["Luis, Paz"], serie="Curso", serie_indice=2.0),
+              _libro(7, "Pobreza y desigualdad", ["Luis, Paz"])]
+    g = cat.duplicados(libros)
+    assert [(x["ids"], x["motivo"]) for x in g] == [(["3", "4"], "Mismo ISBN 9786120000011"),
+                                                    (["1", "2"], "Mismo título y autor, de distinto año (¿otra edición?)")]    # ni los tomos ni otro autor
+    a = _libro(1, "A", ["X"], etiquetas=["comun", "rara"], serie="S")
+    otros = [a, _libro(2, "B", ["X"]), _libro(3, "C", ["Z"], etiquetas=["comun"]), _libro(4, "D", ["Z"], etiquetas=["comun", "rara"]),
+             _libro(5, "E", ["Z"]), _libro(6, "F", ["Z"], etiquetas=["comun"])]
+    p = cat.parecidos(a, otros)
+    assert [x["id"] for x in p] == ["2", "4", "3", "6"] and p[0]["motivo"] == "X" and p[1]["motivo"] == "rara, comun"
+
+
+def test_la_bibliografia_en_cinco_formatos():
+    """§9.32: la clave es la de Zotero o ninguna; una institución no se parte; los autores de Calibre van «Nombre, Apellidos»."""
+    import csv, io
+    import json as _json
+    from biblioteca_app.servicios import bibliografia as b
+    uno = _libro(1, "Costos & precios: 100 %", ["Rosa, Quispe Rojas", "Banco Central de Reserva del Perú"], clave="quispeCostos2020",
+                 editorial="Fondo", tipo="Report", identificadores={"doi": "10.1/abc"})
+    dos = _libro(2, "Sin clave", ["Ana, Ríos"], año=None)
+    r = b.exportar([uno, dos], "bibtex")
+    assert r["n"] == 1 and r["sin_clave"] == ["Sin clave"] and "@techreport{quispeCostos2020," in r["texto"] and "Ríos" not in r["texto"]
+    assert r"Costos \& precios: 100 \%" in r["texto"] and "author = {Quispe Rojas, Rosa and {Banco Central de Reserva del Perú}}" in r["texto"]
+    assert "institution = {Fondo}" in r["texto"] and r["texto"].count("{") == r["texto"].count("}")
+    r = b.exportar([uno, dos], "ris")
+    assert r["n"] == 2 and "TY  - RPRT" in r["texto"] and "AU  - Quispe Rojas, Rosa" in r["texto"] and r["texto"].count("ER  - ") == 2
+    c = _json.loads(b.exportar([uno, dos], "csl")["texto"])
+    assert c[0]["type"] == "report" and c[0]["author"][1] == {"literal": "Banco Central de Reserva del Perú"} and "issued" not in c[1]
+    filas = list(csv.DictReader(io.StringIO(b.exportar([uno, dos], "csv")["texto"])))
+    assert filas[0]["titulo"] == uno["titulo"] and filas[1]["año"] == ""
+    assert "Ríos, A. (s. f.). *Sin clave*." in b.exportar([dos], "apa")["texto"]
+
+
 def test_facetas_bandejas_y_orden():
     base = {"serie": "", "autores": [], "año": None, "tipo": "", "zotero_key": "", "clave": "", "fichas": [], "portada": True, "orden_titulo": "", "orden_autor": "", "añadido": ""}
     libros = [dict(base, id="1", titulo="B", orden_titulo="B", serie="S", autores=["X"], año=2021, tipo="book", zotero_key="Z1", clave="k1", fichas=["catalogacion/fichas/1_b.md"], añadido="2026-01-02"),
@@ -197,7 +262,7 @@ def test_facetas_bandejas_y_orden():
     assert b["clasificar"]["libros"] == ["2", "3"] and [e["archivo"] for e in b["clasificar"]["otros"]] == ["x.pdf"]
     assert b["fichas"]["libros"] == ["1"] and [e["archivo"] for e in b["fichas"]["otros"]] == ["9_z.md"]
     assert b["sin_clave"]["libros"] == ["2"] and b["sin_zotero"]["libros"] == ["3"] and b["sin_portada"]["libros"] == ["2"]
-    assert b["fichas"]["n"] == 2
+    assert b["fichas"]["n"] == 2 and b["duplicados"]["n"] == 0
 
 
 def test_catalogo_lee_la_muestra_en_solo_lectura(muestra):

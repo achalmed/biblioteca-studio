@@ -25,6 +25,7 @@ respuestas, los temas, el signo, si la dio por leída y su versión), que la fic
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -79,6 +80,17 @@ def _cita(a: dict) -> str:
     if not texto:
         return a.get("nota") or ""
     return f"“{texto}”" + (f" ({lugar})" if lugar else "")
+
+
+def _vista(a: dict) -> dict:
+    """Un subrayado de la base como lo pinta la ventana (el del libro elegido y el de la búsqueda en todos)."""
+    fecha = (a.get("modificada") or a.get("creada") or "")[:10]
+    primero = a["vive_en"][0] if a["vive_en"] else ""
+    return {"uid": a["uid"], "texto": a["texto"], "nota": a["nota"], "color": a["color"] or "",
+            "colorOrigen": COLORES.get(primero, ""), "origen": NOMBRES.get(primero, primero),
+            "lugar": a["lugar"], "intencion": a["intencion"], "tipo": a["tipo"],
+            "detalle": " · ".join(x for x in (a["lugar"], ", ".join(NOMBRES.get(o, o) for o in a["vive_en"]), fecha, a["intencion"]) if x),
+            "cita": _cita(a)}
 
 
 UNIDAD = "lectura-base"
@@ -177,6 +189,7 @@ class Lectura(QObject):
     aviso = Signal(str, str)
 
     sincroniaCambiada = Signal()
+    busquedaCambiada = Signal()             # lo que se busca en los subrayados de toda la biblioteca
 
     def __init__(self, libros=None, ruta: Path | None = None, vigilar: bool = True, parent=None, tareas=None,
                  sincronia: Sincronia | None = None):
@@ -205,6 +218,7 @@ class Lectura(QObject):
         self._red: dict | None = None           # el grafo con los temas dentro (§9.21)
         self._filtro_mapa = ""                  # lo que se busca en el grafo (§9.22)
         self._origen = ""
+        self._busca, self._hallados, self._n_hallados = "", [], 0
         self._vigia = None
         self._espera = QTimer(self)
         self._espera.setSingleShot(True)
@@ -253,6 +267,8 @@ class Lectura(QObject):
         self._version += 1
         self._vigilar()
         self.cambiado.emit()
+        if self._busca:
+            self._buscar()                # la base cambió: lo hallado se rehace
         if self._id < 0 and self._lista and self._lista[0]["calibre_id"] is not None:
             self.elegir(int(self._lista[0]["calibre_id"]))
         else:
@@ -530,19 +546,85 @@ class Lectura(QObject):
 
     @Property("QVariantList", notify=libroCambiado)
     def anotaciones(self) -> list:
-        salida = []
-        for a in (self._libro or {}).get("anotaciones") or []:
-            if self._origen and self._origen not in a["vive_en"]:
-                continue
-            fecha = (a.get("modificada") or a.get("creada") or "")[:10]
-            primero = a["vive_en"][0] if a["vive_en"] else ""
-            salida.append({"uid": a["uid"], "texto": a["texto"], "nota": a["nota"], "color": a["color"] or "",
-                           "colorOrigen": COLORES.get(primero, ""), "origen": NOMBRES.get(primero, primero),
-                           "lugar": a["lugar"], "intencion": a["intencion"], "tipo": a["tipo"],
-                           "detalle": " · ".join(x for x in (a["lugar"], ", ".join(NOMBRES.get(o, o) for o in a["vive_en"]), fecha,
-                                                             a["intencion"]) if x),
-                           "cita": _cita(a)})
-        return salida
+        return [_vista(a) for a in self._del_origen()]
+
+    def _del_origen(self) -> list[dict]:
+        return [a for a in (self._libro or {}).get("anotaciones") or [] if not self._origen or self._origen in a["vive_en"]]
+
+    # ------------------------------------------------------------------- los subrayados fuera de la ventana (§9.32)
+    def subrayados_markdown(self) -> str:
+        """Los del libro elegido (los del origen elegido, si hay uno) en Markdown: cada pasaje como cita, su lugar y su nota."""
+        l = self._libro or {}
+        filas = self._del_origen()
+        if not filas:
+            return ""
+        partes = [f"# {l.get('titulo') or 'Libro %s' % l.get('calibre_id')}"] + ([l["autores"]] if l.get("autores") else [])
+        for a in filas:
+            texto = (a.get("texto") or "").strip()
+            pie = " · ".join(x for x in (a["lugar"], a.get("intencion") or "", ", ".join(NOMBRES.get(o, o) for o in a["vive_en"])) if x)
+            bloque = "\n".join("> " + r for r in texto.splitlines()) + "\n" if texto else ""
+            partes.append(bloque + (f">\n> — {pie}" if texto else f"**{pie}**") + (f"\n\n{a['nota'].strip()}" if (a.get("nota") or "").strip() else ""))
+        return "\n\n".join(partes) + "\n"
+
+    @Slot()
+    def copiarSubrayados(self) -> None:
+        texto = self.subrayados_markdown()
+        if texto:
+            QGuiApplication.clipboard().setText(texto)
+            n = len(self._del_origen())
+            self.aviso.emit(f"{n} subrayado{'s copiados' if n != 1 else ' copiado'} en Markdown.", "positivo")
+        else:
+            self.aviso.emit("Este libro no tiene subrayados que copiar.", "aviso")
+
+    @Slot(str)
+    def exportarSubrayados(self, ruta: str) -> None:
+        """Los guarda en el archivo que se eligió en el diálogo (que ya preguntó si existía)."""
+        texto = self.subrayados_markdown()
+        if not texto or not ruta:
+            return
+        try:
+            Path(ruta).write_text(texto, encoding="utf-8")
+        except OSError as e:
+            self.aviso.emit(f"No se pudo guardar: {e}", "error")
+            return
+        self.aviso.emit(f"Subrayados guardados en {ruta}", "positivo")
+
+    @Property(str, notify=libroCambiado)
+    def nombreExportar(self) -> str:
+        titulo = re.sub(r'[\\/:*?"<>|]+', " ", (self._libro or {}).get("titulo") or "libro")
+        return " ".join(titulo.split())[:80].strip() + " - subrayados.md"
+
+    # ------------------------------------------------------------------------- buscar en todos los subrayados (§9.32)
+    @Slot(str)
+    def buscarSubrayados(self, texto: str) -> None:
+        texto = " ".join((texto or "").split())
+        if texto == self._busca:
+            return
+        self._busca = texto
+        self._buscar()
+
+    def _buscar(self) -> None:
+        try:
+            filas, self._n_hallados = consulta.buscar(self._busca, self.ruta()) if len(self._busca) > 1 else ([], 0)
+        except Exception as e:  # noqa: BLE001 — una base a medio escribir: se dice y se reintenta en la próxima señal
+            filas, self._n_hallados = [], 0
+            self.aviso.emit(f"No se pudo buscar en la base de lectura: {e}", "aviso")
+        self._hallados = [dict(_vista(a), id=-1 if a["calibre_id"] is None else int(a["calibre_id"]),
+                               titulo=a["titulo"] or (f"Libro {a['calibre_id']}" if a["calibre_id"] is not None else "Fuera de la biblioteca"))
+                          for a in filas]
+        self.busquedaCambiada.emit()
+
+    @Property(str, notify=busquedaCambiada)
+    def busquedaSubrayados(self) -> str:
+        return self._busca
+
+    @Property("QVariantList", notify=busquedaCambiada)
+    def hallados(self) -> list:
+        return self._hallados
+
+    @Property(int, notify=busquedaCambiada)
+    def totalHallados(self) -> int:
+        return self._n_hallados
 
     @Slot(str)
     def copiar(self, texto: str) -> None:

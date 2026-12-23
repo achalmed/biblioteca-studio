@@ -7,7 +7,10 @@ B6 y B8; `docs/reingenieria.md`).
   ventana no abre las bases), unidos al índice (clave de Zotero, clave para citar, fichas, nota). El JSON del índice y
   su orden no cambian: son contrato de los complementos.
 - `consulta(texto)`, `planos(libro)` y `cumple(libro, terminos)`: la búsqueda avanzada (`titulo:`, `autor:`, `año:` o un rango,
-  `serie:`, `etiqueta:`, `id:`, `clave:`; palabras sueltas en todo; comillas para agrupar), sin tildes ni mayúsculas.
+  `serie:`, `etiqueta:`, `id:`, `clave:`; palabras sueltas en todo; comillas para agrupar), sin tildes ni mayúsculas. Desde
+  el 2026-12-23 (§9.32), como la búsqueda avanzada de Calibre y de Zotero: `-` niega, `|` separa alternativas, `=` pide el
+  valor exacto, `tiene:` y `falta:` miran si un dato está, y `paginas:`, `leido:` y `añadido:` aceptan `>`, `<` y rangos.
+- `duplicados(libros)` y `parecidos(libro, libros)`: los que parecen el mismo libro y los que se le acercan, con su porqué.
 - `facetas(libros, ordenes)`: los valores de los filtros (colección = la serie, autor, década, tipo) con su cuenta, en el
   orden que el autor elija por grupo (`ORDENES_FACETA`: más libros, nombre en orden natural, recientes; 2026-11-22).
 - `clave_orden(orden)` y `grupo_de(libro, agrupar)`: el orden del catálogo (también por colección e índice de serie,
@@ -16,6 +19,7 @@ B6 y B8; `docs/reingenieria.md`).
 """
 from __future__ import annotations
 
+import math
 import re
 import shlex
 import unicodedata
@@ -24,9 +28,22 @@ from pathlib import Path
 
 CAMPOS = {"titulo": "titulo", "título": "titulo", "autor": "autor", "autores": "autor", "año": "año", "ano": "año", "anio": "año",
           "serie": "serie", "coleccion": "serie", "colección": "serie", "etiqueta": "etiqueta", "etiquetas": "etiqueta", "tag": "etiqueta",
-          "id": "id", "isbn": "id", "doi": "id", "clave": "clave", "tipo": "tipo"}
+          "id": "id", "isbn": "id", "doi": "id", "clave": "clave", "tipo": "tipo",
+          "editorial": "editorial", "idioma": "idioma", "formato": "formato", "descripcion": "descripcion", "resumen": "descripcion",
+          "paginas": "paginas", "leido": "leido", "añadido": "añadido", "estado": "estado", "tiene": "tiene", "falta": "falta"}
+ESTADOS_KO = {"leyendo": "reading", "terminado": "complete", "abandonado": "abandoned"}
+# lo que miran `tiene:` y `falta:`; la clave, sin tildes ni mayúsculas
+PRESENCIAS = {
+    "portada": lambda l: l["portada"], "clave": lambda l: l["clave"], "zotero": lambda l: l["zotero_key"],
+    "ficha": lambda l: l["fichas"], "nota": lambda l: l["nota"], "serie": lambda l: l["serie"], "coleccion": lambda l: l["serie"],
+    "etiqueta": lambda l: l["etiquetas"], "etiquetas": lambda l: l["etiquetas"], "tipo": lambda l: l["tipo"], "ano": lambda l: l["año"],
+    "autor": lambda l: l["autores"], "editorial": lambda l: l["editorial"], "idioma": lambda l: l["idiomas"],
+    "descripcion": lambda l: l["descripcion"], "paginas": lambda l: l["paginas"], "archivo": lambda l: l["formatos"],
+    "lectura": lambda l: l["ko_progreso"] or l["ko_estado"], "isbn": lambda l: l["identificadores"].get("isbn"),
+    "doi": lambda l: l["identificadores"].get("doi"), "pdf": lambda l: _con_formato(l, "pdf"), "epub": lambda l: _con_formato(l, "epub"),
+}
 ORDENES = (("titulo", "Título"), ("autor", "Autor"), ("año", "Año"), ("añadido", "Recién añadidos"),
-           ("serie", "Colección (índice)"))
+           ("serie", "Colección (índice)"), ("lectura", "Última lectura"), ("progreso", "Avance de lectura"), ("paginas", "Páginas"))
 AGRUPAR = (("", "Sin agrupar"), ("coleccion", "Colección"), ("autor", "Autor"), ("tipo", "Tipo"), ("decada", "Año (década)"))
 ORDENES_FACETA = (("n", "Más libros primero"), ("nombre", "Por nombre"), ("reciente", "Recién añadidos primero"))
 SIN_GRUPO = {"coleccion": "Sin colección", "autor": "Sin autor", "tipo": "sin tipo", "decada": "sin año"}
@@ -41,6 +58,8 @@ BANDEJAS = (
      "Libros de Calibre que Zotero todavía no tiene enlazados", "sincronizar", "enlazar_zotero"),
     ("sin_portada", "Sin portada", "image-missing",
      "Libros sin cover.jpg en su carpeta de Calibre", "catalogar", "catalogacion"),
+    ("duplicados", "Posibles duplicados", "edit-copy",
+     "El mismo ISBN o DOI, o el mismo título y autor: se comparan aquí y se funden en Calibre", "", ""),
 )
 
 
@@ -129,25 +148,80 @@ def leer(calibre_db: Path, indice: dict | None = None, biblioteca: Path | None =
 
 
 # ---------------------------------------------------------------------------- la búsqueda avanzada
-def consulta(texto: str) -> list[tuple[str, str]]:
-    """[(campo o "", valor)] de «autor:quispe año:2019-2021 "ciudades pequeñas"»; un campo desconocido busca en todo."""
+def _termino(p: str) -> tuple[str, str] | None:
+    """El término de una parte de la búsqueda; con «-» delante, su campo lleva el «-» (lo que no debe cumplir)."""
+    niega = len(p) > 1 and p.startswith("-")
+    if niega:
+        p = p[1:]
+    campo, sep, valor = p.partition(":")
+    if sep and _plano(campo) in _CAMPOS_PLANOS and valor:
+        t = (_CAMPOS_PLANOS[_plano(campo)], _plano(valor))
+    elif p.strip():
+        t = ("", _plano(p))
+    else:
+        return None
+    return ("-" + t[0], t[1]) if niega else t
+
+
+def consulta(texto: str) -> list[tuple]:
+    """[(campo o "", valor)] de «autor:quispe año:2019-2021 "ciudades pequeñas"»; un campo desconocido busca en todo.
+    «-etiqueta:tesis» da ("-etiqueta", "tesis"). Con «|» suelto da un solo término, ("|", [consulta, consulta…]): cumple
+    el que cumple cualquiera de los lados."""
     try:
         partes = shlex.split(texto or "")
     except ValueError:                       # comillas sin cerrar: se buscan las palabras tal cual
         partes = (texto or "").split()
-    terminos = []
+    lados: list[list] = [[]]
     for p in partes:
-        campo, sep, valor = p.partition(":")
-        if sep and _plano(campo) in _CAMPOS_PLANOS and valor:
-            terminos.append((_CAMPOS_PLANOS[_plano(campo)], _plano(valor)))
-        elif p.strip():
-            terminos.append(("", _plano(p)))
-    return terminos
+        if p == "|":
+            lados.append([])
+        elif (t := _termino(p)) is not None:
+            lados[-1].append(t)
+    lados = [x for x in lados if x]          # «quispe |», a medio escribir, busca «quispe»
+    if len(lados) > 1:
+        return [("|", lados)]
+    return lados[0] if lados else []
+
+
+def _con_formato(libro: dict, formato: str) -> bool:
+    return any(formato == _plano(f.get("formato")) for f in libro["formatos"])
+
+
+def _en_texto(valor: str, *textos: str) -> bool:
+    """¿Alguno contiene el valor? Con «=» delante, ¿alguno es exactamente ese?"""
+    if len(valor) > 1 and valor.startswith("="):
+        return valor[1:] in textos
+    return any(valor in t for t in textos)
+
+
+def _compara(n, valor: str) -> bool:
+    """«300», «>300», «<=50» o «100-200» contra un número; sin número, no cumple."""
+    if n is None:
+        return False
+    if m := re.fullmatch(r"(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)", valor):
+        return float(m.group(1)) <= n <= float(m.group(2))
+    if m := re.fullmatch(r"(>=|<=|>|<|=)?\s*(\d+(?:\.\d+)?)", valor):
+        v = float(m.group(2))
+        return {">": n > v, "<": n < v, ">=": n >= v, "<=": n <= v}.get(m.group(1), n == v)
+    return False
+
+
+def _en_fecha(fecha: str, valor: str) -> bool:
+    """«2026», «2026-11», «>2026-10-15» o «<2025» contra una fecha «AAAA-MM-DD». «>2026-10» es después de ese mes."""
+    if not fecha:
+        return False
+    m = re.fullmatch(r"(>=|<=|>|<)?\s*(\d{4}(?:-\d{2}){0,2})", valor)
+    if not m:
+        return False
+    f, v = fecha[:len(m.group(2))], m.group(2)
+    return {">": f > v, "<": f < v, ">=": f >= v, "<=": f <= v}.get(m.group(1), f == v)
 
 
 def _en_año(año: int | None, valor: str) -> bool:
     if año is None:
         return False
+    if valor[:1] in "<>":
+        return _compara(año, valor)
     m = re.fullmatch(r"(\d{4})?\s*-\s*(\d{4})?", valor)
     if m and (m.group(1) or m.group(2)):
         return int(m.group(1) or 0) <= año <= int(m.group(2) or 9999)
@@ -159,36 +233,59 @@ def planos(libro: dict) -> dict:
     cada tecla (con 4775 libros, normalizar en cada búsqueda costaba de 0,2 a 0,7 s en el hilo de la ventana)."""
     return {"titulo": _plano(libro["titulo"]), "autores": [_plano(a) for a in libro["autores"]], "serie": _plano(libro["serie"]),
             "etiquetas": [_plano(t) for t in libro["etiquetas"]], "clave": _plano(libro["clave"]), "tipo": _plano(libro["tipo"]),
-            "zotero": _plano(libro["zotero_key"]), "ids": [_plano(v) for v in libro["identificadores"].values()]}
+            "zotero": _plano(libro["zotero_key"]), "editorial": _plano(libro.get("editorial")),
+            "idiomas": [_plano(i) for i in libro.get("idiomas") or []], "ids": [_plano(v) for v in libro["identificadores"].values()]}
 
 
-def cumple(libro: dict, terminos: list[tuple[str, str]], p: dict | None = None) -> bool:
+def _cumple_uno(libro: dict, campo: str, valor, p: dict) -> bool:
+    if campo == "|":
+        return any(cumple(libro, lado, p) for lado in valor)
+    if campo.startswith("-"):
+        return not _cumple_uno(libro, campo[1:], valor, p)
+    if campo == "titulo":
+        return _en_texto(valor, p["titulo"])
+    if campo == "autor":
+        return _en_texto(valor, *p["autores"])
+    if campo == "año":
+        return _en_año(libro["año"], valor)
+    if campo == "serie":
+        return _en_texto(valor, p["serie"])
+    if campo == "etiqueta":
+        return _en_texto(valor, *p["etiquetas"])
+    if campo == "id":
+        return valor == libro["id"] or valor == p["zotero"] or any(valor in v for v in p["ids"])
+    if campo == "clave":
+        return _en_texto(valor, p["clave"])
+    if campo == "tipo":
+        return _en_texto(valor, p["tipo"])
+    if campo == "editorial":
+        return _en_texto(valor, p["editorial"])
+    if campo == "idioma":
+        return _en_texto(valor, *p["idiomas"])
+    if campo == "formato":
+        return _con_formato(libro, valor.lstrip("="))
+    if campo == "descripcion":                   # larga: se normaliza solo cuando se busca en ella
+        return _en_texto(valor, _plano(libro["descripcion"]))
+    if campo == "paginas":
+        return _compara(libro["paginas"], valor)
+    if campo == "leido":
+        return _compara(None if libro["ko_progreso"] is None else round(libro["ko_progreso"] * 100), valor.rstrip("%"))
+    if campo == "añadido":
+        return _en_fecha(libro["añadido"], valor)
+    if campo == "estado":
+        return bool(libro["ko_estado"]) and libro["ko_estado"] == ESTADOS_KO.get(valor, valor)
+    if campo in ("tiene", "falta"):
+        mira = PRESENCIAS.get(valor)             # un dato que no existe no lo cumple nadie, ni con «falta:»
+        return mira is not None and bool(mira(libro)) is (campo == "tiene")
+    return (valor in p["titulo"] or any(valor in a for a in p["autores"]) or valor in p["serie"]
+            or any(valor in t for t in p["etiquetas"]) or valor in p["clave"] or valor == libro["id"]
+            or any(valor == v for v in p["ids"]))
+
+
+def cumple(libro: dict, terminos: list[tuple], p: dict | None = None) -> bool:
     """¿El libro cumple todos los términos? (y lógico). `p`: sus `planos`, si ya se calcularon."""
     p = p or planos(libro)
-    for campo, valor in terminos:
-        if campo == "titulo":
-            ok = valor in p["titulo"]
-        elif campo == "autor":
-            ok = any(valor in a for a in p["autores"])
-        elif campo == "año":
-            ok = _en_año(libro["año"], valor)
-        elif campo == "serie":
-            ok = valor in p["serie"]
-        elif campo == "etiqueta":
-            ok = any(valor in t for t in p["etiquetas"])
-        elif campo == "id":
-            ok = valor == libro["id"] or valor == p["zotero"] or any(valor in v for v in p["ids"])
-        elif campo == "clave":
-            ok = valor in p["clave"]
-        elif campo == "tipo":
-            ok = valor in p["tipo"]
-        else:
-            ok = (valor in p["titulo"] or any(valor in a for a in p["autores"]) or valor in p["serie"]
-                  or any(valor in t for t in p["etiquetas"]) or valor in p["clave"] or valor == libro["id"]
-                  or any(valor == v for v in p["ids"]))
-        if not ok:
-            return False
-    return True
+    return all(_cumple_uno(libro, campo, valor, p) for campo, valor in terminos)
 
 
 # ------------------------------------------------------------------------------- facetas y orden
@@ -256,6 +353,12 @@ def clave_orden(orden: str):
     if orden == "serie":                     # por colección y, dentro, por el índice que el autor puso en Calibre (5.1 < 5.2 < 10)
         return lambda l: (not l["serie"], natural(l["serie"]), l.get("serie_indice") is None, l.get("serie_indice") or 0.0,
                           _plano(l["orden_titulo"]))
+    if orden == "lectura":                   # la última lectura en KOReader primero; lo que no se abrió, al final
+        return lambda l: (l["ko_ultima"] == "", "".join(chr(0x10FFFF - ord(ch)) for ch in l["ko_ultima"]), _plano(l["orden_titulo"]))
+    if orden == "progreso":
+        return lambda l: (-(l["ko_progreso"] or 0.0), _plano(l["orden_titulo"]))
+    if orden == "paginas":
+        return lambda l: (not l["paginas"], l["paginas"] or 0, _plano(l["orden_titulo"]))
     return lambda l: _plano(l["orden_titulo"])
 
 
@@ -279,6 +382,61 @@ def clave_grupo(agrupar: str):
     return lambda l: (grupo_de(l, agrupar) == SIN_GRUPO.get(agrupar), natural(grupo_de(l, agrupar)), grupo_de(l, agrupar))
 
 
+# ------------------------------------------------------------------------- duplicados y parecidos
+def _primer_autor(libro: dict) -> tuple:
+    """Las palabras del primer autor, sin orden ni iniciales: «Rosa, Quispe», «Quispe, Rosa» y «Rosa M. Quispe» son el mismo."""
+    return tuple(sorted(x for x in re.findall(r"[a-z0-9]+", _plano(libro["autores"][0])) if len(x) > 1)) if libro["autores"] else ()
+
+
+def duplicados(libros: list[dict]) -> list[dict]:
+    """[{motivo, ids}]: los grupos que parecen el mismo libro, por ISBN o DOI y por título y primer autor. Los tomos de una
+    colección con el mismo título (distinto número) no lo son. Solo señala: fundir es de Calibre, a mano."""
+    grupos: dict[tuple, list[dict]] = {}
+    for l in libros:
+        for tipo in ("isbn", "doi"):
+            v = re.sub(r"[^0-9a-z./]", "", _plano((l.get("identificadores") or {}).get(tipo)))
+            if len(v) >= 8:
+                grupos.setdefault((tipo, v), []).append(l)
+        titulo = re.sub(r"[^0-9a-z]+", " ", _plano(l["titulo"])).strip()
+        if titulo and l["autores"]:
+            grupos.setdefault(("titulo", titulo, _primer_autor(l), l.get("serie_indice") if l["serie"] else None), []).append(l)
+    salida, vistos = [], set()
+    for clave, g in grupos.items():
+        ids = tuple(sorted((l["id"] for l in g), key=natural))
+        if len(ids) < 2 or ids in vistos:
+            continue
+        vistos.add(ids)
+        if clave[0] == "titulo":
+            años = {l["año"] for l in g if l["año"]}
+            motivo = "Mismo título y autor" + (", de distinto año (¿otra edición?)" if len(años) > 1 else "")
+        else:
+            motivo = f"Mismo {clave[0].upper()} {clave[1]}"
+        salida.append({"motivo": motivo, "ids": list(ids), "titulo": g[0]["titulo"]})
+    return sorted(salida, key=lambda d: natural(d["titulo"]))
+
+
+def parecidos(libro: dict, libros: list[dict], tope: int = 6) -> list[dict]:
+    """[{id, titulo, motivo}]: los más cercanos por autor, colección y etiquetas en común; una etiqueta que llevan pocos
+    libros acerca más que una que llevan todos."""
+    cuenta: dict[str, int] = {}
+    for l in libros:
+        for e in l["etiquetas"]:
+            cuenta[e] = cuenta.get(e, 0) + 1
+    mias, autores = set(libro["etiquetas"]), set(libro["autores"])
+    puntos = []
+    for l in libros:
+        if l["id"] == libro["id"]:
+            continue
+        a = [x for x in l["autores"] if x in autores]
+        e = [x for x in l["etiquetas"] if x in mias]
+        s = bool(libro["serie"]) and l["serie"] == libro["serie"]
+        n = 3.0 * len(a) + 2.0 * s + sum(2.0 / (1 + math.log(cuenta[x])) for x in e)
+        if n:
+            motivo = " · ".join(x for x in (", ".join(a), l["serie"] if s else "", ", ".join(sorted(e, key=lambda x: cuenta[x])[:3])) if x)
+            puntos.append((-n, natural(l["orden_titulo"]), l["id"], {"id": l["id"], "titulo": l["titulo"], "motivo": motivo}))
+    return [x[-1] for x in sorted(puntos, key=lambda x: x[:3])[:tope]]
+
+
 # ------------------------------------------------------------------------------------- bandejas
 def ficha_completa(libro: dict, estados: dict[str, str]) -> bool:
     """Una ficha canónica y verificada (por script o a mano)."""
@@ -286,7 +444,8 @@ def ficha_completa(libro: dict, estados: dict[str, str]) -> bool:
 
 
 def bandejas(libros: list[dict], entrada: list[dict], fichas: list[dict]) -> dict[str, dict]:
-    """{bandeja: {libros: [ids], otros: [filas de la entrada], n}}: lo que hay que trabajar en cada una."""
+    """{bandeja: {libros: [ids], otros: [filas de la entrada], n}}: lo que hay que trabajar en cada una («duplicados» lleva
+    además sus `grupos`)."""
     estados = {f["ficha"]: f.get("verificacion", "pendiente") for f in fichas}
     ids = {l["id"] for l in libros}
     sin_catalogar = [dict(e, seccion="En la zona de entrada") for e in entrada if e.get("paso") in ("recibido", "identificado")]
@@ -300,6 +459,8 @@ def bandejas(libros: list[dict], entrada: list[dict], fichas: list[dict]) -> dic
         "sin_zotero": {"libros": [l["id"] for l in libros if not l["zotero_key"]], "otros": []},
         "sin_portada": {"libros": [l["id"] for l in libros if not l["portada"]], "otros": []},
     }
+    grupos = duplicados(libros)
+    salida["duplicados"] = {"libros": list(dict.fromkeys(i for g in grupos for i in g["ids"])), "otros": [], "grupos": grupos}
     for v in salida.values():
         v["n"] = len(v["libros"]) + len(v["otros"])
     return salida

@@ -7,7 +7,7 @@ genero: referencia
 
 # Capturas de `biblioteca-studio`
 
-Todas las capturas de la documentación del proyecto (14), tal como las genera
+Todas las capturas de la documentación del proyecto (18), tal como las genera
 `studio/capturar.py` o como se tomaron para la documentación. Cada una enlaza al archivo
 original en `docs/`.
 
@@ -22,6 +22,14 @@ original en `docs/`.
 ## Biblioteca studio bandejas
 
 ![Biblioteca studio bandejas](figuras/biblioteca-studio-bandejas.png)
+
+## Biblioteca studio bibliografia
+
+![Biblioteca studio bibliografia](figuras/biblioteca-studio-bibliografia.png)
+
+## Biblioteca studio busqueda
+
+![Biblioteca studio busqueda](figuras/biblioteca-studio-busqueda.png)
 
 ## Biblioteca studio claro
 
@@ -66,3 +74,11 @@ original en `docs/`.
 ## Biblioteca studio paleta
 
 ![Biblioteca studio paleta](figuras/biblioteca-studio-paleta.png)
+
+## Biblioteca studio parecidos
+
+![Biblioteca studio parecidos](figuras/biblioteca-studio-parecidos.png)
+
+## Biblioteca studio subrayados
+
+![Biblioteca studio subrayados](figuras/biblioteca-studio-subrayados.png)

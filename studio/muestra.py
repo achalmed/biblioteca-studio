@@ -441,13 +441,14 @@ def crear(raiz: Path, con_calibre: bool | None = None) -> Muestra:
 
 
 def _metadata_db_minima(db: Path) -> None:
-    """Sin calibredb: lo mínimo de metadata.db que lee `lib/indice.calibre` (books, authors, data, custom_columns)."""
+    """Sin calibredb: lo mínimo de metadata.db que lee `lib/indice.calibre` (books, authors, data, identifiers, custom_columns)."""
     c = sqlite3.connect(db)
     c.executescript("""
         create table books(id integer primary key, title text, path text);
         create table authors(id integer primary key, name text);
         create table books_authors_link(id integer primary key, book int, author int);
         create table data(book int, format text, name text);
+        create table identifiers(id integer primary key, book int, type text, val text);
         create table custom_columns(id integer primary key, label text);
     """)
     for i, (titulo, autor, _z, _c) in enumerate(LIBROS, start=1):

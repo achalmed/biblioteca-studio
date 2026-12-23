@@ -20,8 +20,18 @@ QQC2.Control {
     readonly property var lec: studio.lectura
     readonly property var r: lec.resumen
     readonly property var b: lec.libro
+    readonly property bool buscando: lec.busquedaSubrayados.length > 1
+    function buscar() { buscaSubrayados.forceActiveFocus(); buscaSubrayados.selectAll() }     // Ctrl+Alt+F
     padding: 0
     Accessible.name: "Lectura"
+
+    GuardarComo {
+        id: guardarSubrayados
+        titulo: "Exportar los subrayados"
+        sufijo: "md"
+        filtros: ["Markdown (*.md)"]
+        onElegido: ruta => raiz.lec.exportarSubrayados(ruta)
+    }
 
     component Tenue: QQC2.Label {
         Layout.fillWidth: true
@@ -83,6 +93,17 @@ QQC2.Control {
                         Layout.margins: Kirigami.Units.largeSpacing
                         spacing: Kirigami.Units.largeSpacing
 
+                        // buscar en los subrayados y las notas de todos los libros (§9.32)
+                        Kirigami.SearchField {
+                            id: buscaSubrayados
+                            objectName: "buscaSubrayados"
+                            Layout.fillWidth: true
+                            placeholderText: "Buscar en todos los subrayados (Ctrl+Alt+F)"
+                            Accessible.name: "Buscar en los subrayados de toda la biblioteca"
+                            onTextChanged: esperaSubrayados.restart()
+                            Keys.onEscapePressed: text = ""
+                            Timer { id: esperaSubrayados; interval: 250; onTriggered: raiz.lec.buscarSubrayados(buscaSubrayados.text) }
+                        }
                         // la sincronización (§9.8): el botón, el interruptor de cada hora y en qué va
                         Tarjeta {
                             RowLayout {
@@ -232,10 +253,47 @@ QQC2.Control {
                     }
                 }
 
+                // ---------------------------------------------------------------- lo hallado en todos los subrayados (§9.32)
+                QQC2.ScrollView {
+                    id: resultados
+                    visible: raiz.buscando
+                    QQC2.SplitView.fillWidth: visible
+                    contentWidth: availableWidth
+                    QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    Kirigami.Theme.inherit: false
+                    background: Rectangle { color: Kirigami.Theme.backgroundColor }
+                    ListView {
+                        clip: true
+                        leftMargin: Kirigami.Units.largeSpacing * 2
+                        rightMargin: leftMargin
+                        bottomMargin: leftMargin
+                        spacing: Kirigami.Units.largeSpacing
+                        model: raiz.buscando ? raiz.lec.hallados : []
+                        header: Kirigami.Heading {
+                            topPadding: Kirigami.Units.largeSpacing * 2
+                            bottomPadding: Kirigami.Units.largeSpacing
+                            level: 3
+                            type: Kirigami.Heading.Type.Primary
+                            readonly property int n: raiz.lec.totalHallados
+                            text: (n === 0 ? "Ningún subrayado dice" : n === 1 ? "1 subrayado dice" : n + " subrayados dicen") + " «" + raiz.lec.busquedaSubrayados + "»"
+                                  + (n > raiz.lec.hallados.length ? " · los " + raiz.lec.hallados.length + " más recientes" : "")
+                        }
+                        delegate: TarjetaSubrayado {
+                            width: ListView.view.width - Kirigami.Units.largeSpacing * 4
+                            required property var modelData
+                            subrayado: modelData
+                            conLibro: true
+                            onLibroPulsado: id => { raiz.lec.elegir(id); buscaSubrayados.text = "" }
+                        }
+                    }
+                }
+
                 // ---------------------------------------------------------------- el libro elegido
                 QQC2.ScrollView {
                     id: derecha
-                    QQC2.SplitView.fillWidth: true
+                    visible: !raiz.buscando
+                    QQC2.SplitView.fillWidth: visible
                     contentWidth: availableWidth
                     QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
                     Kirigami.Theme.colorSet: Kirigami.Theme.View
@@ -264,7 +322,13 @@ QQC2.Control {
                             RowLayout {
                                 Layout.fillWidth: true
                                 Kirigami.Heading { type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true; level: 2; text: raiz.b.titulo || ""; wrapMode: Text.WordWrap }
-                                GrupoOpciones { OpcionColor { text: "Ver en el catálogo"; icon.name: "folder-book"; onClicked: raiz.lec.verEnCatalogo() } }
+                                GrupoOpciones {
+                                    OpcionColor { text: "Copiar todo"; icon.name: "edit-copy"; visible: raiz.b.total > 0; onClicked: raiz.lec.copiarSubrayados()
+                                                  descripcion: "Los subrayados de este libro (los del origen elegido) en Markdown, con su página y su nota" }
+                                    OpcionColor { text: "Exportar…"; icon.name: "document-export"; visible: raiz.b.total > 0; onClicked: guardarSubrayados.abrir(studio.libros.carpetaGuardar, raiz.lec.nombreExportar)
+                                                  descripcion: "Los subrayados de este libro en un archivo Markdown" }
+                                    OpcionColor { text: "Ver en el catálogo"; icon.name: "folder-book"; onClicked: raiz.lec.verEnCatalogo() }
+                                }
                             }
                             Tenue { text: [raiz.b.autores, raiz.b.tiempo !== "—" ? raiz.b.tiempo + " de lectura" : "", raiz.b.datos].filter(x => x).join(" · ") }
                         }
@@ -304,64 +368,7 @@ QQC2.Control {
 
                         Repeater {
                             model: raiz.lec.anotaciones
-                            delegate: Tarjeta {
-                                id: tarjeta
-                                required property var modelData
-                                HoverHandler { id: sobreSubrayado }
-                                RowLayout {
-                                    Layout.fillWidth: true
-                                    spacing: Kirigami.Units.largeSpacing
-                                    Rectangle {                    // la raya: el color de la herramienta donde nació (§9.9)
-                                        Layout.fillHeight: true
-                                        implicitWidth: 3
-                                        radius: 1.5
-                                        color: tarjeta.modelData.colorOrigen || Kirigami.Theme.disabledTextColor
-                                        Accessible.name: "De " + tarjeta.modelData.origen
-                                    }
-                                    Rectangle {                    // el color que le dio su herramienta, como un punto
-                                        Layout.alignment: Qt.AlignTop
-                                        Layout.topMargin: Kirigami.Units.smallSpacing
-                                        implicitWidth: Kirigami.Units.smallSpacing * 2
-                                        implicitHeight: implicitWidth
-                                        radius: width / 2
-                                        color: tarjeta.modelData.color || Kirigami.Theme.disabledTextColor
-                                    }
-                                    ColumnLayout {
-                                        Layout.fillWidth: true
-                                        spacing: Kirigami.Units.smallSpacing
-                                        QQC2.Label {
-                                            Layout.fillWidth: true
-                                            visible: tarjeta.modelData.texto !== ""
-                                            text: "“" + tarjeta.modelData.texto + "”"
-                                            wrapMode: Text.WordWrap
-                                            textFormat: Text.PlainText
-                                        }
-                                        QQC2.Label {
-                                            Layout.fillWidth: true
-                                            visible: tarjeta.modelData.nota !== ""
-                                            text: tarjeta.modelData.nota
-                                            wrapMode: Text.WordWrap
-                                            textFormat: Text.PlainText
-                                            font.italic: true
-                                            color: Kirigami.Theme.disabledTextColor
-                                        }
-                                        Tenue { text: tarjeta.modelData.detalle }
-                                    }
-                                    // copiar, discreto: solo el icono, en su pozo, al pasar el ratón por el subrayado
-                                    GrupoOpciones {
-                                        Layout.alignment: Qt.AlignTop
-                                        opacity: sobreSubrayado.hovered ? 1 : 0
-                                        Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
-                                        OpcionColor {
-                                            text: "Copiar el subrayado"
-                                            icon.name: "edit-copy"
-                                            display: QQC2.AbstractButton.IconOnly
-                                            descripcion: "Copiar: " + tarjeta.modelData.cita
-                                            onClicked: raiz.lec.copiar(tarjeta.modelData.cita)
-                                        }
-                                    }
-                                }
-                            }
+                            delegate: TarjetaSubrayado { required property var modelData; subrayado: modelData }
                         }
 
                         // el mapa de lo leído (2026-11-19): lo que la IA estructuró en las sesiones guiadas de Ñawinchay

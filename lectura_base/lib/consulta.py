@@ -14,6 +14,7 @@ tienen alguna respuesta o están leídas; una fila con `escritas: 0` y sin leer 
 from __future__ import annotations
 
 import json
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -172,6 +173,40 @@ def subrayados(ruta: Path | None = None) -> list[dict]:
                                    "ORDER BY calibre_id, coalesce(hoja, 1000000), creada")]
 
 
+def _plano(texto) -> str:
+    return unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode().casefold()
+
+
+def buscar(texto: str, ruta: Path | None = None, limite: int = 200) -> tuple[list[dict], int]:
+    """(los subrayados de toda la biblioteca que llevan todas las palabras, en el texto o en la nota, y cuántos son): sin
+    tildes ni mayúsculas, los más recientes primero, a lo sumo `limite`. Lo que Calibre llama «Examinar las
+    anotaciones» y KOReader, la búsqueda en los marcadores, aquí con los de todos los lectores (§9.32)."""
+    palabras = _plano(texto).split()
+    if not palabras:
+        return [], 0
+    with base.lector(ruta) as c:
+        if c is None:
+            return [], 0
+        hallados = []
+        for a in c.execute("SELECT a.*, coalesce(l.titulo, '') AS titulo FROM anotaciones a LEFT JOIN libros l ON l.calibre_id = a.calibre_id "
+                           "WHERE a.borrada IS NULL ORDER BY coalesce(nullif(a.modificada, ''), a.creada) DESC"):
+            junto = _plano(f"{a['texto'] or ''} {a['nota'] or ''}")
+            if all(p in junto for p in palabras):
+                hallados.append(a)
+        salida = []
+        for a in hallados[:limite]:
+            d = base.anotacion_publica(c, a)
+            d["titulo"] = a["titulo"]
+            d["vive_en"] = [o["origen"] for o in d["origenes"] if not o["ausente"]]
+            d["lugar"] = lugar(a)
+            salida.append(d)
+    return salida, len(hallados)
+
+
+def lugar(a) -> str:
+    return f"p. {a['pagina']}" if a["pagina"] else (f"hoja {a['hoja']}" if a["hoja"] else (a["capitulo"] or ""))
+
+
 def libros(limite: int = 200, ruta: Path | None = None) -> list[dict]:
     """Los libros con lectura (tiempo, progreso o anotaciones), los más recientes primero."""
     with base.lector(ruta) as c:
@@ -222,7 +257,7 @@ def libro(calibre_id: int, ruta: Path | None = None, sesiones_max: int = 30) -> 
                            "json_extract(rects, '$[0][2]'), creada", (int(calibre_id),)):
             d = base.anotacion_publica(c, a)
             d["vive_en"] = [o["origen"] for o in d["origenes"] if not o["ausente"]]
-            d["lugar"] = (f"p. {a['pagina']}" if a["pagina"] else (f"hoja {a['hoja']}" if a["hoja"] else (a["capitulo"] or "")))
+            d["lugar"] = lugar(a)
             anotaciones.append(d)
         progreso = [dict(g) for g in c.execute("SELECT * FROM progreso WHERE calibre_id = ? ORDER BY origen", (int(calibre_id),))]
         sesiones = [dict(s) for s in c.execute("SELECT * FROM sesiones WHERE calibre_id = ? ORDER BY inicio DESC LIMIT ?",

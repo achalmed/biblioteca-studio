@@ -382,6 +382,24 @@ QQC2.Control {
                         onClicked: raiz.l.abrirFicha(modelData.ruta)
                     }
                 }
+                // los libros cercanos, con su porqué (§9.32)
+                Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary; text: "Parecidos"; visible: cercanos.count > 0 }
+                Repeater {
+                    id: cercanos
+                    model: raiz.l.parecidos
+                    delegate: QQC2.ItemDelegate {
+                        id: cercano
+                        required property var modelData
+                        Layout.fillWidth: true
+                        onClicked: raiz.l.irA(modelData.id)
+                        Accessible.name: "Libro parecido: " + modelData.titulo + ", por " + modelData.motivo
+                        contentItem: ColumnLayout {
+                            spacing: 0
+                            QQC2.Label { Layout.fillWidth: true; text: cercano.modelData.titulo; elide: Text.ElideRight }
+                            QQC2.Label { Layout.fillWidth: true; text: cercano.modelData.motivo; elide: Text.ElideRight; font: Kirigami.Theme.smallFont; color: Kirigami.Theme.disabledTextColor }
+                        }
+                    }
+                }
                 Item { Layout.preferredHeight: Kirigami.Units.largeSpacing }
             }
         }

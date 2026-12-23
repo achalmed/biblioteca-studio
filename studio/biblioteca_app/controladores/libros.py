@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import subprocess
 import sys
 import threading
@@ -22,6 +23,7 @@ from pathlib import Path
 from gui_comun.modelos import ModeloFiltrado, ModeloLista
 from gui_comun.qt import QFileSystemWatcher, QObject, QSettings, QTimer, Property, Signal, Slot
 
+from biblioteca_app.servicios import bibliografia as biblio
 from biblioteca_app.servicios import catalogo as cat
 from biblioteca_app.servicios import datos
 
@@ -128,6 +130,7 @@ class Libros(QObject):
     _indiceListo = Signal(int, str)     # el índice rehecho en un hilo (código, última línea)
     sincroniaCambiada = Signal()
     marcasCambiadas = Signal()          # la selección múltiple (o la copia a Descargas en curso)
+    guardadasCambiadas = Signal()       # las búsquedas guardadas (§9.32)
     _copiado = Signal(object, str)      # la copia a Descargas terminó (llega al hilo de la ventana)
 
     def __init__(self, espacio, consola, env, ruta_indice: Path | None = None, escritorio=None, repo: Path = datos.REPO,
@@ -162,6 +165,12 @@ class Libros(QObject):
                                    if v in dict(cat.ORDENES_FACETA)}
         except (ValueError, AttributeError):
             self._orden_facetas = {}
+        try:
+            crudas = json.loads(str(self._s.value("catalogo/guardadas", "[]") or "[]"))
+            self._guardadas = [{"nombre": str(g["nombre"]), "busqueda": str(g.get("busqueda", "")),
+                                "filtros": {k: str(v) for k, v in dict(g.get("filtros") or {}).items() if k in self._filtros and v}} for g in crudas]
+        except (ValueError, TypeError, KeyError):
+            self._guardadas = []
         self._lista = str(self._s.value("catalogo/forma", "cuadricula") or "cuadricula") == "lista"
         self._facetas: dict = {}
         self._bandejas: dict = {}
@@ -515,6 +524,55 @@ class Libros(QObject):
     def hayFiltros(self) -> bool:
         return bool(self._busqueda or any(self._filtros.values()))
 
+    # --------------------------------------------------------- las búsquedas guardadas (§9.32)
+    @Property("QVariantList", notify=guardadasCambiadas)
+    def guardadas(self) -> list:
+        """[{nombre, busqueda, filtros, detalle}]: lo que en Calibre es una búsqueda guardada y en Zotero, además, sus filtros."""
+        titulos = dict(FILTROS)
+        return [dict(g, detalle=" · ".join([g["busqueda"]] * bool(g["busqueda"]) + [f"{titulos[k]}: {v}" for k, v in g["filtros"].items()]))
+                for g in self._guardadas]
+
+    def _poner_guardadas(self, lista: list[dict]) -> None:
+        self._guardadas = lista
+        self._s.setValue("catalogo/guardadas", json.dumps(lista, ensure_ascii=False))
+        self.guardadasCambiadas.emit()
+
+    @Slot(str, result=bool)
+    def guardarBusqueda(self, nombre: str) -> bool:
+        """La búsqueda y los filtros puestos, con un nombre; con uno que ya existe, la reemplaza en su sitio."""
+        nombre = " ".join((nombre or "").split())
+        if not nombre or not self.hayFiltros:
+            self.aviso.emit("Escribe un nombre y ten puesta una búsqueda o un filtro.", "aviso")
+            return False
+        nueva = {"nombre": nombre, "busqueda": self._busqueda, "filtros": {k: v for k, v in self._filtros.items() if v}}
+        lista = [nueva if g["nombre"] == nombre else g for g in self._guardadas]
+        if nueva not in lista:
+            lista = sorted(lista + [nueva], key=lambda g: cat.natural(g["nombre"]))
+        self._poner_guardadas(lista)
+        return True
+
+    @Slot(str)
+    def aplicarGuardada(self, nombre: str) -> None:
+        g = next((x for x in self._guardadas if x["nombre"] == nombre), None)
+        if g is None:
+            return
+        self.espacio.fijarArea("catalogo")
+        self._filtros = {k: g["filtros"].get(k, "") for k in self._filtros}
+        self._busqueda, self._terminos = g["busqueda"], cat.consulta(g["busqueda"])
+        self._recalcular()
+        self.filtroCambiado.emit()
+
+    @Slot(str)
+    def quitarGuardada(self, nombre: str) -> None:
+        self._poner_guardadas([g for g in self._guardadas if g["nombre"] != nombre])
+
+    @Slot()
+    def alAzar(self) -> None:
+        """Un libro cualquiera de los visibles (con la búsqueda y los filtros puestos), distinto del actual."""
+        ids = [i for i in (self._id_visible(f) for f in range(self._modelo.rowCount())) if i != self.id]
+        if ids:
+            self.irA(random.choice(ids))
+
     @Property("QVariantMap", notify=facetasCambiadas)
     def facetas(self) -> dict:
         return dict(self._facetas)
@@ -616,7 +674,9 @@ class Libros(QObject):
                           "koEstado": "", "fichas": 0, "etiquetas": "", "seccion": e.get("seccion", ""), "otro": True,
                           "detalle": f"{e.get('origen', '')} · {e.get('paso', '')}" + (f" · confianza {e['confianza']}" if e.get("confianza") else ""),
                           "nivel": e.get("nivel", ""), "grupo": "", "paginas": 0})
-        libros = sorted((self._por_id[i] for i in b.get("libros", []) if i in self._por_id), key=cat.clave_orden("titulo"))
+        for g in b.get("grupos", []):            # los duplicados, juntos y con su porqué por título
+            filas += [fila(self._por_id[i], f"{g['motivo']} · {g['titulo']}") for i in g["ids"] if i in self._por_id]
+        libros = [] if b.get("grupos") else sorted((self._por_id[i] for i in b.get("libros", []) if i in self._por_id), key=cat.clave_orden("titulo"))
         filas += [fila(l, "En Calibre") for l in libros]
         self._bandeja_filas.poner(filas)
 
@@ -771,6 +831,11 @@ class Libros(QObject):
             "carpeta": l["carpeta"], "añadido": l["añadido"], "ids": texto_ids(self._indice.get("libros", {}).get(str(l["id"])) or {}),
             "porqueIds": "Una referencia inventada tiene un DOI que no existe o que es de otra obra: se resuelve antes de entregar. · ICMJE (2025); Jergas y Baethge (2015)",
         }
+
+    @Property("QVariantList", notify=actualCambiado)
+    def parecidos(self) -> list:
+        """Los libros cercanos al de la ficha, con su porqué (autor, colección, etiquetas en común; §9.32)."""
+        return cat.parecidos(self._actual, self._libros) if self._actual else []
 
     def _biblioteca(self) -> Path:
         return Path(self._indice.get("biblioteca") or self.env.BIBLIOTECA_DIR)
@@ -980,6 +1045,59 @@ class Libros(QObject):
         self.consola.registrar("info", "Copiados a Descargas: " + "; ".join(str(p) for p in r["copiados"]) if n else "Nada nuevo que copiar a Descargas.")
         self.aviso.emit(" · ".join(partes), "aviso" if f else "positivo")
 
+    # --------------------------------------------------------- la bibliografía de lo elegido (§9.32)
+    @Property("QVariantList", constant=True)
+    def formatosBibliografia(self) -> list:
+        return [{"clave": k, "titulo": t, "extension": e} for k, t, e in biblio.FORMATOS]
+
+    @Property(str, constant=True)
+    def carpetaGuardar(self) -> str:
+        """Dónde se abre el diálogo de guardar: la carpeta de descargas del escritorio."""
+        return str(self.destino_descargas())
+
+    def _para_bibliografia(self, alcance: str) -> list[dict]:
+        if alcance == "visibles":
+            ids = [self._id_visible(i) for i in range(self._modelo.rowCount())]
+        else:
+            ids = self._marcas or ([self.id] if self.id else [])
+        return [self._por_id[i] for i in ids if i in self._por_id]
+
+    @Slot(str, str, result="QVariantMap")
+    def bibliografia(self, formato: str, alcance: str) -> dict:
+        """{n, muestra, cortada, aviso}: lo que saldría, para verlo antes de copiarlo o guardarlo. `alcance`: «elegidos»
+        (lo marcado o el de la ficha) o «visibles»."""
+        r = biblio.exportar(self._para_bibliografia(alcance), formato)
+        s = r["sin_clave"]
+        aviso = ""
+        if s:
+            aviso = (f"{len(s)} sin clave para citar queda{'n' if len(s) != 1 else ''} fuera (la clave la pone Better BibTeX en Zotero): "
+                     + ", ".join(s[:3]) + ("…" if len(s) > 3 else ""))
+        return {"n": r["n"], "muestra": r["texto"][:6000], "cortada": len(r["texto"]) > 6000, "aviso": aviso}
+
+    @Slot(str, str)
+    def copiarBibliografia(self, formato: str, alcance: str) -> None:
+        r = biblio.exportar(self._para_bibliografia(alcance), formato)
+        if r["n"]:
+            self.espacio.copiar(r["texto"])
+            self.aviso.emit(f"Bibliografía copiada: {r['n']} libro{'s' if r['n'] != 1 else ''}.", "positivo")
+
+    @Slot(str, str, str)
+    def guardarBibliografia(self, formato: str, alcance: str, ruta: str) -> None:
+        """La escribe donde se eligió en el diálogo (que ya preguntó si existía); nunca dentro de la biblioteca de Calibre."""
+        if not ruta:
+            return
+        destino = Path(ruta).expanduser().resolve()
+        if destino.is_relative_to(self._biblioteca().resolve()):
+            self.aviso.emit("La carpeta de la biblioteca es de Calibre: guarda la bibliografía en otro lugar.", "aviso")
+            return
+        r = biblio.exportar(self._para_bibliografia(alcance), formato)
+        try:
+            destino.write_text(r["texto"], encoding="utf-8")
+        except OSError as e:
+            self.aviso.emit(f"No se pudo guardar: {e}", "error")
+            return
+        self.aviso.emit(f"Bibliografía de {r['n']} libro{'s' if r['n'] != 1 else ''} en {destino}", "positivo")
+
     # --------------------------------------------------------------------------- paleta
     def entradas_paleta(self, texto: str) -> list[dict]:
         """«Libro: …» para la paleta (solo cuando hay algo escrito: la biblioteca tiene miles), con la misma búsqueda."""
@@ -987,7 +1105,8 @@ class Libros(QObject):
         if len(t) < 2:
             return []
         terminos = cat.consulta(t)
-        salida = []
+        salida = [{"nombre": f"guardada.{g['nombre']}", "texto": f"Búsqueda guardada: {g['nombre']}", "grupo": "Catálogo", "icono": "folder-saved-search",
+                   "ejecutar": lambda n=g["nombre"]: self.aplicarGuardada(n)} for g in self._guardadas if cat._plano(t) in cat._plano(g["nombre"])]
         for l in self._libros:
             if cat.cumple(l, terminos, self._planos.get(l["id"])):
                 salida.append({"nombre": f"libro.{l['id']}", "texto": f"Libro: {l['titulo']}", "grupo": "Catálogo", "icono": "folder-book",

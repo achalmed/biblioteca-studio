@@ -273,10 +273,58 @@ def test_seleccion_multiple_y_copia_a_descargas(piezas, muestra, tmp_path):
 
 
 @requiere_binding
+def test_busquedas_guardadas_azar_y_parecidos(piezas, muestra):
+    """§9.32: una búsqueda guardada trae su búsqueda y sus filtros, se recuerda, se reemplaza por su nombre y se quita."""
+    from biblioteca_app.controladores.libros import Libros
+    l = piezas["libros"]
+    assert l.guardadas == [] and l.guardarBusqueda("Nada puesto") is False
+    l.buscar("falta:zotero")
+    n = l.visibles
+    assert n == 3 and l.guardarBusqueda("  Sin   Zotero ") and [g["nombre"] for g in l.guardadas] == ["Sin Zotero"]
+    l.limpiarFiltros()
+    piezas["espacio"].fijarArea("inicio")
+    l.aplicarGuardada("Sin Zotero")
+    assert l.visibles == n and l.busqueda == "falta:zotero" and piezas["espacio"].area == "catalogo"
+    otro = Libros(piezas["espacio"], piezas["consola"], piezas["env"], ruta_indice=muestra.indice, repo=muestra.repo)
+    assert [g["nombre"] for g in otro.guardadas] == ["Sin Zotero"]            # se recuerda entre sesiones
+    l.buscar("tiene:zotero")
+    assert l.guardarBusqueda("Sin Zotero") and len(l.guardadas) == 1 and l.guardadas[0]["busqueda"] == "tiene:zotero"
+    assert any(e["texto"] == "Búsqueda guardada: Sin Zotero" for e in l.entradas_paleta("sin zot"))
+    l.quitarGuardada("Sin Zotero")
+    assert l.guardadas == []
+    l.limpiarFiltros()
+    l.fijarFila(0)
+    antes = l.id
+    l.alAzar()
+    assert l.id and l.id != antes
+    if muestra.con_calibre:
+        l.irA(next(x["id"] for x in l.libros if x["titulo"].startswith("Economía")))
+        assert l.parecidos and all(p["motivo"] for p in l.parecidos) and l.id not in {p["id"] for p in l.parecidos}
+
+
+@requiere_binding
+def test_exportar_la_bibliografia(piezas, muestra, tmp_path):
+    l = piezas["libros"]
+    l.fijarFila(0)
+    r = l.bibliografia("bibtex", "elegidos")
+    assert r["n"] == 1 and "quispeEconomiaCiudades2021" in r["muestra"] and r["aviso"] == ""
+    todo = l.bibliografia("bibtex", "visibles")
+    assert todo["n"] == 4 and "4 sin clave" in todo["aviso"]
+    l.marcarTodos()
+    assert l.bibliografia("ris", "elegidos")["n"] == 8
+    destino = tmp_path / "salida.ris"
+    l.guardarBibliografia("ris", "elegidos", str(destino))
+    assert destino.read_text(encoding="utf-8").count("TY  - ") == 8
+    prohibido = muestra.biblioteca / "x.ris"
+    l.guardarBibliografia("ris", "elegidos", str(prohibido))
+    assert not prohibido.exists()                                             # la carpeta de Calibre no se toca
+
+
+@requiere_binding
 def test_bandejas(piezas, muestra):
     l = piezas["libros"]
     nombres = [b["clave"] for b in l.bandejas]
-    assert nombres == ["clasificar", "fichas", "sin_clave", "sin_zotero", "sin_portada"]
+    assert nombres == ["clasificar", "fichas", "sin_clave", "sin_zotero", "sin_portada", "duplicados"]
     n = {b["clave"]: b["n"] for b in l.bandejas}
     assert n["sin_zotero"] == 3 and n["sin_clave"] == 1 and n["fichas"] == 1
     l.fijarBandeja("clasificar")

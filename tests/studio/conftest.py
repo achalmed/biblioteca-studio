@@ -17,6 +17,7 @@ Dos clases de prueba:
 
 from __future__ import annotations
 
+import gc
 import importlib.util
 import os
 import shutil
@@ -128,3 +129,13 @@ def app():
     QGuiApplication.setApplicationName("biblioteca-studio-pruebas")
     instancia = QGuiApplication.instance() or QGuiApplication([sys.argv[0]])
     yield instancia
+
+
+@pytest.fixture(autouse=True)
+def basura_en_el_hilo_principal():
+    """El recolector de Python corre en el hilo que toque, y un controlador abandonado (con su `QFileSystemWatcher`) que se
+    destruye en un hilo de trabajo tumba el proceso. Aquí se recoge solo al empezar cada prueba, en el hilo principal. En la
+    ventana no pasa: cada controlador es uno y vive hasta que se cierra."""
+    gc.disable()
+    gc.collect()
+    yield

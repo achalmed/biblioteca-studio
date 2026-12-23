@@ -47,6 +47,8 @@ VentanaBase {
         function onPedir(nombre, datos) {
             switch (nombre) {
             case "buscar": busqueda.forceActiveFocus(); busqueda.selectAll(); break
+            case "subrayados": espacio.fijarArea("lectura"); lectura.buscar(); break
+            case "bibliografia": dialogoBibliografia.abrir(); break
             case "filtros": espacio.fijarArea("catalogo"); catalogo.mostrarFiltros = !catalogo.mostrarFiltros; break
             case "seleccionar_todo": { if (area === "catalogo") { libros.marcarTodos(); break }
                                        const e = espacioActual(); const t = e ? e.tabla() : null; if (t && t.seleccionarTodo) t.seleccionarTodo(); break }
@@ -101,7 +103,7 @@ VentanaBase {
             Kirigami.SearchField {
                 id: busqueda
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 20
-                placeholderText: ventana.buscaLibros ? "Título, autor, año:, serie:, etiqueta:, id:, clave: (Ctrl+F)"
+                placeholderText: ventana.buscaLibros ? "Título, autor:, año:, etiqueta:, tiene:, falta:, -no, | (Ctrl+F)"
                                                      : (ventana.area === "fichas" ? "Buscar en las fichas (Ctrl+F)" : "Filtrar la tabla (Ctrl+F)")
                 Accessible.name: "Buscar"
                 onTextChanged: espera.restart()
@@ -181,6 +183,7 @@ VentanaBase {
             LineaPasos { Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit * 30; pasos: studio.operaciones.pasos; titulo: "La puerta de escritura"; resumen: studio.operaciones.resumenPasos }
         }
     }
+    DialogoBibliografia { id: dialogoBibliografia; objectName: "dialogoBibliografia" }      // Ctrl+Mayús+B, §9.32
     DialogoCatalogarIA { id: dialogoCatalogarIA }      // catalogar con un chat (Ctrl+Shift+I, §9.15)
     dialogoAjustes: DialogoAjustesStudio {}
 }

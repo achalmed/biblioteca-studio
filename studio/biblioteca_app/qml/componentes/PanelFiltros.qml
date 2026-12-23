@@ -43,6 +43,74 @@ QQC2.Control {
                     onClicked: raiz.l.limpiarFiltros()
                 }
             }
+            // las búsquedas guardadas (§9.32): un clic pone su búsqueda y sus filtros; con algo puesto, se guarda con un nombre
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.bottomMargin: Kirigami.Units.smallSpacing
+                visible: raiz.l.guardadas.length > 0 || raiz.l.hayFiltros
+                spacing: 0
+                QQC2.Label {
+                    Layout.leftMargin: Kirigami.Units.largeSpacing
+                    visible: raiz.l.guardadas.length > 0
+                    text: "Búsquedas guardadas"
+                    font.weight: Font.DemiBold
+                }
+                Repeater {
+                    model: raiz.l.guardadas
+                    delegate: QQC2.ItemDelegate {
+                        id: guardada
+                        required property var modelData
+                        Layout.fillWidth: true
+                        onClicked: raiz.l.aplicarGuardada(modelData.nombre)
+                        Accessible.name: "Búsqueda guardada " + modelData.nombre
+                        QQC2.ToolTip.text: modelData.detalle
+                        QQC2.ToolTip.visible: hovered && !quitarGuardada.hovered
+                        contentItem: RowLayout {
+                            spacing: Kirigami.Units.smallSpacing
+                            Kirigami.Icon { source: "folder-saved-search"; implicitWidth: Kirigami.Units.iconSizes.small; implicitHeight: implicitWidth }
+                            QQC2.Label { Layout.fillWidth: true; text: guardada.modelData.nombre; elide: Text.ElideRight }
+                            QQC2.ToolButton {
+                                id: quitarGuardada
+                                opacity: guardada.hovered || visualFocus ? 1 : 0
+                                icon.name: "edit-delete-remove"
+                                display: QQC2.AbstractButton.IconOnly
+                                text: "Quitar la búsqueda guardada " + guardada.modelData.nombre
+                                implicitHeight: Kirigami.Units.iconSizes.small + Kirigami.Units.smallSpacing * 2
+                                implicitWidth: implicitHeight
+                                onClicked: raiz.l.quitarGuardada(guardada.modelData.nombre)
+                                QQC2.ToolTip.text: "Quitarla de la lista"
+                                QQC2.ToolTip.visible: hovered
+                                Accessible.name: text
+                            }
+                        }
+                    }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: Kirigami.Units.smallSpacing
+                    Layout.rightMargin: Kirigami.Units.smallSpacing
+                    visible: raiz.l.hayFiltros
+                    spacing: Kirigami.Units.smallSpacing
+                    QQC2.TextField {
+                        id: nombreGuardada
+                        Layout.fillWidth: true
+                        placeholderText: "Guardar esta búsqueda como…"
+                        font: Kirigami.Theme.smallFont
+                        Accessible.name: "Nombre de la búsqueda que se guarda"
+                        onAccepted: if (raiz.l.guardarBusqueda(text)) text = ""
+                    }
+                    QQC2.ToolButton {
+                        icon.name: "document-save"
+                        display: QQC2.AbstractButton.IconOnly
+                        text: "Guardar la búsqueda"
+                        enabled: nombreGuardada.text.trim() !== ""
+                        onClicked: nombreGuardada.accepted()
+                        Accessible.name: text
+                        QQC2.ToolTip.text: text
+                        QQC2.ToolTip.visible: hovered
+                    }
+                }
+            }
             Repeater {
                 model: raiz.l.nombresFiltros
                 delegate: ColumnLayout {
@@ -196,7 +264,13 @@ QQC2.Control {
                 Layout.margins: Kirigami.Units.largeSpacing
                 text: "Búsqueda por campo: <tt>titulo:</tt> <tt>autor:</tt> <tt>año:2010</tt> o <tt>año:1990-2000</tt> "
                       + "<tt>serie:</tt> <tt>etiqueta:</tt> <tt>id:</tt> (ISBN, DOI o el número de Calibre) <tt>clave:</tt>; "
-                      + "comillas para varias palabras."
+                      + "<tt>editorial:</tt> <tt>idioma:</tt> <tt>formato:</tt> <tt>descripcion:</tt> <tt>estado:leyendo</tt>; "
+                      + "comillas para varias palabras.<br><br>"
+                      + "<b>Lo que hay y lo que falta:</b> <tt>tiene:doi</tt> <tt>falta:portada</tt> (clave, zotero, ficha, nota, serie, "
+                      + "etiquetas, tipo, pdf, epub, lectura…).<br><br>"
+                      + "<b>Con medida:</b> <tt>paginas:&gt;300</tt> <tt>leido:50-99</tt> <tt>añadido:2026-11</tt>.<br><br>"
+                      + "<b>Combinar:</b> <tt>-etiqueta:tesis</tt> niega; <tt>autor:sen | autor:nussbaum</tt>, cualquiera de los dos; "
+                      + "<tt>etiqueta:=desarrollo</tt>, exactamente esa."
                 textFormat: Text.StyledText
                 wrapMode: Text.WordWrap
                 font: Kirigami.Theme.smallFont
