@@ -1,7 +1,7 @@
 ---
 tipo: ficha_catalogacion
-calibre_id: 11550
-zotero_key: SQW63SLC
+calibre_id: 11546
+zotero_key: TH9SJ7LL
 clave_bibtex: superintendencianacionaldeaduanasydeadministraciontributariaInformeNdeg0000372021SUNAT2021
 proyecto: 2026-12-23-diagnostico-exoneraciones-tributarias
 verificacion:
@@ -38,3 +38,4 @@ verificacion:
 
 ## Notas
 - Referencia del fundamento: sunat2021gt
+- fundido el 2026-12-23 con el registro 11550, su duplicado (el mismo archivo); queda este

@@ -33,7 +33,14 @@ Límite: no busca obras ni descarga de otra parte que la URL dada; no inventa me
     python3 lib/ingresar.py plan <obras.json> [--etiqueta flujo-de-conocimiento] [--coleccion «Flujo de conocimiento»] [--json]
     python3 lib/ingresar.py aplicar <obras.json> --lote <nombre> [--etiqueta …] [--coleccion …] [--proyecto prompts]
                                     [--motivo «…»] [--salida resultado.json]
+`fundir` (2026-12-23): un libro que entró dos veces (una corrida cortada antes de escribir el registro no deja huella y
+  la siguiente lo da por nuevo). La lista es `[{conservar, retirar, zotero_key, archivo_distinto}]`; sin `--aplicar`
+  SOLO LEE y dice qué haría. Se funde solo si los dos traen el mismo archivo (SHA-256), ningún `fuentes.yml` cita al que
+  sale y su ítem de Zotero no guarda notas ni anotaciones: el que queda recibe `#zotero_key`, la ficha de catalogación y
+  las filas de registro; el otro sale de Calibre (`remove --permanent`, tras el respaldo de la puerta) y de Zotero.
+
     python3 lib/ingresar.py adjuntar <lista.json> [--aplicar --lote <nombre>] [--salida resultado.json]
+    python3 lib/ingresar.py fundir <lista.json> [--aplicar] [--salida resultado.json]
 """
 from __future__ import annotations
 
@@ -760,6 +767,202 @@ def aplicar_adjuntar(planes: list[dict], env, lote: str, hoy: str | None = None)
     return hechos
 
 
+# ------------------------------------------------------------------ fundir un duplicado (2026-12-23)
+RAICES_DE_USO = ("escritura", "docencia", "datafw", "prompts", "radio", "divulgacion", "yachay", "simuladores", "web")
+PODA = {".git", "node_modules", "_site", "_freeze", ".quarto", ".venv", "__pycache__", "biblioteca", "site_libs"}
+
+
+def usos_de(bid: int, raiz: Path, raices=RAICES_DE_USO) -> list[str]:
+    """Los manifiestos (`fuentes.yml`) que citan ese libro por su id, relativos a `raiz`. SOLO LEE."""
+    patron, hallados = re.compile(rf"^\s*-?\s*calibre_id:\s*['\"]?{int(bid)}['\"]?\s*$", re.M), []
+    for nombre in raices:
+        for carpeta, subs, archivos in os.walk(raiz / nombre):
+            subs[:] = [s for s in subs if s not in PODA]
+            if "fuentes.yml" in archivos:
+                ruta = Path(carpeta) / "fuentes.yml"
+                try:
+                    if patron.search(ruta.read_text(encoding="utf-8", errors="replace")):
+                        hallados.append(str(ruta.relative_to(raiz)))
+                except OSError:
+                    pass
+    return sorted(hallados)
+
+
+def decidir_fusion(par: dict, libros: dict, zotero: dict, usos: list[str]) -> dict:
+    """Qué se hace con un par `{conservar, retirar}` (pura). `libros`: id → {titulo, sha256, zotero_key}; `zotero`: clave →
+    {adjuntos, notas, anotaciones}. Se funde solo si los dos libros existen, traen el MISMO archivo (su SHA-256, o
+    `archivo_distinto` con su motivo), nada cita al que sale y su ítem de Zotero no guarda notas ni anotaciones. El que
+    queda conserva su ítem de Zotero (`zotero_key` del par o su `#zotero_key`); si no tiene, hereda el del que sale."""
+    c, r = int(par.get("conservar") or 0), int(par.get("retirar") or 0)
+    lc, lr = libros.get(c), libros.get(r)
+    p = {"conservar": c, "retirar": r, "accion": "fundir", "motivo": "", "titulo": (lc or {}).get("titulo", ""),
+         "titulo_retirado": (lr or {}).get("titulo", ""), "zotero_conservar": "", "zotero_retirar": (lr or {}).get("zotero_key", ""),
+         "hereda_zotero": False, "usos": usos}
+    def omitir(motivo: str) -> dict:
+        return {**p, "accion": "omitir", "motivo": motivo}
+    if not c or not r or c == r:
+        return omitir("el par pide dos ids distintos: conservar y retirar")
+    if lc is None or lr is None:
+        return omitir(f"no hay libro {c if lc is None else r} en Calibre")
+    if lc.get("sha256") != lr.get("sha256") and not par.get("archivo_distinto"):
+        return omitir("los dos libros no traen el mismo archivo (SHA-256 distinto): declare `archivo_distinto` con su motivo")
+    if usos:
+        return omitir("lo cita " + ", ".join(usos[:3]) + (f" y {len(usos) - 3} más" if len(usos) > 3 else "") + ": cambie la cita antes de retirarlo")
+    zr = zotero.get(p["zotero_retirar"]) if p["zotero_retirar"] else None
+    if zr and (zr.get("notas") or zr.get("anotaciones")):
+        return omitir("el ítem de Zotero del que sale tiene notas o anotaciones: páselas antes al que queda")
+    zc = par.get("zotero_key") or lc.get("zotero_key") or ""
+    if zc and zc not in zotero:
+        return omitir(f"no hay ítem {zc} en Zotero para el libro que queda")
+    if zc and zc == p["zotero_retirar"]:
+        zr = None                                     # comparten ítem: en Zotero no hay nada que retirar
+        p["zotero_retirar"] = ""
+    if not zc and zr:
+        return {**p, "zotero_conservar": p["zotero_retirar"], "hereda_zotero": True}
+    return {**p, "zotero_conservar": zc}
+
+
+def _sha_de(ruta: str) -> str:
+    try:
+        return hashlib.sha256(Path(ruta).read_bytes()).hexdigest() if ruta else ""
+    except OSError:
+        return ""
+
+
+def plan_fundir(lista: list[dict], env) -> list[dict]:
+    """SOLO LEE (`mode=ro`): por cada par `{conservar, retirar[, zotero_key, archivo_distinto]}`, lo que haría `fundir`."""
+    indice = _cargar("biblioteca_indice", RAIZ / "lib" / "indice.py")
+    ids = {int(e.get(k) or 0) for e in lista for k in ("conservar", "retirar")} - {0}
+    c = _ro(Path(env.CALIBRE_DB))
+    try:
+        zkeys = indice._columna(c, "zotero_key")
+        titulos = {b: t for b, t in c.execute("select id, title from books") if b in ids}
+    finally:
+        c.close()
+    libros = {b: {"titulo": t, "sha256": _sha_de(_pdf_de(env, b)), "zotero_key": zkeys.get(b, "")} for b, t in titulos.items()}
+    claves = {e.get("zotero_key") for e in lista} | {l["zotero_key"] for l in libros.values()}
+    z = _ro(Path(env.ZOTERO_DB))
+    try:
+        zotero = {}
+        for clave in claves - {None, ""}:
+            fila = z.execute("select itemID from items where key=?", (clave,)).fetchone()
+            if fila:
+                hijos = [h for (h,) in z.execute("select itemID from itemAttachments where parentItemID=?", (fila[0],))]
+                marcas = ",".join("?" * len(hijos)) or "null"
+                zotero[clave] = {"adjuntos": len(hijos),
+                                 "notas": z.execute("select count(*) from itemNotes where parentItemID=?", (fila[0],)).fetchone()[0],
+                                 "anotaciones": z.execute(f"select count(*) from itemAnnotations where parentItemID in ({marcas})", hijos).fetchone()[0]}
+    finally:
+        z.close()
+    raiz = Path(os.environ.get("DOCS_ROOT") or RAIZ.parent)
+    return [decidir_fusion(e, libros, zotero, usos_de(int(e.get("retirar") or 0), raiz) if int(e.get("retirar") or 0) in libros else [])
+            for e in lista]
+
+
+def _registros_fundidos(datos: Path, p: dict, hoy: str) -> dict:
+    """La ficha de catalogación y las filas de los registros del libro que sale pasan al que queda (o se quitan si este ya
+    tenía las suyas). Devuelve qué tocó."""
+    c, r, hecho = str(p["conservar"]), str(p["retirar"]), {"ficha": "", "resumen": 0, "ingesta": 0}
+    fichas = datos / "catalogacion" / "fichas"
+    propia = sorted(fichas.glob(f"{c}_*.md")) if fichas.is_dir() else []
+    for vieja in (sorted(fichas.glob(f"{r}_*.md")) if fichas.is_dir() else []):
+        if propia:
+            vieja.unlink()
+            continue
+        texto = re.sub(rf"(?<!\d){r}(?!\d)", c, vieja.read_text(encoding="utf-8"))
+        if p["zotero_retirar"] and p["zotero_conservar"]:
+            texto = texto.replace(p["zotero_retirar"], p["zotero_conservar"])
+        nueva = fichas / (c + vieja.name[len(r):])
+        nueva.write_text(texto, encoding="utf-8")
+        vieja.unlink()
+        propia = [nueva]
+        hecho["ficha"] = _anotar_ficha(fichas, int(c), f"fundido el {hoy} con el registro {r}, su duplicado (el mismo archivo); queda este")
+    for nombre, col_id, col_z, clave in (("catalogacion/resumen_catalogacion.tsv", 0, None, "resumen"), ("ingesta/ingesta.tsv", 10, 12, "ingesta")):
+        ruta = datos / nombre
+        if not ruta.is_file():
+            continue
+        with open(ruta, encoding="utf-8", newline="") as fh:
+            filas = list(csv.reader(fh, delimiter="\t"))
+        ya = any(len(f) > col_id and f[col_id] == c for f in filas[1:])
+        salida = []
+        for f in filas:
+            if len(f) > col_id and f[col_id] == r and f is not filas[0]:
+                hecho[clave] += 1
+                if ya:
+                    continue
+                f = list(f)
+                f[col_id] = c
+                if col_z is not None and len(f) > col_z and p["zotero_conservar"]:
+                    f[col_z] = p["zotero_conservar"]
+                if col_z is None:
+                    f[-1] = f[-1] + f"; fundido con {r}, su duplicado ({hoy})"
+            salida.append(f)
+        if hecho[clave]:
+            with open(ruta, "w", encoding="utf-8", newline="") as fh:
+                csv.writer(fh, delimiter="\t", lineterminator="\n").writerows(salida)
+    return hecho
+
+
+def aplicar_fundir(planes: list[dict], env, hoy: str | None = None) -> list[dict]:
+    """Escribe por la puerta: `#zotero_key` del libro que queda y la baja del duplicado en Calibre (`remove --permanent`,
+    con el respaldo verificado de la puerta), la baja de su ítem de Zotero con sus adjuntos (o su herencia) y el paso de
+    su ficha y de sus filas de registro. Un par que no se pudo retirar en Calibre no toca Zotero ni los registros."""
+    hoy = hoy or date.today().isoformat()
+    E = _cargar("biblioteca_escribir", RAIZ / "lib" / "escribir.py")
+    if _app_abierta(r"^calibre") or _app_abierta(r"^zotero"):
+        raise SystemExit(SALIDA_PUERTA)
+    sys.path.insert(0, str(RAIZ / "lib"))
+    Z = _cargar("escribir_zotero", RAIZ / "lib" / "escribir_zotero.py")
+    biblioteca, datos = Path(env.BIBLIOTECA_DIR), Path(os.environ.get("INGRESAR_DATOS") or RAIZ)
+    vivos = [p for p in planes if p["accion"] == "fundir"]
+    hechos = [{**p, "hecho": False} for p in planes if p["accion"] != "fundir"]
+    if not vivos:
+        return hechos
+    with E.puerta("ingresar", calibre=biblioteca):
+        for p in vivos:
+            if p["zotero_conservar"]:
+                r = E.calibredb(biblioteca, "set_custom", "zotero_key", str(p["conservar"]), p["zotero_conservar"])
+                if r.returncode:
+                    p["error"] = f"#zotero_key: {(r.stdout + r.stderr).strip()[:200]}"
+                    continue
+            r = E.calibredb(biblioteca, "remove", "--permanent", str(p["retirar"]))
+            if r.returncode:
+                p["error"] = f"remove: {(r.stdout + r.stderr).strip()[:200]}"
+        E.calibredb(biblioteca, "backup_metadata")
+    zdb = Path(env.ZOTERO_DB)
+    with E.puerta("ingresar", zotero=zdb):
+        con = Z.conexion_zotero(zdb)
+        try:
+            cur = con.cursor()
+            libreria = cur.execute("SELECT libraryID FROM libraries WHERE type='user'").fetchone()[0]
+            for p in vivos:
+                if p.get("error"):
+                    continue
+                pdf = _pdf_de(env, p["conservar"])
+                fila = cur.execute("SELECT itemID FROM items WHERE key=?", (p["zotero_conservar"],)).fetchone() if p["zotero_conservar"] else None
+                if p["hereda_zotero"] and fila:
+                    for (adj,) in cur.execute("SELECT itemID FROM itemAttachments WHERE parentItemID=? AND contentType='application/pdf'", (fila[0],)).fetchall():
+                        if pdf:
+                            Z.z_set_attachment_path(cur, adj, pdf)
+                    continue
+                viejo = cur.execute("SELECT itemID FROM items WHERE key=?", (p["zotero_retirar"],)).fetchone() if p["zotero_retirar"] else None
+                if viejo:
+                    for (adj,) in cur.execute("SELECT itemID FROM itemAttachments WHERE parentItemID=?", (viejo[0],)).fetchall():
+                        Z.z_borrar_item(cur, adj)
+                    Z.z_borrar_item(cur, viejo[0])
+                if fila and pdf and not cur.execute("SELECT 1 FROM itemAttachments WHERE parentItemID=? AND contentType='application/pdf'", (fila[0],)).fetchone():
+                    Z.z_adjunto_enlazado(cur, libreria, fila[0], pdf, "PDF")
+            con.commit()
+            bien = con.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and not con.execute("PRAGMA foreign_key_check").fetchall()
+        finally:
+            con.close()
+        if not bien:
+            raise RuntimeError("zotero.sqlite no pasó integrity_check o foreign_key_check: restaure el respaldo de la puerta")
+    for p in vivos:
+        hechos.append({**p, "hecho": not p.get("error"), "registros": {} if p.get("error") else _registros_fundidos(datos, p, hoy)})
+    return hechos
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="orden", required=True)
@@ -780,8 +983,42 @@ def main(argv=None) -> int:
     s.add_argument("--lote", default="")
     s.add_argument("--json", action="store_true")
     s.add_argument("--salida", default="")
+    s = sub.add_parser("fundir", help="un libro repetido: queda uno con todo y el otro sale (simula; --aplicar escribe)")
+    s.add_argument("lista")
+    s.add_argument("--aplicar", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--salida", default="")
     a = ap.parse_args(argv)
     env = _env()
+    if a.orden == "fundir":
+        planes = plan_fundir(json.loads(Path(a.lista).read_text(encoding="utf-8")), env)
+        if not a.aplicar:
+            for p in planes:
+                print(f"  {p['accion']:7} queda {p['conservar']} · sale {p['retirar']} · {p['titulo'][:50]}"
+                      + (f" · {p['motivo']}" if p["motivo"] else f" · Zotero queda {p['zotero_conservar'] or 'ninguno'}"
+                         + (" (heredado)" if p["hereda_zotero"] else f", sale {p['zotero_retirar'] or 'ninguno'}")))
+            print("[simulación] " + " · ".join(f"{k} {sum(1 for p in planes if p['accion'] == k)}" for k in ("fundir", "omitir"))
+                  + ("\n  Calibre o Zotero abiertos: --aplicar saldría 75" if _app_abierta(r"^calibre") or _app_abierta(r"^zotero") else "")
+                  + "\n  Nada se escribió. Para hacerlo: la misma orden con --aplicar.")
+            if a.salida:
+                Path(a.salida).write_text(json.dumps(planes, ensure_ascii=False, indent=1), encoding="utf-8")
+            return 0
+        try:
+            hechos = aplicar_fundir(planes, env)
+        except SystemExit as e:
+            if e.code == SALIDA_PUERTA:
+                print("[puerta] Calibre o Zotero abiertos: no se escribió nada; reintente con los dos cerrados (75)", file=sys.stderr)
+                return SALIDA_PUERTA
+            raise
+        if a.salida:
+            Path(a.salida).write_text(json.dumps(hechos, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        for h in hechos:
+            if h.get("error"):
+                print(f"  [ERROR] {h['retirar']}: {h['error']}", file=sys.stderr)
+        print(json.dumps(hechos, ensure_ascii=False, default=str) if a.json else
+              f"✓ {sum(1 for h in hechos if h.get('hecho'))} fundidos · {sum(1 for h in hechos if h.get('error'))} con error · "
+              f"{sum(1 for h in hechos if h['accion'] == 'omitir')} omitidos")
+        return 1 if any(h.get("error") for h in hechos) else 0
     if a.orden == "adjuntar":
         planes = plan_adjuntar(json.loads(Path(a.lista).read_text(encoding="utf-8")), env)
         if not a.aplicar:

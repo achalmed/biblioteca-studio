@@ -186,3 +186,45 @@ def test_el_punto_de_la_abreviatura_de_numero_no_corta_el_titulo(ing):
     assert a != b and "000045" in a and "estimacion" not in a
     assert "27037" in ing._titulo_corto("Ley N.º 27037. Ley de Promoción de la Inversión en la Amazonía")
     assert ing._titulo_corto("Complex surveys: a guide to analysis using R") == "complex surveys"
+
+
+LIBROS = {1: {"titulo": "Informe A", "sha256": "aa", "zotero_key": ""}, 2: {"titulo": "Informe A (bis)", "sha256": "aa", "zotero_key": "ZRET"},
+          3: {"titulo": "Otro", "sha256": "bb", "zotero_key": "ZOTR"}}
+ZOT = {"ZCON": {"adjuntos": 1, "notas": 0, "anotaciones": 0}, "ZRET": {"adjuntos": 1, "notas": 0, "anotaciones": 0},
+       "ZOTR": {"adjuntos": 1, "notas": 2, "anotaciones": 0}}
+
+
+def test_fundir_un_duplicado_conserva_su_item_y_retira_el_otro(ing):
+    p = ing.decidir_fusion({"conservar": 1, "retirar": 2, "zotero_key": "ZCON"}, LIBROS, ZOT, [])
+    assert (p["accion"], p["zotero_conservar"], p["zotero_retirar"], p["hereda_zotero"]) == ("fundir", "ZCON", "ZRET", False)
+    # sin ítem propio, el que queda hereda el del que sale: en Zotero no se borra nada
+    h = ing.decidir_fusion({"conservar": 1, "retirar": 2}, LIBROS, ZOT, [])
+    assert (h["accion"], h["zotero_conservar"], h["hereda_zotero"]) == ("fundir", "ZRET", True)
+
+
+def test_fundir_no_retira_lo_citado_ni_otro_archivo_ni_un_item_con_notas(ing):
+    assert "lo cita" in ing.decidir_fusion({"conservar": 1, "retirar": 2, "zotero_key": "ZCON"}, LIBROS, ZOT, ["escritura/x/fuentes.yml"])["motivo"]
+    assert "SHA-256" in ing.decidir_fusion({"conservar": 1, "retirar": 3, "zotero_key": "ZCON"}, LIBROS, ZOT, [])["motivo"]
+    con_motivo = ing.decidir_fusion({"conservar": 1, "retirar": 3, "zotero_key": "ZCON", "archivo_distinto": "otra impresión"}, LIBROS, ZOT, [])
+    assert con_motivo["accion"] == "omitir" and "notas" in con_motivo["motivo"]
+    assert ing.decidir_fusion({"conservar": 1, "retirar": 9}, LIBROS, ZOT, [])["accion"] == "omitir"
+    assert ing.decidir_fusion({"conservar": 1, "retirar": 1}, LIBROS, ZOT, [])["accion"] == "omitir"
+    assert "no hay ítem" in ing.decidir_fusion({"conservar": 1, "retirar": 2, "zotero_key": "ZNO"}, LIBROS, ZOT, [])["motivo"]
+
+
+def test_los_registros_del_duplicado_pasan_al_que_queda(ing, tmp_path):
+    (tmp_path / "catalogacion" / "fichas").mkdir(parents=True)
+    (tmp_path / "ingesta").mkdir()
+    (tmp_path / "catalogacion" / "fichas" / "2_informe-a.md").write_text("# Ficha 2\n\nzotero: ZRET · id 2 · 2026\n", encoding="utf-8")
+    (tmp_path / "catalogacion" / "resumen_catalogacion.tsv").write_text("id\tautor\tnota\n2\tSunat\talta\n7\tOtro\talta\n", encoding="utf-8")
+    (tmp_path / "ingesta" / "ingesta.tsv").write_text("\t".join("f s o t a ti c p e ta id x z est".split()) + "\n"
+                                                      + "\t".join(["h", "aa", "o", "t", "a", "r", "c", "p", "e", "ta", "2", "", "ZRET", "catalogado"]) + "\n", encoding="utf-8")
+    plan = {"conservar": 1, "retirar": 2, "zotero_conservar": "ZCON", "zotero_retirar": "ZRET"}
+    r = ing._registros_fundidos(tmp_path, plan, "2026-12-23")
+    ficha = tmp_path / "catalogacion" / "fichas" / "1_informe-a.md"
+    assert ficha.is_file() and not (tmp_path / "catalogacion" / "fichas" / "2_informe-a.md").exists()
+    assert "ZCON" in ficha.read_text(encoding="utf-8") and "id 1 · 2026" in ficha.read_text(encoding="utf-8")
+    filas = (tmp_path / "catalogacion" / "resumen_catalogacion.tsv").read_text(encoding="utf-8").splitlines()
+    assert filas[1].startswith("1\tSunat") and "fundido con 2" in filas[1] and filas[2].startswith("7\t")
+    led = (tmp_path / "ingesta" / "ingesta.tsv").read_text(encoding="utf-8").splitlines()[1].split("\t")
+    assert (led[10], led[12]) == ("1", "ZCON") and (r["resumen"], r["ingesta"]) == (1, 1)
