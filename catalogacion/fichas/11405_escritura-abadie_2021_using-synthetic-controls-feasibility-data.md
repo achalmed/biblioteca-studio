@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11405.pdf` · SHA-256 `f98e944e61770591…` · https://dspace.mit.edu/server/api/core/bitstreams/4615246c-50b2-4231-b0bd-74ea96847d84/content (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`)
 
 ## Zotero
 | Campo | Valor |

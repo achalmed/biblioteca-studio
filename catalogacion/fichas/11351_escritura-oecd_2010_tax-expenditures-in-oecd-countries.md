@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11351.pdf` · SHA-256 `35a13ac054daec1f…` · https://www.oecd.org/content/dam/oecd/en/publications/reports/2010/01/tax-expenditures-in-oecd-countries_g1ghbcaf/9789264076907-en.pdf (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`)
 
 ## Zotero
 | Campo | Valor |

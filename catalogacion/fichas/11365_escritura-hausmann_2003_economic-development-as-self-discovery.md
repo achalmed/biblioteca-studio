@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11365.pdf` · SHA-256 `710a589a11a5bffc…` · https://research.hks.harvard.edu/publications/getFile.aspx?Id=42 (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`; sin control del año: es el documento de trabajo de marzo de 2002, previo al artículo del Journal of Development Economics de 2003)
 
 ## Zotero
 | Campo | Valor |

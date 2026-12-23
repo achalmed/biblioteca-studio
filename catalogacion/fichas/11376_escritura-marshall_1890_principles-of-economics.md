@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11376.pdf` · SHA-256 `3d0169d47304a488…` · https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1676/Marshall_0197_EBk_v6.0.pdf (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`; sin control del año: es la octava edición (1920), no la primera de 1890: la paginación difiere)
 
 ## Zotero
 | Campo | Valor |

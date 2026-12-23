@@ -14,7 +14,7 @@ verificacion:
 
 ## Origen
 
-Sin archivo: la obra no tiene un PDF de acceso abierto en su sede oficial; queda el registro con sus metadatos e identificadores.
+`biblioteca-studio/entrada/2026-12-23-diagnostico-exoneraciones/11399.pdf` · SHA-256 `54769ace77ed72ba…` · https://www.oecd.org/content/dam/oecd/es/publications/reports/2026/07/policies-for-the-future-of-farming-and-food-in-peru_4815af1b/c67ee355-es.pdf (añadido el 2026-12-23 por `lib/ingresar.py adjuntar`)
 
 ## Zotero
 | Campo | Valor |
