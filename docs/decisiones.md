@@ -1628,6 +1628,61 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.34 Una sentencia entra por la puerta con su tipo, no solo por la ingesta (2026-12-23)
+
+La investigación sobre el régimen económico constitucional leyó en un día más de cuarenta decisiones (sentencias del
+Tribunal Constitucional, casaciones, resoluciones del Tribunal Fiscal, laudos) y no tenía cómo ingresarlas: `main.py
+traer` solo reconocía normas y `lib/ingresar.py` las aceptaba con `tipo_zotero: "case"` pero las dejaba mal. Tres
+defectos, los tres vistos en los veinte ingresos de ese día:
+
+- **Calibre las clasificaba `Document`/«Guía»**: `TIPOS` no tenía fila para `case`. Las que entraron por la ingesta (la
+  11024, la 11490) son `Case`/«Normativa»; ahora las dos puertas dicen lo mismo.
+- **La segunda sentencia ya «existía»**: `cotejar` compara el título sin subtítulo y el primer apellido, y todas las
+  sentencias de un tribunal son «Sentencia del Tribunal Constitucional» del mismo autor. Para esquivarlo se titularon
+  «Sentencia del Tribunal Constitucional en el expediente…», distinto de las ya catalogadas. Ahora una decisión es la
+  misma **solo por su expediente** (`mismo_expediente`): el del Tribunal Constitucional se compara sin ceros a la
+  izquierda y con la sigla de hoy (`014-2002-AI/TC` y `00014-2002-PI/TC` son uno, porque el Tribunal renombró sus
+  procesos); el de otro órgano, por sus números y letras seguidos y enteros (el caso `ARB/20/14` no es el `ARB/20/140`).
+- **El PDF se rechazaba o no se comprobaba**: `es_la_obra` busca el título en las primeras hojas, y el título de una
+  sentencia lo arma la biblioteca. Una decisión se reconoce por su expediente, que va en la cabecera; el año no se
+  coteja, porque el del expediente no es el de la decisión.
+
+**Lo que se decidió.** Una obra con `"tipo": "sentencia"` en la lista de `ingresar.py` no trae título ni autor: trae
+`tribunal` (por omisión, el Tribunal Constitucional), `expediente`, `fecha` de la decisión y, si se quiere, `partes`,
+`materia`, `numero_sentencia`, `clase` (`sentencia`, `auto`, `casacion`, `laudo`, `resolucion`, `acuerdo`) y `pdf_oa`.
+`de_sentencia` arma lo demás con la grafía de las que ya están: «Sentencia del Tribunal Constitucional. Expediente N.°
+014-2002-AI/TC (partes; materia)», autor institucional, `Case`/«Normativa», la fecha entera en `pubdate`, el
+identificador `norma:stc_00014-2002-ai` de la ingesta (solo las del Tribunal Constitucional) y la dirección de la sede;
+en Zotero, un ítem `case` con `caseName`, `court`, `docketNumber`, `dateDecided` y el título corto «STC …». Un título o
+un autor que la lista ya traiga se respetan. Sin expediente la obra se omite y el plan dice por qué.
+
+La clave de Better BibTeX sigue la fórmula de todas (`auth.lower + shorttitle(3, 3) + year`): sale
+`tribunalconstitucionalSentenciaTribunalConstitucional2003` con su letra cuando se repite, que es lo mismo que haría
+Better BibTeX. No se inventó una fórmula propia para las sentencias: Zotero manda en la clave (§1.6) y una clave distinta
+aquí se desharía en la primera regeneración.
+
+**`main.py traer`** reconoce la cita de una decisión por cómo empieza (STC, Sentencia, Exp., Auto, Casación, Laudo, RTF)
+y la manda por `lib/ingresar.py` en vez de por la ingesta, que solo sabe de normas (su paso `bib`, su RIS y el
+`norma_id` de `core` no conocen una decisión, y enseñárselo era tocar tres sitios para llegar al mismo registro). El
+paso 00 es el cotejo por expediente; el 01, la fuente nueva `fuentes/tc`, que prueba la carpeta del año del expediente y
+las seis siguientes con la sigla dada y con su par (la sede guarda el `00001-2022-PI` como `00001-2022-AI.pdf`, en la
+carpeta del año en que se publicó); el 02 y el 03, `ingresar.plan` y `ingresar.aplicar`, con Calibre **y Zotero**
+cerrados. Lo que no es del Tribunal Constitucional pide `--emisor` (un laudo) y `--url` (la sede no se adivina). Etiqueta
+por omisión, `derecho`; colección de Zotero, «Jurisprudencia»; las dos se cambian con `--etiqueta` y `--coleccion`.
+
+**Límites.** No pone serie (las de la ingesta están en «Marco legal 17 - Jurisprudencia»; la serie se asigna después). Un
+PDF escaneado sin capa de texto no se puede comprobar y la sentencia entra sin archivo: se baja a mano y se adjunta con
+`adjuntar` y `ocr`. La sede del Tribunal no publica la fecha de la decisión en la dirección: sin `--fecha` queda el año
+de publicación. Las pruebas cubren el plan, el cotejo, la localización sin red, la salida 75 y `aplicar` de punta a punta
+en la caja de arena, sobre copias de las dos bases (`test_traer.py`: el libro `Case`/«Normativa» con su fecha y su
+`norma:stc_…`, el ítem `case` con su tribunal, su expediente, su colección y el PDF enlazado, y la segunda vez «existe»
+aunque el expediente llegue con otra grafía). La sede real se consultó solo simulando: `traer "STC 06316-2008-PA/TC"`
+halló el PDF en la carpeta de 2010 y con la sigla `AA`, y las que ya están (11024, 11593, 11603) salieron «existe».
+
+De paso: las pruebas de `traer` usaban la Ley 28077 como norma «que no está», y el mismo día entró a la biblioteca real
+(libro 11648); como la caja copia esa base, tres pruebas pasaron a rojo sin que el código cambiara. Ahora usan un número
+que no existe (99977). Lección: **una prueba que copia la base real no puede apoyarse en que algo real falte**.
+
 ### §9.33 El texto completo, el catálogo en EPUB y los libros relacionados (2026-12-23)
 
 Edison: «Implementa las que faltan», ante lo que [comparacion.md](comparacion.md) dejaba como *no está*. Lo del lector, en

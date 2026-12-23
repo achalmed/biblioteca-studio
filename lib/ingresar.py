@@ -21,6 +21,11 @@ Fundamento: normativa 9.6 (primero en la biblioteca, después la cita); docs/cit
   METODO_DOCUMENTAL.md pasos 00–03; las descargas solo de la sede oficial y de acceso abierto (regla 9 de la noche).
 Límite: no busca obras ni descarga de otra parte que la URL dada; no inventa metadatos (los trae la lista). Con Calibre o
   Zotero abiertos sale 75 sin escribir.
+Una decisión judicial o arbitral (2026-12-23, §9.34) entra por la misma lista con `"tipo": "sentencia"`: `tribunal` (por
+  omisión, el Tribunal Constitucional), `expediente`, `fecha` de la decisión y, si se quiere, `partes`, `materia`,
+  `numero_sentencia`, `clase` (sentencia, auto, casacion, laudo, resolucion, acuerdo) y `pdf_oa`. El título, el autor
+  institucional, el tipo `case` de Zotero (con `court` y `docketNumber`), `Case`/«Normativa» en Calibre y el identificador
+  `norma:stc_…` los pone `de_sentencia`; ya existe solo la que tiene el mismo expediente.
 `adjuntar` (2026-11-18): el PDF que faltaba a un libro que ya entró sin archivo (la sede no dejaba bajarlo, o el escaneado
   pedía OCR). La lista es `[{calibre_id, url | archivo, sede, ocr, sin_control_de_anio}]` (`archivo`: el PDF que el
   autor bajó con el navegador, cuando la sede no deja a un programa); sin `--aplicar` SOLO LEE y dice qué
@@ -67,6 +72,9 @@ AGENTE = "biblioteca-studio/3 (ingresar)"
 TIPOS = {"journalArticle": ("Journal Article", "Artículo de revista"), "book": ("Book", "Libro"),
          "bookSection": ("Book Section", "Capítulo de libro"), "report": ("Report", "Informe técnico"),
          "document": ("Document", "Guía"), "webpage": ("Webpage", "Guía"), "statute": ("Statute", "Normativa"),
+         # una decisión judicial o arbitral: como las deja la ingesta (la 11024 es Case/Normativa); sin esta fila caía en
+         # Document/«Guía» (los veinte ingresos del 2026-12-23)
+         "case": ("Case", "Normativa"),
          "manuscript": ("Manuscript", "Documento de trabajo"), "preprint": ("Preprint", "Documento de trabajo"),
          "conferencePaper": ("Conference Paper", "Artículo de revista"), "computerProgram": ("Computer Program", "Guía")}
 IDIOMAS = {"en": "eng", "es": "spa", "fr": "fra", "pt": "por", "de": "deu", "it": "ita"}
@@ -164,6 +172,73 @@ def _slug(t: str, n: int = 50) -> str:
     return s[:n].rsplit("-", 1)[0] if len(s) > n else s
 
 
+# ------------------------------------------------------------------ sentencias y otras decisiones (§9.34)
+# Una obra con `"tipo": "sentencia"` no trae título ni autor: trae su tribunal, su expediente y la fecha en que se decidió,
+# y de ahí sale lo demás con la grafía de las que ya están («Sentencia del Tribunal Constitucional. Expediente N.°
+# 014-2002-AI/TC (Colegio de Abogados del Cusco; reforma total de la Constitución)», la 11024). `clase` la cambia para lo
+# que no es una sentencia: clase → (cómo se llama, cómo se rotula su número).
+DECISIONES = {"sentencia": ("Sentencia", "Expediente N.°"), "auto": ("Auto", "Expediente N.°"),
+              "casacion": ("Casación", "Expediente N.°"), "laudo": ("Laudo", "Caso N.°"),
+              "resolucion": ("Resolución", "N.°"), "acuerdo": ("Acuerdo", "N.°")}
+TRIBUNAL_POR_OMISION = "Tribunal Constitucional"
+# el Tribunal Constitucional renombró sus procesos (AI → PI, AA → PA…): el expediente es el mismo con una u otra sigla
+PROCESOS_TC = {"AI": "PI", "AA": "PA", "HC": "PHC", "HD": "PHD", "AC": "PC", "CC": "PCC"}
+RE_EXP_TC = re.compile(r"(?<![\d-])0*(\d{1,5})\s*-\s*((?:19|20)\d{2})\s*-\s*(P?[A-Z]{1,3})\b(?:\s*/\s*TC)?", re.I)
+
+
+def claves_de_expediente(texto: str) -> set[str]:
+    """Los expedientes del Tribunal Constitucional que nombra un texto, cada uno como «14-2002-PI»: sin ceros a la izquierda
+    y con la sigla de hoy, para que «014-2002-AI/TC» y «00014-2002-PI/TC» sean el mismo."""
+    return {f"{int(n)}-{a}-{PROCESOS_TC.get(t.upper(), t.upper())}" for n, a, t in RE_EXP_TC.findall(str(texto or ""))}
+
+
+def _expediente_llano(e: str) -> str:
+    """Un expediente que no es del Tribunal Constitucional («ARB/20/14», «1234-2019-Lima»), para buscarlo en un título."""
+    return " ".join(str(int(x)) if x.isdigit() else x for x in _normal(e).split())
+
+
+def mismo_expediente(expediente: str, titulo: str) -> bool:
+    """¿El título nombra este expediente? Por su clave si es del Tribunal Constitucional; si no, por sus números y letras
+    seguidos y enteros (el caso ARB/20/14 no es el ARB/20/140)."""
+    mias = claves_de_expediente(expediente)
+    if mias:
+        return bool(mias & claves_de_expediente(titulo))
+    llano = _expediente_llano(expediente)
+    return bool(llano) and f" {llano} " in f" {_expediente_llano(titulo)} "
+
+
+def _de(tribunal: str) -> str:
+    return ("de la " if re.match(r"(corte|sala|comisi[oó]n|junta|c[aá]mara|superintendencia)\b", tribunal, re.I) else "del ") + tribunal
+
+
+def de_sentencia(o: dict) -> dict:
+    """La obra de una decisión, con lo que `plan` espera de cualquier obra: título, autor institucional, tipo `case`, el
+    expediente como número del documento y su identificador. Lo que la lista ya trae (un título propio, un autor) se
+    respeta. ValueError si falta el expediente: sin él no hay cómo saber si ya está."""
+    # «Exp. N.° 014-2002-AI/TC» → «014-2002-AI/TC»: el rótulo lo pone el título
+    exp = re.sub(r"^(?:exp(?:ediente)?\.?\s*)?(?:n(?:ro|úm|um)?\.?\s*[°ºo]?\s+)?", "", " ".join(str(o.get("expediente") or "").split()), flags=re.I)
+    if not exp:
+        raise ValueError("una sentencia pide su expediente")
+    clase, rotulo = DECISIONES.get(str(o.get("clase") or "sentencia").lower(), DECISIONES["sentencia"])
+    tribunal = " ".join(str(o.get("tribunal") or TRIBUNAL_POR_OMISION).split())
+    fecha = str(o.get("fecha") or o.get("anio") or "").strip()
+    numero = f" {o['numero_sentencia']}" if o.get("numero_sentencia") else ""
+    entre = "; ".join(x for x in (str(o.get("partes") or "").strip(), str(o.get("materia") or "").strip()) if x)
+    titulo = o.get("titulo") or f"{clase} {_de(tribunal)}{numero}. {o.get('rotulo') or rotulo} {exp}" + (f" ({entre})" if entre else "")
+    del_tc = bool(claves_de_expediente(exp)) and _normal(tribunal) == _normal(TRIBUNAL_POR_OMISION)
+    ids = []
+    if del_tc:
+        n, a, t = RE_EXP_TC.search(exp).groups()
+        ids.append(f"norma:stc_{int(n):05d}-{a}-{t.lower()}")       # la grafía de la ingesta (norma:stc_00014-2002-ai)
+    return {**o, "tipo_zotero": "case", "titulo": titulo, "autores": o.get("autores") or [{"corporativo": tribunal}],
+            "tribunal": tribunal, "expediente": exp, "numero_doc": o.get("numero_doc") or exp, "editorial": o.get("editorial") or tribunal,
+            "fecha": fecha, "anio": o.get("anio") or (re.search(r"\d{4}", fecha) or [""])[0], "idioma": o.get("idioma") or "es",
+            "titulo_corto": o.get("titulo_corto") or (f"STC {exp}" if del_tc and clase == "Sentencia" else f"{clase} {exp}"),
+            "catalogo": o.get("catalogo") or tribunal, "identificadores": ids + list(o.get("identificadores") or []),
+            # la dirección de la sede es parte del registro (identificador `url:` y campo de Zotero), haya o no descarga
+            "url": o.get("url") or (o.get("pdf_oa") or {}).get("url") or ""}
+
+
 # ------------------------------------------------------------------ lo que ya existe
 def existentes(env) -> dict:
     """Los DOI, ISBN y títulos de Calibre y de Zotero, y las claves de cita, para no duplicar (solo lectura)."""
@@ -187,7 +262,12 @@ def _apellido(a: dict) -> str:
 
 def cotejar(obra: dict, ex: dict) -> dict:
     """{calibre: [ids], zotero: [{key, clave}]} de lo que ya es esta obra: el mismo DOI o ISBN, o el mismo título (sin
-    subtítulo) con el mismo primer apellido."""
+    subtítulo) con el mismo primer apellido. Una decisión (`expediente`) es la misma solo por su expediente: todas las
+    sentencias de un tribunal comparten título corto y autor, y con la regla del título la segunda ya «existía»."""
+    if obra.get("expediente"):
+        exp = obra["expediente"]
+        return {"calibre": sorted(b for b, d in ex["cal"].items() if mismo_expediente(exp, d["titulo"])),
+                "zotero": [{"key": d["zotero_key"], "clave": k} for k, d in ex["zot"].items() if mismo_expediente(exp, d["titulo"])]}
     vi = _vi()
     doi = vi.normalizar_doi(obra.get("doi"))
     isbn = vi.normalizar_isbn(obra.get("isbn"))[0] if obra.get("isbn") else ""
@@ -250,7 +330,7 @@ def campos_zotero(obra: dict, tipo: str, esquema: dict, clave: str, hoy: str) ->
                  "issue": obra.get("numero"), "pages": obra.get("paginas"), "edition": obra.get("edicion"), "place": obra.get("lugar"),
                  "shortTitle": obra.get("titulo_corto"), "series": obra.get("serie"), "seriesNumber": obra.get("serie_numero"),
                  "number": obra.get("numero_doc"), "numPages": obra.get("num_paginas"), "abstractNote": obra.get("resumen"),
-                 "ISSN": obra.get("issn"), "bookTitle": obra.get("libro"),
+                 "ISSN": obra.get("issn"), "bookTitle": obra.get("libro"), "court": obra.get("tribunal"),
                  "citationKey": clave, "accessDate": f"{hoy} 00:00:00" if obra.get("url") else "",
                  "libraryCatalog": obra.get("catalogo") or ("Crossref" if obra.get("doi_cotejado") else ("Open Library" if obra.get("isbn") else ""))}
     campos, extra = {}, []
@@ -279,6 +359,12 @@ def plan(obras: list[dict], ex: dict, esquema: dict, etiqueta: str, coleccion: s
         if not o.get("incluir", True):
             salida.append({"ref": o.get("ref", ""), "accion": "omitir", "motivo": o.get("motivo") or "no se incluye"})
             continue
+        if o.get("tipo") == "sentencia":
+            try:
+                o = de_sentencia(o)
+            except ValueError as e:
+                salida.append({"ref": o.get("ref", ""), "accion": "omitir", "motivo": str(e)})
+                continue
         tipo = o.get("tipo_zotero") or "document"
         if tipo not in esquema["validos"]:
             tipo = "document"
@@ -290,7 +376,7 @@ def plan(obras: list[dict], ex: dict, esquema: dict, etiqueta: str, coleccion: s
         vi = _vi()
         ids = [f"doi:{vi.normalizar_doi(o['doi'])}" if vi.normalizar_doi(o.get("doi")) else "",
                f"isbn:{vi.normalizar_isbn(o['isbn'])[0]}" if o.get("isbn") and vi.normalizar_isbn(o["isbn"])[1] else "",
-               f"url:{o['url']}" if o.get("url") else ""]
+               *(o.get("identificadores") or []), f"url:{o['url']}" if o.get("url") else ""]
         rol = "author" if "author" in esquema["roles"].get(tipo, {"author"}) else sorted(esquema["roles"].get(tipo) or ["author"])[0]
         creadores = [{"apellido": a["corporativo"], "nombre": "", "modo": 1, "rol": a.get("rol") or rol} if a.get("corporativo")
                      else {"apellido": a["apellido"], "nombre": a.get("nombre") or "", "modo": 0, "rol": a.get("rol") or rol}
@@ -298,9 +384,10 @@ def plan(obras: list[dict], ex: dict, esquema: dict, etiqueta: str, coleccion: s
         materias = [m for m in (o.get("materias") or []) if m]
         p = {"ref": o.get("ref", ""), "titulo": o.get("titulo", ""), "clave": clave, "tipo_zotero": tipo,
              "calibre_existente": ya["calibre"][0] if ya["calibre"] else None, "zotero_existente": ya["zotero"][0]["key"] if ya["zotero"] else "",
-             "duplicados": ya, "pdf": (o.get("pdf_oa") or {}).get("url") or "",
+             "duplicados": ya, "pdf": (o.get("pdf_oa") or {}).get("url") or "", "expediente": o.get("expediente") or "",
              "calibre": {"title": o.get("titulo", ""), "authors": _autores_calibre(o.get("autores") or []),
-                         "publisher": o.get("revista") or o.get("editorial") or "", "pubdate": str(o.get("anio") or ""),
+                         "publisher": o.get("revista") or o.get("editorial") or "",
+                         "pubdate": str((o.get("fecha") if o.get("expediente") else "") or o.get("anio") or ""),
                          "identifiers": ",".join(x for x in ids if x), "tags": ", ".join(materias + [etiqueta]),
                          "languages": IDIOMAS.get(str(o.get("idioma") or "en")[:2], "eng"), "#item_type": item_type,
                          "#clasificador": clasificador},
@@ -341,14 +428,18 @@ def bajar(url: str, destino: Path) -> dict:
     return {"sha256": hashlib.sha256(datos).hexdigest(), "bytes": len(datos)}
 
 
-def es_la_obra(pdf: Path, titulo: str, anio="") -> str:
+def es_la_obra(pdf: Path, titulo: str, anio="", expediente: str = "") -> str:
     """«» si las primeras hojas del PDF traen el título de la obra (y su año, si se da); si no, por qué no: la sede pudo
-    servir otra obra u otra versión (Unpaywall daba PDF de otras obras para dos libros de Mayer, 2026-11-18)."""
+    servir otra obra u otra versión (Unpaywall daba PDF de otras obras para dos libros de Mayer, 2026-11-18). Una decisión
+    se reconoce por su `expediente`, que va en la cabecera de cada hoja: el título lo arma la biblioteca y el PDF no lo
+    trae, y el año del expediente no es el de la decisión."""
     import subprocess
     r = subprocess.run(["pdftotext", "-l", "4", "-q", str(pdf), "-"], capture_output=True, text=True, errors="replace", timeout=120)
     texto = r.stdout or ""
     if not texto.strip():
         return "el PDF no tiene texto para comprobar que sea la obra"
+    if expediente:
+        return "" if mismo_expediente(expediente, texto[:20000]) else f"el PDF no nombra el expediente {expediente} en sus primeras hojas"
     if _vi().mismo_titulo(re.split(r"[:?]", titulo, maxsplit=1)[0], texto[:20000]) is not True:
         palabras = _vi()._palabras(re.split(r"[:?]", titulo, maxsplit=1)[0])
         if not palabras or sum(w in _normal(texto) for w in palabras) / len(palabras) < 0.8:
@@ -364,6 +455,9 @@ def es_la_obra(pdf: Path, titulo: str, anio="") -> str:
 
 
 def _fecha_calibre(anio: str) -> str:
+    dia = re.match(r"\d{4}-\d{2}-\d{2}", anio or "")
+    if dia:                                             # la fecha entera de una decisión
+        return f"{dia.group()} 05:00:00+00:00"
     m = re.search(r"\d{4}", anio or "")
     return f"{m.group()}-01-01 05:00:00+00:00" if m else ""
 
@@ -482,7 +576,7 @@ def aplicar(planes: list[dict], env, lote: str, hoy: str | None = None, proyecto
             destino = entrada / f"{p['clave']}.pdf"
             r = bajar(p["pdf"], destino)
             if not r.get("error"):
-                fallo = es_la_obra(destino, p["titulo"], p["calibre"]["pubdate"])
+                fallo = es_la_obra(destino, p["titulo"], p["calibre"]["pubdate"], p.get("expediente", ""))
                 if fallo:
                     destino.unlink(missing_ok=True)
                     r = {"error": fallo}

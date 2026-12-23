@@ -9,6 +9,11 @@
 #                  ingesta/main.sh catalogar --aplicar --solo <el archivo> (Calibre cerrado, candado, respaldo)
 #   03 Zotero      ingesta/lib/ris.py rehace el único RIS de lo pendiente (ingesta/salida_ris/pendientes.ris), con ese libro;
 #                  importarlo es de lib/importar_zotero.py --aplicar, que escribe la clave en Calibre y lo vacía
+# Una SENTENCIA u otra decisión (2026-12-23, decisiones §9.34) no pasa por la ingesta, que solo sabe de normas: entra por
+# `lib/ingresar.py` con su tipo `sentencia` (registro de Calibre, ítem `case` de Zotero y el puente, por la puerta).
+#   00 verificar   el mismo expediente en Calibre o en Zotero (`ingresar.cotejar`, solo lectura)
+#   01 localizar   fuentes/tc (el PDF en la sede del Tribunal Constitucional) o la dirección dada con --url
+#   02 y 03        ingresar.plan → ingresar.aplicar (Calibre y Zotero cerrados, candado, respaldo)
 # Simula por omisión: `plan()` no descarga ni escribe nada y dice si la puerta está libre. `aplicar()` vuelve a
 # verificar (por si otra persona la trajo mientras tanto) y sale con 75 sin descargar si Calibre está abierto.
 from __future__ import annotations
@@ -118,9 +123,137 @@ def normas_citadas(texto: str, propia: str) -> list[str]:
     return out
 
 
+# ------------------------------------------------------------------ una sentencia u otra decisión (§9.34)
+# Cómo empieza la cita de una decisión → (clase de `ingresar.DECISIONES`, el órgano si la clase ya lo dice).
+DECISION = ((r"(?:stc|sentencia|auto|exp(?:ediente)?\.?)\b", "sentencia", ""),
+            (r"casaci[oó]n\b", "casacion", "Corte Suprema de Justicia de la República"),
+            (r"laudo\b", "laudo", ""), (r"rtf\b", "resolucion", "Tribunal Fiscal"))
+ETIQUETA_DECISION, COLECCION_DECISION = "derecho", "Jurisprudencia"
+# Los campos de `case` de Zotero, por si su base no está (una máquina sin Zotero aún puede simular).
+ESQUEMA_CASE = {"validos": {"case": {"caseName", "court", "dateDecided", "docketNumber", "shortTitle", "url", "accessDate",
+                                     "language", "citationKey", "extra", "abstractNote"}},
+                "base": {("case", "title"): "caseName", ("case", "date"): "dateDecided", ("case", "number"): "docketNumber"},
+                "roles": {"case": {"author", "contributor", "counsel"}}}
+
+
+def _ingresar():
+    from lib import ingresar
+    return ingresar
+
+
+def partir_decision(cita: str, emisor: str = "") -> dict | None:
+    """«STC 0008-2003-AI/TC» → {clase, tribunal, expediente}; None si la cita no empieza como una decisión (es una norma).
+    Un «Auto» es de la clase auto; lo demás de la primera fila, sentencia."""
+    t = " ".join(str(cita or "").split())
+    for patron, clase, organo in DECISION:
+        m = re.match(patron, t, re.I)
+        if not m:
+            continue
+        _, tc = _fuente("tc")
+        resto = t[m.end():].strip(" .:")
+        if clase == "sentencia":
+            if re.match(r"auto\b", t, re.I):
+                clase = "auto"
+            resto = re.sub(r"^(?:del\s+tribunal\s+constitucional\b)?[\s.,:]*(?:exp(?:ediente)?\.?\s*)?", "", resto, flags=re.I)
+        exp = (tc.expediente(resto) if not emisor else "") or resto
+        tribunal = emisor or organo or ("Tribunal Constitucional" if tc.partir(resto) else "")
+        return {"clase": clase, "tribunal": tribunal, "expediente": exp}
+    return None
+
+
+def plan_decision(cita: str, d: dict, tags: str = "", titulo: str = "", fecha: str = "", url: str = "", partes: str = "",
+                  materia: str = "", etiqueta: str = "", coleccion: str = "") -> dict:
+    """Pasos 00 a 03 de una decisión, sin escribir nada."""
+    ing = _ingresar()
+    if not d["tribunal"]:
+        return {"estado": "no-reconocida", "cita": cita,
+                "mensaje": "Diga qué órgano la dictó con --emisor (el del laudo: CIADI, Cámara de Comercio de Lima…)."}
+    if not d["expediente"]:
+        return {"estado": "no-reconocida", "cita": cita, "mensaje": "Falta el expediente (STC 0008-2003-AI/TC)."}
+    env = ing._env()
+    obra = {"ref": cita, "tipo": "sentencia", **d, "titulo": titulo, "fecha": fecha, "partes": partes, "materia": materia,
+            "materias": [t.strip() for t in tags.split(",") if t.strip()]}
+    # 00 — ¿ya está? El mismo expediente, en Calibre o en Zotero
+    ex = ing.existentes(env)
+    ya = ing.cotejar(ing.de_sentencia(obra), ex)
+    pasos = [{"paso": "00", "nombre": "Verificar si ya existe", "resultado": "existe" if ya["calibre"] else "no-existe",
+              "detalle": f"expediente {d['expediente']}: " + (f"libro {ya['calibre'][0]}" if ya["calibre"] else
+                         f"en Zotero ({ya['zotero'][0]['clave']}), sin libro" if ya["zotero"] else "ni en Calibre ni en Zotero")}]
+    if ya["calibre"]:
+        bid = ya["calibre"][0]
+        return {"estado": "existe", "cita": cita, "expediente": d["expediente"], "calibre_id": bid,
+                "titulo": ex["cal"][bid]["titulo"], "pasos": pasos,
+                "mensaje": f"Ya está en la biblioteca (libro {bid}): súmela a la colección desde la búsqueda."}
+    # 01 — localizar: la sede del Tribunal, o la dirección que dio quien la pide
+    origen, error = "la dirección dada", ""
+    if not url and d["tribunal"] == "Tribunal Constitucional":
+        cfg_t, tc = _fuente("tc")
+        r = tc.localizar(d["expediente"], cfg_t)
+        url, origen, error = r.get("url", ""), r.get("fuente", "tc.gob.pe"), r.get("error", "")
+        obra["fecha"] = obra["fecha"] or r.get("publicada", "")      # sin la fecha de la decisión, el año en que se publicó
+    pasos.append({"paso": "01", "nombre": "Localizar en la fuente oficial", "resultado": "localizada" if url else "no-localizada",
+                  "detalle": f"{origen}: {url}" if url else (error or "dé la dirección del PDF en la sede del órgano con --url")})
+    if not url:
+        return {"estado": "no-localizada", "cita": cita, "expediente": d["expediente"], "pasos": pasos,
+                "mensaje": error or "Dé la dirección del PDF en la sede del órgano que la dictó con --url."}
+    obra.update(url=url, pdf_oa={"url": url, "sede": origen})
+    # 02 y 03 — el registro de Calibre y el ítem de Zotero que tendrá
+    zdb = Path(env.ZOTERO_DB)
+    esquema = ing._esquema_zotero(zdb) if zdb.is_file() else ESQUEMA_CASE
+    p = ing.plan([obra], ex, esquema, etiqueta or ETIQUETA_DECISION, coleccion or COLECCION_DECISION)[0]
+    c = p["calibre"]
+    meta = {"titulo": c["title"], "autores": c["authors"], "fecha": c["pubdate"], "expediente": d["expediente"], "url": url,
+            "origen": origen, "editorial": c["publisher"], "item_type": c["#item_type"], "clasificador": c["#clasificador"],
+            "identificadores": c["identifiers"], "serie": "", "serie_indice": None, "tags": [t.strip() for t in c["tags"].split(",")],
+            "idioma": c["languages"], "clave": p["clave"], "coleccion": p["zotero"]["coleccion"]}
+    pasos.append({"paso": "02", "nombre": "Catalogar en Calibre", "resultado": "por-aplicar",
+                  "detalle": f"«{meta['titulo']}» · {meta['autores']} · {meta['fecha']} · Case, Normativa"})
+    pasos.append({"paso": "03", "nombre": "Pasar a Zotero", "resultado": "enlazar" if p["zotero_existente"] else "por-aplicar",
+                  "detalle": (f"ya tiene ítem ({p['clave']}): se enlaza" if p["zotero_existente"] else
+                              f"ítem de tipo case con su tribunal y su expediente, clave {p['clave']}, colección «{meta['coleccion']}»")})
+    return {"estado": "por-traer", "cita": cita, "expediente": d["expediente"], "metadatos": meta, "pasos": pasos,
+            "puerta": {**estado_puerta(), "zotero_db": zdb.is_file()}, "ingreso": p,
+            "ordenes": [f"lib/ingresar.py aplicar (una obra de tipo sentencia) --etiqueta {p['zotero']['etiquetas'][0]} "
+                        f"--coleccion \"{meta['coleccion']}\"   (Calibre y Zotero cerrados, candado, respaldo)"]}
+
+
+def aplicar_decision(p: dict) -> tuple[int, dict]:
+    import contextlib
+    from datetime import date
+    ing = _ingresar()
+    puerta = p["puerta"]
+    if not puerta["libre"] or puerta["zotero_abierto"]:
+        return SALIDA_PUERTA, {**p, "estado": "puerta-cerrada",
+                               "mensaje": puerta["aviso"] or "Zotero está abierto: ciérrelo para crear el ítem."}
+    if not puerta["zotero_db"]:
+        return 1, {**p, "estado": "fallo", "mensaje": "No encuentro la base de Zotero: una sentencia entra con su ítem."}
+    hoy = date.today().isoformat()
+    try:
+        with contextlib.redirect_stdout(sys.stderr):        # la salida de `--json` es solo el resultado
+            h = ing.aplicar([p["ingreso"]], ing._env(), f"{hoy}-traer", hoy, proyecto="fuentes",
+                            motivo=f"Traída por main.py traer desde {p['metadatos']['origen']} ({hoy})")[0]
+    except SystemExit as e:
+        if e.code == SALIDA_PUERTA:
+            return SALIDA_PUERTA, {**p, "estado": "puerta-cerrada",
+                                   "mensaje": "Calibre o Zotero se abrieron, o la biblioteca está ocupada: no se catalogó; reintente."}
+        raise
+    pasos = [x if x["paso"] in ("00", "01") else {**x, "resultado": "hecho"} for x in p["pasos"]]
+    sin_pdf = [] if h.get("pdf") else [f"Entró sin archivo ({h.get('pdf_error') or 'la sede no lo entregó'}): bájelo con el navegador y "
+                                       "adjúntelo con lib/ingresar.py adjuntar (una lista con su calibre_id y `archivo`)."]
+    return 0, {**p, "estado": "catalogada", "calibre_id": h.get("calibre_id"), "zotero_key": h.get("zotero_key", ""),
+               "pdf": bool(h.get("pdf")), "pasos": pasos, "siguiente": sin_pdf}
+
+
 # ------------------------------------------------------------------ el plan (simulación)
-def plan(cita: str, serie: str = "", tags: str = "", titulo: str = "", fecha: str = "", emisor: str = "") -> dict:
-    """Pasos 00 a 03 sin escribir nada. Los argumentos no vacíos reemplazan lo que propone la fuente."""
+def plan(cita: str, serie: str = "", tags: str = "", titulo: str = "", fecha: str = "", emisor: str = "", url: str = "",
+         partes: str = "", materia: str = "", etiqueta: str = "", coleccion: str = "") -> dict:
+    """Pasos 00 a 03 sin escribir nada. Los argumentos no vacíos reemplazan lo que propone la fuente. Una cita que empieza
+    como una decisión (STC, Sentencia, Exp., Auto, Casación, Laudo, RTF) va por `plan_decision`; `url`, `partes`,
+    `materia`, `etiqueta` y `coleccion` son solo suyos."""
+    d = partir_decision(cita, emisor)
+    if d:
+        return plan_decision(cita, d, tags=tags, titulo=titulo, fecha=fecha, url=url, partes=partes, materia=materia,
+                             etiqueta=etiqueta, coleccion=coleccion)
     cfg_g, gobpe = _fuente("gobpe")
     par = gobpe.partir(cita)
     if not par:
@@ -201,6 +334,8 @@ def aplicar(cita: str, **cambios) -> tuple[int, dict]:
     p = plan(cita, **cambios)
     if p["estado"] != "por-traer":
         return 0 if p["estado"] == "existe" else 1, p
+    if p.get("ingreso"):
+        return aplicar_decision(p)
     if not p["puerta"]["libre"]:
         return SALIDA_PUERTA, {**p, "estado": "puerta-cerrada", "mensaje": p["puerta"]["aviso"]}
     norma, meta = p["norma"], p["metadatos"]
@@ -258,8 +393,12 @@ def imprimir(r: dict) -> None:
         m = r["metadatos"]
         print(f"\n  Título   {m['titulo']}\n  Emisor   {m['autores']}\n  Fecha    {m['fecha']}\n  Serie    {m['serie'] or '—'}"
               f" [{m['serie_indice'] or ''}]\n  Etiquetas {', '.join(m['tags'])}\n  PDF      {m['url']}")
+        if m.get("clave"):
+            print(f"  Clave    {m['clave']}\n  Zotero   case · colección «{m['coleccion']}»")
     if r.get("puerta") and not r["puerta"]["libre"]:
         print(f"\n  ✗ {r['puerta']['aviso']}")
+    elif r.get("ingreso") and r["puerta"]["zotero_abierto"]:
+        print("\n  ✗ Zotero está abierto: ciérrelo para crear el ítem.")
     if r.get("mensaje"):
         print(f"\n  {r['mensaje']}")
     for s in r.get("siguiente", []):
