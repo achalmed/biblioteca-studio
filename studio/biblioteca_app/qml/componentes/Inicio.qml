@@ -1,5 +1,5 @@
-// Inicio — el área «Inicio» (Ctrl+1, rediseño del 2026-11-18, decisiones §9.9): «Esto es lo de hoy». Arriba, el saludo y,
-// a la derecha, el estado breve de la sincronización; debajo, cuatro cifras (leído esta semana, subrayados nuevos, fichas
+// Inicio — el área «Inicio» (Ctrl+1, rediseño del 2026-11-18, decisiones §9.9): lo de hoy. Arriba, la fecha y,
+// a la derecha, el estado breve de la sincronización; debajo, cuatro cifras en una tira de indicadores (leído esta semana, subrayados nuevos, fichas
 // por revisar y pendientes de las bandejas: un clic lleva a su lugar) y dos tarjetas: «Seguir leyendo» (hasta tres libros
 // en curso con su portada, la barra del color de la herramienta donde se leen y «Abrir») y «Siguiente paso» (hasta cuatro
 // filas con el botón que lleva a Nueva ficha, a una bandeja, a LaTeX Studio o al repaso). Lo que no tiene datos no se
@@ -40,18 +40,15 @@ Item {
         ColumnLayout {
             width: Math.min(vista.availableWidth - Kirigami.Units.gridUnit * 4, Kirigami.Units.gridUnit * 64)
             x: (vista.availableWidth - width) / 2
-            spacing: Kirigami.Units.largeSpacing * 2
+            spacing: Kirigami.Units.largeSpacing
 
-            // el saludo y la sincronización
+            // la fecha y la sincronización
             RowLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: Kirigami.Units.gridUnit * 1.5
+                Layout.topMargin: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
-                ColumnLayout {
-                    spacing: 0
-                    Kirigami.Heading { level: 1; type: Kirigami.Heading.Type.Primary; text: "Esto es lo de hoy" }
-                    Tenue { text: raiz.ini.fecha.charAt(0).toUpperCase() + raiz.ini.fecha.slice(1) }
-                }
+                // la fecha, sin saludo (R33: la ventana abre en el trabajo, no en un titular)
+                Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary; text: "Hoy, " + raiz.ini.fecha }
                 Item { Layout.fillWidth: true }
                 // al borde derecho de las tarjetas, alineado con ellas (antes flotaba a media fila)
                 RowLayout {
@@ -67,30 +64,17 @@ Item {
                 }
             }
 
-            // las cuatro cifras
-            GridLayout {
+            // las cuatro cifras, en una tira (gui-comun 4.6): la de lo leído, con su tendencia de doce semanas; un clic (o
+            // Intro) lleva a su lugar
+            TiraIndicadores {
+                Layout.fillHeight: false           // es un GridLayout: anidado, pediría todo el alto
+                objectName: "cifrasInicio"
                 Layout.fillWidth: true
                 visible: raiz.ini.cifras.length > 0
-                columns: raiz.ancho ? 4 : 2
-                columnSpacing: Kirigami.Units.largeSpacing
-                rowSpacing: Kirigami.Units.largeSpacing
-                Repeater {
-                    model: raiz.ini.cifras
-                    delegate: Tarjeta {
-                        required property var modelData
-                        Layout.preferredWidth: 1
-                        Cifra {
-                            Layout.fillWidth: true
-                            valor: modelData.valor
-                            rotulo: modelData.rotulo
-                            interactiva: true
-                            ayuda: modelData.accion === "bandeja" ? "Ir a las bandejas (Ctrl+8)"
-                                 : (modelData.accion === "revisar" ? "Ver las fichas por revisar" : "Ir a Lectura")
-                            onPulsada: raiz.ini.ir(modelData.accion, modelData.datos)
-                        }
-                    }
-                }
+                indicadores: raiz.ini.cifras
+                onPulsado: clave => raiz.ini.irCifra(clave)
             }
+            Kirigami.Separator { Layout.fillWidth: true; visible: raiz.ini.cifras.length > 0 }
 
             GridLayout {
                 Layout.fillWidth: true

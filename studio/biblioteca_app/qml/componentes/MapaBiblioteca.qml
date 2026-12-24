@@ -31,18 +31,20 @@ QQC2.Control {
             spacing: Kirigami.Units.largeSpacing
 
             // las cifras de la biblioteca
-            RowLayout {
+            TiraIndicadores {
+                Layout.fillHeight: false           // es un GridLayout: anidado, pediría todo el alto
+                objectName: "cifrasMapa"
                 Layout.fillWidth: true
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                spacing: Kirigami.Units.gridUnit
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.libros); rotulo: "libros" }
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.leido); rotulo: "leídos" }
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.en_curso); rotulo: "en curso" }
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.sin_abrir); rotulo: "sin abrir" }
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.conceptos); rotulo: "conceptos" }
-                Cifra { Layout.fillWidth: true; valor: raiz.cifra(raiz.c.con_materias); rotulo: "con materias" }
+                anchoMinimo: Kirigami.Units.gridUnit * 7
+                indicadores: [{ clave: "libros", valor: raiz.cifra(raiz.c.libros), rotulo: "libros" },
+                              { clave: "leido", valor: raiz.cifra(raiz.c.leido), rotulo: "leídos" },
+                              { clave: "en_curso", valor: raiz.cifra(raiz.c.en_curso), rotulo: "en curso" },
+                              { clave: "sin_abrir", valor: raiz.cifra(raiz.c.sin_abrir), rotulo: "sin abrir" },
+                              { clave: "conceptos", valor: raiz.cifra(raiz.c.conceptos), rotulo: "conceptos" },
+                              { clave: "con_materias", valor: raiz.cifra(raiz.c.con_materias), rotulo: "con materias" }]
             }
             Kirigami.Separator { Layout.fillWidth: true }
 
@@ -50,6 +52,7 @@ QQC2.Control {
             QQC2.TextField {
                 id: buscador
                 objectName: "buscadorMapa"           // lo escribe `capturar.py --area mapa --buscar …`
+                Accessible.name: "Buscar en el mapa"
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing

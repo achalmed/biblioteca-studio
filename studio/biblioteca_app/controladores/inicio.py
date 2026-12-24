@@ -85,20 +85,33 @@ class Inicio(QObject):
         cifras = []
         if hay_base:
             try:
-                semana = consulta.semanas(1, ruta)[-1]
+                doce = consulta.semanas(12, ruta)
                 nuevas = consulta.nuevas(7, ruta)
             except Exception:  # noqa: BLE001 — una base a medio escribir: la próxima señal lo vuelve a leer
-                semana, nuevas = None, None
-            if semana is not None:
-                cifras.append({"valor": consulta.texto_duracion(semana["segundos"]) if semana["segundos"] else "0 h",
-                               "rotulo": "Leído esta semana", "accion": "area", "datos": {"area": "lectura"}})
-                cifras.append({"valor": str(nuevas), "rotulo": "Subrayados nuevos", "accion": "area", "datos": {"area": "lectura"}})
+                doce, nuevas = None, None
+            if doce:
+                semana, anterior = doce[-1], doce[-2]
+                # la cifra con su tendencia (las doce semanas) y, dicho en palabras, la semana anterior (gui-comun 4.6, `Indicador`)
+                cifras.append({"clave": "leido", "valor": consulta.texto_duracion(semana["segundos"]) if semana["segundos"] else "0 h",
+                               "rotulo": "Leído esta semana", "accion": "area", "datos": {"area": "lectura"},
+                               "detalle": "la anterior: " + (consulta.texto_duracion(anterior["segundos"]) if anterior["segundos"] else "nada"),
+                               "nivel": "positivo" if semana["segundos"] > anterior["segundos"] else "",
+                               "tendencia": [round(s["segundos"] / 3600, 2) for s in doce],
+                               "icono": "view-calendar-week", "interactiva": True, "ayuda": "Las horas de las doce últimas semanas: ir a Lectura (Ctrl+3)"})
+                cifras.append({"clave": "nuevos", "valor": str(nuevas), "rotulo": "Subrayados nuevos", "accion": "area", "datos": {"area": "lectura"},
+                               "detalle": "en los últimos siete días", "icono": "draw-highlight", "interactiva": True,
+                               "ayuda": "Ir a Lectura (Ctrl+3)"})
         if self.fichas.leidas:
-            cifras.append({"valor": str(self.fichas.porRevisar), "rotulo": "Fichas por revisar", "accion": "revisar", "datos": {}})
+            cifras.append({"clave": "revisar", "valor": str(self.fichas.porRevisar), "rotulo": "Fichas por revisar", "accion": "revisar", "datos": {},
+                           "detalle": "sin cotejar o de un chat", "nivel": "neutro" if self.fichas.porRevisar else "",
+                           "icono": "document-edit-verify", "interactiva": True, "ayuda": "Ver las fichas por revisar (Ctrl+4)"})
         c = self.libros.contadores
         if self.libros.total:
-            cifras.append({"valor": str(sum(int(c.get(k, 0) or 0) for k in SUMAN_PENDIENTES)), "rotulo": "Pendientes",
-                           "accion": "bandeja", "datos": {"bandeja": self._primera_bandeja()}})
+            pendientes = sum(int(c.get(k, 0) or 0) for k in SUMAN_PENDIENTES)
+            cifras.append({"clave": "pendientes", "valor": str(pendientes), "rotulo": "Pendientes",
+                           "accion": "bandeja", "datos": {"bandeja": self._primera_bandeja()},
+                           "detalle": "en las bandejas de trabajo", "nivel": "neutro" if pendientes else "",
+                           "icono": "mail-folder-inbox", "interactiva": True, "ayuda": "Ir a las bandejas (Ctrl+8)"})
         self._cifras = cifras
         self._seguir = self._leer_seguir(ruta) if hay_base else []
         self._pasos = self._leer_pasos(ruta if hay_base else None)
@@ -190,6 +203,14 @@ class Inicio(QObject):
         return f"{dias[d.weekday()]} {d.day} de {meses[d.month - 1]}"
 
     # ------------------------------------------------------------------ a dónde llevan los botones
+    @Slot(str)
+    def irCifra(self, clave: str) -> None:
+        """La cifra pulsada lleva a su lugar (la tira de indicadores da solo la clave)."""
+        for c in self._cifras:
+            if c.get("clave") == clave:
+                self.ir(c["accion"], c["datos"])
+                return
+
     @Slot(str, "QVariantMap")
     def ir(self, accion: str, datos: dict) -> None:
         """Lleva al lugar de una cifra o de un paso: un área, una bandeja, el repaso, las fichas por revisar o LaTeX Studio.

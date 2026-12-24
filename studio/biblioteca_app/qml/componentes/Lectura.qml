@@ -61,19 +61,13 @@ QQC2.Control {
             visible: raiz.lec.hayBase
             spacing: 0
 
-            // las cuatro cifras de arriba (§9.9)
-            RowLayout {
+            // las cuatro cifras de arriba (§9.9), en una tira (gui-comun 4.6): las horas, con su tendencia de doce semanas
+            TiraIndicadores {
+                Layout.fillHeight: false           // es un GridLayout: anidado, pediría todo el alto
+                objectName: "cifrasLectura"
                 Layout.fillWidth: true
                 Layout.margins: Kirigami.Units.largeSpacing
-                spacing: Kirigami.Units.largeSpacing
-                Repeater {
-                    model: raiz.lec.cifras
-                    delegate: Tarjeta {
-                        required property var modelData
-                        Layout.preferredWidth: 1
-                        Cifra { Layout.fillWidth: true; valor: modelData.valor; rotulo: modelData.rotulo }
-                    }
-                }
+                indicadores: raiz.lec.cifras
             }
             Kirigami.Separator { Layout.fillWidth: true }
 
@@ -171,8 +165,8 @@ QQC2.Control {
                                                 color: modelData.horas > 0 ? (raiz.lec.colores.koreader || Kirigami.Theme.positiveTextColor) : Qt.alpha(Kirigami.Theme.textColor, 0.1)
                                             }
                                             QQC2.ToolTip.text: "Semana del " + modelData.etiqueta + ": " + modelData.horas + " h en " + modelData.sesiones + " sesiones"
-                                            QQC2.ToolTip.visible: zona.containsMouse
-                                            MouseArea { id: zona; anchors.fill: parent; hoverEnabled: true }
+                                            QQC2.ToolTip.visible: zona.hovered
+                                            HoverHandler { id: zona }
                                             Accessible.name: QQC2.ToolTip.text
                                         }
                                     }
@@ -199,8 +193,8 @@ QQC2.Control {
                                         color: modelData.nivel > 0 ? Qt.alpha(raiz.lec.colores.koreader || Kirigami.Theme.positiveTextColor, 0.2 + 0.2 * modelData.nivel)
                                                                    : Qt.alpha(Kirigami.Theme.textColor, 0.07)
                                         QQC2.ToolTip.text: modelData.texto
-                                        QQC2.ToolTip.visible: casilla.containsMouse
-                                        MouseArea { id: casilla; anchors.fill: parent; hoverEnabled: true }
+                                        QQC2.ToolTip.visible: casilla.hovered
+                                        HoverHandler { id: casilla }
                                         Accessible.name: modelData.texto
                                     }
                                 }
