@@ -31,7 +31,12 @@ RowLayout {
     component PorQue: Tenue {
         property var de: null
         visible: !!de
-        text: de ? de.texto + " · " + de.fuente : ""
+        text: de ? de.fuente : ""                       // la fuente a la vista; el porqué, en el globo (§9.36)
+        Accessible.description: de ? de.texto : ""
+        HoverHandler { id: sobrePorQue }
+        QQC2.ToolTip.text: de ? de.texto : ""
+        QQC2.ToolTip.visible: sobrePorQue.hovered && !!de
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
     }
     component Titulo: Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true; Layout.topMargin: Kirigami.Units.largeSpacing }
 
