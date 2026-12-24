@@ -7,7 +7,7 @@ genero: referencia
 
 # Capturas de `biblioteca-studio`
 
-Todas las capturas de la documentación del proyecto (20), tal como las genera
+Todas las capturas de la documentación del proyecto (21), tal como las genera
 `studio/capturar.py` o como se tomaron para la documentación. Cada una enlaza al archivo
 original en `docs/`.
 
@@ -46,6 +46,10 @@ original en `docs/`.
 ## Biblioteca studio lista
 
 ![Biblioteca studio lista](figuras/biblioteca-studio-lista.png)
+
+## Biblioteca studio mapa biblioteca claro
+
+![Biblioteca studio mapa biblioteca claro](figuras/biblioteca-studio-mapa-biblioteca-claro.png)
 
 ## Biblioteca studio mapa biblioteca oscuro
 
