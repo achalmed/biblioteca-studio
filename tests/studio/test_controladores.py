@@ -482,7 +482,7 @@ def test_pasos_de_la_puerta_antes_y_la_integridad(piezas, monkeypatch):
     pasos = {x["clave"]: x for x in o.pasos}
     assert list(pasos) == ["cerrada", "candado", "respaldo", "aplicar", "integridad", "liberar"]
     assert pasos["cerrada"]["titulo"] == "Calibre cerrado" and pasos["cerrada"]["estado"] == "hecho" and not o.pasosDeCorrida
-    assert pasos["respaldo"]["estado"] == "pendiente" and "la suite la abre" in o.resumenPasos
+    assert pasos["respaldo"]["estado"] == "pendiente" and o.resumenPasos == ""          # sin corrida, la línea de pasos no explica (§9.36)
     monkeypatch.setattr(svc, "abiertas", lambda: {"calibre"})
     p.refrescar()
     assert {x["clave"]: x for x in o.pasos}["cerrada"]["estado"] == "fallo" and not o.puedeAplicar

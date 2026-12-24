@@ -295,9 +295,9 @@ def test_corregir_una_ficha_de_obra_y_la_de_yachay_en_la_ventana(tmp_path, muest
     assert d["ok"] and not _graves(d["errores"]), "\n".join(_graves(d["errores"]))
     assert d["titulo"].startswith("Corregir la ficha de «") and d["leidos"]["Límites"] == "No separa el efecto de la carretera."
     assert d["revision"]["correccion"] and not d["revision"]["error"] and not d["revision"]["escrito"]
-    assert d["llevable"] and d["resumen"].startswith("En Yachay: tu ficha de obra va en la versión 3; cambiarían Límites")
+    assert d["llevable"] and d["resumen"].startswith("En Yachay: versión 3; cambian Límites")
     assert d["confirmar"]["abierto"] and d["confirmar"]["titulo"] == "¿Llevarla también a Yachay?" and d["en_disco"]
-    assert d["conflicto"]["abierto"] and "Va en la versión 4" in d["conflicto"]["texto"]
+    assert d["conflicto"]["abierto"] and "Versión 4 en Yachay" in d["conflicto"]["texto"]
     assert d["cerrado"] and [l[2:] for l in d["llamadas"]] == [[False, None], [True, None], [True, 4]]
     o = d["obra"]
     assert o["titulo"] == "Corregir tu ficha de obra de «Economía de ciudades»" and o["llevable"] and o["simulo"] == [1, False, None]

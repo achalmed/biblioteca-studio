@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 
 import pytest
 
@@ -147,9 +148,19 @@ from biblioteca_app import aplicacion
 from gui_comun.nucleo import Aplicacion
 from gui_comun.qt import QTimer, QObject, QMetaObject
 try:
-    from PySide6.QtCore import Q_ARG
+    from PySide6.QtCore import Q_ARG, QEvent, Qt, QCoreApplication
+    from PySide6.QtGui import QKeyEvent
 except ImportError:
-    from PyQt6.QtCore import Q_ARG
+    from PyQt6.QtCore import Q_ARG, QEvent, Qt, QCoreApplication
+    from PyQt6.QtGui import QKeyEvent
+def tecla(item, clave, modificador=None, texto=""):
+    # pulsa y suelta una tecla en `item` con el foco puesto, como lo haría el teclado (sin QtTest)
+    item.forceActiveFocus()
+    mod = modificador if modificador is not None else Qt.KeyboardModifier.NoModifier
+    for tipo in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+        QCoreApplication.sendEvent(item, QKeyEvent(tipo, clave, mod, texto))
+    for _ in range(6):
+        app.app.processEvents()
 app = Aplicacion("biblioteca-studio", "Biblioteca Studio", version="prueba", nombre_ajustes="BibliotecaStudio")
 piezas = aplicacion.construir(app, vigilar_puerta=False)
 errores = []
@@ -278,7 +289,7 @@ datos["altos"] = [hijo("cifrasLectura").property("height"), raiz.property("heigh
     assert len(d["lectura"]) == 4
     # la tira es un `GridLayout`: sin `Layout.fillHeight: false` se repartía el alto de la página con lo de debajo
     assert 0 < d["altos"][0] < d["altos"][1] / 6, d["altos"]
-    for nombre in ("Lectura.qml", "Inicio.qml", "MapaBiblioteca.qml", "FichaEditorial.qml"):
+    for nombre in ("Lectura.qml", "Inicio.qml", "MapaBiblioteca.qml", "FichaEditorial.qml", "ResumenImportacion.qml"):
         codigo = (COMPONENTES / nombre).read_text(encoding="utf-8")
         assert codigo.count("TiraIndicadores {") == codigo.count("Layout.fillHeight: false           // es un GridLayout"), nombre
 
@@ -322,3 +333,145 @@ def test_lo_nuevo_toma_sus_medidas_de_diseno():
         assert "import GuiComun.Diseno" in codigo, nombre
         assert not re.search(r"Qt\.alpha\([^)]*,\s*0?\.\d+\)", codigo), nombre
         assert not re.search(r"\b(duration|radius)\s*:\s*\d", codigo), nombre
+
+
+# ------------------------------------------------------------------ segunda ronda (§9.36): teclado, tipos y menos texto
+@requiere_sistema
+def test_la_lista_de_etapas_se_recorre_con_las_teclas(tmp_path, muestra):
+    """R12: con el foco en la lista del Método, ↓ ↑ Fin e Inicio cambian de etapa (teclas de verdad, no la función)."""
+    d = _ventana(tmp_path, muestra, """
+espacio.fijarArea("metodo"); espacio.fijarVista("adquirir"); vueltas(10)
+caja = hijo("metodo").findChild(QObject, "listaEtapas")
+pasos = []
+for clave in (Qt.Key.Key_Down, Qt.Key.Key_Down, Qt.Key.Key_Up, Qt.Key.Key_End, Qt.Key.Key_Home):
+    tecla(caja, clave); pasos.append(espacio.vista)
+datos["pasos"] = pasos
+datos["foco"] = caja.property("activeFocus")
+""")
+    assert d["pasos"] == ["entrada", "catalogar", "entrada", "manifiestos", "adquirir"], d["pasos"]
+    assert d["foco"] is True
+
+
+@requiere_sistema
+def test_el_grafo_de_conceptos_se_maneja_con_las_teclas(tmp_path, muestra):
+    """R12: en el Mapa, → y ← pasan de un concepto a otro, + y − acercan y alejan, y Ctrl+→ mueve el lienzo."""
+    d = _ventana(tmp_path, muestra, """
+espacio.fijarArea("mapa"); vueltas(30)
+g = next(x for x in raiz.findChildren(QObject, "grafoConceptos") if x.isVisible())
+antes = g.property("elegido")
+tecla(g, Qt.Key.Key_Right); uno = g.property("elegido")
+tecla(g, Qt.Key.Key_Right); dos = g.property("elegido")
+tecla(g, Qt.Key.Key_Left); vuelta = g.property("elegido")
+datos["elegidos"] = [antes, uno, dos, vuelta]
+e0 = g.property("escala"); tecla(g, Qt.Key.Key_Plus, texto="+"); e1 = g.property("escala")
+tecla(g, Qt.Key.Key_Minus, texto="-"); tecla(g, Qt.Key.Key_Minus, texto="-"); e2 = g.property("escala")
+datos["escalas"] = [e0, e1, e2]
+x0 = g.property("panX"); tecla(g, Qt.Key.Key_Right, Qt.KeyboardModifier.ControlModifier); datos["pan"] = [x0, g.property("panX")]
+datos["sigue"] = g.property("elegido") == vuelta
+datos["foco"] = g.property("activeFocus")
+""")
+    antes, uno, dos, vuelta = d["elegidos"]
+    assert uno and dos and uno != dos and vuelta == uno, d["elegidos"]
+    assert d["escalas"][1] > d["escalas"][0] and d["escalas"][2] < d["escalas"][1], d["escalas"]
+    assert d["pan"][1] < d["pan"][0] and d["sigue"] and d["foco"] is True, d
+
+
+def test_los_tipos_se_leen_en_espanol_y_se_buscan_como_antes():
+    """El filtro «Tipo», la ficha y los grupos dicen «Libro», «Informe», «Norma»; el valor del filtro y la búsqueda
+    `tipo:book` no cambian, y `tipo:libro` también casa."""
+    sys.path.insert(0, str(STUDIO))
+    from biblioteca_app.servicios import catalogo as cat
+    assert [cat.nombre_tipo(x) for x in ("book", "report", "statute", "journalArticle", "sin tipo", "rareza")] == \
+        ["Libro", "Informe", "Norma", "Artículo de revista", "Sin tipo", "rareza"]
+    libros = [{"serie": "", "autores": ["A"], "año": 2020, "tipo": "book", "añadido": ""},
+              {"serie": "", "autores": ["B"], "año": 2021, "tipo": "", "añadido": ""}]
+    tipos = cat.facetas(libros)["tipo"]
+    assert {(x["valor"], x["texto"]) for x in tipos} == {("book", "Libro"), ("sin tipo", "Sin tipo")}
+    assert cat.cumple_filtros(libros[0], {"tipo": "book"}) and not cat.cumple_filtros(libros[1], {"tipo": "book"})
+    assert cat.cumple_filtros(libros[1], {"tipo": "sin tipo"})
+    for nombre in ("PanelFiltros.qml", "FichaEditorial.qml", "FilaLibro.qml", "Catalogo.qml"):
+        codigo = (COMPONENTES / nombre).read_text(encoding="utf-8")
+        assert "nombreTipo(" in codigo or "modelData.texto || modelData.valor" in codigo, nombre
+
+
+VISIBLES = re.compile(r"(?<![\w.])(text|title|label|subtitle|explanation|placeholderText|mensajeVacio|titulo|rotulo)\s*:")
+RETIRADOS = ("aparecen aquí", "Aquí aparecen", "Elige primero", "Lo que ves es", "Ten en cuenta", "Recuerda que", "no te preocupes",
+             "¡", "se te ofrece", "Clic en una cabecera", "arrastre un concepto", "Así está la puerta", "tal cual en la fuente",
+             "Calibre y Zotero no se tocan", "cotéjelo con el texto", "La ventana no escribe")
+
+
+def textos_visibles(ruta: Path):
+    """(línea, propiedad, cadena) de cada literal que la vista pinta; los globos, lo accesible y las descripciones no cuentan."""
+    for n, linea in enumerate(_sin_comentarios(ruta.read_text(encoding="utf-8")).splitlines(), 1):
+        if re.search(r"ToolTip\.|Accessible\.|descripcion\s*:|ayuda\s*:|console\.|mensajes\.mostrar", linea):
+            continue
+        m = VISIBLES.search(linea)
+        if not m:
+            continue
+        for cadena in re.findall(r'"((?:[^"\\]|\\.)*)"', linea[m.end():]):
+            yield n, m.group(1), cadena
+
+
+def test_la_ventana_no_lleva_parrafos_ni_indicaciones():
+    """Segunda ronda (pedido del autor, 2026-12-24): menos letras. Un literal visible no pasa de 64 caracteres, un marcador
+    de campo de 40 y la explicación de un estado vacío de una línea; y los textos retirados no vuelven. La ayuda de la
+    búsqueda (F1) es ayuda: sus ejemplos se quedan."""
+    largos, vueltos = [], []
+    for qml in sorted(QML.rglob("*.qml")):
+        codigo = _sin_comentarios(qml.read_text(encoding="utf-8"))
+        vueltos += [f"{qml.name}: «{t}»" for t in RETIRADOS if t in codigo]
+        if qml.name == "AyudaBusqueda.qml":
+            continue
+        for n, propiedad, cadena in textos_visibles(qml):
+            tope = 40 if propiedad == "placeholderText" else 64
+            if len(cadena) > tope:
+                largos.append(f"{qml.name}:{n}: {propiedad} de {len(cadena)}: {cadena[:60]}…")
+    assert not vueltos, "\n".join(vueltos)
+    assert not largos, "\n".join(largos)
+
+
+def test_las_etapas_no_explican_bajo_el_titulo_y_cifra_ya_no_existe():
+    """La descripción de cada etapa pasó al globo de su fila (antes, dos líneas fijas sobre la tabla) y `Cifra.qml` se fue:
+    todas las cifras son `TiraIndicadores`."""
+    etapas = _sin_comentarios((COMPONENTES / "EspacioEtapas.qml").read_text(encoding="utf-8"))
+    assert "paraQue" not in etapas and "paraQue" in (COMPONENTES / "ListaEtapas.qml").read_text(encoding="utf-8")
+    assert not (COMPONENTES / "Cifra.qml").exists()
+    assert not [q.name for q in QML.rglob("*.qml") if re.search(r"(?<![\w.])Cifra\s*\{", _sin_comentarios(q.read_text(encoding="utf-8")))]
+
+
+@requiere_sistema
+def test_lo_elegido_se_guarda_como_mesa_y_un_tema_lleva_al_catalogo(tmp_path, muestra):
+    """Dos pendientes de la ventana (2026-12-01 y 2026-11-30): «Mesa…» escribe lo elegido con `lib/mesas.py` en la
+    carpeta de mesas de la muestra (nunca la del autor) sin pisar una que ya existe, y el nombre de un tema del Mapa (`verTema`, lo
+    que llama su enlace) abre el catálogo con su etiqueta buscada."""
+    d = _ventana(tmp_path, muestra, """
+import os
+espacio.fijarArea("catalogo"); vueltas(10)
+carpeta = os.environ["MESAS_DIR"]
+datos["en_muestra"] = carpeta.startswith(os.environ["XDG_DATA_HOME"]) and os.environ["XDG_DATA_HOME"] != os.path.expanduser("~/.local/share")
+libros.marcar(0, "alternar"); libros.marcar(1, "alternar"); vueltas(5)
+datos["marcados"] = [str(x) for x in lista(libros.marcados)]
+datos["nombre"] = libros.nombreMesa("Mesa de prueba")
+datos["vacio"] = libros.nombreMesa("  ")
+datos["primera"] = libros.guardarMesa("Mesa de prueba")
+datos["archivos"] = sorted(os.listdir(carpeta)) if os.path.isdir(carpeta) else []
+datos["texto"] = open(os.path.join(carpeta, "mesa-de-prueba.yml"), encoding="utf-8").read() if datos["archivos"] else ""
+datos["segunda"] = libros.guardarMesa("Mesa de prueba")
+dialogo = hijo("dialogoMesa"); QMetaObject.invokeMethod(dialogo, "abrir"); vueltas(8)
+datos["dialogo"] = [dialogo.property("visible"), dialogo.property("title")]
+QMetaObject.invokeMethod(dialogo, "close"); vueltas(4)
+espacio.fijarArea("mapa"); vueltas(30)
+mapa = hijo("mapaBiblioteca")
+temas = lista(mapa.property("temas"))
+datos["tema"] = temas[0]["tema"] if temas else ""
+QMetaObject.invokeMethod(mapa, "verTema", Q_ARG("QVariant", datos["tema"])); vueltas(10)
+datos["area"] = espacio.area
+datos["busqueda"] = libros.busqueda
+""")
+    assert d["en_muestra"], "la carpeta de mesas no es la de la muestra"
+    assert d["nombre"] == "mesa-de-prueba" and d["vacio"] == ""
+    assert d["primera"] is True and d["archivos"] == ["mesa-de-prueba.yml"], d
+    assert len(d["marcados"]) == 2 and all(re.search(rf"calibre_id: [\"']?{i}[\"']?\b", d["texto"]) for i in d["marcados"]), d
+    assert d["segunda"] is False, "una mesa que ya existe no se pisa"
+    assert d["dialogo"] == [True, "Guardar 2 libros como mesa"], d["dialogo"]
+    assert d["tema"] and d["area"] == "catalogo" and d["busqueda"] == 'etiqueta:"' + d["tema"] + '"', d
