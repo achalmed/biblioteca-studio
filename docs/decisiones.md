@@ -1628,6 +1628,63 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.35 La modernización de la ventana: un fichero de biblioteca (2026-12-24)
+
+Parte del programa de modernización de las quince aplicaciones de escritorio
+(`meta/programa/08-mantenimiento/modernizacion-escritorio-2026-12-24/`): su diagnóstico de esta ventana, las reglas
+R1–R33 de `fundamentos.md` y el sistema de diseño de `gui-comun` 4.6. La personalidad que se fijó, en una frase: **un
+fichero de biblioteca, denso, de tres paneles y sobrio, donde la tabla y la ficha del libro son las protagonistas**.
+No se quitó ninguna función; cambió dónde vive cada una.
+
+- **La ficha editorial tiene secciones** (R30; sistema de diseño §4). Era una sola columna de unas dos pantallas en un
+  panel de 26 unidades. Ahora la cabecera queda fija (portada, título, clave con su copia, «Abrir» y las tres órdenes:
+  nueva ficha, estudiar con la IA, citar en LaTeX) y debajo hay cuatro secciones con contador: **Citar** (Zotero,
+  tipo, identificadores, si existen, etiquetas, descripción, formatos, «Abrir en»), **Lectura** (leído y subrayados en
+  una tira, KOReader, la nota), **Fichas** (usado en, la ficha de obra de Yachay, las canónicas) y **Relaciones**
+  (relacionados y parecidos). `Ctrl+AvPág` y `Ctrl+RePág` pasan de una a otra. Los datos van en pares rótulo–valor
+  alineados a la izquierda (`Dato`): el `FormLayout` de Kirigami centra su contenido y en un panel estrecho lo
+  despega del borde.
+- **Método y Coherencia ya no apilan tres selectores** (R5, R8). Áreas, etapas y lado eran tres filas de píldoras
+  iguales, una bajo otra. Las etapas son una lista a la izquierda (`ListaEtapas`: numeradas en el Método, porque son un
+  camino; con su icono en la Coherencia; con su contador y ↑ ↓ Inicio Fin) y el lado es el `PanelDetalles` de la
+  familia. Queda un solo selector segmentado a la vista: el de las áreas.
+- **Las cifras son una tira, no cajas** (sistema de diseño §4): Inicio, Lectura y el Mapa usan `TiraIndicadores` de
+  `gui-comun` 4.6. En Inicio cada cifra lleva a su lugar (`inicio.irCifra`) y «Leído esta semana» trae la tendencia de
+  doce semanas. Inicio ya no saluda (R33): dice la fecha. `Cifra.qml` sigue en el resumen de una importación y en los
+  dos totales de Lectura, donde es un dato dentro de un párrafo y no una tira. La tira es un `GridLayout`: sobre algo
+  que llena la página lleva `Layout.fillHeight: false`, o se reparte el alto con ello (pasó en Lectura; hay prueba).
+- **A 1024 × 640 nada se corta** (R6): se cortaban el último botón de la cabecera, la barra del catálogo con la ficha
+  abierta y «Citar en LaTeX». Ahora ceden: los lados del catálogo se estrechan (10 y 20 unidades en vez de 16 y 24), la
+  barra deja los rótulos «Agrupar:» y «Orden:», las tres órdenes de la ficha quedan en su icono y la búsqueda acorta su
+  marcador. Cada control que pierde el texto conserva su nombre accesible y su globo.
+- **La sintaxis de la búsqueda sale de los filtros** (R6): el párrafo al pie del panel de filtros se cortaba. Es
+  ahora un globo (`AyudaBusqueda`, F1 o el botón junto al campo) con ejemplos que se añaden al pulsarlos; el campo
+  de búsqueda se estrecha con la ventana y acorta su marcador antes que cortarlo.
+- **«Sin Zotero» no depende del tema de iconos** (R16): `dialog-question-symbolic` no se pintaba en Lliphi Oscuro.
+  `MarcaZotero` dibuja la marca (palomita o un círculo con «?») y la nombra.
+- **Nombres accesibles** (R14): 25 controles no decían qué eran (14 campos de Revisión, 4 de «Nueva ficha», los
+  buscadores de los filtros y del mapa, dos delegados, el grafo). `tests/studio/test_modernizacion.py` lee cada QML y
+  falla si un campo, o un botón sin texto, no tiene `Accessible.name`. Las zonas que solo sirven a un globo de ayuda
+  son `HoverHandler`, que no entra en el árbol de accesibilidad.
+- **El grafo de conceptos se recorre con el teclado** (R12): flechas entre vecinos, `+` `−` `0` para acercar, `Ctrl` y
+  flechas para mover, y el anillo de foco.
+- **La carpeta de descargas no es un literal** (normativa 5.1): `copiarADescargas` toma `DESCARGAS_DIR` de `core/env.py`
+  y, si no la hay, lo dice y no copia. Cierra el fallo de `test_privacidad_rutas` anotado el 2026-11-24.
+
+**La «portada vacía sobre los diálogos» no era la tarjeta.** El pendiente del 2026-11-17 mandaba mirar
+`TarjetaLibro.qml`. Lo que pasa: sin pantalla pinta el renderizador de software de Qt Quick, que repinta solo lo que
+cambió, y un icono de máscara que se tiñe de nuevo con un diálogo modal ya abierto queda pintado sobre el fondo
+translúcido del diálogo. Ocurre también con los iconos de `OpcionColor` y `BotonPrincipal`, no solo con la portada.
+`animated: false` no lo evita, ni forzar un repintado medio segundo antes. Lo que sí: `studio/capturar.py` cambia el
+ancho un píxel, ida y vuelta, y captura **en el mismo turno**, lo que obliga a repintar la escena entera en su orden.
+Es un defecto de las capturas, no de la ventana en una pantalla con GPU; aun así, la portada vive ahora en
+`Portada.qml` con `clip` y sin subir de capa. Queda propuesto para `Aplicacion.capturar` de `gui-comun`.
+
+**Lo que no se tocó y por qué**: el filtro «Tipo» sigue mostrando los tipos de Zotero en inglés (`book`, `report`,
+`statute`), porque ese texto es también el valor de la búsqueda `tipo:` y traducirlo pide decidir la sintaxis; el
+acento rojo de Lliphi Oscuro en las píldoras es asunto de la familia; la captura clara del Mapa sigue sin poder
+hacerse sin pantalla (2026-11-30).
+
 ### §9.34 Una sentencia entra por la puerta con su tipo, no solo por la ingesta (2026-12-23)
 
 La investigación sobre el régimen económico constitucional leyó en un día más de cuarenta decisiones (sentencias del

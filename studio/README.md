@@ -2,14 +2,14 @@
 tipo: readme
 estado: activo
 ---
-# studio/ — Biblioteca Studio, el gestor bibliográfico (QML + Kirigami sobre gui-comun 3.0) de la biblioteca: Calibre, Zotero y KOReader
+# studio/ — Biblioteca Studio, el gestor bibliográfico (QML + Kirigami sobre gui-comun 4.6) de la biblioteca: Calibre, Zotero y KOReader
 <!-- suite:inicio -->
 **Suite `biblioteca_studio`** · objetivo *biblioteca* · estado *activo* · python · interfaz gui
 
-Gestor bibliográfico sobre la biblioteca de Calibre (QML + Kirigami sobre gui-comun 3.0): Inicio con lo de hoy; el catálogo con portadas, la búsqueda por campo y los filtros por colección, autor, año y tipo; la ficha editorial con la clave para citar, Zotero y la lectura; la base de lectura; las fichas de los escritos con su repaso Leitner; las etapas del Método Documental, la coherencia y las bandejas de trabajo. Cada operación es la CLI de su suite: F5 simula, Ctrl+Intro aplica tras confirmar, con los seis pasos de la puerta a la vista.
+Gestor bibliográfico sobre la biblioteca de Calibre (QML + Kirigami sobre gui-comun 4.6): Inicio con lo de hoy; el catálogo con portadas, la búsqueda por campo y los filtros por colección, autor, año y tipo; la ficha editorial con la clave para citar, Zotero y la lectura; la base de lectura; las fichas de los escritos con su repaso Leitner; las etapas del Método Documental, la coherencia y las bandejas de trabajo. Cada operación es la CLI de su suite: F5 simula, Ctrl+Intro aplica tras confirmar, con los seis pasos de la puerta a la vista.
 
 - Escribe en: calibre, zotero, archivos · simula por defecto: sí
-- Depende de: /usr/bin/python3 con PySide6 del sistema (python3-pyside6.*) y Kirigami (qml6-module-org-kde-kirigami), {'gui-comun 3.0 (módulo QML GuiComun': 'VentanaBase, escritorio, estados de operación)'}, las suites de este repo (escriben por lib/escribir*, la puerta)
+- Depende de: /usr/bin/python3 con PySide6 del sistema (python3-pyside6.*) y Kirigami (qml6-module-org-kde-kirigami), {'gui-comun 4.6 (módulo QML GuiComun': 'VentanaBase, escritorio, estados de operación)'}, las suites de este repo (escriben por lib/escribir*, la puerta)
 - Nota: No escribe por su cuenta en Calibre ni en Zotero ni abre sus bases (lo editorial lo lee lib/indice.editorial en solo lectura; las portadas, en miniatura a su caché); lo único que escribe es la base del repaso de las fichas (repaso.sqlite, REPASO_DB, por lib/repaso.py). Corre la CLI de cada suite, primero simulando (F5); «Aplicar» (Ctrl+Intro) confirma con la orden exacta y los pasos de la puerta, y se desactiva con Calibre o Zotero abiertos o el candado ocupado.
 
 Comandos:
@@ -26,13 +26,14 @@ install.sh
 
 ## Qué es
 
-Un gestor bibliográfico sobre la biblioteca de Calibre (`../docs/reingenieria.md`), en `VentanaBase` de `gui-comun` 3.0,
+Un gestor bibliográfico sobre la biblioteca de Calibre (`../docs/reingenieria.md`), en `VentanaBase` de `gui-comun` 4.6,
 con ocho áreas en chips (Ctrl+1–7: las seis del rediseño del 2026-11-18 y Revisión, `../docs/decisiones.md` §9.9 y §9.10;
 Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
 
 ![El catálogo con portadas y la ficha editorial](../docs/figuras/biblioteca-studio-claro.png)
 
-- **Inicio**: «Esto es lo de hoy». Cuatro cifras (leído esta semana, subrayados nuevos de los últimos siete días, fichas
+- **Inicio**: la fecha y lo de hoy, sin saludo. Una tira de cuatro cifras que llevan a su lugar (leído esta semana, con
+  la tendencia de doce semanas, subrayados nuevos de los últimos siete días, fichas
   por revisar y pendientes de las bandejas), «Seguir leyendo» (hasta tres libros en curso, con la barra del color de la
   herramienta donde se leen) y «Siguiente paso» (fichar los subrayados sin ficha, el repaso del día, el escrito con
   fuentes nuevas en LaTeX Studio, las bandejas con algo). Lo que no tiene datos no se muestra.
@@ -47,9 +48,11 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
   múltiple** (Ctrl+clic alterna, Mayús+clic elige un rango, Ctrl+A todo lo visible, Esc la quita) con su barra y
   «Copiar los PDF a Descargas» (Ctrl+Mayús+D: el PDF —o, sin él, el primer formato— de cada uno a `DESCARGAS_DIR`, sin
   sobrescribir; solo lee la biblioteca); y la **ficha
-  editorial** del libro: la portada, el título, el autor y el año, la clave para citar (Ctrl+Mayús+C), lo leído y los
-  subrayados, «Abrir», «Nueva ficha», «Estudiar con la IA» y «Citar en LaTeX», «Usado en», Dolphin, Calibre y Zotero, y
-  debajo su estado en Zotero, su lectura en KOReader, su nota, identificadores, etiquetas, descripción y fichas canónicas.
+  editorial** del libro, con la cabecera fija (la portada, el título, el autor y el año, la clave para citar
+  —Ctrl+Mayús+C—, «Abrir», «Nueva ficha», «Estudiar con la IA» y «Citar en LaTeX») y cuatro secciones (§9.35;
+  Ctrl+AvPág y Ctrl+RePág pasan de una a otra): **Citar** (su estado en Zotero, tipo, identificadores, etiquetas,
+  descripción, formatos, y Dolphin, Calibre y Zotero), **Lectura** (lo leído y los subrayados, KOReader, la nota),
+  **Fichas** («Usado en», la ficha de obra y las canónicas) y **Relaciones** (relacionados y parecidos).
   Bajo «Usado en», la **Ficha de obra en Yachay** (§9.13): las seis respuestas, temas, signo, versión y si está leída, con
   «Llevar a un escrito» y «Corregir…» (las seis, a Yachay tras confirmar, sin pasar por un escrito); «Nueva ficha» de obra
   nace rellena con ella y, al guardar, ofrece llevarla de vuelta a Yachay.
@@ -64,7 +67,8 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
   su escrito, con su huella; la de obra ofrece después llevarla a Yachay), y entre las de obra las de Yachay (§9.13);
   «Nueva ficha» (también la ficha de obra, con sus seis preguntas) y «Estudiar con la IA»; y el **Repaso para estudiantes**: el sistema Leitner de cinco cajas (`../lib/repaso.py`,
   su base propia `repaso.sqlite`), con la pregunta, «Mostrar la ficha», «La sabía» y «Repasar luego».
-- **Método** (Adquirir → Entrada → Catalogar → Fichas → Manifiestos, un recorrido de pasos con su contador) y
+- **Método** (Adquirir → Entrada → Catalogar → Fichas → Manifiestos, una lista de pasos numerados a la izquierda, con su
+  contador; ↑ y ↓ la recorren; el elemento, la operación, el plan, el registro y la salida van en el panel de detalle, §9.35) y
   **Coherencia** (cuatro tarjetas: Calibre ⇄ Zotero, Calibre ⇄ KOReader, Tareas automáticas y Referencias, si sus DOI e
   ISBN existen, §9.10; y Sincronizar, Puerta y
   Tareas automáticas): cada etapa con su descripción, «Simular» y «Aplicar» arriba, la tabla de lo que maneja (los
