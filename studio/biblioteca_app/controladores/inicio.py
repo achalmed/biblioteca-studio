@@ -99,18 +99,18 @@ class Inicio(QObject):
                                "tendencia": [round(s["segundos"] / 3600, 2) for s in doce],
                                "icono": "view-calendar-week", "interactiva": True, "ayuda": "Las horas de las doce últimas semanas: ir a Lectura (Ctrl+3)"})
                 cifras.append({"clave": "nuevos", "valor": str(nuevas), "rotulo": "Subrayados nuevos", "accion": "area", "datos": {"area": "lectura"},
-                               "detalle": "en los últimos siete días", "icono": "draw-highlight", "interactiva": True,
+                               "detalle": "7 días", "icono": "draw-highlight", "interactiva": True,
                                "ayuda": "Ir a Lectura (Ctrl+3)"})
         if self.fichas.leidas:
             cifras.append({"clave": "revisar", "valor": str(self.fichas.porRevisar), "rotulo": "Fichas por revisar", "accion": "revisar", "datos": {},
-                           "detalle": "sin cotejar o de un chat", "nivel": "neutro" if self.fichas.porRevisar else "",
+                           "nivel": "neutro" if self.fichas.porRevisar else "",
                            "icono": "document-edit-verify", "interactiva": True, "ayuda": "Ver las fichas por revisar (Ctrl+4)"})
         c = self.libros.contadores
         if self.libros.total:
             pendientes = sum(int(c.get(k, 0) or 0) for k in SUMAN_PENDIENTES)
             cifras.append({"clave": "pendientes", "valor": str(pendientes), "rotulo": "Pendientes",
                            "accion": "bandeja", "datos": {"bandeja": self._primera_bandeja()},
-                           "detalle": "en las bandejas de trabajo", "nivel": "neutro" if pendientes else "",
+                           "nivel": "neutro" if pendientes else "",
                            "icono": "mail-folder-inbox", "interactiva": True, "ayuda": "Ir a las bandejas (Ctrl+8)"})
         self._cifras = cifras
         self._seguir = self._leer_seguir(ruta) if hay_base else []

@@ -51,6 +51,7 @@ VentanaBase {
             case "bibliografia": dialogoBibliografia.abrir(); break
             case "texto": dialogoTexto.abrir(datos.texto || ""); break
             case "relacionar": dialogoRelacionar.abrir(); break
+            case "mesa": dialogoMesa.abrir(); break
             case "filtros": espacio.fijarArea("catalogo"); catalogo.mostrarFiltros = !catalogo.mostrarFiltros; break
             case "seleccionar_todo": { if (area === "catalogo") { libros.marcarTodos(); break }
                                        const e = espacioActual(); const t = e ? e.tabla() : null; if (t && t.seleccionarTodo) t.seleccionarTodo(); break }
@@ -59,7 +60,7 @@ VentanaBase {
             case "pestana": { const e = espacioActual(); if (e) e.mostrarPestana(datos.indice); break }
             case "catalogar_ia": {
                 const e = espacioActual(); const t = e ? e.tabla() : null
-                if (!t || t.filaActual < 0) { ventana.mensajes.mostrar("Elige primero una fila de la tabla (Entrada o Catalogar).", "aviso"); break }
+                if (!t || t.filaActual < 0) { ventana.mensajes.mostrar("Elige una fila de Entrada o de Catalogar.", "aviso"); break }
                 if (studio.catalogado.elegir(espacio.vista, t.filaActual)) dialogoCatalogarIA.abrir(datos.texto || "")
                 break
             }
@@ -194,7 +195,7 @@ VentanaBase {
         EspacioEtapas { id: coherencia; objectName: "coherencia"; filas: etapas.filasCoherencia; recorrido: false; tarjetas: true }
         Revision { id: revision }
         Bandejas { id: bandejas }
-        MapaBiblioteca { id: mapa }
+        MapaBiblioteca { id: mapa; objectName: "mapaBiblioteca" }
     }
 
     footer: BarraEstado {
@@ -225,6 +226,7 @@ VentanaBase {
     }
     DialogoBibliografia { id: dialogoBibliografia; objectName: "dialogoBibliografia" }      // Ctrl+Mayús+B, §9.32
     DialogoTextoLibros { id: dialogoTexto; objectName: "dialogoTexto" }                          // Ctrl+Mayús+T, §9.33
+    DialogoMesa { id: dialogoMesa; objectName: "dialogoMesa" }                              // Ctrl+Mayús+M, §9.25
     DialogoRelacionar { id: dialogoRelacionar; objectName: "dialogoRelacionar" }            // Ctrl+Mayús+L, §9.33
     DialogoCatalogarIA { id: dialogoCatalogarIA }      // catalogar con un chat (Ctrl+Shift+I, §9.15)
     dialogoAjustes: DialogoAjustesStudio {}

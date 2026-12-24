@@ -179,7 +179,6 @@ Item {
                 visible: raiz.ini.cifras.length === 0 && !seguir.visible && !pasos.visible
                 icon.name: "go-home"
                 text: "Nada pendiente hoy"
-                explanation: "Aquí aparecen lo que estás leyendo, lo que falta fichar y lo que espera en las bandejas"
             }
             Item { implicitHeight: Kirigami.Units.gridUnit }
         }

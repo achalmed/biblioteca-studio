@@ -58,12 +58,6 @@ Kirigami.Dialog {
         spacing: Kirigami.Units.smallSpacing
         QQC2.Label {
             Layout.fillWidth: true
-            text: "Es tu ficha sobre la obra, la de todos tus escritos: las copias que ya están en un escrito no cambian. "
-                  + "«Revisar» dice qué cambiaría en Yachay; nada se envía sin confirmar."
-            wrapMode: Text.WordWrap
-        }
-        QQC2.Label {
-            Layout.fillWidth: true
             visible: text !== ""
             text: dialogo.detalle
             font: Kirigami.Theme.smallFont
@@ -94,7 +88,7 @@ Kirigami.Dialog {
             visible: !!vuelta.plan
             wrapMode: Text.WordWrap
             color: vuelta.plan && vuelta.plan.error ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
-            text: vuelta.resumen + (vuelta.llevable ? " «Llevar a Yachay…» la envía tras confirmar." : "")
+            text: vuelta.resumen
         }
         VueltaYachay {
             id: vuelta

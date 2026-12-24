@@ -345,15 +345,4 @@ Item {
         radius: Kirigami.Units.cornerRadius
     }
 
-    // la ayuda de la esquina, que se va al primer gesto
-    QQC2.Label {
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: Kirigami.Units.smallSpacing
-        visible: raiz.hay && raiz.escala === 1 && raiz.encima === ""
-        font: Kirigami.Theme.smallFont
-        color: Kirigami.Theme.disabledTextColor
-        text: raiz.activeFocus ? "← → otro concepto · + − acercar · 0 encuadrar · Ctrl+flechas mover"
-                               : "arrastre un concepto · rueda para acercar · doble clic para encuadrar"
-    }
 }

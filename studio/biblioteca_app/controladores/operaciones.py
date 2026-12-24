@@ -146,8 +146,8 @@ class Operaciones(QObject):
         if not o or not o.escribe:
             return "no escribe en ninguna base"
         if not o.bases:
-            return "escribe archivos del repo o del vault, no en una base"
-        return "escribe en " + " y ".join({"calibre": "Calibre", "zotero": "Zotero"}[b] for b in o.bases) + " (por la puerta: app cerrada, candado y respaldo verificado)"
+            return "escribe archivos, no en una base"
+        return "escribe en " + " y ".join({"calibre": "Calibre", "zotero": "Zotero"}[b] for b in o.bases)
 
     @Property(str, notify=cambiado)
     def entradaTipo(self) -> str:
@@ -242,7 +242,7 @@ class Operaciones(QObject):
             return ""
         return (f"Orden: {self.ordenAplicar}\n\nEsta operación {self.basesTexto}.\n"
                 + (f"Ahora: {self.puerta.estadoDe(','.join(o.bases))}.\n" if o.bases else "")
-                + "\nLa puerta vuelve a comprobarlo antes de escribir; el respaldo queda en la carpeta de la puerta (vista Puerta).")
+                )
 
     # ------------------------------------------------------------------ los pasos de la puerta (B9)
     def _previa(self) -> None:
@@ -272,7 +272,7 @@ class Operaciones(QObject):
     def resumenPasos(self) -> str:
         if not self._pasos:
             return ""
-        return pasos_svc.resumen(self._pasos) if self._pasos_corrida else "Así está la puerta ahora; la suite la abre al aplicar"
+        return pasos_svc.resumen(self._pasos) if self._pasos_corrida else ""
 
     def _bases_rutas(self, o) -> list[str]:
         rutas = []

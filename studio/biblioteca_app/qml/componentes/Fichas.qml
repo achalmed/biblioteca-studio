@@ -114,7 +114,7 @@ RowLayout {
                 Tenue {
                     elide: Text.ElideRight
                     wrapMode: Text.NoWrap
-                    text: raiz.repaso ? "Leitner: la caja 1 cada día, la 2 cada 2, la 3 cada 4, la 4 cada 8 y la 5 cada 16"
+                    text: raiz.repaso ? ""
                                       : (raiz.fi.cargando ? "Leyendo las fichas de los escritos…"
                                          : raiz.fi.lista.length + " fichas" + (studio.libros.hayActual ? " · libro: " + studio.libros.titulo : ""))
                 }
@@ -240,10 +240,6 @@ RowLayout {
                         color: Kirigami.Theme.neutralTextColor
                         text: ficha.modelData.motivo
                     }
-                    Tenue {
-                        visible: ficha.modelData.porCotejar
-                        text: raiz.fi.porqueOrigen
-                    }
                 }
                 Kirigami.PlaceholderMessage {
                     anchors.centerIn: parent
@@ -251,8 +247,8 @@ RowLayout {
                     visible: lista.count === 0 && !raiz.fi.cargando
                     icon.name: "document-edit-verify"
                     text: raiz.fi.filtro === "revisar" ? "Nada por revisar" : "Sin fichas todavía"
-                    explanation: raiz.fi.filtro === "revisar" ? "Cada ficha está cotejada con su PDF"
-                                                              : "Elige un libro en el catálogo y haz su primera ficha con «Nueva ficha»"
+                    explanation: raiz.fi.filtro === "revisar" ? ""
+                                                              : ""
                 }
                 QQC2.BusyIndicator { anchors.centerIn: parent; running: raiz.fi.cargando; visible: running }
             }
@@ -305,7 +301,7 @@ RowLayout {
                     visible: raiz.t.hay !== true
                     icon.name: "checkmark"
                     text: "Nada por repasar hoy"
-                    explanation: raiz.fi.resumenRepaso || "Las fichas textuales, de paráfrasis y de síntesis entran aquí solas"
+                    explanation: raiz.fi.resumenRepaso
                 }
                 Tenue { visible: raiz.t.hay === true; horizontalAlignment: Text.AlignHCenter; text: raiz.fi.resumenRepaso }
                 // las respuestas se simulan: nada va a la base del repaso hasta «Guardar el repaso»
@@ -337,8 +333,8 @@ RowLayout {
         id: confirmarCotejo
         property var ficha: ({})
         title: "Cotejé la página"
-        subtitle: "¿Comprobaste en el PDF que la cita está en " + (ficha.pagina ? "la página " + ficha.pagina : "su lugar") + " de «" + (ficha.obra || "") + "»?"
-                  + (ficha.deIa ? " La propuso la IA: desde ahora se podrá citar." : "")
+        subtitle: "¿La cita está en " + (ficha.pagina ? "la página " + ficha.pagina : "su lugar") + " de «" + (ficha.obra || "") + "»?"
+                  
         standardButtons: Kirigami.Dialog.Cancel
         showCloseButton: false     // los botones ya están al pie (la × de la cabecera es roja en algunos temas de iconos)
         customFooterActions: [Kirigami.Action { text: "Sí, la cotejé"; icon.name: "checkmark"

@@ -42,7 +42,7 @@ Kirigami.Dialog {
             id: campo
             objectName: "campoRelacionar"
             Layout.fillWidth: true
-            placeholderText: "Buscar otro libro: título, autor:, año:…"
+            placeholderText: "Buscar otro libro"
             Accessible.name: "Buscar el libro con que relacionar"
             onTextChanged: raiz.candidatos = raiz.l.candidatos(text)
         }
@@ -71,7 +71,7 @@ Kirigami.Dialog {
         QQC2.TextField {
             id: porque
             Layout.fillWidth: true
-            placeholderText: "Por qué (opcional): la edición anterior, le responde…"
+            placeholderText: "Por qué (opcional)"
             Accessible.name: "Por qué se relacionan"
         }
     }

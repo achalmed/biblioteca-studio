@@ -23,7 +23,7 @@ QQC2.ScrollView {
         Kirigami.PlaceholderMessage {
             Layout.fillWidth: true
             visible: !pagina.o.hayOperacion
-            text: "Esta vista no tiene operaciones"
+            text: "Sin operaciones"
             icon.name: "system-run"
         }
         Kirigami.FormLayout {

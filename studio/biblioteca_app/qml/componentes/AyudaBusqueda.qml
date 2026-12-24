@@ -47,7 +47,7 @@ QQC2.Popup {
         QQC2.Label {
             Layout.fillWidth: true
             Layout.maximumWidth: Diseno.anchoFormulario
-            text: "Palabras sueltas buscan en el título, el autor y la clave. Un clic en un ejemplo lo escribe en la búsqueda."
+            text: "Sin campo: título, autor y clave. Un clic escribe el ejemplo."
             wrapMode: Text.WordWrap
             font: Kirigami.Theme.smallFont
             color: Kirigami.Theme.disabledTextColor

@@ -325,11 +325,11 @@ class Lectura(QObject):
         activas = sum(1 for s in self._semanas if s["segundos"])
         return [{"clave": "subrayados", "valor": str(r["anotaciones"]), "rotulo": "Subrayados", "icono": "draw-highlight"},
                 {"clave": "horas", "valor": consulta.texto_duracion(doce), "rotulo": "Horas en 12 semanas", "icono": "view-calendar-week",
-                 "detalle": f"{activas} de {len(self._semanas)} semanas con lectura",
+                 "detalle": f"{activas} de {len(self._semanas)} semanas",
                  "tendencia": [round(s["segundos"] / 3600, 2) for s in self._semanas]},
                 {"clave": "libros", "valor": str(len(self._lista)), "rotulo": "Libros con lectura", "icono": "folder-book"},
                 {"clave": "racha", "valor": f"{racha} día" + ("" if racha == 1 else "s"), "rotulo": "Racha", "icono": "view-calendar-day",
-                 "detalle": "seguidos con lectura" if racha else "hoy todavía no se leyó", "nivel": "positivo" if racha else ""}]
+                 "detalle": "seguidos" if racha else "", "nivel": "positivo" if racha else ""}]
 
     @Property("QVariantList", notify=cambiado)
     def dias(self) -> list:

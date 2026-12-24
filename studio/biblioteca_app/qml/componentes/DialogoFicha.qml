@@ -135,7 +135,7 @@ Kirigami.Dialog {
             dialogo.esperando = false
             if (!dialogo.visible) return
             if (r.codigo === "ficha_cambiada") {                       // otro la cambió en disco: no se pisa, se relee
-                ventana.mensajes.mostrar("La ficha cambió en disco desde que la abriste: está la de ahora; revísala de nuevo.", "aviso")
+                ventana.mensajes.mostrar("La ficha cambió en disco: se cargó la actual.", "aviso")
                 if (r.actual) dialogo.poner(r.actual)
                 vuelta.olvidar()
                 return
@@ -190,7 +190,7 @@ Kirigami.Dialog {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 34
             visor: dialogo.fi.visor
             mensajeVacio: "El libro no tiene PDF"
-            explicacionVacia: "Escribe la cita tal cual está en la fuente: se coteja al revisar."
+            explicacionVacia: ""
         }
 
         QQC2.ScrollView {
@@ -217,7 +217,7 @@ Kirigami.Dialog {
                     Layout.fillWidth: true
                     visible: !!dialogo.origen
                     type: Kirigami.MessageType.Information
-                    text: "La propuso la IA: se guarda marcada y queda en el registro de uso de IA del escrito. No se podrá citar hasta que cotejes su página en el PDF."
+                    text: "Propuesta por la IA: no se cita hasta cotejar su página."
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
@@ -253,8 +253,8 @@ Kirigami.Dialog {
                     Layout.fillWidth: true
                     visible: dialogo.tipo === "obra" && dialogo.deYachay && !!dialogo.obraYachay
                     type: Kirigami.MessageType.Information
-                    text: "Rellena con tu ficha de obra de Yachay (" + (dialogo.obraYachay ? dialogo.obraYachay.detalle : "") + "). "
-                          + "Esta es su copia para el escrito: ajusta «Uso que le daré» a él."
+                    text: "Copia de tu ficha de obra de Yachay (" + (dialogo.obraYachay ? dialogo.obraYachay.detalle : "") + ")."
+                          
                 }
                 GridLayout {
                     Layout.fillWidth: true
@@ -264,7 +264,7 @@ Kirigami.Dialog {
                     RowLayout {
                         visible: dialogo.def.pagina
                         Layout.fillWidth: true
-                        QQC2.TextField { id: pagina; Layout.fillWidth: true; Accessible.name: "Página o lugar"; placeholderText: "la impresa: 12 · art. 5 · 3.2"; onTextChanged: dialogo.revision = null }
+                        QQC2.TextField { id: pagina; Layout.fillWidth: true; Accessible.name: "Página o lugar"; placeholderText: "12 · art. 5 · 3.2"; onTextChanged: dialogo.revision = null }
                         QQC2.Label { text: "hoja " + pdf.paginaActual + " del PDF"; color: Kirigami.Theme.disabledTextColor; font: Kirigami.Theme.smallFont }
                     }
                     QQC2.Label { text: "Categoría"; visible: dialogo.def.categoria }
@@ -278,7 +278,7 @@ Kirigami.Dialog {
                         onActivated: { dialogo.categoriaPedida = currentText; dialogo.revision = null }
                     }
                     QQC2.Label { text: "Tema" }
-                    QQC2.TextField { id: tema; Layout.fillWidth: true; Accessible.name: "Tema"; placeholderText: "dos a cuatro palabras (si no, sale de la cita)" }
+                    QQC2.TextField { id: tema; Layout.fillWidth: true; Accessible.name: "Tema"; placeholderText: "dos a cuatro palabras" }
                     QQC2.Label { text: "Uso" }
                     QQC2.TextField { id: uso; Layout.fillWidth: true; Accessible.name: "Uso: la parte del escrito que respalda"; placeholderText: "la parte del escrito que respalda" }
                 }
@@ -289,7 +289,7 @@ Kirigami.Dialog {
                         Layout.fillWidth: true
                         spacing: 0
                         QQC2.Label {
-                            text: modelData + (modelData === dialogo.def.literal ? " (tal cual en la fuente, sin comillas)" : "")
+                            text: modelData
                             font: Kirigami.Theme.smallFont
                             color: Kirigami.Theme.disabledTextColor
                         }
@@ -348,12 +348,10 @@ Kirigami.Dialog {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
                         text: !dialogo.revisada ? ""
-                              : dialogo.corrigiendo ? "Al guardar se corrige fuentes/fichas/" + dialogo.revision.archivo + " en «" + dialogo.tituloEscrito + "»"
-                                + (dialogo.revision.renombra ? " (antes " + dialogo.revision.antes + "; los enlaces de las otras fichas se corrigen)" : "")
-                                + ". Calibre y Zotero no se tocan."
-                              : "Al guardar se escribe fuentes/fichas/" + dialogo.revision.archivo + " en «" + dialogo.tituloEscrito + "»"
-                              + (dialogo.revision.nueva_fuente ? "; el libro aún no es su fuente: se añade a su fuentes.yml y a su references.bib" : "")
-                              + ". Calibre y Zotero no se tocan."
+                              : dialogo.corrigiendo ? "Corrige fuentes/fichas/" + dialogo.revision.archivo + " en «" + dialogo.tituloEscrito + "»"
+                                + (dialogo.revision.renombra ? " (antes " + dialogo.revision.antes + ")" : "")
+                              : "Escribe fuentes/fichas/" + dialogo.revision.archivo + " en «" + dialogo.tituloEscrito + "»"
+                              + (dialogo.revision.nueva_fuente ? " y añade el libro a sus fuentes" : "")
                     }
                     // lo que iría a la ficha de obra de Yachay (§9.13): se ofrece al guardar, tras confirmar
                     QQC2.Label {
@@ -362,7 +360,7 @@ Kirigami.Dialog {
                         visible: dialogo.tipo === "obra" && !!vuelta.plan
                         wrapMode: Text.WordWrap
                         color: vuelta.plan && vuelta.plan.error ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
-                        text: vuelta.resumen + (dialogo.llevable ? " Al guardar se te ofrece llevarla." : "")
+                        text: vuelta.resumen
                     }
                     Repeater {
                         model: dialogo.revisada ? dialogo.revision.problemas : []

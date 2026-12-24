@@ -31,8 +31,11 @@ Kirigami.Dialog {
             id: campo
             objectName: "campoTexto"
             Layout.fillWidth: true
-            placeholderText: "Palabras de la misma página, \"frase exacta\", -sin, una | otra, econom*"
+            placeholderText: "Buscar en el texto"
             Accessible.name: "Buscar en el texto de los libros"
+            QQC2.ToolTip.text: "Palabras de la misma página · \"frase exacta\" · -sin · una | otra · econom*"
+            QQC2.ToolTip.visible: hovered && text === ""
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
             onTextChanged: espera.restart()
             onAccepted: { espera.stop(); raiz.t.buscar(text) }
             Timer { id: espera; interval: 350; onTriggered: raiz.t.buscar(campo.text) }
@@ -79,9 +82,9 @@ Kirigami.Dialog {
                     width: parent.width - Kirigami.Units.gridUnit * 4
                     visible: lista.count === 0 && !raiz.t.buscando
                     icon.name: raiz.t.estado.hay ? "search" : "documentation"
-                    text: raiz.t.resumen !== "" ? raiz.t.resumen : raiz.t.estado.hay ? "Escribe lo que recuerdas de una página" : "Los libros todavía no se han leído"
+                    text: raiz.t.resumen !== "" ? raiz.t.resumen : raiz.t.estado.hay ? "Busca en el texto de los libros" : "Los libros todavía no se han leído"
                     explanation: raiz.t.estado.hay ? (raiz.t.resumen !== "" && raiz.t.estado.faltan > 0 ? "Quedan " + raiz.t.estado.faltan + " libros por leer." : "")
-                                 : "Se leen una vez, por páginas, y desde ahí la búsqueda es inmediata. La primera pasada de una biblioteca grande dura cerca de una hora; se puede parar y seguir otro día."
+                                 : "La primera lectura puede durar una hora."
                 }
                 QQC2.BusyIndicator { anchors.centerIn: parent; running: raiz.t.buscando || raiz.t.cargando; visible: running }
                 QQC2.ScrollView {

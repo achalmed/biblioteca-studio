@@ -145,18 +145,10 @@ ColumnLayout {
                     spacing: 0
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: studio.espacio.paraQue
-                        wrapMode: Text.WordWrap
-                        maximumLineCount: 2
-                        elide: Text.ElideRight
-                    }
-                    QQC2.Label {
-                        Layout.fillWidth: true
                         visible: raiz.ops.hayOperacion
-                        text: raiz.ops.titulo + (raiz.ops.escribe && raiz.ops.bases !== "" ? " · respaldo verificado · se puede deshacer"
+                        text: raiz.ops.titulo + (raiz.ops.escribe && raiz.ops.bases !== "" ? " · escribe con respaldo"
                                                                                            : (raiz.ops.escribe ? "" : " · solo lee"))
-                        font: Kirigami.Theme.smallFont
-                        color: Kirigami.Theme.disabledTextColor
+                        font.weight: Font.DemiBold
                         elide: Text.ElideRight
                     }
                 }
@@ -203,14 +195,6 @@ ColumnLayout {
                             descripcion: "Quitar este filtro"
                             onClicked: raiz.etapas.filtrarColumna(raiz.vista, modelData.columna, "")
                         }
-                    }
-                    QQC2.Label {
-                        visible: raiz.filtrosPuestos.length === 0
-                        text: "Clic en una cabecera: ordenar · arrastrar su borde: ensanchar · clic derecho en una celda: filtrar por su valor"
-                        font: Kirigami.Theme.smallFont
-                        color: Kirigami.Theme.disabledTextColor
-                        elide: Text.ElideRight
-                        width: Math.min(implicitWidth, barraTabla.width - Kirigami.Units.gridUnit * 16)
                     }
                 }
                 QQC2.ToolButton {
@@ -386,13 +370,13 @@ ColumnLayout {
                             claveAjustes: nombre
                             umbralEstrecho: Kirigami.Units.gridUnit * 36
                             mensajeVacio: ({
-                                adquirir: "Ninguna descarga en fuentes_descargadas.tsv: «Descargar» (desde una fuente abierta) deja aquí su fila",
-                                entrada: "La zona de entrada está vacía y no hay filas pendientes: deja aquí lo que haya que ingerir (Archivo › Abrir la zona de entrada)",
-                                catalogar: "No hay filas en catalogacion/resumen_catalogacion.tsv: las escribe «Catalogar en Calibre» (Entrada)",
-                                fichas: "No hay fichas canónicas en catalogacion/fichas/: las escribe «Catalogar en Calibre» al aplicar",
-                                manifiestos: "Ningún fuentes.yml en las raíces vigiladas: «Generar el de un proyecto» crea uno",
-                                sincronizar: "Sin comprobaciones: hace falta el índice de libros (Ctrl+R)",
-                                puerta: "Sin respaldos todavía: cada escritura por la puerta deja aquí el suyo",
+                                adquirir: "Sin descargas",
+                                entrada: "La zona de entrada está vacía",
+                                catalogar: "Nada por catalogar",
+                                fichas: "Sin fichas canónicas",
+                                manifiestos: "Ningún fuentes.yml",
+                                sincronizar: "Falta el índice de libros (Ctrl+R)",
+                                puerta: "Sin respaldos todavía",
                                 tareas: "systemd no responde"
                             })[nombre] || ""
                             iconoVacio: modelData.icono

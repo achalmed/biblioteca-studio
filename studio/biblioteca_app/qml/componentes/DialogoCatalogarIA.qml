@@ -35,7 +35,7 @@ Kirigami.Dialog {
         target: dialogo.ca
         function onPrompt(p) {
             dialogo.prompt = p
-            if (p.prompt) ventana.mensajes.mostrar("Prompt del paso 02 copiado: pégalo en tu chat y trae su respuesta.", "positivo")
+            if (p.prompt) ventana.mensajes.mostrar("Prompt copiado.", "positivo")
         }
         function onRevisado(r) { dialogo.revision = r }
         function onGuardado(r) {
@@ -77,19 +77,12 @@ Kirigami.Dialog {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 color: Kirigami.Theme.disabledTextColor
-                text: (dialogo.ca.vista === "entrada" ? "Archivo de la zona de entrada: " + dialogo.ca.archivo + ". Lo guardado corrige su fila de pendientes.tsv."
-                                                      : "Libro " + dialogo.ca.clave + " de Calibre. Lo guardado corrige su fila de resumen_catalogacion.tsv.")
-                      + " Ni Calibre ni Zotero se tocan hasta «" + dialogo.ca.operacion + "»."
+                text: (dialogo.ca.vista === "entrada" ? dialogo.ca.archivo + " · corrige pendientes.tsv"
+                                                      : "Calibre " + dialogo.ca.clave + " · corrige resumen_catalogacion.tsv")
+                      
             }
 
-            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "1. Copia el prompt y pégalo en tu chat" }
-            QQC2.Label {
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                text: "El prompt «Catalogar en Calibre» del Método Documental, con el texto de las primeras hojas, la ficha que hay que "
-                      + "corregir y los vocabularios cerrados de Calibre (clasificador, item_type y etiquetas). Sirve cualquier chat: "
-                      + "Claude, ChatGPT, Gemini…; el studio no llama a ninguno."
-            }
+            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "1. Prompt" }
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
                 visible: !!dialogo.prompt && (!!dialogo.prompt.error || !!dialogo.prompt.aviso)
@@ -105,14 +98,14 @@ Kirigami.Dialog {
                       + ", " + dialogo.prompt.prompt.length + " caracteres" + (dialogo.prompt.conTexto ? ", con el texto del documento." : ", sin texto del documento.") : ""
             }
 
-            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "2. Pega aquí la respuesta del chat" }
+            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "2. Respuesta del chat" }
             QQC2.ScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Kirigami.Units.gridUnit * 9
                 QQC2.TextArea {
                     id: respuesta
                     wrapMode: TextEdit.Wrap
-                    placeholderText: "La respuesta entera o solo el bloque ```yaml «tipo: catalogacion»"
+                    placeholderText: "Bloque yaml «tipo: catalogacion»"
                     font.family: Kirigami.Theme.fixedWidthFont.family
                     Accessible.name: "Respuesta del chat"
                     onTextChanged: { dialogo.revision = null; dialogo.guardado = null }
@@ -169,8 +162,8 @@ Kirigami.Dialog {
                 Layout.fillWidth: true
                 visible: !!dialogo.guardado && dialogo.guardado.escrito === true
                 type: Kirigami.MessageType.Positive
-                text: "Guardado en " + (dialogo.guardado ? dialogo.guardado.ruta : "") + ". Queda elegida «" + dialogo.ca.operacion
-                      + "»: simúlala (F5) y aplícala (Ctrl+Intro) con Calibre cerrado."
+                text: "Guardado en " + (dialogo.guardado ? dialogo.guardado.ruta : "") + ". Sigue «" + dialogo.ca.operacion
+                      + "»."
             }
         }
     }

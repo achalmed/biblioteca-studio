@@ -32,7 +32,7 @@ ColumnLayout {
         Layout.fillHeight: true
         texto: o.plan
         definicion: "Bash"
-        mensajeVacio: !o.hayOperacion ? "Esta vista no tiene operaciones" : "Sin plan todavía: " + o.verbo + " (F5) corre «" + o.titulo + "» sin escribir y deja aquí su salida"
+        mensajeVacio: !o.hayOperacion ? "Sin operaciones" : "Sin plan todavía (F5)"
         iconoVacio: "system-run"
         nombreAccesible: "Plan de " + o.titulo
     }

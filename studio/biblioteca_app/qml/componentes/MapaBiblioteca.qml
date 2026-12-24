@@ -19,6 +19,7 @@ QQC2.Control {
     readonly property var temas: c.temas || []
     property bool todos: false
     readonly property int tope: todos ? temas.length : 40
+    function verTema(tema) { studio.libros.buscar("etiqueta:\"" + tema + "\""); studio.espacio.fijarArea("catalogo") }
     padding: 0
     Accessible.name: "Mapa"
 
@@ -56,7 +57,7 @@ QQC2.Control {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                placeholderText: "Buscar en el mapa: deja lo que casa y con quién se une (Esc lo quita)"
+                placeholderText: "Buscar en el mapa"
                 // el grafo se filtra en Python (§9.22): aquí solo se escribe
                 onTextChanged: raiz.lec.buscarEnMapa(text)
                 Keys.onEscapePressed: text = ""
@@ -72,15 +73,15 @@ QQC2.Control {
                 titulo: "Lo que ya estudié"
                 resumen: (raiz.red.filtro || "") !== ""
                          ? (raiz.red.casan || 0) + (raiz.red.casan === 1 ? " nodo casa" : " nodos casan") + " con «"
-                           + raiz.red.filtro + "»; con sus vecinos se muestran "
-                           + (raiz.red.conceptos || []).length + " de los " + (raiz.red.total || 0) + " del mapa."
-                         : (raiz.g.conceptos || []).length + " conceptos de " + (raiz.g.libros || 0)
-                           + (raiz.g.libros === 1 ? " libro" : " libros") + " con sesiones guiadas en Ñawinchay, "
-                           + (raiz.red.temas || 0) + " temas de la biblioteca y " + (raiz.red.relaciones || []).length
-                           + " relaciones. Arrastre un concepto, acerque con la rueda; lo propuso la IA: cotéjelo con el texto."
+                           + raiz.red.filtro + "» · a la vista "
+                           + (raiz.red.conceptos || []).length + " de " + (raiz.red.total || 0)
+                         : (raiz.g.conceptos || []).length + " conceptos · " + (raiz.g.libros || 0)
+                           + (raiz.g.libros === 1 ? " libro" : " libros") + " · "
+                           + (raiz.red.temas || 0) + " temas · " + (raiz.red.relaciones || []).length
+                           + " relaciones · propuesto por la IA"
                 vacio: raiz.red.nada
-                       ? "Nada en el mapa casa con «" + (raiz.red.filtro || "") + "». Pruebe con otra palabra, o vacíe la búsqueda con Esc."
-                       : "Todavía no hay conceptos: los arman las sesiones guiadas de Ñawinchay. Los temas de abajo valen igual, salen de la biblioteca."
+                       ? "Nada en el mapa casa con «" + (raiz.red.filtro || "") + "»"
+                       : "Sin conceptos todavía"
             }
 
             // dónde estoy: los temas, del que más falta al que menos
@@ -101,8 +102,7 @@ QQC2.Control {
                     wrapMode: Text.Wrap
                     font: Kirigami.Theme.smallFont
                     color: Kirigami.Theme.disabledTextColor
-                    text: raiz.temas.length + " temas del vocabulario de la biblioteca, del que menos he leído al que más."
-                          + " Un tema con libros y sin conceptos es un tema que la biblioteca tiene y yo todavía no."
+                    text: raiz.temas.length + " temas, del menos leído al más"
                 }
 
                 Repeater {
@@ -119,14 +119,20 @@ QQC2.Control {
                             Layout.fillWidth: true
                             spacing: Kirigami.Units.largeSpacing
 
-                            QQC2.Label {
+                            // el tema lleva al catálogo con su etiqueta puesta (pendiente del 2026-11-30, §9.36)
+                            Kirigami.LinkButton {
                                 id: nombreTema
+                                objectName: "enlaceTema"
                                 Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                                horizontalAlignment: Text.AlignLeft
                                 elide: Text.ElideRight
                                 text: fila.modelData.tema
-                                HoverHandler { id: encimaDelTema }
-                                QQC2.ToolTip.text: fila.modelData.tema
-                                QQC2.ToolTip.visible: nombreTema.truncated && encimaDelTema.hovered
+                                color: Kirigami.Theme.textColor
+                                Accessible.name: "Ver en el catálogo los libros de " + fila.modelData.tema
+                                onClicked: raiz.verTema(fila.modelData.tema)
+                                QQC2.ToolTip.text: "Ver sus libros en el catálogo"
+                                QQC2.ToolTip.visible: hovered
+                                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                             }
                             // la barra: leído · en curso · sin abrir
                             Rectangle {

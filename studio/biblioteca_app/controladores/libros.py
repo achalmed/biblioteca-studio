@@ -41,6 +41,14 @@ def _relaciones():
     return relaciones
 
 
+def _mesas():
+    """`lib/mesas.py` del repo, el único escritor de las mesas de trabajo propias (§9.25)."""
+    if str(datos.REPO / "lib") not in sys.path:
+        sys.path.insert(0, str(datos.REPO / "lib"))
+    import mesas
+    return mesas
+
+
 def _hex(nombre: str) -> str:
     return "_hex_-" + nombre.encode("utf-8").hex()
 
@@ -534,6 +542,11 @@ class Libros(QObject):
     def filtros(self) -> dict:
         return dict(self._filtros)
 
+    @Slot(str, result=str)
+    def nombreTipo(self, tipo: str) -> str:
+        """El tipo en español (la búsqueda y el filtro siguen con el valor de Zotero)."""
+        return cat.nombre_tipo(tipo)
+
     @Property("QVariantList", constant=True)
     def nombresFiltros(self) -> list:
         return [{"clave": k, "titulo": t} for k, t in FILTROS]
@@ -930,6 +943,34 @@ class Libros(QObject):
         self._relaciones = _relaciones().leer()
         self.relacionesCambiadas.emit()
         self.aviso.emit("Libro relacionado." if n == 1 else f"{n} libros relacionados.", "positivo")
+
+    @Slot(str, result=str)
+    def nombreMesa(self, titulo: str) -> str:
+        """El nombre de archivo que tendría la mesa (para decirlo antes de guardar); "" si el título no da ninguno."""
+        return _mesas().slug(titulo)
+
+    @Slot(str, result=bool)
+    def guardarMesa(self, titulo: str) -> bool:
+        """Lo elegido en el catálogo (o el libro de la ficha) como mesa de trabajo propia (§9.25, la cuarta entrada): la
+        escribe `lib/mesas.py`, su único escritor, fuera del repo y sin tocar Calibre ni Zotero. Una mesa que ya existe no
+        se pisa: se dice."""
+        ids = list(self._marcas) or ([self.id] if self.id else [])
+        if not ids or not titulo.strip():
+            return False
+        m = _mesas()
+        try:
+            import indice
+            if not indice.ruta_indice().is_file():        # sin índice, `mesas` leería las bases: la ventana no las abre
+                self.aviso.emit("Falta el índice de libros (Ctrl+R).", "aviso")
+                return False
+            dentro, fuera = m.desde_ids(ids)
+            r = m.crear(titulo.strip(), titulo=titulo.strip(), nuevas=dentro, sin_resolver=fuera, aplicar=True)
+        except (OSError, ValueError, KeyError, RuntimeError) as e:
+            self.aviso.emit(f"No se guardó la mesa: {e}", "error")
+            return False
+        self.consola.registrar("info", f"Mesa «{r['mesa']}»: {r['obras']} obras en {r['archivo']}")
+        self.aviso.emit(f"Mesa «{r['mesa']}» guardada: {r['obras']} obra{'s' if r['obras'] != 1 else ''}.", "positivo")
+        return True
 
     @Slot(str)
     def separar(self, otro: str) -> None:

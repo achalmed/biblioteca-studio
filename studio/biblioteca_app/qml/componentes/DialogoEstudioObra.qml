@@ -66,7 +66,7 @@ Kirigami.Dialog {
             width: vista.availableWidth - Kirigami.Units.largeSpacing * 2
             spacing: Kirigami.Units.smallSpacing
 
-            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "1. Elige la mirada y las hojas, y copia el prompt" }
+            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "1. Mirada, hojas y prompt" }
             QQC2.ComboBox {
                 id: mirada
                 Layout.fillWidth: true
@@ -79,7 +79,7 @@ Kirigami.Dialog {
                 wrapMode: Text.WordWrap
                 color: Kirigami.Theme.disabledTextColor
                 text: mirada.currentIndex >= 0 && dialogo.fi.miradas.length ? dialogo.fi.miradas[mirada.currentIndex].pregunta
-                      : dialogo.fi.ocupado ? "Preparando el libro…" : "Sin el catálogo de miradas (falta el código de Yachay)."
+                      : dialogo.fi.ocupado ? "Preparando el libro…" : "Falta el catálogo de miradas de Yachay"
             }
             RowLayout {
                 spacing: Kirigami.Units.smallSpacing
@@ -88,7 +88,7 @@ Kirigami.Dialog {
                 QQC2.Label { text: "a" }
                 QQC2.SpinBox { id: hasta; from: 1; to: 9999; value: 3; editable: true; Accessible.name: "Hasta la hoja" }
             }
-            QQC2.TextField { id: proposito; Layout.fillWidth: true; Accessible.name: "Para qué se estudia"; placeholderText: "Para qué se estudia (comprender la parte, fichar para un escrito…)" }
+            QQC2.TextField { id: proposito; Layout.fillWidth: true; Accessible.name: "Para qué se estudia"; placeholderText: "Para qué se estudia" }
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
                 visible: !!dialogo.prompt && (!!dialogo.prompt.error || !!dialogo.prompt.aviso)
@@ -103,14 +103,14 @@ Kirigami.Dialog {
                 text: dialogo.prompt && dialogo.prompt.fuente ? "Copiado: «" + dialogo.prompt.nombre + "», versión " + (dialogo.prompt.fuente.version || "—") + ", " + dialogo.prompt.unidades + " hojas." : ""
             }
 
-            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "2. Pega aquí la respuesta del chat" }
+            Kirigami.Heading { level: 4; type: Kirigami.Heading.Type.Primary;  text: "2. Respuesta del chat" }
             QQC2.ScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Kirigami.Units.gridUnit * 7
                 QQC2.TextArea {
                     id: respuesta
                     wrapMode: TextEdit.Wrap
-                    placeholderText: "El bloque yaml «tipo: estudio-de-obra» que devolvió el chat"
+                    placeholderText: "Bloque yaml «tipo: estudio-de-obra»"
                     font.family: Kirigami.Theme.fixedWidthFont.family
                     Accessible.name: "Respuesta del chat"
                     onTextChanged: dialogo.pegado = null

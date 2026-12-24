@@ -431,7 +431,8 @@ def crear(raiz: Path, con_calibre: bool | None = None) -> Muestra:
                    NAWINCHAY_DATOS=str(raiz / "datos" / "nawinchay"),
                    REPASO_DB=str(raiz / "datos" / "biblioteca" / "repaso.sqlite"),
                    TEXTO_DB=str(raiz / "datos" / "biblioteca" / "texto.sqlite"),
-                   RELACIONES_JSON=str(raiz / "datos" / "biblioteca" / "relaciones.json"))
+                   RELACIONES_JSON=str(raiz / "datos" / "biblioteca" / "relaciones.json"),
+                   MESAS_DIR=str(raiz / "datos" / "biblioteca" / "mesas"))
     _lectura(Path(entorno["LECTURA_DB"]), libros)
     _diario_nawinchay(raiz / "datos" / "nawinchay" / "diario", libros)
     _repaso(Path(entorno["REPASO_DB"]))

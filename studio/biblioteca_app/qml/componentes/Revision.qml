@@ -93,7 +93,6 @@ RowLayout {
                 visible: !raiz.rv.escrito
                 icon.name: "view-list-details"
                 text: "Elige un escrito"
-                explanation: "La revisión de literatura vive en fuentes/revision.yml de cada escrito"
             }
 
             // ---------------------------------------------------------- 1. el tipo de revisión (C2.3)
@@ -105,7 +104,7 @@ RowLayout {
                     Layout.fillWidth: true
                     spacing: 0
                     Kirigami.Heading { level: 3; type: Kirigami.Heading.Type.Primary; text: raiz.rv.tituloEscrito; Layout.fillWidth: true; elide: Text.ElideRight }
-                    Tenue { text: raiz.d.existe ? "fuentes/revision.yml" : "Aún sin bitácora: declara el tipo para empezar" }
+                    Tenue { text: raiz.d.existe ? "fuentes/revision.yml" : "Sin bitácora" }
                 }
                 BotonPrincipal {
                     text: "Generar el diagrama"
@@ -120,7 +119,7 @@ RowLayout {
                 Layout.fillWidth: true
                 visible: !!raiz.rv.escrito && raiz.rv.pendientes > 0
                 type: Kirigami.MessageType.Information
-                text: raiz.rv.resumenPendientes + ". Lo que ves es la simulación; «Aplicar» lo escribe."
+                text: raiz.rv.resumenPendientes + " · sin aplicar"
                 actions: [
                     Kirigami.Action { text: "Ver la diferencia"; icon.name: "vcs-diff"; onTriggered: dialogoDiferencia.open() },
                     Kirigami.Action { text: "Descartar"; icon.name: "edit-undo"; onTriggered: raiz.rv.descartar() },
@@ -234,11 +233,11 @@ RowLayout {
                     QQC2.ComboBox { id: nbClase; Accessible.name: "Clase de búsqueda"; model: raiz.rv.clases.map(x => x.texto); Layout.fillWidth: true }
                     QQC2.Label { text: "Cadena exacta" }
                     QQC2.TextField { id: nbCadena; Accessible.name: "Cadena exacta de la búsqueda"; Layout.columnSpan: 3; Layout.fillWidth: true; font.family: Kirigami.Theme.fixedWidthFont.family
-                                     placeholderText: "tal cual la escribiste en la base" }
+                                     placeholderText: "la cadena exacta" }
                     QQC2.Label { text: "Filtros" }
-                    QQC2.TextField { id: nbFiltros; Accessible.name: "Filtros de la búsqueda"; Layout.columnSpan: 3; Layout.fillWidth: true; placeholderText: "años, idioma, tipo de documento (o «ninguno»)" }
+                    QQC2.TextField { id: nbFiltros; Accessible.name: "Filtros de la búsqueda"; Layout.columnSpan: 3; Layout.fillWidth: true; placeholderText: "años, idioma, tipo" }
                     QQC2.Label { text: "Fecha" }
-                    QQC2.TextField { id: nbFecha; Accessible.name: "Fecha de la búsqueda"; Layout.fillWidth: true; placeholderText: "AAAA-MM-DD (hoy, si la dejas vacía)" }
+                    QQC2.TextField { id: nbFecha; Accessible.name: "Fecha de la búsqueda"; Layout.fillWidth: true; placeholderText: "AAAA-MM-DD" }
                     QQC2.Label { text: "Resultados" }
                     QQC2.SpinBox { id: nbResultados; Accessible.name: "Resultados de la búsqueda"; from: 0; to: 1000000; editable: true; Layout.fillWidth: true }
                 }
@@ -294,7 +293,7 @@ RowLayout {
             }
             Tenue {
                 visible: (raiz.r.registros || []).length > 0 && raiz.rv.registros.length === 0
-                text: "Nada en esta fase."
+                text: "Nada en esta fase"
             }
 
             // ---------------------------------------------------------- 4. el diagrama PRISMA 2020 (C2.2)
@@ -314,7 +313,7 @@ RowLayout {
             Tenue {
                 visible: !!raiz.d.prisma && raiz.d.prisma.al_dia === false
                 color: Kirigami.Theme.neutralTextColor
-                text: "El diagrama es de otras cifras: genéralo de nuevo."
+                text: "Diagrama desactualizado"
             }
             QQC2.BusyIndicator { visible: raiz.rv.ocupado; running: visible }
             Image {
@@ -341,7 +340,7 @@ RowLayout {
 
     Kirigami.Dialog {
         id: dialogoDiferencia
-        title: "Lo que «Aplicar» escribirá en fuentes/revision.yml"
+        title: "Cambios en fuentes/revision.yml"
         standardButtons: Kirigami.Dialog.Close
         showCloseButton: false     // los botones ya están al pie (la × de la cabecera es roja en algunos temas de iconos)
         // «Cerrar» sin el círculo rojo de «dialog-close» (Colloid, Papirus): solo su texto
@@ -372,11 +371,11 @@ RowLayout {
         property string rid: ""
         property int fase: 1
         title: fase === 1 ? "Excluir por título y resumen" : "Excluir por texto completo"
-        subtitle: fase === 1 ? "El motivo es opcional en esta fase." : "Toda exclusión por texto completo lleva su motivo (PRISMA 2020)."
+        subtitle: fase === 1 ? "" : "El motivo es obligatorio (PRISMA 2020)."
         standardButtons: Kirigami.Dialog.Cancel
         showCloseButton: false     // los botones ya están al pie (la × de la cabecera es roja en algunos temas de iconos)
         onOpened: { motivo.text = ""; motivo.forceActiveFocus() }
-        QQC2.TextField { id: motivo; Accessible.name: "Motivo de la exclusión"; placeholderText: "Otra población, otro periodo, sin datos propios…" }
+        QQC2.TextField { id: motivo; Accessible.name: "Motivo de la exclusión"; placeholderText: "Motivo" }
         customFooterActions: [Kirigami.Action { text: "Excluir"; icon.name: "list-remove"
                                                 enabled: dialogoMotivo.fase === 1 || motivo.text.trim() !== ""
                                                 onTriggered: { raiz.rv.cribar(dialogoMotivo.rid, dialogoMotivo.fase, "excluir", motivo.text); dialogoMotivo.close() } }]

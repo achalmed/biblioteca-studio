@@ -179,13 +179,13 @@ class Etapas(QObject):
     @Property("QVariantList", notify=cambiado)
     def filasMetodo(self) -> list:
         c = self.contadores
-        return [{"nombre": e.id, "texto": e.nombre, "icono": e.icono, "contador": c.get(e.id, "")}
+        return [{"nombre": e.id, "texto": e.nombre, "icono": e.icono, "contador": c.get(e.id, ""), "paraQue": e.para_que}
                 for e in ops.ETAPAS if e.id in ("adquirir", "entrada", "catalogar", "fichas", "manifiestos")]
 
     @Property("QVariantList", notify=cambiado)
     def filasCoherencia(self) -> list:
         c = self.contadores
-        return [{"nombre": e.id, "texto": e.nombre, "icono": e.icono, "contador": c.get(e.id, "") or ""}
+        return [{"nombre": e.id, "texto": e.nombre, "icono": e.icono, "contador": c.get(e.id, "") or "", "paraQue": e.para_que}
                 for e in ops.ETAPAS if e.id in ("sincronizar", "puerta", "tareas")]
 
     @Property("QVariantList", notify=cambiado)

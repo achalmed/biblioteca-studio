@@ -153,7 +153,7 @@ QQC2.SplitView {
                 delegate: OpcionColor {
                     required property var modelData
                     elegida: true
-                    text: modelData.titulo + ": " + raiz.l.filtros[modelData.clave]
+                    text: modelData.titulo + ": " + (modelData.clave === "tipo" ? raiz.l.nombreTipo(raiz.l.filtros.tipo) : raiz.l.filtros[modelData.clave])
                     icon.name: "edit-delete-remove"
                     descripcion: "Quitar este filtro"
                     onClicked: raiz.l.fijarFiltro(modelData.clave, "")
@@ -185,6 +185,14 @@ QQC2.SplitView {
                 enabled: !raiz.l.copiando
                 onClicked: studio.acciones.accion("libro.descargas").disparar()
                 QQC2.ToolTip.text: "Ctrl+Mayús+D · el PDF (o, sin él, el primer formato) de cada uno; no sobrescribe nada"
+                QQC2.ToolTip.visible: hovered
+            }
+            QQC2.Button {
+                objectName: "botonMesa"
+                icon.name: "folder-new"
+                text: "Mesa…"
+                onClicked: studio.acciones.accion("libro.mesa").disparar()
+                QQC2.ToolTip.text: "Guardar lo elegido como mesa de trabajo (Ctrl+Mayús+M)"
                 QQC2.ToolTip.visible: hovered
             }
             QQC2.Button {
@@ -285,9 +293,9 @@ QQC2.SplitView {
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: raiz.l.visibles === 0
                 icon.name: "folder-book"
-                text: raiz.l.total === 0 ? "La biblioteca está vacía o no se pudo leer" : "Ningún libro cumple la búsqueda"
-                explanation: raiz.l.total === 0 ? (raiz.l.error || "Comprueba la biblioteca de Calibre (BIBLIOTECA_DIR) y actualiza el índice (Ctrl+R)")
-                                                : "Prueba con menos palabras, quita los filtros o búscalo dentro de los libros"
+                text: raiz.l.total === 0 ? "No se pudo leer la biblioteca" : "Ningún libro cumple la búsqueda"
+                explanation: raiz.l.total === 0 ? (raiz.l.error || "Actualiza el índice (Ctrl+R)")
+                                                : ""
                 helpfulAction: raiz.l.busqueda !== "" ? enElTexto : quitarFiltros
                 Kirigami.Action { id: enElTexto; text: "Buscar en el texto de los libros"; icon.name: "document-preview"; onTriggered: studio.interfaz.pedir("texto", { texto: raiz.l.busqueda }) }
                 Kirigami.Action { id: quitarFiltros; text: "Quitar los filtros"; icon.name: "edit-clear-all"; enabled: raiz.l.hayFiltros; onTriggered: raiz.l.limpiarFiltros() }

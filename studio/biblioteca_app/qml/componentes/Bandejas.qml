@@ -41,6 +41,10 @@ RowLayout {
                 background: FondoSeleccion { elegida: filaBandeja.highlighted; sobre: filaBandeja.hovered; pulsada: filaBandeja.pressed; foco: filaBandeja.visualFocus }
                 onClicked: raiz.l.fijarBandeja(modelData.clave)
                 Accessible.name: modelData.titulo + ", " + modelData.n
+                Accessible.description: modelData.descripcion
+                QQC2.ToolTip.text: modelData.descripcion
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                 contentItem: RowLayout {
                     spacing: Kirigami.Units.largeSpacing
                     Kirigami.Icon { source: modelData.icono; implicitWidth: Kirigami.Units.iconSizes.smallMedium; implicitHeight: implicitWidth }
@@ -48,7 +52,6 @@ RowLayout {
                         Layout.fillWidth: true
                         spacing: 0
                         QQC2.Label { Layout.fillWidth: true; text: modelData.titulo; elide: Text.ElideRight; font.weight: Font.DemiBold; color: Kirigami.Theme.textColor }
-                        QQC2.Label { Layout.fillWidth: true; text: modelData.descripcion; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight; font: Kirigami.Theme.smallFont; color: Kirigami.Theme.disabledTextColor }
                     }
                     QQC2.Label {
                         text: modelData.n
@@ -82,7 +85,7 @@ RowLayout {
                 text: "Preparar la operación"
                 icon.name: "system-run"
                 onClicked: raiz.preparar()
-                QQC2.ToolTip.text: "Elige la operación que vacía esta bandeja: se simula con F5 y se aplica con Ctrl+Intro por la puerta"
+                QQC2.ToolTip.text: "Elige la operación que vacía esta bandeja"
                 QQC2.ToolTip.visible: hovered
             }
         }

@@ -90,7 +90,6 @@ QQC2.Control {
             visible: !raiz.l.hayActual
             icon.name: "folder-book"
             text: "Elige un libro"
-            explanation: "Su ficha editorial, su clave para citar y su lectura aparecen aquí"
         }
         ColumnLayout {
             anchors.fill: parent
@@ -151,7 +150,7 @@ QQC2.Control {
                             spacing: Diseno.ajustado
                             QQC2.Label {
                                 Layout.fillWidth: true
-                                text: raiz.f.clave || "sin clave (la pone Better BibTeX en Zotero)"
+                                text: raiz.f.clave || "sin clave para citar"
                                 font: raiz.f.clave ? Kirigami.Theme.fixedWidthFont : Kirigami.Theme.smallFont
                                 color: raiz.f.clave ? Kirigami.Theme.textColor : Kirigami.Theme.neutralTextColor
                                 elide: Text.ElideRight
@@ -236,14 +235,14 @@ QQC2.Control {
                             RowLayout {
                                 MarcaZotero { enZotero: raiz.f.zotero === true }
                                 QQC2.Label {
-                                    text: raiz.f.zotero ? "enlazado · " + raiz.f.zoteroKey : "sin enlazar (bandeja «Sin Zotero»)"
+                                    text: raiz.f.zotero ? "enlazado · " + raiz.f.zoteroKey : "sin enlazar"
                                     font.family: raiz.f.zotero ? Kirigami.Theme.fixedWidthFont.family : Kirigami.Theme.defaultFont.family
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
                             }
                         }
-                        Dato { rotulo: "Tipo"; visible: (raiz.f.tipo || "") !== ""; QQC2.Label { text: raiz.f.tipo || ""; Layout.fillWidth: true } }
+                        Dato { rotulo: "Tipo"; visible: (raiz.f.tipo || "") !== ""; QQC2.Label { text: raiz.l.nombreTipo(raiz.f.tipo || ""); Layout.fillWidth: true } }
                         Repeater {
                             id: idsRep
                             model: raiz.f.identificadores || []
@@ -261,14 +260,6 @@ QQC2.Control {
                                 text: raiz.f.ids || ""
                                 color: (raiz.f.ids || "").indexOf("no existe") >= 0 || (raiz.f.ids || "").indexOf("mal formado") >= 0
                                        ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
-                                wrapMode: Text.WordWrap
-                                Layout.fillWidth: true
-                            }
-                            QQC2.Label {
-                                text: raiz.f.porqueIds || ""
-                                visible: text !== ""
-                                font: Kirigami.Theme.smallFont
-                                color: Kirigami.Theme.disabledTextColor
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
                             }
@@ -374,7 +365,6 @@ QQC2.Control {
                         visible: raiz.l.usos.length === 0 && !raiz.hayObra && (raiz.f.fichas || []).length === 0
                         icon.name: "document-edit"
                         text: "Sin fichas todavía"
-                        explanation: "«Nueva ficha» ficha este libro en un escrito"
                     }
                     // en qué escritos se usa (§9.1)
                     Titulo { text: "Usado en"; visible: raiz.l.usos.length > 0 }

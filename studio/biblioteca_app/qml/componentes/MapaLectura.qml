@@ -15,7 +15,7 @@ ColumnLayout {
     // el mismo grafo sirve para un libro y para toda la biblioteca (§9.19): sólo cambian los rótulos
     property string titulo: "Mapa de lo leído"
     property string resumen: ""
-    property string vacio: "Aún no hay mapa: lo arman las sesiones guiadas de Ñawinchay cuyo prompt devolvió su bloque de conceptos y relaciones."
+    property string vacio: "Sin mapa todavía"
     readonly property var conceptos: mapa.conceptos || []
     readonly property var relaciones: mapa.relaciones || []
     readonly property bool hay: conceptos.length > 0
@@ -39,8 +39,8 @@ ColumnLayout {
         font: Kirigami.Theme.smallFont
         color: Kirigami.Theme.disabledTextColor
         text: !raiz.hay ? raiz.vacio : (raiz.resumen !== "" ? raiz.resumen
-              : raiz.conceptos.length + " conceptos · " + raiz.relaciones.length + " relaciones · de " + raiz.mapa.sesiones
-                + (raiz.mapa.sesiones === 1 ? " sesión guiada" : " sesiones guiadas") + " en Ñawinchay. Lo propuso la IA: cotéjelo con el texto.")
+              : raiz.conceptos.length + " conceptos · " + raiz.relaciones.length + " relaciones · " + raiz.mapa.sesiones
+                + (raiz.mapa.sesiones === 1 ? " sesión guiada" : " sesiones guiadas") + " · propuesto por la IA")
     }
 
     // el grafo, interactivo (§9.21): los nodos se colocan solos, se arrastran, se acercan y encienden a sus vecinos
@@ -56,6 +56,7 @@ ColumnLayout {
         border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, oscuro ? 0.12 : 0.10)
         GrafoConceptos {
             id: grafo
+            objectName: "grafoConceptos"
             anchors.fill: parent
             anchors.margins: Kirigami.Units.largeSpacing
             conceptos: raiz.conceptos

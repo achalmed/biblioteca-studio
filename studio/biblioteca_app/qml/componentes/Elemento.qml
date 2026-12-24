@@ -38,18 +38,17 @@ Item {
                 Layout.fillWidth: true
                 visible: !pagina.e.hayElemento && studio.espacio.vista !== "puerta"
                 text: "Nada seleccionado"
-                explanation: "Elige una fila de la tabla: aquí se ven todos sus campos. La pestaña Operación tiene la operación elegida de esta vista."
-                icon.name: "view-list-details"
+                    icon.name: "view-list-details"
             }
             Kirigami.FormLayout {
                 Layout.fillWidth: true
                 visible: studio.espacio.vista === "puerta"
                 Kirigami.Separator { Kirigami.FormData.isSection: true; Kirigami.FormData.label: "La puerta ahora" }
-                QQC2.Label { Kirigami.FormData.label: "Calibre:"; text: pagina.p.calibreAbierto ? "abierto (no se aplica en él)" : "cerrado"; color: pagina.p.calibreAbierto ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.positiveTextColor }
-                QQC2.Label { Kirigami.FormData.label: "Zotero:"; text: pagina.p.zoteroAbierto ? "abierto (no se aplica en él)" : "cerrado"; color: pagina.p.zoteroAbierto ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.positiveTextColor }
+                QQC2.Label { Kirigami.FormData.label: "Calibre:"; text: pagina.p.calibreAbierto ? "abierto" : "cerrado"; color: pagina.p.calibreAbierto ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.positiveTextColor }
+                QQC2.Label { Kirigami.FormData.label: "Zotero:"; text: pagina.p.zoteroAbierto ? "abierto" : "cerrado"; color: pagina.p.zoteroAbierto ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.positiveTextColor }
                 QQC2.Label { Kirigami.FormData.label: "Candados:"; text: (pagina.p.candadoCalibre ? "Calibre ocupado" : "Calibre libre") + " · " + (pagina.p.candadoZotero ? "Zotero ocupado" : "Zotero libre"); color: (pagina.p.candadoCalibre || pagina.p.candadoZotero) ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.positiveTextColor }
                 Kirigami.Separator { Kirigami.FormData.isSection: true; Kirigami.FormData.label: "Deshacer una escritura" }
-                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "Cierra la aplicación y copia el respaldo de la suite (Intro en la tabla abre su carpeta) sobre la base (metadata.db o zotero.sqlite). Las suites respaldan por la puerta antes de tocar nada; la guía del repo lo detalla (CLAUDE.md, «Deshacer una escritura»)."; color: Kirigami.Theme.disabledTextColor }
+                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "Con la aplicación cerrada, copia el respaldo sobre la base."; color: Kirigami.Theme.disabledTextColor }
             }
             // los campos en dos columnas, la etiqueta tenue a la derecha de su columna y el valor al lado (como un
             // FormLayout de KDE): antes, una columna larga de rótulo encima de valor, todos con el mismo aire

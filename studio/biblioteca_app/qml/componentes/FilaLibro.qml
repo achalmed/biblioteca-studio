@@ -81,7 +81,7 @@ QQC2.ItemDelegate {
             QQC2.Label {
                 Layout.fillWidth: true
                 text: fila.model.otro ? fila.model.detalle
-                                      : [fila.model.autores, fila.model.año, fila.model.serie, fila.model.tipo].filter(x => x).join(" · ")
+                                      : [fila.model.autores, fila.model.año, fila.model.serie, studio.libros.nombreTipo(fila.model.tipo || "")].filter(x => x).join(" · ")
                 elide: Text.ElideRight
                 font: Kirigami.Theme.smallFont
                 color: fila.secundario

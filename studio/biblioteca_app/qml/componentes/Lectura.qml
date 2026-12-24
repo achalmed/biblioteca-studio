@@ -46,8 +46,7 @@ QQC2.Control {
             width: Math.min(parent.width - Kirigami.Units.gridUnit * 4, Kirigami.Units.gridUnit * 30)
             visible: !raiz.lec.hayBase
             icon.name: "view-readermode"
-            text: "La base de lectura aún está vacía"
-            explanation: "«Sincronizar ahora» junta aquí los subrayados y las horas de KOReader, Zotero, Okular y Yachay, y lleva a cada uno lo que le falta."
+            text: "La base de lectura está vacía"
             helpfulAction: Kirigami.Action {
                 text: "Sincronizar ahora"
                 icon.name: "view-refresh"
@@ -92,7 +91,7 @@ QQC2.Control {
                             id: buscaSubrayados
                             objectName: "buscaSubrayados"
                             Layout.fillWidth: true
-                            placeholderText: "Buscar en todos los subrayados (Ctrl+Alt+F)"
+                            placeholderText: "Buscar en los subrayados (Ctrl+Alt+F)"
                             Accessible.name: "Buscar en los subrayados de toda la biblioteca"
                             onTextChanged: esperaSubrayados.restart()
                             Keys.onEscapePressed: text = ""
@@ -133,12 +132,13 @@ QQC2.Control {
                         }
 
                         Tarjeta {
-                            RowLayout {
+                            TiraIndicadores {
+                                Layout.fillHeight: false           // es un GridLayout: anidado, pediría todo el alto
+                                objectName: "totalesLectura"
                                 Layout.fillWidth: true
-                                spacing: Kirigami.Units.largeSpacing * 2
-                                Cifra { valor: raiz.r.tiempo || "—"; rotulo: "en total" }
-                                Cifra { valor: raiz.r.mes || "—"; rotulo: "este mes" }
-                                Item { Layout.fillWidth: true }
+                                anchoMinimo: Kirigami.Units.gridUnit * 6
+                                indicadores: [{ clave: "total", valor: raiz.r.tiempo || "—", rotulo: "En total" },
+                                              { clave: "mes", valor: raiz.r.mes || "—", rotulo: "Este mes" }]
                             }
                             // las horas de las últimas doce semanas: una barra por semana, del color de acento
                             Item {
@@ -199,7 +199,7 @@ QQC2.Control {
                                     }
                                 }
                             }
-                            Tenue { text: "Últimas doce semanas, por semana y por día, de KOReader (la única herramienta que guarda la hora de cada página)" }
+                            Tenue { text: "Doce semanas · KOReader" }
                             Tenue {
                                 Layout.topMargin: Kirigami.Units.smallSpacing
                                 text: raiz.r.anotaciones + " subrayados (" + raiz.r.origenes + "; " + raiz.r.compartidas + " en más de una herramienta) · "
@@ -305,8 +305,7 @@ QQC2.Control {
                             visible: !raiz.b.hay
                             icon.name: "view-readermode"
                             text: "Elige un libro"
-                            explanation: "Sus subrayados, su tiempo y su progreso en cada herramienta aparecen aquí"
-                        }
+                            }
 
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -358,7 +357,7 @@ QQC2.Control {
                             actual: raiz.lec.origen
                             onElegida: clave => raiz.lec.fijarOrigen(clave)
                         }
-                        Tenue { visible: raiz.b.hay && raiz.b.total === 0; text: "Este libro no tiene subrayados en ninguna herramienta." }
+                        Tenue { visible: raiz.b.hay && raiz.b.total === 0; text: "Sin subrayados" }
 
                         Repeater {
                             model: raiz.lec.anotaciones

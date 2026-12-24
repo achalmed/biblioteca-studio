@@ -124,7 +124,7 @@ QQC2.Control {
                     readonly property string elegido: raiz.l.filtros[modelData.clave] || ""
                     readonly property bool plegado: !!(recuerdo.plegados || {})[modelData.clave]
                     readonly property var hallados: busca.text === "" ? grupo.valores
-                                                    : grupo.valores.filter(v => String(v.valor).toLowerCase().indexOf(busca.text.toLowerCase()) >= 0)
+                                                    : grupo.valores.filter(v => String(v.texto || v.valor).toLowerCase().indexOf(busca.text.toLowerCase()) >= 0)
                     readonly property bool ordenable: modelData.clave !== "decada"
                     readonly property string ordenElegido: (raiz.l.ordenFacetas || {})[modelData.clave] || "n"
                     // cuánto baja la cabecera para quedarse arriba mientras se recorre el grupo (sin salirse de él)
@@ -235,11 +235,11 @@ QQC2.Control {
                             // la elegida teñida con su marca (FondoSeleccion de la base), no el bloque lleno del acento (en Lliphi Oscuro, el rojo de los errores)
                             background: FondoSeleccion { elegida: valorFiltro.highlighted; sobre: valorFiltro.hovered; pulsada: valorFiltro.pressed; foco: valorFiltro.visualFocus }
                             onClicked: raiz.l.fijarFiltro(grupo.modelData.clave, highlighted ? "" : modelData.valor)
-                            Accessible.name: grupo.modelData.titulo + " " + modelData.valor + ", " + modelData.n + " libros"
+                            Accessible.name: grupo.modelData.titulo + " " + (modelData.texto || modelData.valor) + ", " + modelData.n + " libros"
                             contentItem: RowLayout {
                                 QQC2.Label {
                                     Layout.fillWidth: true
-                                    text: modelData.valor
+                                    text: modelData.texto || modelData.valor
                                     elide: Text.ElideRight
                                     color: Kirigami.Theme.textColor
                                 }

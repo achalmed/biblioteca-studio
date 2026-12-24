@@ -55,6 +55,10 @@ ListView {
         focusPolicy: Qt.NoFocus                  // el foco es de la lista: una sola parada de tabulador
         onClicked: { raiz.forceActiveFocus(); raiz.elegida(modelData.nombre) }
         Accessible.name: (raiz.numeradas ? "Paso " + (index + 1) + ": " : "") + modelData.texto + (cuenta !== "" ? ", " + cuenta : "")
+        Accessible.description: modelData.paraQue || ""
+        QQC2.ToolTip.text: modelData.paraQue || ""
+        QQC2.ToolTip.visible: hovered && QQC2.ToolTip.text !== ""
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         background: FondoSeleccion { elegida: fila.esActual; sobre: fila.hovered; pulsada: fila.pressed; foco: fila.esActual && raiz.activeFocus }
         contentItem: RowLayout {
             spacing: Diseno.separacion

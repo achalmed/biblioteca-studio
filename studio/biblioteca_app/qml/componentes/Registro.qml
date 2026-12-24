@@ -6,7 +6,7 @@ VistaTexto {
     readonly property var o: studio.operaciones
     texto: o.registro
     definicion: "Bash"
-    mensajeVacio: !o.hayOperacion ? "Esta vista no tiene operaciones" : (o.escribe ? "Sin registro todavía: Aplicar (Ctrl+Intro) corre «" + o.titulo + "» con --aplicar por la puerta y deja aquí su salida" : "Esta operación no tiene modo «aplicar»")
+    mensajeVacio: !o.hayOperacion ? "Sin operaciones" : (o.escribe ? "Sin registro todavía" : "Sin modo «aplicar»")
     iconoVacio: "dialog-ok-apply"
     nombreAccesible: "Registro de " + o.titulo
 }

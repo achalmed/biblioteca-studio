@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import GuiComun
 
 ColumnLayout {
     id: raiz
@@ -14,13 +15,13 @@ ColumnLayout {
     visible: informe && informe.cuentas !== undefined
     spacing: Kirigami.Units.smallSpacing
 
-    RowLayout {
+    TiraIndicadores {
+        Layout.fillHeight: false           // es un GridLayout: anidado, pediría todo el alto
         Layout.fillWidth: true
-        spacing: Kirigami.Units.largeSpacing * 2
-        Cifra { valor: String(raiz.c.nuevo || 0); rotulo: "Nuevas" }
-        Cifra { valor: String(raiz.c.ya || 0); rotulo: "Ya estaban" }
-        Cifra { valor: String(raiz.c.dudoso || 0); rotulo: "Dudosas" }
-        Item { Layout.fillWidth: true }
+        anchoMinimo: Kirigami.Units.gridUnit * 6
+        indicadores: [{ clave: "nuevo", valor: String(raiz.c.nuevo || 0), rotulo: "Nuevas" },
+                      { clave: "ya", valor: String(raiz.c.ya || 0), rotulo: "Ya estaban" },
+                      { clave: "dudoso", valor: String(raiz.c.dudoso || 0), rotulo: "Dudosas", nivel: (raiz.c.dudoso || 0) > 0 ? "neutro" : "" }]
     }
     QQC2.Label {
         Layout.fillWidth: true

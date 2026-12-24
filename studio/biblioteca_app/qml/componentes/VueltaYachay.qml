@@ -26,10 +26,10 @@ Item {
     readonly property bool primera: !!plan && !!plan.nueva && !plan.version_base
     // lo que dice la simulación, en una línea (sin la acción, que pone cada diálogo)
     readonly property string resumen: !plan ? ""
-        : plan.error ? "Yachay: " + (plan.sinCanal ? "sin token en el llavero; no se puede llevar." : plan.error)
-        : !llevable ? "Tu ficha de obra en Yachay ya dice esto."
-        : "En Yachay: " + (primera ? "sería tu primera ficha de obra de este libro" : "tu ficha de obra va en la versión " + plan.version_base)
-          + "; cambiarían " + plan.cambian.join(", ") + "."
+        : plan.error ? "Yachay: " + (plan.sinCanal ? "falta el token." : plan.error)
+        : !llevable ? "Yachay ya tiene esta ficha."
+        : "En Yachay: " + (primera ? "ficha nueva" : "versión " + plan.version_base)
+          + "; cambian " + plan.cambian.join(", ") + "."
     signal terminada(bool hecha)                 // se llevó o se quedó con la de Yachay (true), o «Ahora no» (false)
 
     function simular(s) {
@@ -49,11 +49,11 @@ Item {
             if (r.accion === "simular") { vuelta.plan = r; return }
             if (r.codigo === "lectura_modificada") { vuelta.conflicto = r; dialogoConflicto.open(); return }
             if (r.error) {
-                ventana.mensajes.mostrar(r.sinCanal ? "Yachay: no hay token en el llavero; no se envió nada." : "Yachay: " + r.error, "aviso")
+                ventana.mensajes.mostrar(r.sinCanal ? "Yachay: falta el token; no se envió nada." : "Yachay: " + r.error, "aviso")
                 return
             }
             if (r.accion === "quedarse") {
-                ventana.mensajes.mostrar(r.ok ? "Te quedaste con la ficha de obra de Yachay: la base ya la tiene." : "Yachay: " + r.error,
+                ventana.mensajes.mostrar(r.ok ? "Se conserva la ficha de Yachay." : "Yachay: " + r.error,
                                          r.ok ? "positivo" : "aviso")
             } else if (r.escrita) {
                 ventana.mensajes.mostrar("Ficha de obra llevada a Yachay (versión " + r.version + ")" + (r.aviso ? ". " + r.aviso : "."),
@@ -69,10 +69,9 @@ Item {
         id: dialogoConfirmar
         objectName: "confirmarYachay"
         title: vuelta.pregunta
-        subtitle: !vuelta.plan ? "" : "Tu ficha de obra de «" + vuelta.titulo + "» en Yachay "
-                  + (vuelta.primera ? "aún no existe: nacería con estas respuestas." : "va en la versión " + vuelta.plan.version_base + ".")
-                  + " Cambiarían: " + (vuelta.plan.cambian || []).join(", ") + ". Yachay mide que sean palabras propias; "
-                  + "si otro la cambió allí después, no se pisa."
+        subtitle: !vuelta.plan ? "" : "«" + vuelta.titulo + "» en Yachay: "
+                  + (vuelta.primera ? "ficha nueva." : "versión " + vuelta.plan.version_base + ".")
+                  + " Cambian: " + (vuelta.plan.cambian || []).join(", ") + "."
         standardButtons: Kirigami.Dialog.NoButton
         customFooterActions: [
             Kirigami.Action { text: "Llevar a Yachay"; icon.name: "go-up"
@@ -88,7 +87,7 @@ Item {
         readonly property var mia: vuelta.conflicto ? vuelta.conflicto.ficha || ({}) : ({})
         readonly property var claves: ({ pregunta: "Pregunta", metodo: "Método", datos: "Datos", hallazgo: "Hallazgo", limites: "Límites", uso: "Uso que le daré" })
         title: "Tu ficha de obra cambió en Yachay"
-        subtitle: !vuelta.conflicto ? "" : "Va en la versión " + vuelta.conflicto.version + " desde la última sincronía y no se envió nada. "
+        subtitle: !vuelta.conflicto ? "" : "Versión " + vuelta.conflicto.version + " en Yachay; no se envió nada. "
                   + Object.keys(claves).filter(k => (actual[k] || "") !== (mia[k] || ""))
                           .map(k => claves[k] + ": en Yachay «" + (actual[k] || "") + "»; la tuya «" + (mia[k] || "") + "»").join(" · ")
         standardButtons: Kirigami.Dialog.Cancel

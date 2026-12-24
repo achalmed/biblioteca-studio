@@ -46,6 +46,25 @@ ORDENES = (("titulo", "Título"), ("autor", "Autor"), ("año", "Año"), ("añadi
            ("serie", "Colección (índice)"), ("lectura", "Última lectura"), ("progreso", "Avance de lectura"), ("paginas", "Páginas"))
 AGRUPAR = (("", "Sin agrupar"), ("coleccion", "Colección"), ("autor", "Autor"), ("tipo", "Tipo"), ("decada", "Año (década)"))
 ORDENES_FACETA = (("n", "Más libros primero"), ("nombre", "Por nombre"), ("reciente", "Recién añadidos primero"))
+# Los tipos llegan de Zotero y de Calibre en inglés (`book`, `statute`): así se buscan (`tipo:book`) y así se filtran; en
+# la ventana se leen en español (decisiones §9.36). Lo que no está en la lista se muestra tal cual.
+TIPOS_ES = {
+    "book": "Libro", "booksection": "Capítulo de libro", "journalarticle": "Artículo de revista", "magazinearticle": "Artículo de magacín",
+    "newspaperarticle": "Artículo de prensa", "report": "Informe", "thesis": "Tesis", "statute": "Norma", "bill": "Proyecto de ley",
+    "case": "Sentencia", "hearing": "Audiencia", "conferencepaper": "Ponencia", "document": "Documento", "manuscript": "Manuscrito",
+    "preprint": "Prepublicación", "presentation": "Presentación", "webpage": "Página web", "blogpost": "Entrada de blog",
+    "dataset": "Conjunto de datos", "encyclopediaarticle": "Artículo de enciclopedia", "dictionaryentry": "Entrada de diccionario",
+    "letter": "Carta", "map": "Mapa", "patent": "Patente", "interview": "Entrevista", "standard": "Norma técnica",
+    "computerprogram": "Programa", "film": "Película", "videorecording": "Video", "audiorecording": "Audio", "artwork": "Obra gráfica",
+    "sin tipo": "Sin tipo",
+}
+
+
+def nombre_tipo(tipo: str) -> str:
+    """El tipo de un libro como se lee en la ventana; el valor que se busca y se filtra no cambia."""
+    return TIPOS_ES.get(str(tipo or "").replace(" ", "").lower() if str(tipo or "").lower() != "sin tipo" else "sin tipo", str(tipo or ""))
+
+
 SIN_GRUPO = {"coleccion": "Sin colección", "autor": "Sin autor", "tipo": "sin tipo", "decada": "sin año"}
 BANDEJAS = (
     ("clasificar", "Pendientes de clasificar", "view-catalog",
@@ -257,7 +276,7 @@ def _cumple_uno(libro: dict, campo: str, valor, p: dict) -> bool:
     if campo == "clave":
         return _en_texto(valor, p["clave"])
     if campo == "tipo":
-        return _en_texto(valor, p["tipo"])
+        return _en_texto(valor, p["tipo"]) or _en_texto(valor, _plano(nombre_tipo(libro["tipo"])))      # tipo:book y tipo:libro
     if campo == "editorial":
         return _en_texto(valor, p["editorial"])
     if campo == "idioma":
@@ -325,7 +344,7 @@ def facetas(libros: list[dict], tope: int = 400, ordenes: dict[str, str] | None 
             orden = sorted((x for x in v.items() if x[0] != "sin año"), reverse=True) + [x for x in v.items() if x[0] == "sin año"]
         else:
             orden = sorted(v.items(), key=lambda kv: (-kv[1], natural(kv[0])))
-        salida[k] = [{"valor": a, "n": n} for a, n in orden[:tope]]
+        salida[k] = [{"valor": a, "n": n, "texto": nombre_tipo(a)} if k == "tipo" else {"valor": a, "n": n} for a, n in orden[:tope]]
     return salida
 
 
@@ -369,7 +388,7 @@ def grupo_de(libro: dict, agrupar: str) -> str:
     if agrupar == "autor":
         return libro["autores"][0] if libro["autores"] else SIN_GRUPO["autor"]
     if agrupar == "tipo":
-        return libro["tipo"] or SIN_GRUPO["tipo"]
+        return nombre_tipo(libro["tipo"] or SIN_GRUPO["tipo"])
     if agrupar == "decada":
         return decada(libro["año"])
     return ""
