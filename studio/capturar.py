@@ -148,6 +148,7 @@ def main() -> int:
     parser.add_argument("--orden", default="", help="el orden del catálogo: titulo · autor · año · añadido · serie")
     parser.add_argument("--orden-colecciones", default="", help="el orden de las colecciones del filtro: n · nombre · reciente")
     parser.add_argument("--ficha-al-final", action="store_true", help="con --libro: la ficha editorial desplazada hasta abajo (las etiquetas)")
+    parser.add_argument("--seccion", default="", help="con --libro: la sección de la ficha editorial: citar · lectura · fichas · relaciones (§9.35)")
     parser.add_argument("--marcar", default="", help="filas visibles elegidas en la selección múltiple, p. ej. «0,2,3» (2026-11-23)")
     parser.add_argument("--bandeja", default="", help="clasificar · fichas · sin_clave · sin_zotero · sin_portada · duplicados")
     parser.add_argument("--bibliografia", default="", help="abre «Exportar la bibliografía» en ese formato: bibtex · ris · csl · csv · apa (§9.32)")
@@ -328,6 +329,9 @@ def main() -> int:
             except ImportError:
                 from PyQt6.QtCore import QPointF
             QTimer.singleShot(1500, bajar)
+        if args.seccion:
+            from gui_comun.qt import QObject as _O
+            QTimer.singleShot(1300, lambda: raiz.findChild(_O, "fichaEditorial").setProperty("seccion", args.seccion))
         if args.paleta is not None:
             QTimer.singleShot(900, lambda: interfaz.pedir.emit("paleta", {"texto": args.paleta}))
         if args.dialogo:
@@ -353,7 +357,19 @@ def main() -> int:
                 else:
                     llamar("dialogoEstudio", ESTUDIO_DE_MUESTRA)
             QTimer.singleShot(1500, abrir)
-        app.capturar(args.salida, espera_ms=6000 if args.texto or args.ficha or args.ficha_obra or args.estudio or args.catalogar_ia else 2600)
+        espera = 6000 if args.texto or args.ficha or args.ficha_obra or args.estudio or args.catalogar_ia else 2600
+        # Sin pantalla pinta el renderizador de software, que repinta solo lo que cambió: un icono de máscara que se tiñe
+        # de nuevo cuando ya hay un diálogo abierto quedaba pintado encima del fondo del diálogo (la «portada vacía sobre
+        # Nueva ficha» del 2026-11-17 era eso, no la tarjeta). Un cambio de tamaño de un píxel, ida y vuelta, obliga a
+        # repintar la escena entera, en su orden, antes de la captura (2026-12-24, decisiones §9.35).
+        def capturar():
+            raiz.setProperty("width", args.ancho + 1)
+            app.app.processEvents()
+            raiz.setProperty("width", args.ancho)
+            app.app.processEvents()
+            raiz.grabWindow().save(str(args.salida))
+            app.app.quit()
+        QTimer.singleShot(espera, capturar)
 
     QTimer.singleShot(400, correr_siguiente)
     codigo = app.app.exec()

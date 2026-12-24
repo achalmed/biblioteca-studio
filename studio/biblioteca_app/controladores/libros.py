@@ -1092,8 +1092,11 @@ class Libros(QObject):
     def marcados(self) -> list:
         return list(self._marcas)
 
-    def destino_descargas(self) -> Path:
-        return Path(getattr(self.env, "DESCARGAS_DIR", "") or os.environ.get("DESCARGAS_DIR") or Path.home() / "Downloads")
+    def destino_descargas(self) -> Path | None:
+        """La carpeta de descargas del escritorio: la resuelve `core/env.py` (DESCARGAS_DIR, de `xdg-user-dir`), nunca un
+        literal de la carpeta de inicio (N 5.1). Sin ella no se copia a ninguna parte: se dice."""
+        destino = getattr(self.env, "DESCARGAS_DIR", "") or os.environ.get("DESCARGAS_DIR") or ""
+        return Path(destino) if str(destino).strip() else None
 
     def archivos_elegidos(self) -> list[tuple[str, Path | None]]:
         """(título, ruta del PDF o, sin él, del primer formato) de cada libro marcado o, sin marcas, del de la ficha."""
@@ -1123,6 +1126,9 @@ class Libros(QObject):
             self.aviso.emit("Elige uno o más libros (Ctrl+clic, Mayús+clic o Ctrl+A).", "aviso")
             return
         destino = self.destino_descargas()
+        if destino is None:
+            self.aviso.emit("No se sabe cuál es la carpeta de descargas: define DESCARGAS_DIR (la resuelve core/env.py).", "error")
+            return
         self._copiando = True
         self.marcasCambiadas.emit()
 

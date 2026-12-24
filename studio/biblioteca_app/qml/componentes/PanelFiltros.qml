@@ -1,6 +1,6 @@
 // PanelFiltros — los filtros del catálogo (reingeniería B6): colección (la serie de Calibre), autor, año (por décadas) y
 // tipo, cada uno con sus valores y cuántos libros da cada uno dentro de la búsqueda actual; un clic filtra, otro lo
-// quita. Arriba, la ayuda de la búsqueda por campo.
+// quita. La sintaxis de la búsqueda por campo ya no va aquí (se cortaba al pie): está en `AyudaBusqueda`, junto al campo.
 // Cada grupo se pliega con un clic en su título (y se recuerda); «Ver los N» muestra todos sus valores, y en un grupo largo
 // (las colecciones son más de cien) un campo busca entre ellos (2026-11-19).
 // La cabecera de un grupo, con su buscador, se queda arriba mientras se recorren sus valores, y plegarla desde ahí vuelve
@@ -20,6 +20,10 @@ QQC2.Control {
 
     padding: 0
     Accessible.name: "Filtros del catálogo"
+    // un panel del marco, como los de la base: el fondo de la ventana (translúcido con ella), no un color propio
+    Kirigami.Theme.colorSet: Kirigami.Theme.Window
+    Kirigami.Theme.inherit: false
+    background: FondoVentana {}
 
     Settings { id: recuerdo; category: "catalogo/filtros"; property var plegados: ({}) }
     function plegar(clave, si) { const p = Object.assign({}, recuerdo.plegados || {}); p[clave] = si; recuerdo.plegados = p }
@@ -216,6 +220,7 @@ QQC2.Control {
                                 Layout.rightMargin: Kirigami.Units.smallSpacing
                                 visible: !grupo.plegado && grupo.todos && grupo.valores.length > 15
                                 placeholderText: "Buscar en " + grupo.modelData.titulo.toLowerCase()
+                                Accessible.name: "Buscar entre los valores de " + grupo.modelData.titulo
                                 font: Kirigami.Theme.smallFont
                             }
                         }
@@ -258,24 +263,7 @@ QQC2.Control {
                     }
                 }
             }
-            Kirigami.Separator { Layout.fillWidth: true; Layout.topMargin: Kirigami.Units.largeSpacing }
-            QQC2.Label {
-                Layout.fillWidth: true
-                Layout.margins: Kirigami.Units.largeSpacing
-                text: "Búsqueda por campo: <tt>titulo:</tt> <tt>autor:</tt> <tt>año:2010</tt> o <tt>año:1990-2000</tt> "
-                      + "<tt>serie:</tt> <tt>etiqueta:</tt> <tt>id:</tt> (ISBN, DOI o el número de Calibre) <tt>clave:</tt>; "
-                      + "<tt>editorial:</tt> <tt>idioma:</tt> <tt>formato:</tt> <tt>descripcion:</tt> <tt>estado:leyendo</tt>; "
-                      + "comillas para varias palabras.<br><br>"
-                      + "<b>Lo que hay y lo que falta:</b> <tt>tiene:doi</tt> <tt>falta:portada</tt> (clave, zotero, ficha, nota, serie, "
-                      + "etiquetas, tipo, pdf, epub, lectura…).<br><br>"
-                      + "<b>Con medida:</b> <tt>paginas:&gt;300</tt> <tt>leido:50-99</tt> <tt>añadido:2026-11</tt>.<br><br>"
-                      + "<b>Combinar:</b> <tt>-etiqueta:tesis</tt> niega; <tt>autor:sen | autor:nussbaum</tt>, cualquiera de los dos; "
-                      + "<tt>etiqueta:=desarrollo</tt>, exactamente esa."
-                textFormat: Text.StyledText
-                wrapMode: Text.WordWrap
-                font: Kirigami.Theme.smallFont
-                color: Kirigami.Theme.disabledTextColor
-            }
+            Item { Layout.preferredHeight: Kirigami.Units.largeSpacing }
         }
     }
 }

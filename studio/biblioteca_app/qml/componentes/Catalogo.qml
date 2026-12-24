@@ -21,6 +21,9 @@ QQC2.SplitView {
     readonly property var l: studio.libros
     property bool mostrarFiltros: true
     property bool mostrarFicha: true
+    // R6: en una ventana pequeña (1024 de ancho) los tres paneles ceden antes que cortarse: los lados se estrechan y la
+    // barra del catálogo deja sus rótulos (cada control conserva su nombre accesible y su globo)
+    readonly property bool estrecho: width < Kirigami.Units.gridUnit * 62
     orientation: Qt.Horizontal
 
     Settings { id: recuerdo; category: "catalogo"; property var divisor }
@@ -40,7 +43,7 @@ QQC2.SplitView {
 
     PanelFiltros {
         visible: raiz.mostrarFiltros
-        QQC2.SplitView.preferredWidth: Kirigami.Units.gridUnit * 16
+        QQC2.SplitView.preferredWidth: Kirigami.Units.gridUnit * (raiz.estrecho ? 10 : 16)
         QQC2.SplitView.minimumWidth: Kirigami.Units.gridUnit * 9
         QQC2.SplitView.maximumWidth: Kirigami.Units.gridUnit * 40
     }
@@ -50,6 +53,7 @@ QQC2.SplitView {
         QQC2.SplitView.minimumWidth: Kirigami.Units.gridUnit * 14
         spacing: 0
         RowLayout {
+            objectName: "barraCatalogo"
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.smallSpacing
             QQC2.Label {
@@ -61,7 +65,7 @@ QQC2.SplitView {
                 id: botonSincronia
                 icon.name: "folder-sync"
                 text: raiz.l.rehaciendoIndice ? "Sincronizando…" : "Sincronizar"
-                display: QQC2.AbstractButton.TextBesideIcon
+                display: raiz.estrecho ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
                 onClicked: menuSincronia.popup(botonSincronia, 0, botonSincronia.height)
                 QQC2.ToolTip.text: raiz.l.estadoSincronia
                 QQC2.ToolTip.visible: hovered
@@ -98,7 +102,7 @@ QQC2.SplitView {
                     }
                 }
             }
-            QQC2.Label { text: "Agrupar:"; color: Kirigami.Theme.disabledTextColor }
+            QQC2.Label { text: "Agrupar:"; color: Kirigami.Theme.disabledTextColor; visible: !raiz.estrecho }
             QQC2.ComboBox {
                 model: raiz.l.agrupaciones
                 textRole: "titulo"
@@ -108,13 +112,15 @@ QQC2.SplitView {
                 QQC2.ToolTip.text: "Los grupos se ven con su título en la lista (Ctrl+G)"
                 QQC2.ToolTip.visible: hovered
             }
-            QQC2.Label { text: "Orden:"; color: Kirigami.Theme.disabledTextColor }
+            QQC2.Label { text: "Orden:"; color: Kirigami.Theme.disabledTextColor; visible: !raiz.estrecho }
             QQC2.ComboBox {
                 model: raiz.l.ordenes
                 textRole: "titulo"
                 currentIndex: raiz.l.ordenes.findIndex(o => o.clave === raiz.l.orden)
                 onActivated: i => raiz.l.fijarOrden(raiz.l.ordenes[i].clave)
                 Accessible.name: "Orden del catálogo"
+                QQC2.ToolTip.text: "El orden del catálogo"
+                QQC2.ToolTip.visible: hovered && raiz.estrecho
             }
             QQC2.ToolButton {
                 icon.name: raiz.l.enLista ? "view-list-icons" : "view-list-details"
@@ -219,7 +225,7 @@ QQC2.SplitView {
                 model: raiz.l.enLista ? null : raiz.l.modelo
                 readonly property int columnas: Math.max(1, Math.floor(width / (Kirigami.Units.gridUnit * 9)))
                 cellWidth: width / columnas
-                cellHeight: cellWidth * 1.45 + Kirigami.Units.gridUnit * 6
+                cellHeight: cellWidth * 1.45 + Kirigami.Units.gridUnit * 5
                 keyNavigationEnabled: true
                 activeFocusOnTab: true
                 currentIndex: -1
@@ -291,7 +297,7 @@ QQC2.SplitView {
     FichaEditorial {
         id: ficha
         visible: raiz.mostrarFicha && raiz.l.hayActual
-        QQC2.SplitView.preferredWidth: Kirigami.Units.gridUnit * 24
+        QQC2.SplitView.preferredWidth: Kirigami.Units.gridUnit * (raiz.estrecho ? 20 : 24)
         QQC2.SplitView.minimumWidth: Kirigami.Units.gridUnit * 16
         onCerrar: raiz.mostrarFicha = false
     }

@@ -3,10 +3,16 @@
 // lectura de KOReader bajo la portada, del color de KOReader (BarraLectura, §9.9), el título, el autor y el año, y las
 // marcas de Zotero y de la clave.
 // 2026-11-23: la selección múltiple (Ctrl+clic, Mayús+clic): la elegida lleva el anillo y una palomita en la esquina.
+// 2026-12-24 (modernización, decisiones §9.35): la portada y su sustituto son `Portada` (no sale de su recuadro ni sube
+// de capa: se pintaba sobre los diálogos); la marca de Zotero es `MarcaZotero` (se ve en oscuro); lo que sobra de la celda
+// va abajo, no entre la portada y el título; con el teclado, Espacio elige o quita el libro de la selección múltiple, como
+// la casilla de la lista, y el foco se ve.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import GuiComun
+import GuiComun.Diseno
 
 QQC2.ItemDelegate {
     id: tarjeta
@@ -26,91 +32,53 @@ QQC2.ItemDelegate {
     highlighted: false                              // la elegida lleva un anillo, no el relleno (decisiones §9.2)
     hoverEnabled: true
     onClicked: elegida(index)
+    // la del libro actual lleva un anillo y la marcada, además, un tinte y su palomita (nunca solo el color): la portada
+    // es la protagonista y un bloque lleno la taparía (decisiones §9.2). El foco del teclado, el anillo del color de foco.
     background: Rectangle {
-        radius: Kirigami.Units.cornerRadius * 2
-        color: tarjeta.marcado ? Qt.alpha(Kirigami.Theme.highlightColor, 0.16) : (tarjeta.hovered ? Qt.alpha(Kirigami.Theme.textColor, 0.05) : "transparent")
-        border.width: tarjeta.actual || tarjeta.marcado ? 2 : 0
-        border.color: Kirigami.Theme.highlightColor
+        radius: Diseno.radio * 2
+        color: tarjeta.marcado ? Qt.alpha(Kirigami.Theme.highlightColor, Diseno.alfaBorde)
+             : (tarjeta.hovered ? Diseno.capa(Diseno.alfaSobre) : "transparent")
+        border.width: tarjeta.actual || tarjeta.marcado || tarjeta.visualFocus ? Diseno.trazoGrueso : 0
+        border.color: tarjeta.visualFocus ? Kirigami.Theme.focusColor : Kirigami.Theme.highlightColor
         Kirigami.Icon {
             visible: tarjeta.marcado
             source: "checkbox"
             anchors.top: parent.top
             anchors.right: parent.right
-            anchors.margins: Kirigami.Units.smallSpacing
+            anchors.margins: Diseno.ajustado
             implicitWidth: Kirigami.Units.iconSizes.smallMedium
             implicitHeight: implicitWidth
-            z: 3
             Accessible.name: "Elegido"
         }
     }
+    Keys.onSpacePressed: marcada(index, "alternar")
     onDoubleClicked: abierta(index)
     Accessible.name: model.titulo + ", " + model.autores + (model.año ? ", " + model.año : "")
 
     contentItem: ColumnLayout {
         spacing: Kirigami.Units.smallSpacing
-        Item {
+        Portada {
             Layout.fillWidth: true
             Layout.preferredHeight: width * 1.45
-            // el sustituto: los colores del tema, el título y el autor; anclado abajo y con la proporción de una portada
-            // común (no la caja entera, que lo hacía más alto que las portadas vecinas), sin borde gris
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: parent.width * 1.33
-                visible: !tarjeta.model.portada || portada.status !== Image.Ready
-                radius: Kirigami.Units.cornerRadius
-                color: Kirigami.Theme.alternateBackgroundColor
-                border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.12)
-                border.width: 1
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: Kirigami.Units.largeSpacing
-                    Kirigami.Icon { source: "x-office-document-symbolic"; isMask: true; color: Kirigami.Theme.disabledTextColor; Layout.alignment: Qt.AlignHCenter
-                                    implicitWidth: Kirigami.Units.iconSizes.medium; implicitHeight: implicitWidth; opacity: 0.7 }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: tarjeta.model.titulo
-                        wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignHCenter
-                        maximumLineCount: 5
-                        elide: Text.ElideRight
-                        font.weight: Font.DemiBold
-                    }
-                    Item { Layout.fillHeight: true }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: tarjeta.model.autores
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        font: Kirigami.Theme.smallFont
-                        color: Kirigami.Theme.disabledTextColor
-                    }
-                }
-            }
-            Image {
-                id: portada
-                anchors.fill: parent
-                source: tarjeta.model.fuente
-                visible: tarjeta.model.portada
-                asynchronous: true
-                cache: true
-                fillMode: Image.PreserveAspectFit
-                verticalAlignment: Image.AlignBottom
-                sourceSize.width: 220
-                smooth: true
-            }
+            fuente: tarjeta.model.fuente
+            hay: tarjeta.model.portada
+            titulo: tarjeta.model.titulo
+            autores: tarjeta.model.autores
         }
-        BarraLectura {                                // la lectura en KOReader, de su color (el hueco se guarda aunque no la haya)
+        Item {                                        // la franja de la barra de lectura: fina y siempre la misma (los títulos, alineados)
             Layout.fillWidth: true
-            Layout.topMargin: Kirigami.Units.smallSpacing / 2
-            opacity: tarjeta.model.koProgreso >= 0 ? 1 : 0
-            fraccion: Math.max(0, tarjeta.model.koProgreso)
-            tono: studio.lectura.colores.koreader || ""
-            Accessible.name: tarjeta.model.koProgreso >= 0 ? "Leído en KOReader: " + Math.round(tarjeta.model.koProgreso * 100) + " %" : "Sin abrir en KOReader"
-            QQC2.ToolTip.text: "KOReader: " + Math.round(tarjeta.model.koProgreso * 100) + " %"
-            QQC2.ToolTip.visible: zonaLectura.hovered && tarjeta.model.koProgreso >= 0
-            HoverHandler { id: zonaLectura }
+            implicitHeight: barra.implicitHeight
+            BarraLectura {                            // la lectura en KOReader, de su color
+                id: barra
+                anchors.fill: parent
+                visible: tarjeta.model.koProgreso >= 0
+                fraccion: Math.max(0, tarjeta.model.koProgreso)
+                tono: studio.lectura.colores.koreader || ""
+                Accessible.name: "Leído en KOReader: " + Math.round(tarjeta.model.koProgreso * 100) + " %"
+                QQC2.ToolTip.text: "KOReader: " + Math.round(tarjeta.model.koProgreso * 100) + " %"
+                QQC2.ToolTip.visible: zonaLectura.hovered
+                HoverHandler { id: zonaLectura }
+            }
         }
         FontMetrics { id: metricas; font: Kirigami.Theme.defaultFont }
         QQC2.Label {
@@ -145,19 +113,8 @@ QQC2.ItemDelegate {
                 QQC2.ToolTip.visible: zonaClave.hovered
                 HoverHandler { id: zonaClave }
             }
-            Kirigami.Icon {
-                // en Zotero, una palomita verde; sin él, una interrogación tenue (antes, un círculo con aspa que parecía
-                // un botón de quitar, y una «data-success» que en Colloid parece una casilla de verificación)
-                source: tarjeta.model.zotero ? "checkmark" : "dialog-question-symbolic"
-                color: tarjeta.model.zotero ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.disabledTextColor
-                opacity: tarjeta.model.zotero ? 1 : 0.6
-                implicitWidth: Kirigami.Units.iconSizes.small
-                implicitHeight: implicitWidth
-                Accessible.name: tarjeta.model.zotero ? "En Zotero" : "Sin Zotero"
-                QQC2.ToolTip.text: tarjeta.model.zotero ? "Enlazado con Zotero" : "Sin Zotero"
-                QQC2.ToolTip.visible: zonaZotero.hovered
-                HoverHandler { id: zonaZotero }
-            }
+            MarcaZotero { enZotero: tarjeta.model.zotero }
         }
+        Item { Layout.fillHeight: true }          // lo que sobre de la celda, abajo: no entre la portada y el título
     }
 }

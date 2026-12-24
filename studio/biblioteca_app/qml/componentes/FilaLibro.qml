@@ -30,6 +30,7 @@ QQC2.ItemDelegate {
     onClicked: elegida(index)
     onDoubleClicked: abierta(index)
     Accessible.name: model.titulo + ", " + model.autores
+    Keys.onSpacePressed: marcada(index, "alternar")        // con el teclado, lo que hace la casilla
 
     readonly property color secundario: Kirigami.Theme.disabledTextColor
 
@@ -103,16 +104,6 @@ QQC2.ItemDelegate {
             tono: studio.lectura.colores.koreader || ""
             Accessible.name: "Leído en KOReader: " + Math.round(fila.model.koProgreso * 100) + " %"
         }
-        Kirigami.Icon {
-            visible: !fila.model.otro
-            // en Zotero, una palomita verde; sin él, una interrogación tenue (antes, un círculo con aspa que parecía
-            // un botón de quitar, y una «data-success» que en Colloid parece una casilla de verificación)
-            source: fila.model.zotero ? "checkmark" : "dialog-question-symbolic"
-            color: fila.model.zotero ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.disabledTextColor
-            opacity: fila.model.zotero ? 1 : 0.6
-            implicitWidth: Kirigami.Units.iconSizes.small
-            implicitHeight: implicitWidth
-            Accessible.name: fila.model.zotero ? "En Zotero" : "Sin Zotero"
-        }
+        MarcaZotero { visible: !fila.model.otro; enZotero: fila.model.zotero }
     }
 }

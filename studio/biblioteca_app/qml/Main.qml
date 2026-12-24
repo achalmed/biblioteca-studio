@@ -88,6 +88,7 @@ VentanaBase {
     header: ColumnLayout {
         spacing: 0
         RowLayout {
+            objectName: "cabecera"
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.smallSpacing
             Layout.leftMargin: Kirigami.Units.largeSpacing
@@ -97,18 +98,31 @@ VentanaBase {
             // teñida del acento con su borde (no un bloque lleno, que en Lliphi Oscuro es el rojo de los errores)
             SelectorSegmentado {
                 titulo: "Áreas"
-                compacto: ventana.width < Kirigami.Units.gridUnit * 80
+                compacto: ventana.width < Kirigami.Units.gridUnit * 74
                 opciones: espacio.areas.map(a => ({ clave: a.nombre, texto: a.texto, icono: a.icono, atajo: a.atajo, visible: a.chip }))
                 actual: espacio.area
                 onElegida: clave => espacio.fijarArea(clave)
             }
             Item { Layout.fillWidth: true }
+            // la búsqueda: un marcador corto que cabe entero (la sintaxis por campo va en su ayuda, no en el marcador:
+            // «…falta:, -no, | (Ct…» se cortaba) y, donde busca libros, el botón que la abre (también F1 en el campo)
             Kirigami.SearchField {
                 id: busqueda
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 20
-                placeholderText: ventana.buscaLibros ? "Título, autor:, año:, etiqueta:, tiene:, falta:, -no, | (Ctrl+F)"
-                                                     : (ventana.area === "fichas" ? "Buscar en las fichas (Ctrl+F)" : "Filtrar la tabla (Ctrl+F)")
+                objectName: "busqueda"
+                Layout.fillWidth: true
+                // en una ventana pequeña el campo cede ancho y su marcador se acorta con él (R6)
+                readonly property bool corto: ventana.width < Kirigami.Units.gridUnit * 62
+                Layout.minimumWidth: Kirigami.Units.gridUnit * (corto ? 7 : 10)
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+                placeholderText: corto ? "Buscar (Ctrl+F)"
+                                       : ventana.buscaLibros ? "Buscar libros (Ctrl+F)"
+                                       : (ventana.area === "fichas" ? "Buscar en las fichas (Ctrl+F)" : "Filtrar la tabla (Ctrl+F)")
+                // ¿cabe el marcador en el campo? (lo comprueban las pruebas a 1440 y a 1024 de ancho)
+                readonly property bool marcadorCabe: medidaMarcador.advanceWidth + leftPadding + rightPadding <= width
+                TextMetrics { id: medidaMarcador; font: busqueda.font; text: busqueda.placeholderText }
                 Accessible.name: "Buscar"
+                Accessible.description: ventana.buscaLibros ? "F1 abre la ayuda de la búsqueda por campo" : ""
+                Keys.onPressed: ev => { if (ev.key === Qt.Key_F1 && ventana.buscaLibros) { ayudaBusqueda.open(); ev.accepted = true } }
                 onTextChanged: espera.restart()
                 Keys.onEscapePressed: text = ""
                 Timer {
@@ -119,6 +133,28 @@ VentanaBase {
                         else if (ventana.buscaLibros) { if (busqueda.text !== libros.busqueda) { espacio.fijarArea("catalogo"); libros.buscar(busqueda.text) } }
                         else { const e = ventana.espacioActual(); const t = e ? e.tabla() : null; if (t && t.modelo && t.modelo.filtrar) t.modelo.filtrar(busqueda.text) }
                     }
+                }
+            }
+            QQC2.ToolButton {
+                id: botonAyudaBusqueda
+                objectName: "botonAyudaBusqueda"
+                visible: ventana.buscaLibros
+                icon.name: "help-hint"
+                display: QQC2.AbstractButton.IconOnly
+                text: "Cómo se busca"
+                checkable: true
+                checked: ayudaBusqueda.visible
+                onClicked: ayudaBusqueda.visible ? ayudaBusqueda.close() : ayudaBusqueda.open()
+                Accessible.name: "Cómo se busca en el catálogo"
+                QQC2.ToolTip.text: "La búsqueda por campo: autor:, año:, tiene:, falta:… (F1 en el campo)"
+                QQC2.ToolTip.visible: hovered && !ayudaBusqueda.visible
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                AyudaBusqueda {
+                    id: ayudaBusqueda
+                    objectName: "ayudaBusqueda"
+                    y: parent.height + Kirigami.Units.smallSpacing
+                    x: parent.width - width
+                    onElegido: ejemplo => { busqueda.text = (busqueda.text.trim() + " " + ejemplo).trim(); busqueda.forceActiveFocus() }
                 }
             }
             // la puerta: Calibre y Zotero abiertos o cerrados, el candado (un clic lleva a su etapa)
@@ -151,7 +187,7 @@ VentanaBase {
         anchors.fill: parent
         currentIndex: espacio.indiceArea           // el orden de espacio.AREAS
         Inicio { id: inicio }
-        Catalogo { id: catalogo }
+        Catalogo { id: catalogo; objectName: "catalogo" }
         Lectura { id: lectura }
         Fichas { id: fichas }
         EspacioEtapas { id: metodo; objectName: "metodo"; filas: etapas.filasMetodo }
