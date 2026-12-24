@@ -1,0 +1,55 @@
+{
+ "_": "migraciones/series-2026-12-24/plan.json — plan de la campaña SERIES (generado por migraciones/main.py)",
+ "campos": {
+  "series": {
+   "10258": "",
+   "10245": "",
+   "10246": "",
+   "10247": "",
+   "10257": "",
+   "10259": "",
+   "10256": "",
+   "10237": "",
+   "10238": "",
+   "10239": "",
+   "10240": "",
+   "10241": "",
+   "10242": "",
+   "10243": "",
+   "10244": "",
+   "10671": "",
+   "10211": "",
+   "10254": "",
+   "10253": "",
+   "10255": "",
+   "10426": "",
+   "10260": "",
+   "10262": ""
+  },
+  "series_index": {
+   "10248": 2026.05,
+   "10249": 2026.06,
+   "10250": 2025.04,
+   "10251": 2026.01,
+   "10252": 2025.09
+  }
+ },
+ "items_renombrar": {
+  "series": {
+   "datafw congreso - Presupuesto 2022": "Presupuesto 2022 - Debate en el Congreso",
+   "datafw congreso - Presupuesto 2023": "Presupuesto 2023 - Debate en el Congreso",
+   "datafw congreso - Presupuesto 2024": "Presupuesto 2024 - Debate en el Congreso",
+   "datafw congreso - Presupuesto 2025": "Presupuesto 2025 - Debate en el Congreso",
+   "datafw congreso - Presupuesto 2026": "Presupuesto 2026 - Debate en el Congreso",
+   "datafw congreso - Presupuesto 2027": "Presupuesto 2027 - Debate en el Congreso",
+   "datafw dhs - Guide to DHS Statistics": "Guide to DHS Statistics",
+   "datafw inei - ENAPRES cuestionarios": "ENAPRES - Cuestionarios",
+   "datafw inei - ENAPRES fichas técnicas": "ENAPRES - Fichas técnicas",
+   "datafw inei - ENDES fichas técnicas": "ENDES - Fichas técnicas",
+   "datafw inei - ENDES programas presupuestales": "ENDES - Programas presupuestales",
+   "datafw inpe": "INPE - Informe estadístico",
+   "datafw mef - Presupuesto aprobado": "Presupuesto público - Leyes aprobadas",
+   "datafw mef - Presupuesto proyecto": "Presupuesto público - Proyectos del Ejecutivo"
+  }
+ }
+}

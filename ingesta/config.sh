@@ -65,7 +65,7 @@ PAQUETES_JSON='[
   {"raiz": "'"$DATAFW_DIR"'/data/raw/mef/presupuesto/aprobado",
    "familias": [{"principal": "^ley.*(ppto|presupuesto)", "adjuntos": "^anexo",
                  "sin_principal": {"titulo": "Ley N.° {ley}. Presupuesto del sector público para el año fiscal {anio} (anexos; texto de la ley pendiente)",
-                                   "leyes": {"2022": "31365", "2023": "31638"}, "autor": "Ministerio de Economía y Finanzas", "serie": "datafw mef - Presupuesto aprobado",
+                                   "leyes": {"2022": "31365", "2023": "31638"}, "autor": "Ministerio de Economía y Finanzas", "serie": "Presupuesto público - Leyes aprobadas",
                                    "tags": "presupuesto_publico, politica_fiscal, legislacion", "clasificador": "Normativa", "item_type": "Statute"}}]},
   {"raiz": "'"$DATAFW_DIR"'/data/raw/mef/presupuesto/proyecto",
    "familias": [{"principal": "^pl_presupuesto", "adjuntos": "^anexo"}]},

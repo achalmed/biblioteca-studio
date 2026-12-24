@@ -32,6 +32,15 @@ def humano(s):
     s = re.sub(r"^\d+[_-]", "", s).replace("_", " ").replace("-", " ").strip()
     return s[:1].upper() + s[1:]
 
+# Los conjuntos de datafw con nombre propio; lo que no está aquí toma «<Conjunto> - <Parte>» de su carpeta.
+SERIES_DATAFW = {
+    "mef/presupuesto/aprobado": "Presupuesto público - Leyes aprobadas",
+    "mef/presupuesto/proyecto": "Presupuesto público - Proyectos del Ejecutivo",
+}
+# Las publicaciones periódicas que datafw guarda sueltas bajo su institución (dos números o más ya en la biblioteca).
+PERIODICAS_DATAFW = {"inpe": "INPE - Informe estadístico"}
+SIGLAS_DATAFW = {"enapres", "endes", "enaho", "renamu", "enla", "dhs"}
+
 def serie_de(carpeta, nombre):
     """Serie de Calibre = carpeta de origen (pedido 2026-09-06). Devuelve (serie, indice)."""
     c = carpeta.replace("\\", "/")
@@ -50,10 +59,18 @@ def serie_de(carpeta, nombre):
     # a data/raw/<institución>/). Con `peru/` obligatorio, todo documento de datafw
     # catalogado desde entonces salía SIN serie. Se acepta la forma vieja por los
     # orígenes ya registrados en el ledger.
-    m = re.search(r"data/raw/(?:peru/)?([^/]+)/([^/]+)/([^/]+)/(\d{4})", c)   # mef/presupuesto/aprobado/2024 → serie por carpeta, índice = año
-    if m: return f"datafw {m.group(1)} - {humano(m.group(2))} {m.group(3)}", int(m.group(4))
-    m = re.search(r"data/raw/(?:peru/)?([^/]+)/", c)                        # inei/criminalidad_i_sem_2025 → «datafw inei», correlativo
-    if m: return f"datafw {m.group(1)}", 0
+    # Una serie es un conjunto ordenado con sustento (curso, marco legal, proyecto, publicación periódica), nunca la
+    # procedencia (Edison, 2026-12-24): «datafw <institución>» se retiró con la campaña migraciones/series-2026-12-24.
+    # La institución va en la editorial y la carpeta de origen, en el ledger. De datafw solo es serie la carpeta que es
+    # un conjunto con su año (mef/presupuesto/aprobado/2024); un documento suelto bajo una institución no lleva serie.
+    m = re.search(r"data/raw/(?:peru/)?([^/]+)/([^/]+)/([^/]+)/(\d{4})", c)
+    if m:
+        clave = f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+        conjunto = humano(m.group(2))
+        conjunto = conjunto.upper() if conjunto.lower() in SIGLAS_DATAFW else conjunto   # «ENAPRES - Cuestionarios»
+        return SERIES_DATAFW.get(clave) or f"{conjunto} - {humano(m.group(3))}", int(m.group(4))
+    m = re.search(r"data/raw/(?:peru/)?([^/]+)/", c)
+    if m: return PERIODICAS_DATAFW.get(m.group(1), ""), 0
     return "", 0
 
 def sha256(p):

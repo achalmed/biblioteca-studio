@@ -1628,6 +1628,22 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.37 Qué es una serie: un conjunto con sustento, nunca la procedencia (2026-12-24)
+
+Edison, al ver «datafw minedu» con un solo libro: «un datafw no tiene nada que ver en colecciones». Una serie de
+Calibre es un conjunto ordenado con sustento: un curso (CAF 12), un marco legal, un proyecto (tesis, monografía,
+proyecto de ley) o una publicación periódica con dos números o más. De dónde vino un archivo no es una serie: la
+institución va en la editorial y la carpeta de origen, en el ledger de la ingesta.
+
+La campaña `migraciones/series-2026-12-24` (paso `pasos/series.py`, por la puerta) renombró 14 series que sí son
+conjuntos (331 libros; «datafw inei - ENAPRES cuestionarios» → «ENAPRES - Cuestionarios», «datafw mef - Presupuesto
+aprobado» → «Presupuesto público - Leyes aprobadas»…), dejó sin serie los 23 documentos sueltos de 12 series por
+institución y ordenó por año y mes los informes del INPE. `serie_de()` de `ingesta/lib/identificar.py` ya no produce
+«datafw …»: de datafw solo es serie la carpeta que es un conjunto con su año; un documento suelto no lleva serie.
+
+Queda fuera: los 23 índices repetidos de «ENAPRES - Cuestionarios», que ya estaban; y los `fuentes.yml` generados,
+que tomarán los nombres nuevos cuando se regeneren.
+
 ### §9.36 Menos letras en la ventana, los tipos en español y dos pendientes cerrados (2026-12-24)
 
 Segunda ronda de la modernización, pedida por el autor al ver la primera: la ventana tenía «muchas letras» y las
