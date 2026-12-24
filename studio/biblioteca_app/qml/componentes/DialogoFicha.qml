@@ -264,12 +264,13 @@ Kirigami.Dialog {
                     RowLayout {
                         visible: dialogo.def.pagina
                         Layout.fillWidth: true
-                        QQC2.TextField { id: pagina; Layout.fillWidth: true; placeholderText: "la impresa: 12 · art. 5 · 3.2"; onTextChanged: dialogo.revision = null }
+                        QQC2.TextField { id: pagina; Layout.fillWidth: true; Accessible.name: "Página o lugar"; placeholderText: "la impresa: 12 · art. 5 · 3.2"; onTextChanged: dialogo.revision = null }
                         QQC2.Label { text: "hoja " + pdf.paginaActual + " del PDF"; color: Kirigami.Theme.disabledTextColor; font: Kirigami.Theme.smallFont }
                     }
                     QQC2.Label { text: "Categoría"; visible: dialogo.def.categoria }
                     QQC2.ComboBox {
                         id: categoria
+                        Accessible.name: "Categoría"
                         Layout.fillWidth: true
                         visible: dialogo.def.categoria
                         model: (dialogo.fi.formulario && dialogo.fi.formulario.categorias) || []
@@ -277,9 +278,9 @@ Kirigami.Dialog {
                         onActivated: { dialogo.categoriaPedida = currentText; dialogo.revision = null }
                     }
                     QQC2.Label { text: "Tema" }
-                    QQC2.TextField { id: tema; Layout.fillWidth: true; placeholderText: "dos a cuatro palabras (si no, sale de la cita)" }
+                    QQC2.TextField { id: tema; Layout.fillWidth: true; Accessible.name: "Tema"; placeholderText: "dos a cuatro palabras (si no, sale de la cita)" }
                     QQC2.Label { text: "Uso" }
-                    QQC2.TextField { id: uso; Layout.fillWidth: true; placeholderText: "la parte del escrito que respalda" }
+                    QQC2.TextField { id: uso; Layout.fillWidth: true; Accessible.name: "Uso: la parte del escrito que respalda"; placeholderText: "la parte del escrito que respalda" }
                 }
                 Repeater {
                     model: dialogo.version >= 0 ? dialogo.def.secciones.slice() : []

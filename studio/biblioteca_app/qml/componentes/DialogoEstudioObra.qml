@@ -88,7 +88,7 @@ Kirigami.Dialog {
                 QQC2.Label { text: "a" }
                 QQC2.SpinBox { id: hasta; from: 1; to: 9999; value: 3; editable: true; Accessible.name: "Hasta la hoja" }
             }
-            QQC2.TextField { id: proposito; Layout.fillWidth: true; placeholderText: "Para qué se estudia (comprender la parte, fichar para un escrito…)" }
+            QQC2.TextField { id: proposito; Layout.fillWidth: true; Accessible.name: "Para qué se estudia"; placeholderText: "Para qué se estudia (comprender la parte, fichar para un escrito…)" }
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
                 visible: !!dialogo.prompt && (!!dialogo.prompt.error || !!dialogo.prompt.aviso)

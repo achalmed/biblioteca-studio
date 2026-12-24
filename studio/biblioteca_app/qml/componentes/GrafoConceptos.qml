@@ -4,6 +4,8 @@
 // sujeta), mover el lienzo con el fondo, acercar con la rueda hacia donde apunta el ratón, y al pasar por encima el
 // nodo y sus vecinos se encienden mientras el resto se apaga. Doble clic: vuelve a encuadrar todo.
 // Solo pinta lo que recibe (`conceptos`, `relaciones`, `elegido`) y avisa con `elegir`: no lee nada por su cuenta.
+// Con el teclado (modernización del 2026-12-24, §9.35; antes solo respondía al ratón): Tab le da el foco; ← y → (o ↑ y ↓)
+// eligen el concepto anterior o el siguiente; + y − acercan y alejan; 0 vuelve a encuadrar; Ctrl+flechas mueven el lienzo.
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
@@ -23,6 +25,41 @@ Item {
     property real panY: 0
     property string encima: ""
     property int sujeto: -1
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Graphic
+    Accessible.name: "Mapa de conceptos" + (elegido !== "" ? ": " + elegido : "")
+    Accessible.description: conceptos.length + " conceptos y " + relaciones.length + " relaciones. Flechas: otro concepto; "
+                            + "más y menos: acercar y alejar; cero: encuadrar; Control y flechas: mover el lienzo."
+
+    function elegirVecino(paso) {
+        const n = motor.nodos
+        if (!n.length) return
+        const i = n.findIndex(p => p.termino === raiz.elegido)
+        raiz.elegir(n[i < 0 ? 0 : (i + paso + n.length) % n.length].termino)
+    }
+    function acercar(factor) {                   // hacia el centro de la vista
+        const nueva = Math.max(0.2, Math.min(3.5, raiz.escala * factor))
+        const m = motor.enMundo(width / 2, height / 2)
+        raiz.escala = nueva
+        raiz.panX = width / 2 - m.x * nueva
+        raiz.panY = height / 2 - m.y * nueva
+        lienzo.requestPaint()
+    }
+    function mover(dx, dy) { raiz.panX += dx; raiz.panY += dy; lienzo.requestPaint() }
+    Keys.onPressed: ev => {
+        const paso = Kirigami.Units.gridUnit * 2
+        const conCtrl = ev.modifiers & Qt.ControlModifier
+        ev.accepted = true
+        switch (ev.key) {
+        case Qt.Key_Left: case Qt.Key_Up: conCtrl ? mover(ev.key === Qt.Key_Left ? paso : 0, ev.key === Qt.Key_Up ? paso : 0) : elegirVecino(-1); break
+        case Qt.Key_Right: case Qt.Key_Down: conCtrl ? mover(ev.key === Qt.Key_Right ? -paso : 0, ev.key === Qt.Key_Down ? -paso : 0) : elegirVecino(1); break
+        case Qt.Key_Plus: case Qt.Key_Equal: acercar(1.12); break
+        case Qt.Key_Minus: acercar(1 / 1.12); break
+        case Qt.Key_0: motor.encuadrar(); lienzo.requestPaint(); break
+        default: ev.accepted = false
+        }
+    }
 
     onConceptosChanged: motor.sembrar()
     onWidthChanged: motor.encuadrar()
@@ -241,6 +278,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
+        Accessible.ignored: true                 // el nombre y las teclas son del grafo (su padre)
         property real tomoX: 0
         property real tomoY: 0
         property bool moviendoLienzo: false
@@ -268,6 +306,7 @@ Item {
         }
         onExited: { raiz.encima = ""; lienzo.requestPaint() }
         onPressed: mouse => {
+            raiz.forceActiveFocus()
             const i = motor.enQueNodo(mouse.x, mouse.y)
             if (i >= 0) {
                 raiz.sujeto = i
@@ -296,6 +335,16 @@ Item {
         }
     }
 
+    // el foco del teclado, a la vista (R13)
+    Rectangle {
+        anchors.fill: parent
+        visible: raiz.activeFocus
+        color: "transparent"
+        border.width: Math.max(2, Math.round(Kirigami.Units.smallSpacing / 2))
+        border.color: Kirigami.Theme.focusColor
+        radius: Kirigami.Units.cornerRadius
+    }
+
     // la ayuda de la esquina, que se va al primer gesto
     QQC2.Label {
         anchors.right: parent.right
@@ -304,6 +353,7 @@ Item {
         visible: raiz.hay && raiz.escala === 1 && raiz.encima === ""
         font: Kirigami.Theme.smallFont
         color: Kirigami.Theme.disabledTextColor
-        text: "arrastre un concepto · rueda para acercar · doble clic para encuadrar"
+        text: raiz.activeFocus ? "← → otro concepto · + − acercar · 0 encuadrar · Ctrl+flechas mover"
+                               : "arrastre un concepto · rueda para acercar · doble clic para encuadrar"
     }
 }

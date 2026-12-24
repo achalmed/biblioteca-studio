@@ -151,12 +151,12 @@ RowLayout {
                 columns: 2
                 columnSpacing: Kirigami.Units.largeSpacing
                 QQC2.Label { text: "Pregunta" }
-                QQC2.TextField { id: pregunta; Layout.fillWidth: true; text: raiz.r.pregunta || ""; placeholderText: "¿Qué pregunta responde la revisión?" }
+                QQC2.TextField { id: pregunta; Layout.fillWidth: true; Accessible.name: "Pregunta de la revisión"; text: raiz.r.pregunta || ""; placeholderText: "¿Qué pregunta responde la revisión?" }
                 QQC2.Label { text: "Se incluye"; Layout.alignment: Qt.AlignTop }
-                QQC2.TextArea { id: inclusion; Layout.fillWidth: true; wrapMode: TextEdit.Wrap; placeholderText: "Un criterio por línea"
+                QQC2.TextArea { id: inclusion; Layout.fillWidth: true; Accessible.name: "Criterios de inclusión, uno por línea"; wrapMode: TextEdit.Wrap; placeholderText: "Un criterio por línea"
                                 text: (raiz.r.criterios && raiz.r.criterios.inclusion || []).join("\n") }
                 QQC2.Label { text: "Se excluye"; Layout.alignment: Qt.AlignTop }
-                QQC2.TextArea { id: exclusion; Layout.fillWidth: true; wrapMode: TextEdit.Wrap; placeholderText: "Un criterio por línea"
+                QQC2.TextArea { id: exclusion; Layout.fillWidth: true; Accessible.name: "Criterios de exclusión, uno por línea"; wrapMode: TextEdit.Wrap; placeholderText: "Un criterio por línea"
                                 text: (raiz.r.criterios && raiz.r.criterios.exclusion || []).join("\n") }
                 Item { width: 1 }
                 GrupoOpciones {
@@ -229,18 +229,18 @@ RowLayout {
                     columns: 4
                     columnSpacing: Kirigami.Units.largeSpacing
                     QQC2.Label { text: "Base o sitio" }
-                    QQC2.TextField { id: nbBase; Layout.fillWidth: true; placeholderText: "Scopus, SciELO, Repositorio del BCRP…" }
+                    QQC2.TextField { id: nbBase; Layout.fillWidth: true; Accessible.name: "Base o sitio de la búsqueda"; placeholderText: "Scopus, SciELO, Repositorio del BCRP…" }
                     QQC2.Label { text: "Clase" }
-                    QQC2.ComboBox { id: nbClase; model: raiz.rv.clases.map(x => x.texto); Layout.fillWidth: true }
+                    QQC2.ComboBox { id: nbClase; Accessible.name: "Clase de búsqueda"; model: raiz.rv.clases.map(x => x.texto); Layout.fillWidth: true }
                     QQC2.Label { text: "Cadena exacta" }
-                    QQC2.TextField { id: nbCadena; Layout.columnSpan: 3; Layout.fillWidth: true; font.family: Kirigami.Theme.fixedWidthFont.family
+                    QQC2.TextField { id: nbCadena; Accessible.name: "Cadena exacta de la búsqueda"; Layout.columnSpan: 3; Layout.fillWidth: true; font.family: Kirigami.Theme.fixedWidthFont.family
                                      placeholderText: "tal cual la escribiste en la base" }
                     QQC2.Label { text: "Filtros" }
-                    QQC2.TextField { id: nbFiltros; Layout.columnSpan: 3; Layout.fillWidth: true; placeholderText: "años, idioma, tipo de documento (o «ninguno»)" }
+                    QQC2.TextField { id: nbFiltros; Accessible.name: "Filtros de la búsqueda"; Layout.columnSpan: 3; Layout.fillWidth: true; placeholderText: "años, idioma, tipo de documento (o «ninguno»)" }
                     QQC2.Label { text: "Fecha" }
-                    QQC2.TextField { id: nbFecha; Layout.fillWidth: true; placeholderText: "AAAA-MM-DD (hoy, si la dejas vacía)" }
+                    QQC2.TextField { id: nbFecha; Accessible.name: "Fecha de la búsqueda"; Layout.fillWidth: true; placeholderText: "AAAA-MM-DD (hoy, si la dejas vacía)" }
                     QQC2.Label { text: "Resultados" }
-                    QQC2.SpinBox { id: nbResultados; from: 0; to: 1000000; editable: true; Layout.fillWidth: true }
+                    QQC2.SpinBox { id: nbResultados; Accessible.name: "Resultados de la búsqueda"; from: 0; to: 1000000; editable: true; Layout.fillWidth: true }
                 }
                 RowLayout {
                     Layout.fillWidth: true
@@ -376,7 +376,7 @@ RowLayout {
         standardButtons: Kirigami.Dialog.Cancel
         showCloseButton: false     // los botones ya están al pie (la × de la cabecera es roja en algunos temas de iconos)
         onOpened: { motivo.text = ""; motivo.forceActiveFocus() }
-        QQC2.TextField { id: motivo; placeholderText: "Otra población, otro periodo, sin datos propios…" }
+        QQC2.TextField { id: motivo; Accessible.name: "Motivo de la exclusión"; placeholderText: "Otra población, otro periodo, sin datos propios…" }
         customFooterActions: [Kirigami.Action { text: "Excluir"; icon.name: "list-remove"
                                                 enabled: dialogoMotivo.fase === 1 || motivo.text.trim() !== ""
                                                 onTriggered: { raiz.rv.cribar(dialogoMotivo.rid, dialogoMotivo.fase, "excluir", motivo.text); dialogoMotivo.close() } }]
@@ -395,13 +395,13 @@ RowLayout {
         GridLayout {
             columns: 2
             QQC2.Label { text: "Título" }
-            QQC2.TextField { id: rTitulo; Layout.fillWidth: true }
+            QQC2.TextField { id: rTitulo; Accessible.name: "Título del registro"; Layout.fillWidth: true }
             QQC2.Label { text: "Autores" }
-            QQC2.TextField { id: rAutores; Layout.fillWidth: true; placeholderText: "Apellido, Nombre; Apellido, Nombre" }
+            QQC2.TextField { id: rAutores; Accessible.name: "Autores del registro"; Layout.fillWidth: true; placeholderText: "Apellido, Nombre; Apellido, Nombre" }
             QQC2.Label { text: "Año" }
-            QQC2.TextField { id: rAnio; Layout.fillWidth: true }
+            QQC2.TextField { id: rAnio; Accessible.name: "Año del registro"; Layout.fillWidth: true }
             QQC2.Label { text: "DOI" }
-            QQC2.TextField { id: rDoi; Layout.fillWidth: true }
+            QQC2.TextField { id: rDoi; Accessible.name: "DOI del registro"; Layout.fillWidth: true }
         }
     }
 }

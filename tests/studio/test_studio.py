@@ -67,7 +67,7 @@ app.motor.warnings.connect(lambda avisos: errores.extend(a.toString() for a in a
 nombre, carpeta = sys.argv[2], sys.argv[3]
 ruta = os.path.join(os.environ["XDG_CACHE_HOME"], "Prueba_" + nombre + ".qml")
 os.makedirs(os.path.dirname(ruta), exist_ok=True)
-extra = "" if nombre.startswith("Dialogo") else "; anchors.fill: parent" + ("; filas: studio.etapas.filasMetodo" if nombre == "EspacioEtapas" else "")
+extra = "" if nombre.startswith("Dialogo") or nombre == "AyudaBusqueda" else "; anchors.fill: parent" + ("; filas: studio.etapas.filasMetodo" if nombre == "EspacioEtapas" else "")
 if nombre in ("TarjetaLibro", "FilaLibro"):                 # los delegados: una fila del modelo, como la daría la vista
     extra = ('; width: 200; height: 360; index: 0; model: ({id: "1", titulo: "Un título", autores: "Autora", "año": "2021", serie: "S [1]", tipo: "book", '
              'portada: true, fuente: "image://portadas/1", zotero: true, clave: "clave2021", koProgreso: 0.4, koEstado: "reading", fichas: 1, '
