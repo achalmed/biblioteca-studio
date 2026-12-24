@@ -1628,6 +1628,47 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.36 Menos letras en la ventana, los tipos en español y dos pendientes cerrados (2026-12-24)
+
+Segunda ronda de la modernización, pedida por el autor al ver la primera: la ventana tenía «muchas letras» y las
+indicaciones fijas la hacían parecer un asistente que explica en vez de una herramienta. La regla que queda:
+
+- **La vista dice qué es y qué hay; el porqué va al globo, a la descripción accesible o al manual.** Se retiraron los
+  párrafos bajo los títulos de los diálogos (ficha, catalogar con un chat, ficha de obra de Yachay, ajustes), las
+  explicaciones de los estados vacíos («Elige un libro» ya no añade qué aparecerá), la pista fija del grafo (ratón y
+  teclado siguen en su `Accessible.description`), la pista de la tabla de etapas, la línea de Leitner y el porqué del
+  origen repetido en cada tarjeta de Fichas, las notas entre paréntesis («sin clave (la pone Better BibTeX…)») y la
+  frase «Calibre y Zotero no se tocan», que la ventana repetía en cinco sitios.
+- **La descripción de una etapa ya no ocupa dos líneas sobre su tabla**: es el globo y la descripción accesible de su
+  fila en `ListaEtapas` (`filasMetodo` y `filasCoherencia` la mandan como `paraQue`). La cabecera de la etapa queda con
+  la operación elegida y sus botones. Lo mismo las bandejas: su descripción sale de la lista y queda en la cabecera.
+- **La confirmación de «Aplicar» dice la orden, las bases y el estado de la puerta**, sin el párrafo sobre el respaldo
+  (los seis pasos se ven en la línea de pasos, que es donde ocurren).
+- **Una prueba lo vigila** (`test_la_ventana_no_lleva_parrafos_ni_indicaciones`): ningún literal visible de un QML pasa
+  de 64 caracteres ni un marcador de campo de 40, y una lista de textos retirados no vuelve. Quedan fuera los globos,
+  lo accesible y la ayuda de la búsqueda (F1), que es ayuda y se abre a pedido.
+- **Los tipos se leen en español y se buscan como antes** (cierra el pendiente del 2026-12-24): `TIPOS_ES` y
+  `nombre_tipo` de `servicios/catalogo.py` traducen solo al mostrar (filtro «Tipo», su ficha puesta, la ficha editorial,
+  la fila de la lista y el título del grupo). El valor del filtro y `tipo:book` no cambian; `tipo:libro` también casa.
+  Un tipo que no está en la lista se muestra tal cual.
+- **`Cifra.qml` se retiró**: los totales de Lectura y el resumen de la importación a Zotero son `TiraIndicadores`, como
+  las demás cifras.
+- **«Mesa…» en la barra de la selección** (Ctrl+Mayús+M; pendiente del 2026-12-01, la cuarta entrada de §9.25): pide
+  el título, dice con qué nombre de archivo queda y la escribe `lib/mesas.py` (`desde_ids` y `crear`), su único
+  escritor. No pisa una mesa que ya existe y, sin el índice, no guarda: `mesas` lo armaría leyendo las bases y la
+  ventana no las abre. `studio/muestra.py` fija `MESAS_DIR` para que ni pruebas ni capturas toquen las del autor.
+- **El nombre de un tema del Mapa lleva al catálogo** con `etiqueta:"<tema>"` buscado (parte del pendiente del
+  2026-11-30).
+- **En Revisión, cada porqué deja a la vista solo su fuente** («Grant y Booth (2009)»); la frase va al globo y a la
+  descripción accesible.
+- **Contraste medido** (WCAG, sobre los esquemas Lliphi con que se capturó): el texto normal da 15,5 en claro y 11,8 a
+  15,1 en oscuro, y la selección 5,4 y 4,6. Quedan por debajo de 4,5 y **son del tema, no de la ventana**: en claro el
+  texto atenuado (4,4), el de aviso (2,8) y el positivo (2,9); en oscuro el negativo sobre la ventana (2,8). La ventana
+  no los usa para texto que haya que leer sin otro signo (van con icono o con su palabra); se avisa a `lliphi`.
+- **Las teclas se prueban pulsándolas**: `tecla()` del guion de `tests/studio/test_modernizacion.py` manda
+  `QKeyEvent` al ítem con foco (sin QtTest); así se comprueban ↓ ↑ Inicio y Fin en la lista de etapas y → ← + − y
+  Ctrl+→ en el grafo.
+
 ### §9.35 La modernización de la ventana: un fichero de biblioteca (2026-12-24)
 
 Parte del programa de modernización de las quince aplicaciones de escritorio

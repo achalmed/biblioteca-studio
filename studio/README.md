@@ -47,7 +47,8 @@ Mapa, Ctrl+9, §9.19) y Bandejas (Ctrl+8):
   autor, década y tipo con sus cuentas (F9), y arriba la fila de los puestos, que se quitan de un toque; la **selección
   múltiple** (Ctrl+clic alterna, Mayús+clic elige un rango, Ctrl+A todo lo visible, Esc la quita) con su barra y
   «Copiar los PDF a Descargas» (Ctrl+Mayús+D: el PDF —o, sin él, el primer formato— de cada uno a `DESCARGAS_DIR`, sin
-  sobrescribir; solo lee la biblioteca); y la **ficha
+  sobrescribir; solo lee la biblioteca) y «Mesa…» (Ctrl+Mayús+M: lo elegido como mesa de trabajo propia, que escribe
+  `lib/mesas.py`; §9.36); y la **ficha
   editorial** del libro, con la cabecera fija (la portada, el título, el autor y el año, la clave para citar
   —Ctrl+Mayús+C—, «Abrir», «Nueva ficha», «Estudiar con la IA» y «Citar en LaTeX») y cuatro secciones (§9.35;
   Ctrl+AvPág y Ctrl+RePág pasan de una a otra): **Citar** (su estado en Zotero, tipo, identificadores, etiquetas,
@@ -126,7 +127,7 @@ suite; la ventana los sigue en la salida y, al terminar, comprueba en solo lectu
 | `biblioteca_app/aplicacion.py` | arma la aplicación: controladores, el proveedor de portadas (`gui_comun.miniaturas.ProveedorMiniaturas`, `image://portadas/<id>`), el registro de acciones (menú, paleta, atajos, estados de operación) y `biblioteca_app/qml/Main.qml` |
 | `biblioteca_app/servicios/` | sin Qt: `catalogo` (une lo editorial al índice; búsqueda por campo, facetas, orden, bandejas), `pasos` (los seis pasos de la puerta vistos desde fuera), `operaciones` (el catálogo de órdenes), `puerta` (procesos, candados, respaldos, timers), `datos` (el índice, los ledgers, las fichas, los manifiestos, la coherencia) |
 | `biblioteca_app/controladores/` | lo que QML ve: `espacio` (áreas, etapa, barra de estado, rutas), `libros` (el catálogo, la ficha, las bandejas), `etapas`, `operaciones` (la actual, Simular y Aplicar, plan, registro y pasos), `puerta`, `ajustes`, `lectura` (la base de lectura, solo lee), `fichas` (las fichas de los escritos y las canónicas, y el repaso), `inicio` (lo de hoy) |
-| `biblioteca_app/qml/` | `Main.qml` sobre `GuiComun.VentanaBase` y `componentes/` (Inicio, Catalogo, TarjetaLibro, FilaLibro, PanelFiltros, FichaEditorial, Lectura, MapaLectura, MapaBiblioteca, Fichas, EspacioEtapas, Operacion, Elemento, Plan, Registro, Bandejas; y las piezas Tarjeta, Cifra, BarraLectura y Chip) |
+| `biblioteca_app/qml/` | `Main.qml` sobre `GuiComun.VentanaBase` y `componentes/` (Inicio, Catalogo, TarjetaLibro, FilaLibro, PanelFiltros, FichaEditorial, Lectura, MapaLectura, MapaBiblioteca, Fichas, EspacioEtapas, Operacion, Elemento, Plan, Registro, Bandejas; y las piezas Tarjeta, BarraLectura y Chip) |
 | `biblioteca_app/recursos/marca.svg` | el icono del lanzador: la única marca del studio |
 | `muestra.py` | la biblioteca de muestra (libros ficticios con `calibredb`, metadatos y portadas por la API de Calibre, Zotero mínimo, ledgers y fichas) de las pruebas y las capturas; nunca la real |
 | `capturar.py` | las capturas de la documentación sobre la muestra, con `HOME` temporal |
