@@ -102,6 +102,20 @@ def test_archivar_resuelve_rutas_relativas(caja):
     assert "[archivar] 1 documento(s) · simulación" in r.stdout
 
 
+def test_bib_deja_el_origen_relativo(caja):
+    """El paso 02 desde un .bib (también el de `traer`) dejaba en pendientes.tsv la ruta de la máquina, y de ahí pasaba
+    al ledger (pendiente del 2026-12-08)."""
+    pdf = caja.repo / "entrada" / "prueba2026.pdf"
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    pdf.write_bytes(b"%PDF-1.4 origen relativo")
+    ref = caja.docs / "ref.bib"
+    ref.write_text("@book{prueba2026,\n  title = {Libro de prueba},\n  author = {Autor, Una},\n  year = {2026}\n}\n", encoding="utf-8")
+    r = caja.ingesta("bib", str(ref), "--serie", "Prueba")
+    assert r.returncode == 0, r.stdout + r.stderr
+    fila = (caja.repo / "ingesta" / "pendientes.tsv").read_text(encoding="utf-8").splitlines()[-1].split("\t")
+    assert fila[1] == str(pdf.relative_to(caja.docs))
+
+
 def test_correo_de_unpaywall_desde_el_entorno(caja):
     codigo = ("import importlib.util as u; s = u.spec_from_file_location('c', 'fuentes/articulo/config.py');"
               " m = u.module_from_spec(s); s.loader.exec_module(m); print(repr(m.EMAIL))")

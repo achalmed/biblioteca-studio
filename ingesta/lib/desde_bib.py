@@ -163,7 +163,7 @@ def main():
         (FICHAS / ficha).write_text(ficha_md(key, kind, f, p, sha, tz, clasif, item, autores, ident, editorial, TAGS, SERIE, INDICE or idx), encoding="utf-8")
         fecha = f.get("date", "") if re.fullmatch(r"\d{4}(-\d{2}){0,2}", f.get("date", "")) else f.get("year", "")   # biblatex: date manda sobre year
         nota = limpio(f.get("note", "")) if f.get("emisor") else ""   # la procedencia que deja `main.py traer`
-        nuevas.append([sha, str(p), autores, titulo, tz, clasif, item, editorial, fecha, ident, "Spanish", TAGS, "alta", nota or f"desde {bib_path.name} ({PROYECTO}); clave {key}", ficha, SERIE, INDICE or str(idx)])
+        nuevas.append([sha, R.a_texto(p), autores, titulo, tz, clasif, item, editorial, fecha, ident, "Spanish", TAGS, "alta", nota or f"desde {bib_path.name} ({PROYECTO}); clave {key}", ficha, SERIE, INDICE or str(idx)])
         print(f"  [+] {key}: «{titulo[:60]}» · {autores[:40]} · {tz} · {ident}")
     if nuevas:
         nuevo = not PEND.exists()

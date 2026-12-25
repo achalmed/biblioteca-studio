@@ -126,6 +126,8 @@ def plantilla(tmp_path_factory) -> Path:
         fuera = set(_EXCLUIR(carpeta, nombres))
         if Path(carpeta).resolve() == (REPO / "catalogacion").resolve():
             fuera |= {"fichas", "resumen_catalogacion.tsv"}
+        if Path(carpeta).resolve() == REPO:
+            fuera |= {"entrada", ".claude"} & set(nombres)   # 1,2 GB de PDF que la caja borraba al momento
         return fuera
     shutil.copytree(REPO, docs / NOMBRE_REPO, ignore=_ignorar, symlinks=True)
     fichas = docs / NOMBRE_REPO / "ingesta" / "fichas"
@@ -133,8 +135,6 @@ def plantilla(tmp_path_factory) -> Path:
         shutil.rmtree(fichas)
     fichas.mkdir()
     entrada = docs / NOMBRE_REPO / "entrada"
-    if entrada.exists():
-        shutil.rmtree(entrada)
     entrada.mkdir()
     (docs / NOMBRE_REPO / "logs").mkdir(exist_ok=True)
     # catalogación (el registro canónico, en el mismo repo desde la fusión): solo cabecera y carpeta

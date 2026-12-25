@@ -96,6 +96,9 @@ def test_aplicada_en_la_copia_queda_como_norma_con_su_ris(caja, sin_calibre_abie
     assert "TY  - STAT" in ris and "M1  - 99977" in ris and "DA  - 2003/09/04" in ris and "T2  -" not in ris
     led = (caja.repo / "ingesta" / "ingesta.tsv").read_text(encoding="utf-8")
     assert f"\t{nuevo}\t" in led
+    # el pendiente del 2026-12-08: el origen entra relativo a DOCS_ROOT (el repo es público)
+    origen = next(l for l in led.splitlines() if f"\t{nuevo}\t" in l).split("\t")[2]
+    assert origen.endswith("99977.pdf") and not origen.startswith("/")
     # una segunda vez ya existe: no se duplica
     r2, p2 = _traer(caja, "aplicar")
     assert p2["estado"] == "existe" and p2["calibre_id"] == nuevo and caja.max_id() == nuevo
