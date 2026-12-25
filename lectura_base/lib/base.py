@@ -37,6 +37,7 @@ Simular es la regla: `importar(..., aplicar=False)` concilia sobre una copia en 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import secrets
@@ -444,6 +445,31 @@ def posicion_limpia(p) -> dict:
     return salida
 
 
+def _huella_origen_v1(r: dict) -> str:
+    """La fórmula anterior a §9.38: cortaba a 160 caracteres y, en un pasaje largo, no veía la nota ni la intención."""
+    return tx.huella("origen", r["hoja"], "|".join(str(r[k]) for k in CAMPOS))
+
+
+def _huella_origen(r: dict) -> str:
+    """Todos los campos, enteros. El prefijo dice la versión: una huella sin él es de la fórmula anterior."""
+    return "2:" + hashlib.sha1(json.dumps([r[k] for k in CAMPOS], ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+
+
+def _cambio_en_origen(c, p, fila, r: dict) -> bool:
+    """¿El origen trae algo distinto de lo que se le vio? Con una huella de la fórmula anterior que coincide no se sabe si
+    cambió la nota: solo se da por cambiada si este origen es el único que ha tenido la anotación y es más nuevo (en una
+    anotación unida, lo que aquí falta puede haberlo puesto otro)."""
+    vista = p["huella_origen"]
+    if not vista:
+        return False
+    if vista.startswith("2:"):
+        return vista != r["huella_origen"]
+    if vista != _huella_origen_v1(r):
+        return True
+    unica = c.execute("SELECT count(*) FROM presencias WHERE anotacion_id = ?", (p["anotacion_id"],)).fetchone()[0] == 1
+    return unica and bool(fila["modificada"]) and r["modificada"] > fila["modificada"]
+
+
 def _normalizar(r: dict) -> dict:
     """Un registro de un adaptador con todos sus campos y en su forma (texto limpio, rects en JSON, color en hex)."""
     rects = r.get("rects") or []
@@ -468,7 +494,7 @@ def _normalizar(r: dict) -> dict:
     salida["texto_normal"] = tx.normal(salida["texto"])
     salida["huella"] = tx.huella(clave_libro(salida["calibre_id"], salida["md5"]), salida["hoja"], salida["texto_normal"],
                                  salida["nota"], json.loads(salida["rects"]))
-    salida["huella_origen"] = tx.huella("origen", salida["hoja"], "|".join(str(salida[k]) for k in CAMPOS), salida["modificada"])
+    salida["huella_origen"] = _huella_origen(salida)
     return salida
 
 
@@ -604,7 +630,7 @@ def _conciliar(c: sqlite3.Connection, lectura: Lectura, plan: Plan) -> None:
         if p is not None:
             vistos.add(p["id"])
             fila = _anotacion_de(c, p["anotacion_id"])
-            if p["huella_origen"] and p["huella_origen"] != r["huella_origen"] and _actualizar(c, fila, r, origen):
+            if _cambio_en_origen(c, p, fila, r) and _actualizar(c, fila, r, origen):
                 plan.cambios.append(_vista(r, uid=fila["uid"]))
             elif fila["posicion"] in ("", "{}") and r["posicion"] != "{}":
                 # lo ya visto antes del esquema 3 (los EPUB de KOReader) gana su posición sin contar como edición

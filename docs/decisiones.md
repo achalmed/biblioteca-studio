@@ -1628,6 +1628,15 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.38 La nota de un pasaje largo llega a la base: la huella de origen, entera y con versión (2026-12-25)
+
+`huella_origen` cortaba a 160 caracteres y la nota y la intención van al final: en un pasaje largo, cambiarlas dejaba la
+huella igual y el volcado decía `cambios: 0` (visto desde Ñawinchay el 2026-12-03). Ahora resume todos los campos sin
+cortar y lleva el prefijo `2:`. Una huella sin prefijo se compara con la fórmula anterior y se renueva sin contar como
+cambio: si se comparasen fórmulas distintas, un origen sin nota podría vaciar la que puso otro. Excepción: si la
+anotación solo ha tenido ese origen y este es más nuevo, se toma lo que trae, y así vuelve lo que la fórmula anterior
+perdió. Simulado sobre una copia de la base real con los cuatro orígenes: los mismos recuentos que antes.
+
 ### §9.37 Qué es una serie: un conjunto con sustento, nunca la procedencia (2026-12-24)
 
 Edison, al ver «datafw minedu» con un solo libro: «un datafw no tiene nada que ver en colecciones». Una serie de

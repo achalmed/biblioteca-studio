@@ -87,6 +87,49 @@ def test_un_cambio_mas_nuevo_gana_y_uno_viejo_no(mundo):
         assert c.execute("select nota from anotaciones").fetchone()[0] == "segunda"
 
 
+LARGO = ("se entenderá otorgado por un plazo máximo de tres años contados desde la fecha de su publicación, salvo que la "
+         "norma que lo concede señale expresamente uno distinto")
+
+
+def _nota(mundo):
+    with sqlite3.connect(mundo.lectura_db) as c:
+        return c.execute("select nota from anotaciones").fetchone()[0]
+
+
+def _con_huella_vieja(mundo, origen, r):
+    """Deja la presencia como la dejaba la fórmula anterior a §9.38."""
+    with sqlite3.connect(mundo.lectura_db) as c:
+        c.execute("update presencias set huella_origen = ? where origen = ?", (base._huella_origen_v1(base._normalizar(r)), origen))
+
+
+def test_en_un_pasaje_largo_cambiar_solo_la_nota_o_la_intencion_llega(mundo):
+    base.importar([_lectura("nawinchay", _a("n1", texto=LARGO, nota="equivocada"))], aplicar=True)
+    planes = base.importar([_lectura("nawinchay", _a("n1", texto=LARGO, nota="corregida", intencion="duda",
+                                                     modificada="2026-03-02T10:00:00Z"))], aplicar=True)
+    assert len(planes[0].cambios) == 1 and _nota(mundo) == "corregida"
+    assert _contar(mundo.lectura_db, "anotaciones") == 1
+
+
+def test_la_huella_vieja_se_renueva_sin_cambios_falsos(mundo):
+    """Zotero sin nota y KOReader con ella, unidos: renovar la huella de Zotero, aunque sea más nuevo, no vacía la nota."""
+    z = _a("Z1", texto=LARGO, modificada="2026-03-05T10:00:00Z")
+    base.importar([_lectura("koreader", _a("k1", texto=LARGO, nota="clave"))], aplicar=True)
+    base.importar([_lectura("zotero", z)], aplicar=True)
+    _con_huella_vieja(mundo, "zotero", z)
+    planes = base.importar([_lectura("zotero", z)], aplicar=True)
+    assert planes[0].cambios == [] and _nota(mundo) == "clave"
+    assert _contar(mundo.lectura_db, "presencias", "huella_origen like '2:%'") == 2
+
+
+def test_la_edicion_que_la_huella_vieja_perdio_se_recupera_si_el_origen_es_el_unico(mundo):
+    vieja = _a("n1", texto=LARGO, nota="equivocada")
+    base.importar([_lectura("nawinchay", vieja)], aplicar=True)
+    _con_huella_vieja(mundo, "nawinchay", vieja)
+    planes = base.importar([_lectura("nawinchay", _a("n1", texto=LARGO, nota="corregida", modificada="2026-03-02T10:00:00Z"))],
+                           aplicar=True)
+    assert len(planes[0].cambios) == 1 and _nota(mundo) == "corregida"
+
+
 def test_lo_que_falta_en_un_libro_leido_entero_queda_ausente_y_luego_borrado(mundo):
     base.importar([_lectura("koreader", _a("k1"))], aplicar=True)
     base.importar([_lectura("zotero", _a("Z1"))], aplicar=True)
