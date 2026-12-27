@@ -46,6 +46,7 @@ def plan(c):
     sub_viejo = {k: v["destino"] for k, v in voc["subtipos"].items() if v.get("estado") == "obsoleta"}
     clasif, sub, tipo = _columna(c, "clasificador"), _columna(c, "sub_tipo"), _columna(c, "item_type")
     con_serie = {b for (b,) in c.execute("select book from books_series_link")}
+    con_editorial = {b for (b,) in c.execute("select book from books_publishers_link")}
     etiquetas = {}
     for b, t in c.execute("select l.book, t.name from books_tags_link l join tags t on t.id = l.tag"):
         etiquetas.setdefault(b, set()).add(t)
@@ -92,6 +93,11 @@ def plan(c):
             elif e == "documento_oficial" and (t in OFICIAL_POR_TIPO or final == "organigrama"):
                 quitar.add(e)
                 propuesta.append((b, "etiqueta", e, f"(se quita: un {'organigrama' if final == 'organigrama' else t} es oficial por lo que es)"))
+            elif e == "documento_oficial" and final and b in con_editorial:
+                # decisión del autor (§2.23): «oficial» dice quién lo emite, y eso ya lo dice la editorial. Sin
+                # editorial la etiqueta es lo único que lo dice: se queda
+                quitar.add(e)
+                propuesta.append((b, "etiqueta", e, f"(se quita: el libro ya es {final}; quién lo emite lo dice la editorial)"))
             else:
                 n["revisar_etiqueta"] += 1
                 propuesta.append((b, "etiqueta (revisar a mano)", e, f"se queda: el libro ya es {final or t}"))

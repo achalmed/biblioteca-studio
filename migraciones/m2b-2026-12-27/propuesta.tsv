@@ -1,0 +1,138 @@
+libro	campo	antes	después
+145	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+234	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+235	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+655	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+656	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+660	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+661	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+788	#clasificador (revisar a mano)	Artículo de revista	no se vacía: el tipo es Book
+850	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+851	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+852	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+853	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+856	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+858	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+1435	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+1534	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+2017	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+3904	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Report
+9896	#clasificador (revisar a mano)	Extracto	no pasa a «resumen_ejecutivo»: el tipo es Book
+9924	etiqueta (revisar a mano)	informe_tecnico	se queda: el libro ya es documento_oficial
+10193	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10201	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10202	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10206	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10208	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10237	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10238	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10239	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10240	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10243	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10244	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10246	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10248	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10249	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10250	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10251	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10252	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10257	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10279	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10285	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10286	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10287	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10288	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10289	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10291	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis y ya tiene subtipo documento_oficial
+10292	etiqueta (revisar a mano)	informe_tecnico	se queda: el libro ya es lineamientos
+10296	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10300	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10305	#clasificador (revisar a mano)	Extracto	no pasa a «resumen_ejecutivo»: el tipo es Book
+10344	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+10345	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+10350	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+10351	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10354	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10355	#clasificador (revisar a mano)	Documento oficial	no pasa a «documento_oficial»: el tipo es Statute
+10358	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10359	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10417	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10418	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10420	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10422	#clasificador (revisar a mano)	Informe	no se vacía: el tipo es Book Section
+10431	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10436	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10443	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10445	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10446	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10449	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10455	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10458	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10462	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10463	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10469	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10486	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10504	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10515	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10538	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10539	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10818	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10828	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10834	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10839	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10870	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10871	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10872	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10873	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10874	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10875	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10876	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10914	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10915	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10916	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10917	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10918	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10919	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10920	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10929	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10930	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10931	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10932	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10933	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10934	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10935	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10936	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10937	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10948	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10949	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10950	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10951	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10952	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10953	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10954	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10966	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10967	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10968	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10969	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10970	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+10971	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11027	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11028	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+11029	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11030	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11032	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11033	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11034	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11035	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11036	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+11037	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+11039	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11040	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11041	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11042	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11043	etiqueta	documento_oficial	(se quita: el libro ya es lineamientos; quién lo emite lo dice la editorial)
+11104	etiqueta	documento_oficial	(se quita: el libro ya es guia; quién lo emite lo dice la editorial)
+11321	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11330	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11619	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)
+11747	etiqueta	documento_oficial	(se quita: el libro ya es informe_tecnico; quién lo emite lo dice la editorial)

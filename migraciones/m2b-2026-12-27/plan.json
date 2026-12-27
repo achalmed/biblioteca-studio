@@ -1,0 +1,396 @@
+{
+ "_": "migraciones/m2b-2026-12-27/plan.json — plan de la campaña M2B (generado por migraciones/main.py)",
+ "enum_antes": {
+  "sub_tipo": [
+   "documento_de_trabajo",
+   "guia",
+   "documento_oficial",
+   "monografia",
+   "informe_tecnico",
+   "diapositivas",
+   "tutorial",
+   "lineamientos",
+   "compendio",
+   "folleto",
+   "resumen_ejecutivo",
+   "organigrama",
+   "tesis_licenciatura",
+   "tesis_maestria",
+   "tesis_doctoral",
+   "estandar"
+  ]
+ },
+ "campos": {
+  "tags": {
+   "10193": [],
+   "10201": [],
+   "10202": [],
+   "10206": [],
+   "10208": [],
+   "10237": [],
+   "10238": [],
+   "10239": [],
+   "10240": [],
+   "10243": [],
+   "10244": [],
+   "10246": [],
+   "10248": [],
+   "10249": [],
+   "10250": [],
+   "10251": [],
+   "10252": [],
+   "10257": [],
+   "10344": [
+    "comunicaciones",
+    "identidad_visual"
+   ],
+   "10345": [
+    "comunicaciones",
+    "identidad_visual"
+   ],
+   "10350": [
+    "edicion_superada",
+    "guia",
+    "tecnica_legislativa"
+   ],
+   "10417": [
+    "indice_precios",
+    "metodologia"
+   ],
+   "10418": [
+    "indice_precios",
+    "metodologia"
+   ],
+   "10420": [
+    "enaho",
+    "linea_pobreza",
+    "metodologia",
+    "pobreza_monetaria"
+   ],
+   "10538": [],
+   "10539": [],
+   "10818": [
+    "gestion_publica"
+   ],
+   "10828": [
+    "gestion_publica"
+   ],
+   "10834": [
+    "gestion_publica"
+   ],
+   "10839": [
+    "contabilidad_publica",
+    "cuenta_general",
+    "presupuesto"
+   ],
+   "10870": [
+    "macroeconomia",
+    "politica_fiscal"
+   ],
+   "10871": [
+    "finanzas_publicas",
+    "politica_fiscal"
+   ],
+   "10872": [
+    "presupuesto_publico"
+   ],
+   "10873": [
+    "finanzas_publicas",
+    "politica_fiscal"
+   ],
+   "10874": [
+    "macroeconomia",
+    "politica_fiscal"
+   ],
+   "10875": [
+    "contraloria",
+    "inversion_publica"
+   ],
+   "10876": [
+    "contraloria",
+    "gestion_publica"
+   ],
+   "10914": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10915": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10916": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10917": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10918": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10919": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10920": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10929": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10930": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10931": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10932": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10933": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10934": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10935": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10936": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10937": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10948": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10949": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10950": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10951": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10952": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10953": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10954": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10966": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10967": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10968": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10969": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10970": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "10971": [
+    "congreso",
+    "politica_fiscal",
+    "presupuesto_publico"
+   ],
+   "11027": [
+    "canon_miradas",
+    "estadistica",
+    "metodologia_investigacion"
+   ],
+   "11028": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "manual",
+    "politica_fiscal"
+   ],
+   "11029": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "politica_fiscal"
+   ],
+   "11030": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "politica_fiscal"
+   ],
+   "11032": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "politica_fiscal"
+   ],
+   "11033": [
+    "canon_miradas",
+    "gestion_publica",
+    "teoria_regulacion"
+   ],
+   "11034": [
+    "canon_miradas",
+    "gestion_publica",
+    "teoria_regulacion"
+   ],
+   "11035": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "presupuesto_publico"
+   ],
+   "11036": [
+    "canon_miradas",
+    "finanzas_publicas",
+    "presupuesto_publico"
+   ],
+   "11037": [
+    "canon_miradas",
+    "evaluacion_impacto",
+    "evaluacion_social",
+    "gestion_publica"
+   ],
+   "11039": [
+    "canon_miradas",
+    "etica",
+    "gestion_publica"
+   ],
+   "11040": [
+    "auditoria",
+    "canon_miradas",
+    "gestion_publica",
+    "norma"
+   ],
+   "11041": [
+    "auditoria",
+    "canon_miradas",
+    "gestion_publica",
+    "norma"
+   ],
+   "11042": [
+    "auditoria",
+    "canon_miradas",
+    "gestion_publica",
+    "norma"
+   ],
+   "11043": [
+    "auditoria",
+    "canon_miradas",
+    "gestion_publica",
+    "norma"
+   ],
+   "11104": [
+    "canon_miradas",
+    "contabilidad",
+    "finanzas_publicas"
+   ],
+   "11321": [],
+   "11330": [],
+   "11619": [
+    "participacion_ciudadana",
+    "regimen-economico-constitucional"
+   ],
+   "11747": [
+    "gestion_publica"
+   ]
+  }
+ },
+ "enum_despues": {
+  "sub_tipo": [
+   "documento_de_trabajo",
+   "guia",
+   "documento_oficial",
+   "monografia",
+   "informe_tecnico",
+   "diapositivas",
+   "tutorial",
+   "lineamientos",
+   "compendio",
+   "folleto",
+   "resumen_ejecutivo",
+   "organigrama",
+   "tesis_licenciatura",
+   "tesis_maestria",
+   "tesis_doctoral",
+   "estandar"
+  ],
+  "clasificador": [
+   "sesion",
+   "tema",
+   "capitulo",
+   "lectura",
+   "apuntes",
+   "modulo",
+   "unidad",
+   "semana",
+   "silabo",
+   "taller",
+   "ejercicios",
+   "evaluacion",
+   "Artículo de revista",
+   "Documento de trabajo",
+   "Documento oficial",
+   "Extracto",
+   "Informe",
+   "Monografía",
+   "Normativa"
+  ]
+ }
+}

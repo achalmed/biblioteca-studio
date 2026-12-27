@@ -424,6 +424,19 @@ vocabulario las filas obsoletas que ya nadie usa (15 de la unidad docente, 2 sub
 puerta niega un género en `#clasificador`. **Efecto que la campaña dejó a la vista**: 170 libros tenían una etiqueta de
 tipo como única etiqueta y quedaron sin ninguna (de 195 a 365 sin etiquetas); les falta materia, que es trabajo de M3.
 
+### §2.23 `documento_oficial` sale del libro que ya tiene otro subtipo (2026-12-27)
+
+Decisión de Edison («Quítala») sobre lo que §2.20 dejó abierto: «oficial» dice quién emite el documento, no qué género
+es, y eso ya lo dice la editorial. La regla entró en `migraciones/pasos/m2.py` y se aplicó como segunda pasada
+(`pasos/m2b.py`, que solo le da registro propio): 84 ítems en Zotero y 86 libros en Calibre, en ese orden.
+
+- **Excepción**: 4 libros con otro subtipo y **sin editorial** conservan la etiqueta, porque en ellos es lo único que
+  dice que el documento es oficial. Sale cuando tengan editorial (M3).
+- **Un tropiezo y su arreglo**: la segunda pasada de Zotero escribió su deshacer con el mismo nombre que la primera y
+  lo pisó. El de la primera se rehízo desde su plan registrado (`migraciones/zotero-m2-2026-12-27/plan.json`, idéntico
+  al aplicado) como `zotero-m2-2026-12-27-deshacer.json`; desde entonces el nombre lleva la hora. Para deshacer las
+  dos, primero la segunda (`…-b-deshacer.json`).
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

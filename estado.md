@@ -99,9 +99,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 - 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
   que M2 llevó a `#sub_tipo`. Les falta materia (M3). Y decidir si `#sub_tipo` se publica a Zotero (hoy no cruza).
-- 2026-12-27 · dueño: **el autor** (decidir) · **`documento_oficial` en un libro que ya tiene otro subtipo** (90
-  libros: 69 informes técnicos, 11 guías, 10 lineamientos): quitar la etiqueta (la editorial ya dice quién lo emite) o
-  conservarla como materia.
+- 2026-12-27 · dueño: director · **4 libros con `documento_oficial` y sin editorial** (§2.23) y 2 con la etiqueta
+  `informe_tecnico` y otro subtipo: ponerles editorial o revisarlos a mano; son las últimas etiquetas de tipo.
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M2**: 45 valores de `#clasificador` que el tipo
   contradice (16 «Documento de trabajo» en Journal Article, 14 «Normativa» en Document, 9 «Monografía» en Thesis).
 

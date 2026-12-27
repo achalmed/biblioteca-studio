@@ -1,6 +1,6 @@
 {
  "esquema": 1,
- "generado": "2026-12-27T16:44:55-05:00",
+ "generado": "2026-12-27T17:27:08-05:00",
  "cifras": {
   "calibre.autor.coma_literal": 828,
   "calibre.autor.grupos_de_variantes": 5,
@@ -29,7 +29,7 @@
   "calibre.vacio.norma_sin_identificador": 124,
   "calibre.vacio.sin_archivo": 243,
   "calibre.vacio.sin_editorial": 1491,
-  "calibre.vacio.sin_etiquetas": 365,
+  "calibre.vacio.sin_etiquetas": 387,
   "calibre.vacio.sin_fecha": 396,
   "calibre.vacio.sin_identificador": 3727,
   "calibre.vacio.sin_idioma": 36,
@@ -39,7 +39,7 @@
   "calibre.vacio.sin_tipo": 1,
   "calibre.vacio.sin_zotero_key": 59,
   "calibre.vocabulario.etiqueta_fuera": 0,
-  "calibre.vocabulario.etiqueta_obsoleta_libros": 92,
+  "calibre.vocabulario.etiqueta_obsoleta_libros": 6,
   "calibre.vocabulario.etiqueta_por_revisar_libros": 1174,
   "calibre.vocabulario.etiqueta_sin_libros": 0,
   "calibre.vocabulario.idioma_fuera": 0,

@@ -1,0 +1,1347 @@
+{
+ "_": "plan de la campaña ZOTERO-M2 (generado por migraciones/zotero_m2.py)",
+ "campana": "zotero-m2",
+ "fecha": "2026-12-27",
+ "cambios": [
+  {
+   "itemID": 12546,
+   "key": "2AEVCP2E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "presupuesto_publico"
+    ],
+    [
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 14981,
+   "key": "2ATGZFZ5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "participacion_ciudadana",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "participacion_ciudadana",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 12132,
+   "key": "36U7QGDQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "presupuesto_publico"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13076,
+   "key": "3BK2HG8M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11066,
+   "key": "3S8L6E25",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12396,
+   "key": "47CH3LRN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12544,
+   "key": "4QJQBENJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ],
+    [
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12394,
+   "key": "4RKJ4ANE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12356,
+   "key": "4YU6FMJE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12380,
+   "key": "56EHYH9J",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12130,
+   "key": "65IGF7GZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "teoria_regulacion"
+    ],
+    [
+     "canon_miradas",
+     "gestion_publica",
+     "teoria_regulacion"
+    ]
+   ]
+  },
+  {
+   "itemID": 12382,
+   "key": "6L2UY2HF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11038,
+   "key": "6YCLL53D",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12462,
+   "key": "7Q3HKVP6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12128,
+   "key": "8F5QS5L8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "teoria_regulacion"
+    ],
+    [
+     "canon_miradas",
+     "gestion_publica",
+     "teoria_regulacion"
+    ]
+   ]
+  },
+  {
+   "itemID": 12116,
+   "key": "8T6VR8M4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "estadistica",
+     "metodologia_investigacion"
+    ],
+    [
+     "canon_miradas",
+     "estadistica",
+     "metodologia_investigacion"
+    ]
+   ]
+  },
+  {
+   "itemID": 12458,
+   "key": "8X4FYQW3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13044,
+   "key": "94DMQ8BS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12456,
+   "key": "9APLMRGN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12420,
+   "key": "9CZ5H853",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10982,
+   "key": "9FHPU4RH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11606,
+   "key": "9WCC74WF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "indice_precios",
+     "metodologia"
+    ],
+    [
+     "indice_precios",
+     "metodologia"
+    ]
+   ]
+  },
+  {
+   "itemID": 12270,
+   "key": "9ZKHZF6G",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "contabilidad",
+     "documento_oficial",
+     "finanzas_publicas"
+    ],
+    [
+     "canon_miradas",
+     "contabilidad",
+     "finanzas_publicas"
+    ]
+   ]
+  },
+  {
+   "itemID": 12550,
+   "key": "A7JF84DA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "macroeconomia",
+     "politica_fiscal"
+    ],
+    [
+     "macroeconomia",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12144,
+   "key": "AN7ZVJBN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 11444,
+   "key": "AVUDUE34",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "guia",
+     "tecnica_legislativa"
+    ],
+    [
+     "guia",
+     "tecnica_legislativa"
+    ]
+   ]
+  },
+  {
+   "itemID": 10990,
+   "key": "BBD23L6I",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12418,
+   "key": "CB3EF6DY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12554,
+   "key": "CBPJ6C5H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "contraloria",
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "contraloria",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10865,
+   "key": "D5KFXD5I",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12454,
+   "key": "D84XLXIH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11030,
+   "key": "DP82HJH9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12392,
+   "key": "EGFEDJRH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12428,
+   "key": "EGKGIERM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13064,
+   "key": "EI85QR4J",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12388,
+   "key": "EK89YL9P",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11042,
+   "key": "EYSEG2FH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12148,
+   "key": "FQAQBQC4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10857,
+   "key": "FQDDD2Y7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11412,
+   "key": "G926CUGZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "comunicaciones",
+     "documento_oficial",
+     "identidad_visual"
+    ],
+    [
+     "comunicaciones",
+     "identidad_visual"
+    ]
+   ]
+  },
+  {
+   "itemID": 12140,
+   "key": "GAW8B2HV",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "etica",
+     "gestion_publica"
+    ],
+    [
+     "canon_miradas",
+     "etica",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13621,
+   "key": "HZC49CIN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10807,
+   "key": "ILPRIKEB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12390,
+   "key": "IPUFML89",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12142,
+   "key": "JLF3Z4JX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12424,
+   "key": "K26T92EI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11026,
+   "key": "KPIQVEQJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12460,
+   "key": "KU4R6XQD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12384,
+   "key": "KVT38ZJ9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12548,
+   "key": "L2LJDX5D",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ],
+    [
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 11610,
+   "key": "LDMNCC3L",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "enaho",
+     "linea_pobreza",
+     "metodologia",
+     "pobreza_monetaria"
+    ],
+    [
+     "enaho",
+     "linea_pobreza",
+     "metodologia",
+     "pobreza_monetaria"
+    ]
+   ]
+  },
+  {
+   "itemID": 12426,
+   "key": "LI3862K7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12422,
+   "key": "M28KSVHX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12126,
+   "key": "MQK4X8L6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12136,
+   "key": "MSXK75VU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "evaluacion_impacto",
+     "evaluacion_social",
+     "gestion_publica"
+    ],
+    [
+     "canon_miradas",
+     "evaluacion_impacto",
+     "evaluacion_social",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13511,
+   "key": "MYMPQ7AK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "contabilidad_publica",
+     "cuenta_general",
+     "documento_oficial",
+     "presupuesto"
+    ],
+    [
+     "contabilidad_publica",
+     "cuenta_general",
+     "presupuesto"
+    ]
+   ]
+  },
+  {
+   "itemID": 12542,
+   "key": "NKZPNEHU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "macroeconomia",
+     "politica_fiscal"
+    ],
+    [
+     "macroeconomia",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 11006,
+   "key": "NRZHMTQN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12118,
+   "key": "NVAUGCFN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "manual",
+     "politica_fiscal"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "manual",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12552,
+   "key": "P8X84SQK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "contraloria",
+     "documento_oficial",
+     "inversion_publica"
+    ],
+    [
+     "contraloria",
+     "inversion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12354,
+   "key": "QBJ3V2NT",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12146,
+   "key": "QD4U9A4R",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 11018,
+   "key": "QKIDWHJE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11402,
+   "key": "QLQUWCET",
+   "campos": {},
+   "etiquetas": [
+    [
+     "comunicaciones",
+     "documento_oficial",
+     "identidad_visual"
+    ],
+    [
+     "comunicaciones",
+     "identidad_visual"
+    ]
+   ]
+  },
+  {
+   "itemID": 12358,
+   "key": "QPPNJNBK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 16224,
+   "key": "R47UTF57",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11034,
+   "key": "RTY5VACW",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12430,
+   "key": "T7S5ILNG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12350,
+   "key": "TBW2NBJU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10837,
+   "key": "TKSECSYB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12122,
+   "key": "TKXIT3TL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 11010,
+   "key": "TQ6CE7P2",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12386,
+   "key": "TREDLYWI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12464,
+   "key": "ULK8BJ2B",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12134,
+   "key": "VEKM68TF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "presupuesto_publico"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10986,
+   "key": "VF5IL2D6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11604,
+   "key": "VK4C42A5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "indice_precios",
+     "metodologia"
+    ],
+    [
+     "indice_precios",
+     "metodologia"
+    ]
+   ]
+  },
+  {
+   "itemID": 10994,
+   "key": "WQXFJ34D",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12120,
+   "key": "XEBBSECU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ],
+    [
+     "canon_miradas",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12352,
+   "key": "XJ6TTRG4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12360,
+   "key": "XPPL2YN3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12362,
+   "key": "XTWGB92J",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10841,
+   "key": "YMJINLRY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13639,
+   "key": "ZHGJ2IMC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  }
+ ],
+ "revisar": []
+}

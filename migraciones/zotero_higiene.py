@@ -25,7 +25,7 @@ import json
 import os
 import sqlite3
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -249,7 +249,9 @@ def campana(nombre: str, titulo: str, hacer_plan, descripcion: str, argv=None) -
     try:
         with E.puerta("migraciones", zotero=real):
             p = hacer_plan(leer(real))   # lo que se deshace es lo que había al abrir la puerta, no en la copia del plan
-            deshacer = E.raiz_respaldos() / "migraciones" / "zotero" / f"{destino.name}-deshacer.json"
+            # con la hora: dos aplicaciones el mismo día nunca comparten archivo de deshacer (el 2026-12-27 la segunda
+            # pasada de M2 pisó el de la primera, que hubo que rehacer desde el plan registrado)
+            deshacer = E.raiz_respaldos() / "migraciones" / "zotero" / f"{destino.name}-{datetime.now():%H%M%S}-deshacer.json"
             deshacer.parent.mkdir(parents=True, exist_ok=True)
             deshacer.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
             con = Z.conexion_zotero(real)
