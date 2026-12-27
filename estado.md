@@ -97,6 +97,10 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
+- 2026-12-27 · dueño: director · **M3 local está simulada y no se aplica** (§2.24; rama `wip/2026-12-27-m3`, sin
+  confirmar): aplicarla pide el sí del autor, Calibre cerrado y el SSD. Después, M3 con fuentes abiertas (red).
+- 2026-12-27 · dueño: director · **342 ítems de Zotero con la fecha `0101-01-01`** (la fecha vacía de Calibre): vaciarla
+  por la puerta de Zotero y hallar qué la publicó, para que no vuelva.
 - 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
   que M2 llevó a `#sub_tipo`. Les falta materia (M3). Y decidir si `#sub_tipo` se publica a Zotero (hoy no cruza).
 - 2026-12-27 · dueño: director · **4 libros con `documento_oficial` y sin editorial** (§2.23) y 2 con la etiqueta

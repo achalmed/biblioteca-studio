@@ -85,3 +85,16 @@ def test_el_lado_de_zotero_de_m2_quita_solo_lo_que_calibre_quita(reglas):
     p = zm.plan(items, {"AAAAAAAA": ["documento_oficial"], "CCCCCCCC": ["tesis"], "ZZZZZZZZ": ["organigrama"]})
     assert [(c["key"], c["etiquetas"]) for c in p["cambios"]] == [("AAAAAAAA", [["documento_oficial", "economia", "⭐⭐"], ["economia", "⭐⭐"]])]
     assert [r["key"] for r in p["revisar"]] == ["ZZZZZZZZ"]
+
+
+def test_m3_no_toma_la_fecha_vacia_de_calibre_ni_la_ley_que_cita_una_sentencia():
+    """M3 solo rellena con lo que una fuente local dice de verdad (§2.24)."""
+    spec = importlib.util.spec_from_file_location("m3", Path(__file__).resolve().parents[2] / "migraciones" / "pasos" / "m3.py")
+    m3 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m3)
+    assert m3._fecha_zotero("0101-01-01 0101-01-01") is None
+    assert m3._fecha_zotero("2019-05-00 May 2019") == "2019-05-01T00:00:00+00:00"
+    assert m3.ES_NORMA.match("Ley N.° 29973, Ley General de la Persona con Discapacidad")
+    assert not m3.ES_NORMA.match("Sentencia del Tribunal Constitucional. Expediente N.° 0001-2005, Ley N.° 27181")
+    assert not m3.ES_NORMA.match("Proyecto de Ley 12256/2025-PE, Ley de equilibrio financiero")
+    assert m3.ISBN_TEXTO.findall("ISBN: 978-607-15-0308-4") and not m3.ISBN_TEXTO.findall("9786071503084 sin rótulo")

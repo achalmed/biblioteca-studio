@@ -437,6 +437,23 @@ es, y eso ya lo dice la editorial. La regla entró en `migraciones/pasos/m2.py` 
   al aplicado) como `zotero-m2-2026-12-27-deshacer.json`; desde entonces el nombre lleva la hora. Para deshacer las
   dos, primero la segunda (`…-b-deshacer.json`).
 
+### §2.24 M3 rellena solo vacíos, primero con lo que ya está en la máquina (2026-12-27; simulada, no aplicada)
+
+M3 se parte en dos. **M3 local** (`migraciones/pasos/m3.py`) no sale a la red y nunca cambia un valor que el libro ya
+tiene: páginas del PDF (`pdfinfo`), el ISBN de un libro o el DOI de un artículo cuando las primeras páginas lo rotulan y
+hay uno solo, la clave `norma:` de una ley por su título, y lo que el ítem de Zotero tenga y Calibre no. **M3 con
+fuentes abiertas** (Crossref, OpenLibrary, por ISBN o DOI) es otro paso, que sale a la red y se aprueba aparte; M3
+local le prepara el terreno, porque sin identificador no hay cotejo.
+
+- **No hace falta un lado de Zotero**: son vacíos, y el sincronizador de cada madrugada rellena en Zotero lo vacío.
+- **Lo que el ensayo corrigió**: la fecha `0101-01-01` de 342 ítems de Zotero es la fecha vacía de Calibre, publicada
+  alguna vez; no se toma como fecha y queda como hallazgo (limpiarla es una campaña de Zotero). La clave de norma se
+  deduce solo en la norma misma: una sentencia o un proyecto de ley llevan en el título la ley que citan.
+- **A mano**: el libro cuyo texto da varios ISBN (impreso, electrónico, obra completa) y el ISBN que saldría para dos
+  libros o que otro ya lleva.
+- Simulación del 2026-12-27 (`migraciones/m3-2026-12-27/`): 1 269 valores; páginas 1 066, ISBN 173, clave de norma 16,
+  resumen 7, DOI 4, editorial 3. Sin páginas quedarían 259 (243 no tienen archivo).
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
