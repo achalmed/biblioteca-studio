@@ -24,14 +24,15 @@ main.py estado
 main.py traer <norma> [--serie|--tags|--titulo|--fecha|--emisor …] [--aplicar] [--json]
 ```
 
-<sub>Bloque generado desde `suite.yml` por `core/suites.py generar` (2026-11-18); no se edita a mano.</sub>
+<sub>Bloque generado desde `suite.yml` por `core/suites.py generar` (2026-12-27); no se edita a mano.</sub>
 <!-- suite:fin -->
 
 <!-- suites:inicio -->
-Suites de esta carpeta (15); índice global en `meta/INDICE_SCRIPTS.md`. Patrón: M main · C config · L lib.
+Suites de esta carpeta (16); índice global en `meta/INDICE_SCRIPTS.md`. Patrón: M main · C config · L lib.
 
 | Suite | Carpeta | Objetivo | Escribe en | Simula | Timer | Estado | Patrón |
 |---|---|---|---|---|---|---|---|
+| `auditoria` | [biblioteca-studio/auditoria](auditoria/) | biblioteca | ninguno | sí |  | activo | `M··` |
 | `catalogacion` | [biblioteca-studio/catalogacion](catalogacion/) | fuentes | calibre, archivos | sí |  | activo | `MCL` |
 | `fichas` | [biblioteca-studio/fichas](fichas/) | fuentes | vault | sí |  | activo | `MCL` |
 | `ingesta` | [biblioteca-studio/ingesta](ingesta/) | fuentes | calibre, vault, archivos | sí |  | activo | `MCL` |
@@ -48,7 +49,7 @@ Suites de esta carpeta (15); índice global en `meta/INDICE_SCRIPTS.md`. Patrón
 | `verificacion` | [biblioteca-studio/verificacion](verificacion/) | biblioteca | ninguno | sí |  | activo | `MCL` |
 | `zotero-series` | [biblioteca-studio/zotero-series](zotero-series/) | biblioteca | zotero | no |  | retirado | `···` |
 
-<sub>Bloque generado desde los `suite.yml` por `core/suites.py generar` (2026-11-18); no se edita a mano.</sub>
+<sub>Bloque generado desde los `suite.yml` por `core/suites.py generar` (2026-12-27); no se edita a mano.</sub>
 <!-- suites:fin -->
 
 Las herramientas de línea de comandos (Bash y Python) alrededor de la biblioteca Calibre (`biblioteca/`, la

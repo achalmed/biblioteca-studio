@@ -5,6 +5,28 @@ creado: 2026-12-27
 ---
 # auditoria
 
+<!-- suite:inicio -->
+**Suite `auditoria`** · objetivo *biblioteca* · estado *activo* · python · interfaz cli
+
+Cuenta en solo lectura los vacíos, las formas fuera de norma, los valores fuera del vocabulario, los duplicados probables y las diferencias entre Calibre y Zotero, y dice si alguna cifra empeoró.
+
+- Escribe en: ninguno · simula por defecto: sí
+- Entrada: metadata.db y zotero.sqlite (mode=ro)
+- Depende de: lib/vocabulario.py
+- Nota: toda cifra es «cuanto menos, mejor»; lo que cuenta lo resuelven las campañas de migraciones/. La línea base versionada (linea-base.json) se rehace al cerrar cada campaña.
+
+Comandos:
+
+```bash
+python3 main.py                       # la tabla de cifras
+python3 main.py --json                # cifras y ejemplos (calibre_id) en JSON
+python3 main.py --guardar             # además deja auditoria.json en el estado de usuario
+python3 main.py --linea-base linea-base.json   # sale 1 si alguna cifra empeoró
+```
+
+<sub>Bloque generado desde `suite.yml` por `core/suites.py generar` (2026-12-27); no se edita a mano.</sub>
+<!-- suite:fin -->
+
 Las cifras de los metadatos de la biblioteca, en solo lectura. Nació del programa de metadatos del 2026-12-27
 (`meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`, paso M0): la auditoría de ese día se hizo con
 guiones sueltos, y sin una medida repetible no se sabe si una campaña mejoró algo ni si la biblioteca volvió a
