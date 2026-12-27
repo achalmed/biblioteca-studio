@@ -84,7 +84,8 @@ def main() -> int:
     carpeta = AQUI / f"m6-{date.today().isoformat()}"
     carpeta.mkdir(exist_ok=True)
     (carpeta / "duplicados.tsv").write_text("\n".join("\t".join(map(str, f)) for f in filas) + "\n", encoding="utf-8")
-    (carpeta / "fundir.json").write_text(json.dumps(fundir, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if fundir:      # sin grupos de archivo idéntico no hay lista que dejar
+        (carpeta / "fundir.json").write_text(json.dumps(fundir, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(vistos)} grupos de candidatos: " + "; ".join(f"{k} {v}" for k, v in n.most_common()) + f". Listos para fundir: {len(fundir)}")
     print(f"  {carpeta / 'duplicados.tsv'}")
     return 0

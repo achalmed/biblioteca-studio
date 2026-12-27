@@ -1,4 +1,5 @@
 {
+ "_": "auditoria/linea-base.json — cifras de la auditoría de metadatos tras la última campaña (la rehace quien aplica una; auditoria/main.py --linea-base la compara)",
  "esquema": 1,
  "generado": "2026-12-27T18:34:45-05:00",
  "cifras": {

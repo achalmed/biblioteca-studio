@@ -406,7 +406,7 @@ Este cambio y `migraciones/main.py M2 --aplicar` entran a `main` en la misma ope
 ### §2.22 El lado de Zotero de M2 y el orden de aplicación (2026-12-27)
 
 Condición (2) de §2.20. `migraciones/zotero_m2.py` quita del ítem de cada libro las mismas etiquetas de tipo que
-`pasos/m2.py` le quita en Calibre, y ninguna más: calcula el plan de Calibre sobre una copia y lo traduce por
+`migraciones/pasos/m2.py` le quita en Calibre, y ninguna más: calcula el plan de Calibre sobre una copia y lo traduce por
 `#zotero_key`. No decide nada por su cuenta, así los dos lados no pueden divergir.
 
 - **El ciclo de una campaña de Zotero es uno solo**: `zotero_higiene.campana()` (plan, registro, ensayo sobre copia con
@@ -428,7 +428,7 @@ tipo como única etiqueta y quedaron sin ninguna (de 195 a 365 sin etiquetas); l
 
 Decisión de Edison («Quítala») sobre lo que §2.20 dejó abierto: «oficial» dice quién emite el documento, no qué género
 es, y eso ya lo dice la editorial. La regla entró en `migraciones/pasos/m2.py` y se aplicó como segunda pasada
-(`pasos/m2b.py`, que solo le da registro propio): 84 ítems en Zotero y 86 libros en Calibre, en ese orden.
+(`migraciones/pasos/m2b.py`, que solo le da registro propio): 84 ítems en Zotero y 86 libros en Calibre, en ese orden.
 
 - **Excepción**: 4 libros con otro subtipo y **sin editorial** conservan la etiqueta, porque en ellos es lo único que
   dice que el documento es oficial. Sale cuando tengan editorial (M3).
@@ -491,7 +491,7 @@ que tiene otra etiqueta por destino pasa a ella, y la que se fue a otra columna 
 ### §2.28 M5, la parte mecánica de los títulos, en los dos lados (2026-12-27; aplicada)
 
 `migraciones/titulos.py` tiene las tres reglas que no piden juicio: numeral romano a mayúscula, la tilde de una lista
-cerrada de palabras (en libros en español) y el punto final. 140 títulos en Calibre (`pasos/m5.py`) y 146 ítems en
+cerrada de palabras (en libros en español) y el punto final. 140 títulos en Calibre (`migraciones/pasos/m5.py`) y 146 ítems en
 Zotero (`zotero_m5.py`), revisados uno por uno antes de aplicar, con la autorización general del autor del 2026-12-27.
 
 - **Mueve carpetas**: Calibre renombra la carpeta del libro con su título. Se probó antes con un archivo real en una
@@ -508,7 +508,7 @@ Zotero (`zotero_m5.py`), revisados uno por uno antes de aplicar, con la autoriza
 
 Medido antes de escribir nada, y sin aplicar ninguna campaña:
 
-- **La coma literal de 828 autores no se cambia a `|`.** El nombre visible es el mismo; el ensayo de `pasos/p2.py`
+- **La coma literal de 828 autores no se cambia a `|`.** El nombre visible es el mismo; el ensayo de `migraciones/pasos/p2.py`
   mueve 1 416 carpetas de libro (y las deja como «Jean_ Tirole»). Es un cambio estructural sin beneficio visible: se
   propone cerrarlo como «no se hace», salvo que el autor diga otra cosa.
 - **Los 78 de autor desconocido no tienen fuente local**: en Zotero el creador también es «Unknown». La cifra «47 los
