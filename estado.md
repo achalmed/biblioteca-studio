@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M3R aplicada: el cotejo con Crossref y Open Library** (§2.25; aprobada por el autor): 238 vacíos de Calibre (resumen 136, editorial 41, páginas 37, fecha 24), solo de quien tiene DOI o ISBN y con el título cotejado; línea base rehecha | `migraciones/m3r-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3R_2026-12-27/` |
 | 2026-12-27 | **M3 local aplicada** (§2.24; aprobada por el autor): 1 269 vacíos de Calibre rellenados sin salir a la red (páginas 1 066, ISBN 173, clave de norma 16, resumen 7, DOI 4, editorial 3); línea base rehecha | `migraciones/m3-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3_2026-12-27/` |
 | 2026-12-27 | **M2 aplicada: el tipo documental en su columna** (§2.20 a §2.22; aprobada por el autor): 435 ítems en Zotero y 4 024 valores en Calibre por la puerta; `#clasificador` no docente de 2 380 libros a 45; `#sub_tipo` con el vocabulario (1 203 libros); la ingesta traduce el género al escribir (`vocabulario/generos.yml`); filas obsoletas sin uso borradas del vocabulario; línea base rehecha | `migraciones/m2-2026-12-27/`, `migraciones/zotero-m2-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M2_2026-12-27/` y `…/puerta/migraciones/zotero/`; `python3 auditoria/main.py` |
 | 2026-12-27 | **M1 aplicada: la higiene en Calibre y en Zotero con las mismas reglas** (§2.19, con las seis decisiones del autor; aprobada por el autor y aplicada el mismo día por la puerta: 99 valores en Calibre y 68 ítems en Zotero, leídos de vuelta; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M1_2026-12-27/` y `…/puerta/migraciones/zotero/`; línea base de la auditoría rehecha): `migraciones/higiene.py`, `pasos/m1.py` y `zotero_higiene.py`; criterio único para la forma de una editorial | `migraciones/m1-2026-12-27/` y `migraciones/zotero-higiene-2026-12-27/` (plan, propuesta, resumen); `tests/calibre/test_higiene.py` |
@@ -98,8 +99,6 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
-- 2026-12-27 · dueño: director · **M3R (cotejo con Crossref y Open Library) está simulada y no se aplica** (§2.25; rama
-  `wip/2026-12-27-m3r`, sin confirmar): 238 valores; aplicarla pide el sí del autor, Calibre cerrado y el SSD.
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M3R** (`migraciones/m3r-2026-12-27/propuesta.tsv`): 10
   libros cuyo ISBN o DOI devuelve otro título (varios son identificadores equivocados: Calibre 755, 1067, 10093, 11142),
   43 editoriales que la biblioteca no conoce (decidir su forma) y 73 libros con ISBN ambiguo de M3.
