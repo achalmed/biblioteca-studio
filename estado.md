@@ -100,6 +100,9 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 - 2026-12-27 · dueño: director · **M3 con fuentes abiertas** (Crossref, OpenLibrary; sale a la red, §2.24): escribirla y
   simularla; es la que puede traer resúmenes, editoriales y fechas. Y 73 libros con ISBN ambiguo, a mano.
+- 2026-12-27 · dueño: director · **Dos pares que M3 dejó a la vista** (mismo identificador, 20 → 22 grupos): Calibre 145 y
+  2017 (el mismo artículo, en inglés y en español, un DOI) y 10883 y 11591 (la Ley 26300 y su texto con modificatorias).
+  Decidir si son duplicados o versiones (M5).
 - 2026-12-27 · dueño: director · **342 ítems de Zotero con la fecha `0101-01-01`** (la fecha vacía de Calibre): vaciarla
   por la puerta de Zotero y hallar qué la publicó, para que no vuelva.
 - 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
