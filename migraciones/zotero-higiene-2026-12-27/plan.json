@@ -1,0 +1,773 @@
+{
+ "_": "plan de la campaña ZOTERO-HIGIENE (generado por migraciones/zotero_higiene.py)",
+ "campana": "zotero-higiene",
+ "fecha": "2026-12-27",
+ "cambios": [
+  {
+   "itemID": 12,
+   "key": "SBHWHAZL",
+   "campos": {
+    "ISBN": [
+     "968-9161-07-5",
+     "9789689161073"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 13,
+   "key": "A4Z5QNG7",
+   "campos": {
+    "ISBN": [
+     "987-1220-19-7",
+     "9789871220199"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 29,
+   "key": "3ENRXNIR",
+   "campos": {
+    "ISBN": [
+     "970-654-391-0",
+     "9789706543912"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 48,
+   "key": "2DEAK9UL",
+   "campos": {
+    "publisher": [
+     "Pearson Education, Inc.",
+     "Pearson Education"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 52,
+   "key": "2YFRCD6X",
+   "campos": {
+    "ISBN": [
+     "84-204-2865-5",
+     "9788420428659"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 58,
+   "key": "R9JNZMPX",
+   "campos": {
+    "ISBN": [
+     "84-7786-916-2",
+     "9788477869160"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 70,
+   "key": "3SWLZV7A",
+   "campos": {
+    "publisher": [
+     "Editorial Reverté, S.A.",
+     "Editorial Reverté"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 72,
+   "key": "PFS3G2FJ",
+   "campos": {
+    "publisher": [
+     "Editorial Reverté, S.A.",
+     "Editorial Reverté"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 81,
+   "key": "KXR75JYD",
+   "campos": {
+    "publisher": [
+     "Editorial Limusa, S. A. de C. V.",
+     "Editorial Limusa"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 83,
+   "key": "ZM5AVZMA",
+   "campos": {
+    "publisher": [
+     "Editorial Reverté, S.A.",
+     "Editorial Reverté"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 84,
+   "key": "IXFZVSPQ",
+   "campos": {
+    "publisher": [
+     "Editorial Limusa, S.A. de C.V.",
+     "Editorial Limusa"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 87,
+   "key": "FDLRRGAC",
+   "campos": {
+    "publisher": [
+     "McGraw-Hill, Inc.",
+     "McGraw-Hill"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 94,
+   "key": "J7C856RN",
+   "campos": {
+    "publisher": [
+     "Pearson Education, Inc.",
+     "Pearson Education"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 96,
+   "key": "RHK753EE",
+   "campos": {
+    "publisher": [
+     "Pearson Education, Inc.",
+     "Pearson Education"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 98,
+   "key": "KHX7LQKH",
+   "campos": {
+    "publisher": [
+     "The McGraw-Hill Companies Inc.",
+     "McGraw-Hill"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 99,
+   "key": "3S6B9ZEB",
+   "campos": {
+    "publisher": [
+     "The McGraw-Hill Companies, Inc.",
+     "McGraw-Hill"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 100,
+   "key": "53TQBJZS",
+   "campos": {
+    "publisher": [
+     "McGraw-Hill, LLC",
+     "McGraw-Hill"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 108,
+   "key": "DJPFJNCJ",
+   "campos": {
+    "ISBN": [
+     "0-486-48582-X",
+     "9780486485829"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 132,
+   "key": "IE54SFBN",
+   "campos": {
+    "ISBN": [
+     "84-933610-4-6",
+     "9788493361044"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 174,
+   "key": "8MERUQ7I",
+   "campos": {
+    "ISBN": [
+     "84-493-4454-9",
+     "9788449344541"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 175,
+   "key": "NSZ3GV2Z",
+   "campos": {
+    "publisher": [
+     "Alianza Editorial, S. A.",
+     "Alianza Editorial"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 310,
+   "key": "NIM92FLX",
+   "campos": {
+    "ISBN": [
+     "958-04-7280-7",
+     "9789580472803"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 347,
+   "key": "58UNEZ4U",
+   "campos": {
+    "publisher": [
+     "Editorial Gedisa, S.A.",
+     "Editorial Gedisa"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 394,
+   "key": "DMRGB9PB",
+   "campos": {
+    "language": [
+     "English",
+     "en"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 585,
+   "key": "ATJHTI57",
+   "campos": {
+    "ISBN": [
+     "9509546062",
+     "9789509546066"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 799,
+   "key": "4YXEZQMK",
+   "campos": {
+    "ISBN": [
+     "0-470-01690-6",
+     "9780470016909"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 843,
+   "key": "BG5VLKMD",
+   "campos": {
+    "publisher": [
+     "Unión Editorial, S.A.",
+     "Unión Editorial"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1096,
+   "key": "Z37N59KJ",
+   "campos": {
+    "ISBN": [
+     "1604880236",
+     "9781604880236"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1117,
+   "key": "4ZNF82CW",
+   "campos": {
+    "ISBN": [
+     "3-320-00335-6",
+     "9783320003357"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1124,
+   "key": "69BYD6K3",
+   "campos": {
+    "ISBN": [
+     "8475091008",
+     "9788475091006"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1141,
+   "key": "3BZ6L8IE",
+   "campos": {
+    "publisher": [
+     "The University of Chicago Press",
+     "University of Chicago Press"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1758,
+   "key": "7EJHG6B3",
+   "campos": {
+    "publisher": [
+     "Unión Editorial, S.A.",
+     "Unión Editorial"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1759,
+   "key": "9VWJNM6V",
+   "campos": {
+    "ISBN": [
+     "2-920001-93-0",
+     "9782920001930"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2163,
+   "key": "LDFIWBQH",
+   "campos": {
+    "publisher": [
+     "Unión Editorial, S.A.",
+     "Unión Editorial"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2753,
+   "key": "VYLR9SU6",
+   "campos": {
+    "ISBN": [
+     "9505165161",
+     "9789505165162"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2757,
+   "key": "TYC95N32",
+   "campos": {
+    "ISBN": [
+     "8420639400",
+     "9788420639406"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2778,
+   "key": "9BFVWP89",
+   "campos": {
+    "publisher": [
+     "Econométrica",
+     "Econometrica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2787,
+   "key": "F6BUPN6S",
+   "campos": {
+    "publisher": [
+     "Econométrica",
+     "Econometrica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2788,
+   "key": "4TYVZLQG",
+   "campos": {
+    "publisher": [
+     "Econométrica",
+     "Econometrica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2848,
+   "key": "ZFF6IG3Z",
+   "campos": {
+    "ISBN": [
+     "8475095259",
+     "9788475095257"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3075,
+   "key": "M66F27CP",
+   "campos": {
+    "ISBN": [
+     "8481647888",
+     "9788481647884"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3077,
+   "key": "3YX6AGSK",
+   "campos": {
+    "ISBN": [
+     "8425424356",
+     "9788425424359"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3148,
+   "key": "X43R4EEY",
+   "campos": {
+    "ISBN": [
+     "950516016X",
+     "9789505160167"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3164,
+   "key": "SRCN78AM",
+   "campos": {
+    "ISBN": [
+     "0-374-53250-8",
+     "9780374532505"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3190,
+   "key": "F9V9UJKE",
+   "campos": {
+    "ISBN": [
+     "848310654X",
+     "9788483106549"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3302,
+   "key": "47QT3UAE",
+   "campos": {
+    "ISBN": [
+     "060830137X",
+     "9780608301372"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3305,
+   "key": "WAK4N8F2",
+   "campos": {
+    "ISBN": [
+     "0226264033",
+     "9780226264035"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3306,
+   "key": "YHSFG3K5",
+   "campos": {
+    "publisher": [
+     "Unión Editorial, S.A.",
+     "Unión Editorial"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3354,
+   "key": "863KNS3K",
+   "campos": {
+    "publisher": [
+     "Econométrica",
+     "Econometrica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3380,
+   "key": "ZZRQ9MSD",
+   "campos": {
+    "ISBN": [
+     "81-224-2069-9",
+     "9788122420692"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3631,
+   "key": "8LV8YKRT",
+   "campos": {
+    "ISBN": [
+     "9684441878",
+     "9789684441873"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3656,
+   "key": "AW5P9XDB",
+   "campos": {
+    "ISBN": [
+     "8431629231",
+     "9788431629236"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3773,
+   "key": "CGCD9Z57",
+   "campos": {
+    "ISBN": [
+     "0-471-23232-7",
+     "9780471232322"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3881,
+   "key": "BHULN8LC",
+   "campos": {
+    "ISBN": [
+     "8420614440",
+     "9788420614441"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3895,
+   "key": "QI2CUGVM",
+   "campos": {
+    "ISBN": [
+     "0691189544",
+     "9780691189543"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4528,
+   "key": "UCTX8IKH",
+   "campos": {
+    "language": [
+     "spa",
+     "es"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9648,
+   "key": "ZZ52BFEH",
+   "campos": {
+    "language": [
+     "spa",
+     "es"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9651,
+   "key": "9IFNPP5P",
+   "campos": {
+    "language": [
+     "spa",
+     "es"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9654,
+   "key": "RPFZD38U",
+   "campos": {
+    "language": [
+     "SPA",
+     "es"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9655,
+   "key": "ZPTXN4C7",
+   "campos": {
+    "language": [
+     "SPA",
+     "es"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9798,
+   "key": "UH49CASU",
+   "campos": {
+    "ISBN": [
+     "84-7432-048-8",
+     "9788474320480"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9815,
+   "key": "W5DUGMDG",
+   "campos": {
+    "ISBN": [
+     "9972-603-43-1",
+     "9789972603433"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9885,
+   "key": "PTDV9CSX",
+   "campos": {
+    "ISBN": [
+     "9972-42-781-1",
+     "9789972427817"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9966,
+   "key": "HC3ZLHEB",
+   "campos": {
+    "ISBN": [
+     "9972-51-050-6",
+     "9789972510502"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9970,
+   "key": "JMSQAT5P",
+   "campos": {
+    "ISBN": [
+     "9972-9742-7-8",
+     "9789972974274"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 12630,
+   "key": "KMQC46KY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "ICF",
+     "USAID"
+    ],
+    [
+     "icf",
+     "usaid"
+    ]
+   ]
+  },
+  {
+   "itemID": 13098,
+   "key": "IBJIHSCE",
+   "campos": {
+    "ISBN": [
+     "0870142658",
+     "9780870142659"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 16168,
+   "key": "Q6G5N9XP",
+   "campos": {
+    "publisher": [
+     "The American Economic Review",
+     "American Economic Review"
+    ]
+   },
+   "etiquetas": null
+  }
+ ],
+ "revisar": [
+  {
+   "key": "JX66SD63",
+   "campo": "ISBN",
+   "valor": "9682438573",
+   "motivo": "no es un ISBN válido"
+  },
+  {
+   "key": "NJCPYQAF",
+   "campo": "ISBN",
+   "valor": "0124766525",
+   "motivo": "no es un ISBN válido"
+  }
+ ]
+}

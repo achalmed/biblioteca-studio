@@ -1,0 +1,380 @@
+{
+ "_": "migraciones/m1-2026-12-27/plan.json — plan de la campaña M1 (generado por migraciones/main.py)",
+ "campos": {
+  "identifiers": {
+   "144": {
+    "isbn": "9783320003357"
+   },
+   "246": {
+    "isbn": "9788475095257"
+   },
+   "322": {
+    "isbn": "9780691189543"
+   },
+   "346": {
+    "isbn": "9789505160167"
+   },
+   "425": {
+    "isbn": "9780470016909"
+   },
+   "433": {
+    "isbn": "9789684441873"
+   },
+   "482": {
+    "isbn": "9780226264035"
+   },
+   "707": {
+    "isbn": "9780471232322"
+   },
+   "779": {
+    "isbn": "9788122420692"
+   },
+   "897": {
+    "isbn": "9788483106549"
+   },
+   "923": {
+    "isbn": "9788420614441"
+   },
+   "960": {
+    "isbn": "9781604880236"
+   },
+   "971": {
+    "isbn": "9788481647884"
+   },
+   "982": {
+    "isbn": "9788425424359"
+   },
+   "1046": {
+    "isbn": "9788475091006"
+   },
+   "1069": {
+    "isbn": "9788420639406"
+   },
+   "1636": {
+    "isbn": "9788431629236"
+   },
+   "1651": {
+    "isbn": "9782920001930"
+   },
+   "1652": {
+    "isbn": "9789505165162"
+   },
+   "1744": {
+    "isbn": "9789509546066"
+   },
+   "2106": {
+    "isbn": "9789580472803"
+   },
+   "2112": {
+    "isbn": "9780374532505"
+   },
+   "9015": {
+    "isbn": "9780608301372"
+   },
+   "9710": {
+    "isbn": "9788449344541"
+   },
+   "9745": {
+    "isbn": "9788493361044"
+   },
+   "9752": {
+    "isbn": "9789689161073",
+    "url": "www.smm.org.mx"
+   },
+   "9753": {
+    "isbn": "9789871220199",
+    "url": "www.sigloxxieditores.com.ar"
+   },
+   "9769": {
+    "isbn": "9789706543912"
+   },
+   "9808": {
+    "isbn": "9788420428659"
+   },
+   "9814": {
+    "isbn": "9788477869160"
+   },
+   "9876": {
+    "isbn": "9780486485829",
+    "url": "https://people.cs.vt.edu/~shaffer/Book/"
+   },
+   "9885": {
+    "isbn": "9788474320480"
+   },
+   "9891": {
+    "isbn": "9789972603433"
+   },
+   "9912": {
+    "isbn": "9789972427817"
+   },
+   "9932": {
+    "isbn": "9789972510502"
+   },
+   "9933": {
+    "isbn": "9789972974274"
+   }
+  },
+  "languages": {
+   "9707": [
+    "eng"
+   ],
+   "9743": [
+    "eng"
+   ]
+  },
+  "#edition": {
+   "3337": null,
+   "227": null,
+   "3076": null,
+   "9036": null,
+   "1476": null,
+   "9719": null
+  }
+ },
+ "items_renombrar": {
+  "tags": {
+   "Constitución económica": "constitucion_economica",
+   "Derecho constitucional": "derecho_constitucional",
+   "Economía": "economia",
+   "Historia constitucional del Perú": "historia_constitucional_del_peru",
+   "ICF": "icf",
+   "Keynesianismo": "keynesianismo",
+   "Monetarismo": "monetarismo",
+   "Perú": "peru",
+   "Proyecto Genoma Humano": "proyecto_genoma_humano",
+   "USAID": "usaid",
+   "XXY": "xxy",
+   "alteraciones genéticas": "alteraciones_geneticas",
+   "anemia falciforme": "anemia_falciforme",
+   "anomalías congénitas": "anomalias_congenitas",
+   "anomalías cromosómicas": "anomalias_cromosomicas",
+   "citogenética": "citogenetica",
+   "consejo genético": "consejo_genetico",
+   "defectos congénitos": "defectos_congenitos",
+   "diagnóstico precoz": "diagnostico_precoz",
+   "diagnóstico prenatal": "diagnostico_prenatal",
+   "discapacidad intelectual": "discapacidad_intelectual",
+   "disgenesia gonadal": "disgenesia_gonadal",
+   "edad materna": "edad_materna",
+   "enfermedad de células falciformes": "enfermedad_de_celulas_falciformes",
+   "enfermedades raras": "enfermedades_raras",
+   "estrógenos": "estrogenos",
+   "fibrosis quística": "fibrosis_quistica",
+   "gen CFTR": "gen_cftr",
+   "genómica": "genomica",
+   "hemoglobina S": "hemoglobina_s",
+   "herencia autosómica recesiva": "herencia_autosomica_recesiva",
+   "inclusión": "inclusion",
+   "no discriminación": "no_discriminacion",
+   "prevención": "prevencion",
+   "síndrome de Down": "sindrome_de_down",
+   "síndrome de Klinefelter": "sindrome_de_klinefelter",
+   "síndrome de Turner": "sindrome_de_turner",
+   "tamizaje neonatal": "tamizaje_neonatal",
+   "tamizaje prenatal": "tamizaje_prenatal",
+   "trisomía 21": "trisomia_21"
+  },
+  "publisher": {
+   "Alianza Editorial, S. A.": "Alianza Editorial",
+   "Econométrica": "Econometrica",
+   "Editorial Gedisa, S.A.": "Editorial Gedisa",
+   "Editorial Limusa, S. A. de C. V.": "Editorial Limusa",
+   "Editorial Limusa, S.A. de C.V.": "Editorial Limusa",
+   "Editorial Reverté, S.A.": "Editorial Reverté",
+   "McGraw-Hill, Inc.": "McGraw-Hill",
+   "McGraw-Hill, LLC": "McGraw-Hill",
+   "Pearson Education, Inc.": "Pearson Education",
+   "The American Economic Review": "American Economic Review",
+   "The Journal of Human Resources": "Journal of Human Resources",
+   "The McGraw-Hill Companies Inc.": "McGraw-Hill",
+   "The McGraw-Hill Companies, Inc.": "McGraw-Hill",
+   "The University of Chicago Press": "University of Chicago Press",
+   "Unión Editorial, S.A.": "Unión Editorial"
+  }
+ },
+ "esperado": {
+  "tags": {
+   "10570": [
+    "icf",
+    "usaid"
+   ],
+   "11289": [
+    "alteraciones_geneticas",
+    "anomalias-geneticas",
+    "meiosis",
+    "sindrome_de_down"
+   ],
+   "11290": [
+    "anomalias-geneticas",
+    "defectos_congenitos",
+    "prevencion",
+    "tamizaje"
+   ],
+   "11291": [
+    "anomalias-geneticas",
+    "anomalias_congenitas",
+    "diagnostico_prenatal",
+    "trisomia_21"
+   ],
+   "11292": [
+    "anomalias-geneticas",
+    "fibrosis_quistica",
+    "tamizaje_neonatal"
+   ],
+   "11293": [
+    "anomalias-geneticas",
+    "discapacidad",
+    "inclusion",
+    "no_discriminacion"
+   ],
+   "11294": [
+    "anomalias-geneticas",
+    "enfermedades_raras",
+    "genomica",
+    "proyecto_genoma_humano"
+   ],
+   "11295": [
+    "anomalias-geneticas",
+    "edad_materna",
+    "prevalencia",
+    "sindrome_de_down"
+   ],
+   "11296": [
+    "anomalias-geneticas",
+    "consejo_genetico",
+    "discapacidad_intelectual",
+    "sindrome_de_down"
+   ],
+   "11297": [
+    "anomalias-geneticas",
+    "estrogenos",
+    "hipogonadismo",
+    "sindrome_de_turner"
+   ],
+   "11298": [
+    "anomalias-geneticas",
+    "cariotipo",
+    "disgenesia_gonadal",
+    "sindrome_de_turner"
+   ],
+   "11299": [
+    "47",
+    "anomalias-geneticas",
+    "diagnostico_precoz",
+    "sindrome_de_klinefelter",
+    "xxy"
+   ],
+   "11300": [
+    "anomalias-geneticas",
+    "cariotipo",
+    "infertilidad",
+    "sindrome_de_klinefelter"
+   ],
+   "11301": [
+    "albinismo",
+    "anomalias-geneticas",
+    "herencia_autosomica_recesiva",
+    "nistagmo"
+   ],
+   "11302": [
+    "anomalias-geneticas",
+    "drepanocitos",
+    "enfermedad_de_celulas_falciformes",
+    "hemoglobina_s"
+   ],
+   "11303": [
+    "anemia_falciforme",
+    "anomalias-geneticas",
+    "hemoglobina_s",
+    "herencia_autosomica_recesiva"
+   ],
+   "11304": [
+    "anomalias-geneticas",
+    "fibrosis_quistica",
+    "gen_cftr",
+    "peru"
+   ],
+   "11305": [
+    "anomalias-geneticas",
+    "fibrosis_quistica",
+    "gen_cftr",
+    "herencia_autosomica_recesiva"
+   ],
+   "11306": [
+    "anomalias-geneticas",
+    "anomalias_cromosomicas",
+    "cariotipo",
+    "citogenetica"
+   ],
+   "11307": [
+    "anomalias-geneticas",
+    "peru",
+    "tamizaje_prenatal",
+    "trisomia_21"
+   ],
+   "11730": [
+    "economia",
+    "keynesianismo",
+    "regimen-economico-constitucional"
+   ],
+   "11731": [
+    "derecho_constitucional",
+    "historia_constitucional_del_peru",
+    "regimen-economico-constitucional"
+   ],
+   "11732": [
+    "derecho_constitucional",
+    "historia_constitucional_del_peru",
+    "regimen-economico-constitucional"
+   ],
+   "11733": [
+    "economia",
+    "monetarismo",
+    "regimen-economico-constitucional"
+   ],
+   "11734": [
+    "economia",
+    "monetarismo",
+    "regimen-economico-constitucional"
+   ],
+   "11735": [
+    "constitucion_economica",
+    "derecho_constitucional",
+    "regimen-economico-constitucional"
+   ],
+   "11736": [
+    "derecho_constitucional",
+    "historia_constitucional_del_peru",
+    "regimen-economico-constitucional"
+   ]
+  },
+  "publisher": {
+   "11": "Unión Editorial",
+   "2077": "Unión Editorial",
+   "1549": "University of Chicago Press",
+   "1098": "Econometrica",
+   "251": "Econometrica",
+   "19": "Unión Editorial",
+   "789": "Econometrica",
+   "791": "Econometrica",
+   "9031": "Unión Editorial",
+   "9622": "Editorial Gedisa",
+   "9709": "Alianza Editorial",
+   "9828": "Editorial Reverté",
+   "9826": "Editorial Reverté",
+   "9853": "Pearson Education",
+   "9855": "McGraw-Hill",
+   "9856": "McGraw-Hill",
+   "9857": "McGraw-Hill",
+   "9839": "Editorial Reverté",
+   "9840": "Editorial Limusa",
+   "9844": "McGraw-Hill",
+   "9849": "Pearson Education",
+   "9837": "Editorial Limusa",
+   "9804": "Pearson Education",
+   "11248": "Journal of Human Resources",
+   "11255": "Journal of Human Resources",
+   "11733": "American Economic Review"
+  }
+ }
+}

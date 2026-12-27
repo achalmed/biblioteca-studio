@@ -318,6 +318,43 @@ Pruebas: `tests/calibre/test_vocabulario.py` (8) y `tests/auditoria` (4). Lo que
 las suites que escriben (`ingresar`, `catalogar`) aún no validan en su simulación, así que un valor desconocido se
 descubre al aplicar (pendiente en `estado.md`).
 
+### §2.19 Las seis decisiones del programa de metadatos y la higiene en dos lados (M1, 2026-12-27)
+
+Edison aceptó las seis recomendaciones de §8 de `meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`
+(«Acepto las recomendadas»):
+
+1. **Los títulos en inglés van con mayúscula solo inicial**, como los de español y como pide APA (campaña M5; mueve
+   carpetas y reescribe Zotero en la misma operación).
+2. **Las etiquetas de proyecto dejan de ser etiquetas**: pasan a mesas de trabajo y colecciones de Zotero. En
+   `vocabulario/etiquetas.yml` siguen «por revisar» hasta su campaña, que escribe colecciones y no es M1.
+3. **`metadatos-pdf embed` deja de escribir sobre los originales** (M8).
+4. **Cuatro columnas nuevas**: `#titulo_original`, `#editores`, `#traductores` y `#nivel` (se crean con la campaña
+   que las llena: M2 el nivel, M4 y M5 las otras).
+5. **El vocabulario vive en `biblioteca-studio/vocabulario/`** (ya está, §2.18).
+6. **Una referencia sin archivo vive solo en Zotero**: no se crea registro vacío en Calibre para los 98 ítems sin
+   libro; el registro bibliográfico (M7) los publica igual.
+
+**M1 escribe en las dos bases, con las mismas reglas.** Con la política «Zotero manda» (§1.7) el sincronizador no
+lleva a Zotero un valor que Zotero ya tiene: una editorial o un ISBN corregidos solo en Calibre quedarían como
+conflicto para siempre y las citas seguirían con la grafía vieja. Por eso las reglas son un módulo puro
+(`migraciones/higiene.py`) que usan `migraciones/pasos/m1.py` (Calibre, por el motor de campañas) y
+`migraciones/zotero_higiene.py` (Zotero, por su puerta). Cada lado ensaya sobre una copia, lee de vuelta y prueba su
+deshacer; se aplican juntos, con las dos aplicaciones cerradas.
+
+- **Qué entra**: etiquetas obsoletas con otra etiqueta por destino; grafías variantes de editorial; ISBN válido a 13
+  dígitos sin guiones; DOI sin prefijo de URL; idioma que falta en Calibre y Zotero tiene; `#edition` 0; en Zotero,
+  además, el idioma que no es ISO 639-1.
+- **Qué no entra y sale como «revisar a mano»**: los ISBN inválidos y los pares (serie, índice) repetidos, porque
+  decidir el valor correcto exige mirar la obra. Tampoco las etiquetas que pasan a `#sub_tipo` (M2) ni las de proyecto.
+- **Criterio de la forma única de una editorial** (cabecera de `vocabulario/editoriales.yml`): el nombre con que firma,
+  sin razón social ni artículo inicial del inglés; un sello distinto no es variante. La siembra de M0 tomaba la grafía
+  más usada y daba formas contradictorias («Alianza Editorial» sin «S. A.» y «Editorial Gedisa, S.A.» con ella), además
+  de un error («Econométrica» por «Econometrica»).
+- **Las etiquetas automáticas de Zotero no se tocan**: no cruzan a Calibre y borrarlas sería perder información.
+
+Pruebas: `tests/calibre/test_higiene.py` (4). Simulado el 2026-12-27 (`migraciones/m1-2026-12-27/`,
+`migraciones/zotero-higiene-2026-12-27/`); **no aplicado**: lo aprueba el autor.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

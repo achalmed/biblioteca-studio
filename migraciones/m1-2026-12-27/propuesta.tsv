@@ -1,0 +1,233 @@
+libro	campo	antes	después
+10570	etiquetas	ICF, USAID	icf, usaid
+11289	etiquetas	alteraciones genéticas, síndrome de Down	alteraciones_geneticas, sindrome_de_down
+11290	etiquetas	defectos congénitos, prevención	defectos_congenitos, prevencion
+11291	etiquetas	anomalías congénitas, diagnóstico prenatal, trisomía 21	anomalias_congenitas, diagnostico_prenatal, trisomia_21
+11292	etiquetas	fibrosis quística, tamizaje neonatal	fibrosis_quistica, tamizaje_neonatal
+11293	etiquetas	inclusión, no discriminación	inclusion, no_discriminacion
+11294	etiquetas	Proyecto Genoma Humano, enfermedades raras, genómica	enfermedades_raras, genomica, proyecto_genoma_humano
+11295	etiquetas	edad materna, síndrome de Down	edad_materna, sindrome_de_down
+11296	etiquetas	consejo genético, discapacidad intelectual, síndrome de Down	consejo_genetico, discapacidad_intelectual, sindrome_de_down
+11297	etiquetas	estrógenos, síndrome de Turner	estrogenos, sindrome_de_turner
+11298	etiquetas	disgenesia gonadal, síndrome de Turner	disgenesia_gonadal, sindrome_de_turner
+11299	etiquetas	XXY, diagnóstico precoz, síndrome de Klinefelter	diagnostico_precoz, sindrome_de_klinefelter, xxy
+11300	etiquetas	síndrome de Klinefelter	sindrome_de_klinefelter
+11301	etiquetas	herencia autosómica recesiva	herencia_autosomica_recesiva
+11302	etiquetas	enfermedad de células falciformes, hemoglobina S	enfermedad_de_celulas_falciformes, hemoglobina_s
+11303	etiquetas	anemia falciforme, hemoglobina S, herencia autosómica recesiva	anemia_falciforme, hemoglobina_s, herencia_autosomica_recesiva
+11304	etiquetas	Perú, fibrosis quística, gen CFTR	fibrosis_quistica, gen_cftr, peru
+11305	etiquetas	fibrosis quística, gen CFTR, herencia autosómica recesiva	fibrosis_quistica, gen_cftr, herencia_autosomica_recesiva
+11306	etiquetas	anomalías cromosómicas, citogenética	anomalias_cromosomicas, citogenetica
+11307	etiquetas	Perú, tamizaje prenatal, trisomía 21	peru, tamizaje_prenatal, trisomia_21
+11730	etiquetas	Economía, Keynesianismo	economia, keynesianismo
+11731	etiquetas	Derecho constitucional, Historia constitucional del Perú	derecho_constitucional, historia_constitucional_del_peru
+11732	etiquetas	Derecho constitucional, Historia constitucional del Perú	derecho_constitucional, historia_constitucional_del_peru
+11733	etiquetas	Economía, Monetarismo	economia, monetarismo
+11734	etiquetas	Economía, Monetarismo	economia, monetarismo
+11735	etiquetas	Constitución económica, Derecho constitucional	constitucion_economica, derecho_constitucional
+11736	etiquetas	Derecho constitucional, Historia constitucional del Perú	derecho_constitucional, historia_constitucional_del_peru
+11	editorial	Unión Editorial, S.A.	Unión Editorial
+2077	editorial	Unión Editorial, S.A.	Unión Editorial
+1549	editorial	The University of Chicago Press	University of Chicago Press
+1098	editorial	Econométrica	Econometrica
+251	editorial	Econométrica	Econometrica
+19	editorial	Unión Editorial, S.A.	Unión Editorial
+789	editorial	Econométrica	Econometrica
+791	editorial	Econométrica	Econometrica
+9031	editorial	Unión Editorial, S.A.	Unión Editorial
+9622	editorial	Editorial Gedisa, S.A.	Editorial Gedisa
+9709	editorial	Alianza Editorial, S. A.	Alianza Editorial
+9828	editorial	Editorial Reverté, S.A.	Editorial Reverté
+9826	editorial	Editorial Reverté, S.A.	Editorial Reverté
+9853	editorial	Pearson Education, Inc.	Pearson Education
+9855	editorial	The McGraw-Hill Companies Inc.	McGraw-Hill
+9856	editorial	The McGraw-Hill Companies, Inc.	McGraw-Hill
+9857	editorial	McGraw-Hill, LLC	McGraw-Hill
+9839	editorial	Editorial Reverté, S.A.	Editorial Reverté
+9840	editorial	Editorial Limusa, S.A. de C.V.	Editorial Limusa
+9844	editorial	McGraw-Hill, Inc.	McGraw-Hill
+9849	editorial	Pearson Education, Inc.	Pearson Education
+9837	editorial	Editorial Limusa, S. A. de C. V.	Editorial Limusa
+9804	editorial	Pearson Education, Inc.	Pearson Education
+11248	editorial	The Journal of Human Resources	Journal of Human Resources
+11255	editorial	The Journal of Human Resources	Journal of Human Resources
+11733	editorial	The American Economic Review	American Economic Review
+144	isbn	3320003356	9783320003357
+246	isbn	8475095259	9788475095257
+322	isbn	0691189544	9780691189543
+346	isbn	950516016X	9789505160167
+425	isbn	0470016906	9780470016909
+433	isbn	9684441878	9789684441873
+460	isbn (revisar a mano)	0124766525	no es un ISBN válido: no se toca
+482	isbn	0226264033	9780226264035
+707	isbn	0471232327	9780471232322
+779	isbn	8122420699	9788122420692
+897	isbn	848310654X	9788483106549
+923	isbn	8420614440	9788420614441
+960	isbn	1604880236	9781604880236
+971	isbn	8481647888	9788481647884
+982	isbn	8425424356	9788425424359
+1046	isbn	8475091008	9788475091006
+1069	isbn	8420639400	9788420639406
+1636	isbn	8431629231	9788431629236
+1651	isbn	2920001930	9782920001930
+1652	isbn	9505165161	9789505165162
+1744	isbn	9509546062	9789509546066
+2106	isbn	9580472807	9789580472803
+2112	isbn	0374532508	9780374532505
+9015	isbn	060830137X	9780608301372
+9710	isbn	8449344549	9788449344541
+9745	isbn	8493361046	9788493361044
+9752	isbn	9689161075	9789689161073
+9753	isbn	9871220197	9789871220199
+9757	isbn (revisar a mano)	9689161008url:www.sociedadmatematicamexicana.org.mx	no es un ISBN válido: no se toca
+9763	isbn (revisar a mano)	9689161288url:www.sociedadmatematicamexicana.org.mx	no es un ISBN válido: no se toca
+9769	isbn	9706543910	9789706543912
+9800	isbn (revisar a mano)	0534243126url:www.duxbury.com	no es un ISBN válido: no se toca
+9802	isbn (revisar a mano)	9781138369917url:http://stat110.net	no es un ISBN válido: no se toca
+9803	isbn (revisar a mano)	047155359Xisbn:047118117X	no es un ISBN válido: no se toca
+9804	isbn (revisar a mano)	9780321747730isbn:0321747739url:www.pearsonhighered.com	no es un ISBN válido: no se toca
+9807	isbn (revisar a mano)	9781597825931isbn:9781597825948	no es un ISBN válido: no se toca
+9808	isbn	8420428655	9788420428659
+9814	isbn	8477869162	9788477869160
+9845	isbn (revisar a mano)	9682438573	no es un ISBN válido: no se toca
+9874	isbn (revisar a mano)	9789876301190doi:10.37514/INTB.2022.1534	no es un ISBN válido: no se toca
+9876	isbn	048648582X	9780486485829
+9885	isbn	8474320488	9788474320480
+9891	isbn	9972603431	9789972603433
+9912	isbn	9972427811	9789972427817
+9932	isbn	9972510506	9789972510502
+9933	isbn	9972974278	9789972974274
+9707	idioma		eng (Zotero: en)
+9743	idioma		eng (Zotero: en)
+3337	#edition	0	(vacío)
+227	#edition	0	(vacío)
+3076	#edition	0	(vacío)
+9036	#edition	0	(vacío)
+1476	#edition	0	(vacío)
+9719	#edition	0	(vacío)
+9109 9110	serie e índice (revisar a mano)	Alvarado - Siga y siaf [0]	varios libros con el mismo índice
+9127 9129 9108 9111 9112	serie e índice (revisar a mano)	Alvarado - Siga y siaf [1]	varios libros con el mismo índice
+9128 9117	serie e índice (revisar a mano)	Alvarado - Siga y siaf [2]	varios libros con el mismo índice
+4312 4317	serie e índice (revisar a mano)	Aquino - Economia Asiática [1.1]	varios libros con el mismo índice
+9269 9258 9270	serie e índice (revisar a mano)	Atao - Comercio internacional [1]	varios libros con el mismo índice
+9237 9236	serie e índice (revisar a mano)	Atao - Comercio internacional [4.2]	varios libros con el mismo índice
+1937 855	serie e índice (revisar a mano)	Banco Central de Perú - Estudios Economicos [1]	varios libros con el mismo índice
+3801 3797	serie e índice (revisar a mano)	BCRP 2012 Comercio Internacional [1]	varios libros con el mismo índice
+9217 9216 9215	serie e índice (revisar a mano)	BCRP 2012 Optimizacion dinámica [1]	varios libros con el mismo índice
+3153 3145	serie e índice (revisar a mano)	BCRP 2024 Econometria [1]	varios libros con el mismo índice
+3169 3166 3165 3170	serie e índice (revisar a mano)	BCRP 2024 Microeconomia [1]	varios libros con el mismo índice
+9845 9846	serie e índice (revisar a mano)	Biblioteca de matemática superior [2]	varios libros con el mismo índice
+2951 2950	serie e índice (revisar a mano)	CAF 05 - Microeconomia II [0]	varios libros con el mismo índice
+2523 2506	serie e índice (revisar a mano)	CAF 06 - Finanzas I economia financiera [0]	varios libros con el mismo índice
+2526 2522	serie e índice (revisar a mano)	CAF 06 - Finanzas I economia financiera [1]	varios libros con el mismo índice
+2525 2521 2520	serie e índice (revisar a mano)	CAF 06 - Finanzas I economia financiera [2]	varios libros con el mismo índice
+2517 2516	serie e índice (revisar a mano)	CAF 06 - Finanzas I economia financiera [5]	varios libros con el mismo índice
+2163 2160	serie e índice (revisar a mano)	CAF 11 - Crecimiento economico [1]	varios libros con el mismo índice
+2304 4519 4520 4521 4522	serie e índice (revisar a mano)	CAF 15 - Economia de los rrnn y ambientales [12.2]	varios libros con el mismo índice
+2608 2607 2606 2585	serie e índice (revisar a mano)	CAF 17 - Finanzas III temas avanzados en finanzas y mercados financieros [1]	varios libros con el mismo índice
+2878 2877 2862	serie e índice (revisar a mano)	CAF 20 -Microeconometria aplicada [0]	varios libros con el mismo índice
+10192 9924	serie e índice (revisar a mano)	CIL 2026-09-02 - Delegacion facultades 2026 [1]	varios libros con el mismo índice
+3925 3924 3923 3922 3921 3919 3920 3918 3917 3914 3915 3913 10376 10377	serie e índice (revisar a mano)	Coral - Gerencia Financiera [1]	varios libros con el mismo índice
+3180 3174	serie e índice (revisar a mano)	Cousera planificacion y gestion ostrategica para pymes [1]	varios libros con el mismo índice
+8565 8564	serie e índice (revisar a mano)	Curso Justice [5.2]	varios libros con el mismo índice
+10592 10684	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [1]	varios libros con el mismo índice
+10593 10685	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [2]	varios libros con el mismo índice
+10594 10686	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [3]	varios libros con el mismo índice
+10595 10687	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [4]	varios libros con el mismo índice
+10596 10688	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [5]	varios libros con el mismo índice
+10597 10689	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [6]	varios libros con el mismo índice
+10599 10691	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [8]	varios libros con el mismo índice
+10600 10690	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [9]	varios libros con el mismo índice
+10601 10692	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [10]	varios libros con el mismo índice
+10602 10693	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [11]	varios libros con el mismo índice
+10603 10694	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [12]	varios libros con el mismo índice
+10604 10695	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [13]	varios libros con el mismo índice
+10605 10696	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [14]	varios libros con el mismo índice
+10606 10697	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [15]	varios libros con el mismo índice
+10607 10698	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [16]	varios libros con el mismo índice
+10608 10699	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [17]	varios libros con el mismo índice
+10609 10700	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [18]	varios libros con el mismo índice
+10610 10701	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [19]	varios libros con el mismo índice
+10611 10702	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [20]	varios libros con el mismo índice
+10612 10703	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [21]	varios libros con el mismo índice
+10613 10704	serie e índice (revisar a mano)	ENAPRES - Cuestionarios [22]	varios libros con el mismo índice
+9609 9608 9607 9615	serie e índice (revisar a mano)	Enders - Applied econometric time series [1]	varios libros con el mismo índice
+1633 372 1015 98 1663	serie e índice (revisar a mano)	Estudios públicos [1]	varios libros con el mismo índice
+4061 4058 4056	serie e índice (revisar a mano)	gestion empresarial 01 business organization administration [1]	varios libros con el mismo índice
+4130 4129 4128 4122 4121 4120 4119 4118	serie e índice (revisar a mano)	gestion empresarial 03 investigacion mercados [1]	varios libros con el mismo índice
+4216 4215 4214 4211 4217	serie e índice (revisar a mano)	gestion empresarial 06 evaluacion social [1]	varios libros con el mismo índice
+8887 8886 8885 8883 8888	serie e índice (revisar a mano)	Guadalupe - Agregados económicos [1]	varios libros con el mismo índice
+8884 8880	serie e índice (revisar a mano)	Guadalupe - Agregados económicos [2]	varios libros con el mismo índice
+8936 8935 8934 8928	serie e índice (revisar a mano)	Gutierrez - Organizacion Industrial [1]	varios libros con el mismo índice
+4188 8769	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [1.1]	varios libros con el mismo índice
+4187 8762	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [1.2]	varios libros con el mismo índice
+4186 4200	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [1.3]	varios libros con el mismo índice
+4184 4185 4199	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [1.4]	varios libros con el mismo índice
+4182 4183	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [1.5]	varios libros con el mismo índice
+4180 8772	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [2.1]	varios libros con el mismo índice
+4179 8771	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [2.2]	varios libros con el mismo índice
+4178 8770	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [2.3]	varios libros con el mismo índice
+4196 4197 4198	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [2.4]	varios libros con el mismo índice
+4194 4195	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [2.5]	varios libros con el mismo índice
+4176 4177 8775	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [3.1]	varios libros con el mismo índice
+4175 8774	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [3.2]	varios libros con el mismo índice
+8773 4193	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [3.3]	varios libros con el mismo índice
+4173 4174	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [4.1]	varios libros con el mismo índice
+4170 4171 4172	serie e índice (revisar a mano)	Hinojosa - Evaluacion privada de proyectos [4.2]	varios libros con el mismo índice
+4140 4139 4138	serie e índice (revisar a mano)	Hinojosa - Formulacion de proyectos [1]	varios libros con el mismo índice
+3937 3936	serie e índice (revisar a mano)	Hisgen Econometría [9]	varios libros con el mismo índice
+4580 4581	serie e índice (revisar a mano)	Huaman - Finanzas Internacionales [0]	varios libros con el mismo índice
+4562 4561 4559 4558 10378	serie e índice (revisar a mano)	Huaman - Finanzas Internacionales [1]	varios libros con el mismo índice
+4556 10379	serie e índice (revisar a mano)	Huaman - Finanzas Internacionales [4]	varios libros con el mismo índice
+4565 4578	serie e índice (revisar a mano)	Huaripuma - Investigación Operativa [1]	varios libros con el mismo índice
+222 77	serie e índice (revisar a mano)	ICE - Informacion Comercial Espanola [782]	varios libros con el mismo índice
+49 390 50 190	serie e índice (revisar a mano)	ICE - Informacion Comercial Espanola [816]	varios libros con el mismo índice
+10344 10345	serie e índice (revisar a mano)	Identidad visual institucional [0]	varios libros con el mismo índice
+3597 3600 3601	serie e índice (revisar a mano)	Immersion Program [2]	varios libros con el mismo índice
+3593 3598	serie e índice (revisar a mano)	Immersion Program [4]	varios libros con el mismo índice
+11328 11330	serie e índice (revisar a mano)	Informe Final de la Comisión de la Verdad y Reconciliación [0]	varios libros con el mismo índice
+3186 3182	serie e índice (revisar a mano)	Infox 00 econometria [1]	varios libros con el mismo índice
+3555 3554 3553 3557	serie e índice (revisar a mano)	infox 03 microeconometria [1]	varios libros con el mismo índice
+3589 9048	serie e índice (revisar a mano)	infox finanzas [1]	varios libros con el mismo índice
+3246 3245	serie e índice (revisar a mano)	Lezama - Economia general [11]	varios libros con el mismo índice
+3244 3243	serie e índice (revisar a mano)	Lezama - Economia general [13]	varios libros con el mismo índice
+8920 8919	serie e índice (revisar a mano)	Machado - Organizacion Industrial [3.2]	varios libros con el mismo índice
+10839 10840 10841	serie e índice (revisar a mano)	Marco legal 03 - Congreso [0]	varios libros con el mismo índice
+10309 10310 10311	serie e índice (revisar a mano)	Marco legal 11 - Seguridad [104]	varios libros con el mismo índice
+10028 11285 11286 11287	serie e índice (revisar a mano)	Marco legal 12 - Educacion [1]	varios libros con el mismo índice
+9934 9935 9936 9937 9938 9939 9940 9941 9943 9944 9945	serie e índice (revisar a mano)	Marco legal 19 - Informes permanentes [103]	varios libros con el mismo índice
+9942 10308	serie e índice (revisar a mano)	Marco legal 20 - Desarrollo productivo [100]	varios libros con el mismo índice
+4402 4399 4395 4404	serie e índice (revisar a mano)	Martinelli - Teoría de juegos [1]	varios libros con el mismo índice
+4398 4396	serie e índice (revisar a mano)	Martinelli - Teoría de juegos [2]	varios libros con el mismo índice
+8910 8909 8908 8907 8911	serie e índice (revisar a mano)	Matematicas discretas [1]	varios libros con el mismo índice
+9043 9042 9041 9040 9039 9038 9037 9044	serie e índice (revisar a mano)	Mejia - Finanzas [1]	varios libros con el mismo índice
+8969 8958 8960 8962 8964 1935 1934	serie e índice (revisar a mano)	Moneda [1]	varios libros con el mismo índice
+10346 10348	serie e índice (revisar a mano)	Normas del Congreso bicameral [0]	varios libros con el mismo índice
+10314 10315 10316 10317 10318 10319 10320 10321 10322 10323 10324 10325 10326 10327 10328 10329 10330 10331 10332 10333 10334 10335 10336 10337 10338 10339 10340 10341 10342 10343 10353 10357	serie e índice (revisar a mano)	Organigramas oficiales [0]	varios libros con el mismo índice
+8689 8688 8687 8686 8685 8684 8683 8678 8677 8676 8664 8663 8649	serie e índice (revisar a mano)	Perez - Economía descriptiva [1]	varios libros con el mismo índice
+8793 8787	serie e índice (revisar a mano)	PIT 2024 - Fundamentos de proyectos de inversión pública [1]	varios libros con el mismo índice
+8794 8799	serie e índice (revisar a mano)	PIT 2024 - Gestión de procesos [1]	varios libros con el mismo índice
+8807 8806 8800 8808	serie e índice (revisar a mano)	PIT 2024 - LaTex [1]	varios libros con el mismo índice
+8905 8904 8903 8902 8901 8900 8899 8898 8897 8896 8895 8894 8893 8892 8891	serie e índice (revisar a mano)	Plaza - Matemática financiera [1]	varios libros con el mismo índice
+10263 10978 10979	serie e índice (revisar a mano)	Presupuesto público - Leyes aprobadas [2022]	varios libros con el mismo índice
+10264 10980 10981	serie e índice (revisar a mano)	Presupuesto público - Leyes aprobadas [2023]	varios libros con el mismo índice
+3825 3829 3830 3831 3850 3851 3858 3859 3828 3827 3826 3824	serie e índice (revisar a mano)	Ricci - Econometría [1]	varios libros con el mismo índice
+3382 3394 3392	serie e índice (revisar a mano)	Roca - Macroeconomia 01 [1]	varios libros con el mismo índice
+3368 3367 3380	serie e índice (revisar a mano)	Roca - Macroeconomia 02 [1]	varios libros con el mismo índice
+3378 1183	serie e índice (revisar a mano)	Roca - Macroeconomia 02 [2]	varios libros con el mismo índice
+3338 3339 3352 3353 3340 3351	serie e índice (revisar a mano)	Roca - Teoria y politica monetaria [1]	varios libros con el mismo índice
+8588 8600	serie e índice (revisar a mano)	Romero - Crecimiento económico [0]	varios libros con el mismo índice
+8597 8589	serie e índice (revisar a mano)	Romero - Crecimiento económico [1]	varios libros con el mismo índice
+8598 8590	serie e índice (revisar a mano)	Romero - Crecimiento económico [2]	varios libros con el mismo índice
+8622 8623	serie e índice (revisar a mano)	Romero - Macroeconometría [0]	varios libros con el mismo índice
+3926 3933	serie e índice (revisar a mano)	Seinfeld - Microeconomía [1]	varios libros con el mismo índice
+3769 3779	serie e índice (revisar a mano)	Taller como elaborar tesis de pregrado [1]	varios libros con el mismo índice
+3778 3771	serie e índice (revisar a mano)	Taller como elaborar tesis de pregrado [2]	varios libros con el mismo índice
+3777 3780	serie e índice (revisar a mano)	Taller como elaborar tesis de pregrado [3]	varios libros con el mismo índice
+3776 3767	serie e índice (revisar a mano)	Taller como elaborar tesis de pregrado [4]	varios libros con el mismo índice
+9284 9278 9279	serie e índice (revisar a mano)	Uchuya - Diplomado ofimatica [0]	varios libros con el mismo índice
+9065 9063	serie e índice (revisar a mano)	Valenzuela - Crecimiento económico [1]	varios libros con el mismo índice
+9060 9058 9057 9056 9055 9061	serie e índice (revisar a mano)	Valenzuela - Investigacion operativa [1]	varios libros con el mismo índice
+9176 9169	serie e índice (revisar a mano)	Valenzuela - Teoría de regulación [1]	varios libros con el mismo índice
+9171 3202	serie e índice (revisar a mano)	Valenzuela - Teoría de regulación [3]	varios libros con el mismo índice

@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M1 simulada: la higiene en Calibre y en Zotero con las mismas reglas** (§2.19, con las seis decisiones del autor; rama `wip/2026-12-27-m1`, sin aplicar): `migraciones/higiene.py`, `pasos/m1.py` y `zotero_higiene.py`; criterio único para la forma de una editorial | `migraciones/m1-2026-12-27/` y `migraciones/zotero-higiene-2026-12-27/` (plan, propuesta, resumen); `tests/calibre/test_higiene.py` |
 | 2026-12-27 | **El vocabulario cerrado y su guarda en la puerta** (§2.18; paso M0 del programa de metadatos, `meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`; fusionado en `main` el mismo día, sin empujar): `vocabulario/` (412 etiquetas, 88 con concepto UNESCO; unidad docente, subtipos, idiomas, editoriales); `lib/vocabulario.py` niega en la puerta el valor que no esté (salida 65) y avisa del obsoleto; la suite `auditoria` (solo lee) con su línea base. Ningún dato cambió | `python3 lib/vocabulario.py verificar --biblioteca "$CALIBRE_DB"`; `python3 auditoria/main.py`; `tests/calibre/test_vocabulario.py`, `tests/auditoria` |
 | 2026-12-24 | **Menos letras en la ventana y lo pendiente de la modernización** (§9.36; segunda ronda, misma rama `claude/modernizacion-1ade68`, sin fusionar ni empujar): fuera los párrafos, las pistas fijas y las notas entre paréntesis de las vistas y los diálogos (lo necesario pasó a globos y a la descripción accesible), con una prueba que pone tope al texto visible; los tipos en español sin cambiar la búsqueda `tipo:`; `Cifra.qml` retirado; «Mesa…» (Ctrl+Mayús+M) guarda lo elegido como mesa de trabajo; el nombre de un tema del Mapa abre el catálogo con su etiqueta; pruebas que pulsan teclas en la lista de etapas y en el grafo; la figura clara del Mapa vuelve a `docs/figuras/` | `docs/decisiones.md` §9.36; `tests/studio/test_modernizacion.py`; `studio/biblioteca_app/qml/componentes/DialogoMesa.qml` |
 | 2026-12-24 | **La modernización de la ventana** (§9.35; programa `meta/programa/08-mantenimiento/modernizacion-escritorio-2026-12-24/`; rama `claude/modernizacion-1ade68`, sin fusionar ni empujar): la ficha editorial con cabecera fija y cuatro secciones (Citar, Lectura, Fichas, Relaciones); Método y Coherencia con las etapas en una lista y el lado en el `PanelDetalles` de la familia, sin tres selectores apilados; las cifras de Inicio, Lectura y el Mapa en `TiraIndicadores` de `gui-comun` 4.6; Inicio sin saludo; la sintaxis de la búsqueda en una ayuda (F1); «sin Zotero» dibujado (se perdía en oscuro); 25 controles con nombre accesible y una prueba que lo exige; el grafo con teclado; la carpeta de descargas por `DESCARGAS_DIR`; a 1024 × 640 nada se corta; el capturador repinta la escena antes de capturar (la «portada sobre los diálogos» era eso) y gana `--seccion`. Ninguna función perdida | `tests/run.sh` (162 en verde; eran 143); `tests/studio/test_modernizacion.py`; capturas de antes y después en `figuras/{base,despues}/biblioteca-studio/` del programa |
@@ -95,10 +96,15 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
-- 2026-12-27 · dueño: **el autor** (decidir) · **Las seis decisiones de la propuesta de metadatos** (§8 de
-  `meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`): mayúsculas de los títulos en inglés, etiquetas
-  de proyecto (18 «por revisar», en 1 174 asignaciones a libros), `embed` sobre los originales, las cuatro columnas nuevas, y los 98
-  ítems de Zotero sin libro. De ellas dependen M1 y M2.
+- 2026-12-27 · dueño: **el autor** (aprobar) · **Aplicar M1** (§2.19; simulada, sin aplicar): con Calibre y Zotero
+  cerrados y el SSD montado, `python3 migraciones/main.py M1 --aplicar` y `python3 migraciones/zotero_higiene.py
+  --aplicar`; después `python3 auditoria/main.py --guardar` y rehacer `auditoria/linea-base.json`. Antes, mirar
+  `migraciones/m1-2026-12-27/propuesta.tsv` (sobre todo las formas de editorial).
+- 2026-12-27 · dueño: director · **A mano, de la propuesta de M1**: 10 ISBN inválidos en Calibre (2 en Zotero) y 125
+  pares (serie, índice) repetidos. Y completar `vocabulario/editoriales.yml`: la auditoría halló 20 grupos de grafías
+  y solo 11 están sembrados.
+- 2026-12-27 · dueño: director · **Campaña de las etiquetas de proyecto** (decisión 2 de §2.19): 18 etiquetas «por
+  revisar» pasan a colecciones de Zotero y mesas de trabajo, y salen de las etiquetas. Escribe colecciones: paso propio.
 - 2026-12-27 · dueño: director · **Validar el vocabulario en la simulación de `lib/ingresar.py` e
   `ingesta/lib/catalogar.py`** (hoy un valor desconocido se descubre al aplicar, cuando la puerta lo niega a mitad de
   un lote) y pasar `CLASIFICADOR_DEFECTO` y `TAGS_POR_CARPETA_JSON` de `ingesta/config.sh` a valores vigentes
