@@ -1,6 +1,6 @@
 {
  "esquema": 1,
- "generado": "2026-12-27T18:34:15-05:00",
+ "generado": "2026-12-27T18:34:45-05:00",
  "cifras": {
   "calibre.autor.coma_literal": 828,
   "calibre.autor.grupos_de_variantes": 5,
@@ -46,7 +46,7 @@
   "calibre.vocabulario.unidad_docente_fuera": 0,
   "calibre.vocabulario.unidad_docente_obsoleta_libros": 45,
   "cruce.anio_distinto": 3,
-  "cruce.anio_solo_en_calibre": 57,
+  "cruce.anio_solo_en_zotero": 1,
   "cruce.autor_solo_en_zotero": 78,
   "cruce.clave_de_calibre_muerta_en_zotero": 0,
   "cruce.doi_solo_en_calibre": 79,
@@ -55,9 +55,9 @@
   "cruce.isbn_distinto": 2,
   "cruce.item_de_zotero_sin_libro": 98,
   "cruce.tipo_distinto": 23,
-  "cruce.titulo_distinto": 60,
+  "cruce.titulo_distinto": 1,
   "zotero.adjunto_enlazado_roto": 0,
-  "zotero.duplicado.titulo_y_anio": 32,
+  "zotero.duplicado.titulo_y_anio": 34,
   "zotero.etiqueta_fuera_del_vocabulario": 60,
   "zotero.idioma_fuera_de_norma": 3,
   "zotero.items": 5353,

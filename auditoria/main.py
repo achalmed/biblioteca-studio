@@ -239,7 +239,9 @@ def zotero(db, cal: dict, k: Cifras, biblioteca: Path) -> None:
         marcas = ",".join("?" * len(nombres))
         return dict(q(f"select d.itemID,v.value from itemData d join fields f using(fieldID) join itemDataValues v "
                       f"using(valueID) where f.fieldName in ({marcas})", *nombres))
-    titulo, fecha, idioma = campo("title"), campo("date"), campo("language")
+    # el título y la fecha tienen otro nombre según el tipo del ítem (una ley: nameOfAct y dateEnacted)
+    titulo = campo("title", "nameOfAct", "caseName", "subject")
+    fecha, idioma = campo("date", "dateEnacted", "dateDecided", "issueDate"), campo("language")
     editorial = campo("publisher", "institution", "university", "company", "studio", "label", "network", "distributor")
     isbn, doi = campo("ISBN"), campo("DOI")
     v = vocabulario.cargar()
