@@ -353,7 +353,8 @@ deshacer; se aplican juntos, con las dos aplicaciones cerradas.
 - **Las etiquetas automáticas de Zotero no se tocan**: no cruzan a Calibre y borrarlas sería perder información.
 
 Pruebas: `tests/calibre/test_higiene.py` (4). Simulado el 2026-12-27 (`migraciones/m1-2026-12-27/`,
-`migraciones/zotero-higiene-2026-12-27/`); **no aplicado**: lo aprueba el autor.
+`migraciones/zotero-higiene-2026-12-27/`) y **aplicado el mismo día** con el sí del autor («Aplica M1»): 99 valores en
+Calibre y 68 ítems en Zotero, leídos de vuelta sin diferencias; una segunda pasada ya no propone nada.
 
 ## 3. KOReader
 

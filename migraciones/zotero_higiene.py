@@ -227,8 +227,14 @@ def main(argv=None) -> int:
 
     copia = E.copia_de_trabajo(real, trabajo / "plan.sqlite")
     p = plan(leer(copia))
+    # Una pasada nueva el mismo día no pisa el registro de la anterior (puede estar ya aplicada): «-b», «-c»…
     destino = AQUI / f"{CAMPANA}-{p['fecha']}"
-    registrar(p, destino)
+    for letra in "bcdefgh":
+        if not destino.exists() or not p["cambios"]:
+            break
+        destino = AQUI / f"{CAMPANA}-{p['fecha']}-{letra}"
+    if p["cambios"] or not destino.exists():
+        registrar(p, destino)
     print(resumen(p))
     problemas = ensayar(E.copia_de_trabajo(real, trabajo / "ensayo.sqlite"), p)
     if problemas:
