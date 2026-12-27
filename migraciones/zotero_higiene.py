@@ -42,7 +42,7 @@ import env  # noqa: E402  (core/env.py: ZOTERO_DB)
 
 CAMPANA = "zotero-higiene"
 EDITORIAL = ("publisher", "institution", "university")
-CAMPOS = (*EDITORIAL, "ISBN", "language")
+CAMPOS = (*EDITORIAL, "ISBN", "language", "date")
 
 
 # ------------------------------------------------------------------ leer
@@ -108,7 +108,11 @@ def aplicar(cur, p: dict, sentido: int = 1) -> int:
     n = 0
     for c in p["cambios"]:
         for campo, par in c["campos"].items():
-            Z.z_set_field(cur, c["itemID"], campo, par[1 if sentido == 1 else 0])
+            valor = par[1 if sentido == 1 else 0]
+            if valor is None:            # None es «el campo no existe»: se quita, y deshacer lo repone
+                Z.z_del_field(cur, c["itemID"], campo)
+            else:
+                Z.z_set_field(cur, c["itemID"], campo, valor)
             n += 1
         if c.get("etiquetas"):
             Z.z_set_manual_tags(cur, c["itemID"], set(c["etiquetas"][1 if sentido == 1 else 0]))

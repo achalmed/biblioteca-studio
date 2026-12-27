@@ -1,0 +1,3770 @@
+{
+ "_": "plan de la campaña ZOTERO-FECHA-VACIA (generado por migraciones/zotero_fecha_vacia.py)",
+ "campana": "zotero-fecha-vacia",
+ "fecha": "2026-12-27",
+ "cambios": [
+  {
+   "itemID": 4,
+   "key": "LPNGNCV5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 8,
+   "key": "7XRCLJAU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10,
+   "key": "2VRF5PXX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 14,
+   "key": "4KM55HD4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 64,
+   "key": "VVITF2QN",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 103,
+   "key": "9EYL787I",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 109,
+   "key": "57R2ZVBM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 173,
+   "key": "CJJGNAWT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 333,
+   "key": "R7KB8EIM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 334,
+   "key": "NJEPR6SA",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 336,
+   "key": "EZEF8LJ7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 342,
+   "key": "D9BXAUMD",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 370,
+   "key": "IGY67YLP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 384,
+   "key": "XGBEDW8X",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 548,
+   "key": "RJLJQWR5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 560,
+   "key": "4HRD9TGJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 574,
+   "key": "A5W9KNAB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 575,
+   "key": "QBY29CZL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 585,
+   "key": "ATJHTI57",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 593,
+   "key": "IBA8URMZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 602,
+   "key": "WEWG6AHK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 603,
+   "key": "Y3UIXCNM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 627,
+   "key": "RYGQIQ6D",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 631,
+   "key": "3D2NIAZ9",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 635,
+   "key": "G88REYRU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 643,
+   "key": "D27UAYHB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 662,
+   "key": "BBWN9DPQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 668,
+   "key": "LGATESD7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 697,
+   "key": "YDGYCDWB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 701,
+   "key": "7YFWWWQT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 711,
+   "key": "YJRPS8FM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 713,
+   "key": "V5EW7L4M",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 790,
+   "key": "GF9XSPCW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 792,
+   "key": "7HQ2KG64",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 800,
+   "key": "8MWIAXL7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 814,
+   "key": "P4AZG7V6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 926,
+   "key": "B3IHKW7T",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 937,
+   "key": "LSBW7ITH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 938,
+   "key": "8W7FE2XY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 939,
+   "key": "VKV3PL59",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 950,
+   "key": "7LE5TG8X",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 954,
+   "key": "BUXFHRDP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 955,
+   "key": "88WLBJK3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 962,
+   "key": "Q8B4KTT8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1024,
+   "key": "TDAR8VMC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1072,
+   "key": "LD9BSVKH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1089,
+   "key": "KUAGFW5N",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1100,
+   "key": "6AUH8MST",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1102,
+   "key": "SAZ6FNFM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1119,
+   "key": "4HL5A988",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1120,
+   "key": "RAN22NFS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1122,
+   "key": "8PC28AVF",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1123,
+   "key": "XPECGLY7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1124,
+   "key": "69BYD6K3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1135,
+   "key": "5RT4CD3A",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1145,
+   "key": "S77C9LZL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1149,
+   "key": "J6PYCP67",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1177,
+   "key": "KWZA4IBD",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1179,
+   "key": "WLJNUKQP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1191,
+   "key": "CNIDDYCN",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1203,
+   "key": "72B5TJI3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1206,
+   "key": "5AE9VAPF",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1208,
+   "key": "5UK4ZHIP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1232,
+   "key": "85WWFY9C",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1233,
+   "key": "EUS3T5AW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1249,
+   "key": "IVP6TDGW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1260,
+   "key": "FBGRZQCX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1261,
+   "key": "VLJMPMQS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1283,
+   "key": "WYCNG9L7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1286,
+   "key": "5IN5QP5J",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1288,
+   "key": "HH82YRZX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1301,
+   "key": "TEWRB5FS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1310,
+   "key": "NTQINDQV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1313,
+   "key": "AE8FTXZQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1324,
+   "key": "L227GSQR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1402,
+   "key": "2L5PSEJQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1403,
+   "key": "N5N7CV4N",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1404,
+   "key": "IMA4QF9B",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1408,
+   "key": "ABKNCCKJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1449,
+   "key": "27Y9GC5W",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1454,
+   "key": "23QDYXBK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1455,
+   "key": "RW3BZL6W",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1543,
+   "key": "JUJ4DNI8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1552,
+   "key": "UYFPRUSK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1567,
+   "key": "JAB9YGVU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1568,
+   "key": "VLJHTB8D",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1580,
+   "key": "RL3AAPP4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1589,
+   "key": "QQTQLLEV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1590,
+   "key": "J6A9FRUS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1596,
+   "key": "SCX5P62J",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1598,
+   "key": "9UIQVZ8Z",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1607,
+   "key": "WRP3UJJE",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1653,
+   "key": "EMBVMYQU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1667,
+   "key": "CUIL993D",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1699,
+   "key": "LNMQVLKJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1724,
+   "key": "VI68FK4Y",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1753,
+   "key": "Q5R93QVW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1759,
+   "key": "9VWJNM6V",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1765,
+   "key": "8667WPPL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1766,
+   "key": "NZHFAF9H",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1776,
+   "key": "3P4KY28S",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1794,
+   "key": "LYZG53RH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1796,
+   "key": "HMCU898K",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1802,
+   "key": "EUPHGTH2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1803,
+   "key": "WIXIW9LH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1804,
+   "key": "H2TSEGK3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1805,
+   "key": "PM3W5VF7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1806,
+   "key": "6XRDBHIV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1875,
+   "key": "V76W8HP9",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1883,
+   "key": "D4C9FHIZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1890,
+   "key": "J7U46G5A",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1891,
+   "key": "5BFIG7NX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1898,
+   "key": "KLQTWBUB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1943,
+   "key": "6G9JY5XM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2124,
+   "key": "KGTN8GS3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2130,
+   "key": "MET2TEW3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2133,
+   "key": "8AUHZHGJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2135,
+   "key": "A8CYM2DX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2143,
+   "key": "DBL7FWZ8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2153,
+   "key": "2YBDR5KF",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2162,
+   "key": "7NGTW4D7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2166,
+   "key": "HDUTKLSX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2199,
+   "key": "6K5JI5DC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2311,
+   "key": "Z7XJFGC6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2332,
+   "key": "LSMTJT9C",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2432,
+   "key": "7GW965IY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2436,
+   "key": "JAEVHY62",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2441,
+   "key": "TR9BWXUS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2469,
+   "key": "VBCJDCJR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2546,
+   "key": "73TLFAUS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2547,
+   "key": "K97WBH6J",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2549,
+   "key": "FV8N9UWL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2583,
+   "key": "WNFNIYGM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2584,
+   "key": "4BFCXIG8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2589,
+   "key": "26HZ2ZFI",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2644,
+   "key": "9T6T69YF",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2645,
+   "key": "KU22NRR4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2646,
+   "key": "2XSLPPH2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2647,
+   "key": "GXCFSQTM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2732,
+   "key": "JQ5VFCXC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2737,
+   "key": "4RPBUFAU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2739,
+   "key": "57QHKH6M",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2741,
+   "key": "F8238YY5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2752,
+   "key": "IP8BEGGG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2753,
+   "key": "VYLR9SU6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2754,
+   "key": "TF7NFPDX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2755,
+   "key": "NWXQUYPV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2756,
+   "key": "V7RCXGYS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2757,
+   "key": "TYC95N32",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2758,
+   "key": "QDH3EWEU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2766,
+   "key": "82PVYJRE",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2768,
+   "key": "EBQQD8BN",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2803,
+   "key": "8KBKBFC8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2831,
+   "key": "4T5KR6AW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2833,
+   "key": "76RJDXCZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2834,
+   "key": "AWZLD5D5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2836,
+   "key": "U4LK54VU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2838,
+   "key": "LDECWK55",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2850,
+   "key": "632PZYY8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2851,
+   "key": "GHYFN5H2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2855,
+   "key": "LZ72UF75",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2857,
+   "key": "ELW59A29",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2858,
+   "key": "D2VRR65L",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2859,
+   "key": "N9YIB4FH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2860,
+   "key": "7VK9DYDX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2869,
+   "key": "A4VZ9WQA",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2894,
+   "key": "VUKJAZSK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2895,
+   "key": "SSQYH3K6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2942,
+   "key": "J82UEJ4S",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2988,
+   "key": "NHKG7NM6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3033,
+   "key": "YLBJVGKP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3047,
+   "key": "MRLZBUTC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3073,
+   "key": "U822V37D",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3074,
+   "key": "9GS4KVVS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3075,
+   "key": "M66F27CP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3076,
+   "key": "KGINSTAQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3120,
+   "key": "MMGTZ3GT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3121,
+   "key": "LB4TKUYG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3145,
+   "key": "MMHV8RHG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3146,
+   "key": "TJ3VPWCD",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3147,
+   "key": "2DM9MYT9",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3148,
+   "key": "X43R4EEY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3149,
+   "key": "65IFPN6U",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3150,
+   "key": "WXAFGX98",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3151,
+   "key": "IUF8UA3X",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3158,
+   "key": "RC2N2MQ8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3161,
+   "key": "RSZQY4GK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3162,
+   "key": "TKUQPUFY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3163,
+   "key": "XTRM59G3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3196,
+   "key": "Y9TIMNVZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3197,
+   "key": "N8DSK25P",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3203,
+   "key": "B6X2NEMX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3262,
+   "key": "KX2P9CX3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3295,
+   "key": "PRRHIB9K",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3296,
+   "key": "TRWYWASK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3297,
+   "key": "IUMIDPX2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3298,
+   "key": "M6N3MVYX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3299,
+   "key": "DIFZNUM6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3321,
+   "key": "55G5BZ4C",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3333,
+   "key": "W6SJ8FCC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3334,
+   "key": "69YTCXUI",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3335,
+   "key": "NQRZ49DM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3336,
+   "key": "KG55GXSE",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3337,
+   "key": "Z4HSDBFL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3342,
+   "key": "J8YY9C3E",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3349,
+   "key": "D8SDJKVR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3361,
+   "key": "6R5CDLEH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3362,
+   "key": "IEADVHDC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3370,
+   "key": "B5ZJW4K3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3371,
+   "key": "F54ZIBQQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3372,
+   "key": "3FDXDJGH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3373,
+   "key": "3AJ9IP9M",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3374,
+   "key": "G48KWLSR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3375,
+   "key": "AQDMGMT7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3376,
+   "key": "EPQ65MLX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3382,
+   "key": "JPQ2P85S",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3383,
+   "key": "ZHXJTUQG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3389,
+   "key": "KQX9QWBX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3396,
+   "key": "GX8M8QTP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3397,
+   "key": "J6B2HT4E",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3401,
+   "key": "PYJBJRBN",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3403,
+   "key": "GLVZEXNP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3405,
+   "key": "ZXVKBC4Z",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3408,
+   "key": "CS7C6WQ8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3409,
+   "key": "GLD4AAIM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3410,
+   "key": "CX4QIV37",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3423,
+   "key": "EH8V8EPP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3424,
+   "key": "UIZIQJX7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3482,
+   "key": "RCCB6WGR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3483,
+   "key": "KTW928K5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3485,
+   "key": "RGHVEJHC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3490,
+   "key": "9WHZXPM4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3491,
+   "key": "YSCC6ZXP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3492,
+   "key": "J6DUYYR5",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3493,
+   "key": "V4JQDW7D",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3494,
+   "key": "UHDZHN2Y",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3505,
+   "key": "UN4ZSR9C",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3506,
+   "key": "CYZTBRM6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3567,
+   "key": "PVJ9Q6HU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3573,
+   "key": "8HLCDEPU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3653,
+   "key": "FB66XNNY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3658,
+   "key": "HL2JCJ8I",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3659,
+   "key": "UHB583VX",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3660,
+   "key": "27NMXRG3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3744,
+   "key": "MXNWW7NS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3746,
+   "key": "8GMQ2K62",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3775,
+   "key": "ND588IX4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3779,
+   "key": "U6VBPV88",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3788,
+   "key": "DJUVV3WZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3797,
+   "key": "YHMVK5I3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3844,
+   "key": "GP27UYR6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3848,
+   "key": "XIC7HXI3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3851,
+   "key": "8TKKGLRR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3853,
+   "key": "9ZBTYKM6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3854,
+   "key": "7DVUCFJQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3855,
+   "key": "BGQ3CIKG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3871,
+   "key": "852WU4XS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3872,
+   "key": "CAP6H4PS",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3892,
+   "key": "C36VDJ88",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3894,
+   "key": "G7B3APRG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3897,
+   "key": "97SMF7KI",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3898,
+   "key": "X7CD33UB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3899,
+   "key": "VEEPLP3Q",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3904,
+   "key": "59SDDWTK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3905,
+   "key": "5Z98Z7YV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3906,
+   "key": "VV28UQXW",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3908,
+   "key": "5ZXF5329",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3910,
+   "key": "98JGW439",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3912,
+   "key": "9SXDWZDM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3913,
+   "key": "JXFL9Q9Z",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3920,
+   "key": "5FYGAXNB",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3993,
+   "key": "BJKUM9PU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4010,
+   "key": "RQHFDMR4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4011,
+   "key": "LCCHMJMJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4013,
+   "key": "PA4JFN7Y",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4092,
+   "key": "HBCU657C",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4098,
+   "key": "ZGKW3GZ4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4099,
+   "key": "XJSHWF6M",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4112,
+   "key": "YJ9TEECQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4116,
+   "key": "TRKL483M",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4182,
+   "key": "STNTC7X7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4183,
+   "key": "D6V54G9L",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4189,
+   "key": "MIYXX87B",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4190,
+   "key": "KZKU7VZD",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4191,
+   "key": "XC4I3BL8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4192,
+   "key": "E77SI94G",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4195,
+   "key": "9CWJ8TZC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4196,
+   "key": "8E94LB5F",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4197,
+   "key": "85R4LT5N",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4217,
+   "key": "H7CCA3XH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4219,
+   "key": "ETZXH4H7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4222,
+   "key": "HDES58G4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4225,
+   "key": "D8AZJQU8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4227,
+   "key": "9U9B4ZD3",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4228,
+   "key": "JJWH2ZHT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4229,
+   "key": "5683NIKE",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4230,
+   "key": "ASBUQS23",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4231,
+   "key": "STCVEDB2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4232,
+   "key": "BCJAZIIL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4233,
+   "key": "NV6JPE6Q",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4235,
+   "key": "66QIC8BD",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4295,
+   "key": "VYATWJAU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4305,
+   "key": "TC7HNAP4",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4307,
+   "key": "K7BBGJEC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4328,
+   "key": "YBPZ866Z",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4329,
+   "key": "2FGBPAFH",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4335,
+   "key": "X4I68QMR",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4336,
+   "key": "J93SX5IV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4338,
+   "key": "GLDZXGZQ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4342,
+   "key": "AGXANY35",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4343,
+   "key": "LRAL64KG",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4344,
+   "key": "GDKG2TTZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4353,
+   "key": "QNNCL4DC",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4358,
+   "key": "CI3TW4MU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4397,
+   "key": "RLG8VNXJ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4400,
+   "key": "NVGHMPDV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4409,
+   "key": "Y59TES4N",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4417,
+   "key": "546CW394",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4418,
+   "key": "K8CMQQGK",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4438,
+   "key": "T4UFYSYN",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4447,
+   "key": "8QBTG3MM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4449,
+   "key": "NR3Z2IV7",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4457,
+   "key": "MUYDWZ9P",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4462,
+   "key": "2IXSD7SV",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4463,
+   "key": "TGFGKUFI",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4468,
+   "key": "3HT7WGDT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4469,
+   "key": "APX85II2",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4470,
+   "key": "ZWHVTZ9V",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4471,
+   "key": "GR68SWCY",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4474,
+   "key": "GETF3M3T",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4476,
+   "key": "5ZU4B23K",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4478,
+   "key": "R8IC7M5G",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4479,
+   "key": "IY9B9SNZ",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4480,
+   "key": "B3NB5KVL",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4481,
+   "key": "453BM98Q",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4482,
+   "key": "VTUC94EP",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4483,
+   "key": "KM39Q8KM",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4484,
+   "key": "56FQMZMT",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4485,
+   "key": "MDEZ4RYU",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4486,
+   "key": "WN2F8DWF",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4488,
+   "key": "SINKS4D8",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4490,
+   "key": "KX38SFT6",
+   "campos": {
+    "date": [
+     "0101-01-01 0101-01-01",
+     null
+    ]
+   },
+   "etiquetas": null
+  }
+ ],
+ "revisar": []
+}

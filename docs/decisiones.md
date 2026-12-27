@@ -473,6 +473,14 @@ editorial 41, páginas 37, fecha 24), **aplicada el mismo día** con el sí del 
 `$RESPALDOS_DIR/biblioteca/migraciones/M3R_2026-12-27/`. Open Library no tiene 98 de los ISBN. **Límite**: el cotejo solo alcanza a quien
 tiene DOI o ISBN (713 de 5 255 libros); para el resto no hay fuente abierta que consultar sin adivinar.
 
+### §2.26 La fecha vacía de Calibre sale de Zotero (2026-12-27; aplicada)
+
+342 ítems llevaban «0101-01-01», que es como Calibre guarda «sin fecha»: la publicó una versión anterior del
+sincronizador (los ítems se modificaron en julio y octubre; hoy `year_of` solo admite años desde 1500 y ya no cruza).
+`migraciones/zotero_fecha_vacia.py` quita el campo por la puerta; el plan de una campaña de Zotero admite desde ahora
+`None` como «el campo no existe». Aplicada con la autorización general del autor del 2026-12-27; deshacer en
+`$RESPALDOS_DIR/biblioteca/puerta/migraciones/zotero/`. La fecha verdadera llega de Calibre cuando el libro la tenga.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
