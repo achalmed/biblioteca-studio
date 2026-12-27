@@ -42,7 +42,8 @@ import env  # noqa: E402  (core/env.py: ZOTERO_DB)
 
 CAMPANA = "zotero-higiene"
 EDITORIAL = ("publisher", "institution", "university")
-CAMPOS = (*EDITORIAL, "ISBN", "language", "date")
+TITULO = ("title", "nameOfAct", "caseName")      # el título, según el tipo del ítem
+CAMPOS = (*EDITORIAL, "ISBN", "language", "date", *TITULO)
 
 
 # ------------------------------------------------------------------ leer

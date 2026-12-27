@@ -481,6 +481,42 @@ sincronizador (los ítems se modificaron en julio y octubre; hoy `year_of` solo 
 `None` como «el campo no existe». Aplicada con la autorización general del autor del 2026-12-27; deshacer en
 `$RESPALDOS_DIR/biblioteca/puerta/migraciones/zotero/`. La fecha verdadera llega de Calibre cuando el libro la tenga.
 
+### §2.27 Un escritor no vuelve a poner una etiqueta obsoleta (2026-12-27)
+
+La puerta admite con aviso un valor obsoleto, para no romper un lote a medias; pero entonces una ficha vieja o un
+catalogador reabrirían M1 y M2 una etiqueta a la vez. `escribir.etiquetas_vigentes()` las traduce al escribir: la
+que tiene otra etiqueta por destino pasa a ella, y la que se fue a otra columna o no tiene destino se quita. La usan
+`ingesta/lib/catalogar.py`, `lib/ingresar.py` e `ingesta/lib/paquetes.py`.
+
+### §2.28 M5, la parte mecánica de los títulos, en los dos lados (2026-12-27; aplicada)
+
+`migraciones/titulos.py` tiene las tres reglas que no piden juicio: numeral romano a mayúscula, la tilde de una lista
+cerrada de palabras (en libros en español) y el punto final. 140 títulos en Calibre (`pasos/m5.py`) y 146 ítems en
+Zotero (`zotero_m5.py`), revisados uno por uno antes de aplicar, con la autorización general del autor del 2026-12-27.
+
+- **Mueve carpetas**: Calibre renombra la carpeta del libro con su título. Se probó antes con un archivo real en una
+  biblioteca de juguete; después de aplicar, cada archivo que la base nombra está en disco y, tras correr el
+  sincronizador (110 «reparar ruta»), ningún adjunto enlazado de Zotero quedó roto (4 857 de 4 857).
+- **El deshacer no es restaurar `metadata.db`** (nombraría carpetas que ya no existen): es aplicar
+  `migraciones/m5-2026-12-27/plan-inverso.json` por la API, que es lo que hace el `deshacer.sh` de
+  `$RESPALDOS_DIR/biblioteca/migraciones/M5_2026-12-27/`.
+- **No se hizo, porque pide leer cada caso**: las mayúsculas de 386 títulos en inglés (pasarlos a inicial sin una lista
+  de nombres propios rebaja «Phillips», «Keynes» o «Bayesian»), y la edición (21), el tomo (45) y el año (21) dentro
+  del título, que hay que llevar a su campo uno por uno.
+
+### §2.29 M4: de los autores, nada se puede corregir sin leer o sin mover la biblioteca (2026-12-27)
+
+Medido antes de escribir nada, y sin aplicar ninguna campaña:
+
+- **La coma literal de 828 autores no se cambia a `|`.** El nombre visible es el mismo; el ensayo de `pasos/p2.py`
+  mueve 1 416 carpetas de libro (y las deja como «Jean_ Tirole»). Es un cambio estructural sin beneficio visible: se
+  propone cerrarlo como «no se hace», salvo que el autor diga otra cosa.
+- **Los 78 de autor desconocido no tienen fuente local**: en Zotero el creador también es «Unknown». La cifra «47 los
+  tiene Zotero» de la propuesta contaba ese creador. Hay que leer cada PDF.
+- **Los 71 de un solo token son casi todos corporativos** (KDE, NASA, StataCorp) y están bien.
+- **Variantes**: quedan 5 grupos (p. ej. «Jeffrey M| Wooldridge» y «Jeffrey M.| Wooldridge»); se unen a mano en Calibre
+  en dos minutos, y moverían tres carpetas.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

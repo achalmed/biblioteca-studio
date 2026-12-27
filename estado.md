@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M5 mecánica aplicada: los títulos** (§2.28): 140 en Calibre y 146 en Zotero (romanos, tildes de lista cerrada, punto final); mueve carpetas, y ningún archivo ni adjunto quedó suelto. **M4 medido** (§2.29): nada de los autores se corrige sin leer o sin mover 1 416 carpetas | `migraciones/m5-2026-12-27/` (con `plan-inverso.json`), `migraciones/zotero-m5-2026-12-27*/` |
 | 2026-12-27 | **La fecha vacía de Calibre fuera de Zotero** (§2.26): 342 ítems con «0101-01-01» quedan sin fecha; la causa ya no existe en el sincronizador | `migraciones/zotero-fecha-vacia-2026-12-27*/` |
 | 2026-12-27 | **M3R aplicada: el cotejo con Crossref y Open Library** (§2.25; aprobada por el autor): 238 vacíos de Calibre (resumen 136, editorial 41, páginas 37, fecha 24), solo de quien tiene DOI o ISBN y con el título cotejado; línea base rehecha | `migraciones/m3r-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3R_2026-12-27/` |
 | 2026-12-27 | **M3 local aplicada** (§2.24; aprobada por el autor): 1 269 vacíos de Calibre rellenados sin salir a la red (páginas 1 066, ISBN 173, clave de norma 16, resumen 7, DOI 4, editorial 3); línea base rehecha | `migraciones/m3-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3_2026-12-27/` |
@@ -100,6 +101,11 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
+- 2026-12-27 · dueño: **el autor** (decidir) · **La coma literal de 828 autores** (§2.29): cambiarla a `|` mueve 1 416
+  carpetas y no cambia nada visible; se propone no hacerlo. Y a mano: 78 libros de autor desconocido (hay que leer el
+  PDF), 5 grupos de variantes de autor.
+- 2026-12-27 · dueño: **el autor** · **Títulos que piden leer cada caso** (§2.28): 386 en inglés con mayúscula en cada
+  palabra, y edición (21), tomo (45) y año (21) dentro del título.
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M3R** (`migraciones/m3r-2026-12-27/propuesta.tsv`): 10
   libros cuyo ISBN o DOI devuelve otro título (varios son identificadores equivocados: Calibre 755, 1067, 10093, 11142),
   43 editoriales que la biblioteca no conoce (decidir su forma) y 73 libros con ISBN ambiguo de M3.

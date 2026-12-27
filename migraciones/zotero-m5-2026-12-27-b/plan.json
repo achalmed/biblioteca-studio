@@ -1,0 +1,1618 @@
+{
+ "_": "plan de la campaña ZOTERO-M5 (generado por migraciones/zotero_m5.py)",
+ "campana": "zotero-m5",
+ "fecha": "2026-12-27",
+ "cambios": [
+  {
+   "itemID": 251,
+   "key": "G9MFYVKX",
+   "campos": {
+    "title": [
+     "Deuda publica y déficit fiscal",
+     "Deuda pública y déficit fiscal"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 267,
+   "key": "AEFPEDAH",
+   "campos": {
+    "title": [
+     "The classical multiple regression model ii",
+     "The classical multiple regression model II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 458,
+   "key": "JAE7R76A",
+   "campos": {
+    "title": [
+     "Syllabus 17 finanzas iii",
+     "Syllabus 17 finanzas III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 460,
+   "key": "TT8CD72I",
+   "campos": {
+    "title": [
+     "Syllabus 16 econometría ii",
+     "Syllabus 16 econometría II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 463,
+   "key": "CYLQ2EEG",
+   "campos": {
+    "title": [
+     "Syllabus 12 economía publica",
+     "Syllabus 12 economía pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 465,
+   "key": "5QQDD2HX",
+   "campos": {
+    "title": [
+     "Syllabus 10 matemáticas iii",
+     "Syllabus 10 matemáticas III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 466,
+   "key": "VAE9KY7M",
+   "campos": {
+    "title": [
+     "Syllabus 09 economía financiera ii",
+     "Syllabus 09 economía financiera II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 469,
+   "key": "FQK35DV8",
+   "campos": {
+    "title": [
+     "Syllabus 07 macroeconomía ii",
+     "Syllabus 07 macroeconomía II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 470,
+   "key": "XPJGA94M",
+   "campos": {
+    "title": [
+     "Syllabus 05 microeconomía ii",
+     "Syllabus 05 microeconomía II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 472,
+   "key": "6TEMPBTM",
+   "campos": {
+    "title": [
+     "Syllabus 03 matemáticas ii",
+     "Syllabus 03 matemáticas II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 560,
+   "key": "4HRD9TGJ",
+   "campos": {
+    "title": [
+     "Introduccion a la econometria",
+     "Introducción a la econometría"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 595,
+   "key": "DLDMSJRR",
+   "campos": {
+    "title": [
+     "Microeconomía ii",
+     "Microeconomía II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 689,
+   "key": "2MXC2SCY",
+   "campos": {
+    "title": [
+     "La economía del bienestar y el medio ambiente ii",
+     "La economía del bienestar y el medio ambiente II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 693,
+   "key": "GYSWYHT2",
+   "campos": {
+    "title": [
+     "Recursos naturales no renovables ii",
+     "Recursos naturales no renovables II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 702,
+   "key": "PHZLRD58",
+   "campos": {
+    "title": [
+     "Macroeconomía avanzada ii",
+     "Macroeconomía avanzada II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 774,
+   "key": "W23V3TJC",
+   "campos": {
+    "title": [
+     "Tema 01 introducción motivación y evidencia empírica ii",
+     "Tema 01 introducción motivación y evidencia empírica II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 776,
+   "key": "CD6XCZZR",
+   "campos": {
+    "title": [
+     "Tema 02 el dinero en el modelo neoclásico ii",
+     "Tema 02 el dinero en el modelo neoclásico II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 777,
+   "key": "39X9KCXB",
+   "campos": {
+    "title": [
+     "Tema 02 el dinero en el modelo neoclásico iii",
+     "Tema 02 el dinero en el modelo neoclásico III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 779,
+   "key": "UHIQQYUV",
+   "campos": {
+    "title": [
+     "Tema 03 el modelo neo keynesiano básico ii",
+     "Tema 03 el modelo neo keynesiano básico II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 781,
+   "key": "FA4W2LKX",
+   "campos": {
+    "title": [
+     "Tema 04 reglas de política monetaria ii",
+     "Tema 04 reglas de política monetaria II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 783,
+   "key": "KL4SD8VL",
+   "campos": {
+    "title": [
+     "Tema 05 banca central e implementación de política monetaria ii",
+     "Tema 05 banca central e implementación de política monetaria II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 784,
+   "key": "Q6I5VMP5",
+   "campos": {
+    "title": [
+     "Tema 05 banca central e implementación de política monetaria iii",
+     "Tema 05 banca central e implementación de política monetaria III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 785,
+   "key": "8Z59F5S6",
+   "campos": {
+    "title": [
+     "Tema 05 banca central e implementación de política monetaria iv",
+     "Tema 05 banca central e implementación de política monetaria IV"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 866,
+   "key": "IQYVH425",
+   "campos": {
+    "title": [
+     "Estadistica para economistas",
+     "Estadística para economistas"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 928,
+   "key": "QLWWMGYL",
+   "campos": {
+    "title": [
+     "Forwards y futuros ii formación de precios y aplicaciones prácticas",
+     "Forwards y futuros II formación de precios y aplicaciones prácticas"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 930,
+   "key": "QJA59VQT",
+   "campos": {
+    "title": [
+     "Opciones ii límites en los precios de las opciones",
+     "Opciones II límites en los precios de las opciones"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 931,
+   "key": "33ZQ4P2W",
+   "campos": {
+    "title": [
+     "Opciones iii estrategias especulativas utilizando opciones",
+     "Opciones III estrategias especulativas utilizando opciones"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 932,
+   "key": "3XVRK3T7",
+   "campos": {
+    "title": [
+     "Opciones iv estructurados",
+     "Opciones IV estructurados"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 934,
+   "key": "MCCAUM97",
+   "campos": {
+    "title": [
+     "Opciones vi sensibilidades y cobertura",
+     "Opciones VI sensibilidades y cobertura"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 937,
+   "key": "LSBW7ITH",
+   "campos": {
+    "title": [
+     "Conceptos de estadistica",
+     "Conceptos de estadística"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 962,
+   "key": "Q8B4KTT8",
+   "campos": {
+    "title": [
+     "Econometria bayesiana",
+     "Econometría bayesiana"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1028,
+   "key": "6S24H6MP",
+   "campos": {
+    "title": [
+     "Diferencias en diferencias ii",
+     "Diferencias en diferencias II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1060,
+   "key": "JKCJGCRD",
+   "campos": {
+    "title": [
+     "Regresión discontinua ii",
+     "Regresión discontinua II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1064,
+   "key": "5HU994WR",
+   "campos": {
+    "title": [
+     "Selección en observables matching o emparejamiento ii",
+     "Selección en observables matching o emparejamiento II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1066,
+   "key": "HDD69H6D",
+   "campos": {
+    "title": [
+     "Selección en observables regresión ii",
+     "Selección en observables regresión II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1068,
+   "key": "LGFISKF9",
+   "campos": {
+    "title": [
+     "Variables instrumentales ii",
+     "Variables instrumentales II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1069,
+   "key": "52JC2GKD",
+   "campos": {
+    "title": [
+     "Variables instrumentales iii",
+     "Variables instrumentales III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1112,
+   "key": "G3RRNTNU",
+   "campos": {
+    "title": [
+     "Foundations for the new keynesian model ii",
+     "Foundations for the new keynesian model II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1175,
+   "key": "JTYTSPTW",
+   "campos": {
+    "title": [
+     "Explaining cointegration analysis part ii",
+     "Explaining cointegration analysis part II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1218,
+   "key": "A5WIUZW9",
+   "campos": {
+    "title": [
+     "Política fiscal y deuda publica en Perú",
+     "Política fiscal y deuda pública en Perú"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1289,
+   "key": "DKK2TIZS",
+   "campos": {
+    "title": [
+     "El efecto traspaso de la tasa de interés y la política monetaria en el Perú: 1995-2004.",
+     "El efecto traspaso de la tasa de interés y la política monetaria en el Perú: 1995-2004"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1460,
+   "key": "IC7S2CZL",
+   "campos": {
+    "title": [
+     "Cálculo de variaciones ii",
+     "Cálculo de variaciones II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1534,
+   "key": "SCAXXHRQ",
+   "campos": {
+    "title": [
+     "Programación dinámica ii",
+     "Programación dinámica II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1535,
+   "key": "QIGM98Q6",
+   "campos": {
+    "title": [
+     "Programación dinámica iii",
+     "Programación dinámica III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1540,
+   "key": "ABTMPR75",
+   "campos": {
+    "title": [
+     "Teoría del control optimo ii",
+     "Teoría del control optimo II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1541,
+   "key": "4FR694ZY",
+   "campos": {
+    "title": [
+     "Teoría del control optimo iii",
+     "Teoría del control optimo III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1558,
+   "key": "BH84VCB2",
+   "campos": {
+    "title": [
+     "Conceptos de administración estratégica.",
+     "Conceptos de administración estratégica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1650,
+   "key": "R3K3JDIZ",
+   "campos": {
+    "title": [
+     "Economía publica",
+     "Economía pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1693,
+   "key": "2I8FILTF",
+   "campos": {
+    "title": [
+     "Los nuevos instrumento de la gestión publica libro",
+     "Los nuevos instrumento de la gestión pública libro"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1878,
+   "key": "NVZX9RW2",
+   "campos": {
+    "title": [
+     "Lingüística y gramatologia ii",
+     "Lingüística y gramatologia II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1879,
+   "key": "TIQ576VF",
+   "campos": {
+    "title": [
+     "Lingüística y gramatologia iii",
+     "Lingüística y gramatologia III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1939,
+   "key": "SRT97SFF",
+   "campos": {
+    "title": [
+     "Notas de macoeconomía avanzada ii",
+     "Notas de macoeconomía avanzada II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1981,
+   "key": "EIK48YJ3",
+   "campos": {
+    "title": [
+     "El capm en la practica",
+     "El capm en la práctica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1985,
+   "key": "X2C7L8KH",
+   "campos": {
+    "title": [
+     "Estructura de capital ii",
+     "Estructura de capital II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 1995,
+   "key": "PEV2NIMX",
+   "campos": {
+    "title": [
+     "La previsión de los cash flows de un proyecto de inversión empresarial ii",
+     "La previsión de los cash flows de un proyecto de inversión empresarial II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2006,
+   "key": "73THBGJ7",
+   "campos": {
+    "title": [
+     "Valoración de empresas ii",
+     "Valoración de empresas II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2058,
+   "key": "CRXQKE2N",
+   "campos": {
+    "title": [
+     "Estimación de efectos causales dinámicos ii",
+     "Estimación de efectos causales dinámicos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2063,
+   "key": "5DFYNRCC",
+   "campos": {
+    "title": [
+     "Modelos de variable dependiente limitada ii",
+     "Modelos de variable dependiente limitada II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2064,
+   "key": "9QDFN6P9",
+   "campos": {
+    "title": [
+     "Modelos de variable dependiente limitada iii",
+     "Modelos de variable dependiente limitada III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2068,
+   "key": "GZ38UQP6",
+   "campos": {
+    "title": [
+     "Regresión con data de panel ii",
+     "Regresión con data de panel II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2070,
+   "key": "G3WNVYTT",
+   "campos": {
+    "title": [
+     "Temas avanzados de series temporales ii",
+     "Temas avanzados de series temporales II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2073,
+   "key": "7YWJSVAV",
+   "campos": {
+    "title": [
+     "Teoría de la regresión múltiple ii",
+     "Teoría de la regresión múltiple II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2075,
+   "key": "XDR8II7T",
+   "campos": {
+    "title": [
+     "Variables aleatorias ii",
+     "Variables aleatorias II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2172,
+   "key": "WDCLXPUB",
+   "campos": {
+    "title": [
+     "Costo de capital en Perú ii",
+     "Costo de capital en Perú II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2174,
+   "key": "GJ5MHTQA",
+   "campos": {
+    "title": [
+     "Costo de capital ii",
+     "Costo de capital II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2175,
+   "key": "B6NERK5Q",
+   "campos": {
+    "title": [
+     "Costo de capital iii",
+     "Costo de capital III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2286,
+   "key": "9K5GWY7S",
+   "campos": {
+    "title": [
+     "Funciones de una variable ii",
+     "Funciones de una variable II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2301,
+   "key": "X6AUES5C",
+   "campos": {
+    "title": [
+     "Las decisiones estratégicas introducción a la teoría de juegos ii",
+     "Las decisiones estratégicas introducción a la teoría de juegos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2307,
+   "key": "BFQJL5VT",
+   "campos": {
+    "title": [
+     "Principios y practica de la economía",
+     "Principios y práctica de la economía"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2312,
+   "key": "6YYXITLU",
+   "campos": {
+    "title": [
+     "Sostenibilidad deuda publica economías emergentes",
+     "Sostenibilidad deuda pública economías emergentes"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2330,
+   "key": "UTPKDBFR",
+   "campos": {
+    "title": [
+     "Introducción al analisis de series temporales",
+     "Introducción al análisis de series temporales"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2331,
+   "key": "AYCUS2EY",
+   "campos": {
+    "title": [
+     "Proyectos de inversión en la practica",
+     "Proyectos de inversión en la práctica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2469,
+   "key": "VBCJDCJR",
+   "campos": {
+    "title": [
+     "Fundamentos de la inferencia estadistica",
+     "Fundamentos de la inferencia estadística"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2524,
+   "key": "KN9LSM3C",
+   "campos": {
+    "title": [
+     "La inflación ii",
+     "La inflación II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2526,
+   "key": "SSJ9RX7F",
+   "campos": {
+    "title": [
+     "La metodología de la política económica ii",
+     "La metodología de la política económica II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2545,
+   "key": "J5JGD968",
+   "campos": {
+    "title": [
+     "Microeconomía practica",
+     "Microeconomía práctica"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2761,
+   "key": "LRS3CIHG",
+   "campos": {
+    "title": [
+     "El capital ii",
+     "El capital II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2762,
+   "key": "PIN3737W",
+   "campos": {
+    "title": [
+     "El capital iii",
+     "El capital III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2833,
+   "key": "76RJDXCZ",
+   "campos": {
+    "title": [
+     "Que es una política publica",
+     "Que es una política pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2857,
+   "key": "ELW59A29",
+   "campos": {
+    "title": [
+     "Estadistica para la administración 1",
+     "Estadística para la administración 1"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2858,
+   "key": "D2VRR65L",
+   "campos": {
+    "title": [
+     "Estadistica para la administración 2",
+     "Estadística para la administración 2"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2917,
+   "key": "THLSJFBB",
+   "campos": {
+    "title": [
+     "El modelo de heckscher ohlin ii",
+     "El modelo de heckscher ohlin II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2919,
+   "key": "2AYBRFST",
+   "campos": {
+    "title": [
+     "El modelo de krugman ii",
+     "El modelo de krugman II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2921,
+   "key": "CJBHJYN5",
+   "campos": {
+    "title": [
+     "El modelo de melitz ii inversión extranjera directa",
+     "El modelo de melitz II inversión extranjera directa"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2923,
+   "key": "CEYVWEI3",
+   "campos": {
+    "title": [
+     "El modelo ricardiano ii",
+     "El modelo ricardiano II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2924,
+   "key": "7R4LQ4MQ",
+   "campos": {
+    "title": [
+     "El modelo ricardiano iii",
+     "El modelo ricardiano III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2927,
+   "key": "LARE2NQY",
+   "campos": {
+    "title": [
+     "Herramientas de política comercial ii",
+     "Herramientas de política comercial II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2993,
+   "key": "K54MXX8R",
+   "campos": {
+    "title": [
+     "Desarrollo económico y crecimiento modelos teóricos y aplicaciones empíricas ii",
+     "Desarrollo económico y crecimiento modelos teóricos y aplicaciones empíricas II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 2996,
+   "key": "8DY7I96G",
+   "campos": {
+    "title": [
+     "Economía de la familia y genero ii",
+     "Economía de la familia y genero II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3025,
+   "key": "WE4LUTPY",
+   "campos": {
+    "title": [
+     "La organización de la agricultura y derechos de propiedad ii",
+     "La organización de la agricultura y derechos de propiedad II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3029,
+   "key": "BHPT75PK",
+   "campos": {
+    "title": [
+     "Salud y educación ii",
+     "Salud y educación II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3050,
+   "key": "J2LX5YQW",
+   "campos": {
+    "title": [
+     "Derivados financieros ii",
+     "Derivados financieros II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3053,
+   "key": "R2K3YQCZ",
+   "campos": {
+    "title": [
+     "Renta fija ii",
+     "Renta fija II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3055,
+   "key": "KC5D974Q",
+   "campos": {
+    "title": [
+     "Renta variable ii",
+     "Renta variable II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3193,
+   "key": "TTLFU5E5",
+   "campos": {
+    "title": [
+     "Historia de la locura i ii y iii",
+     "Historia de la locura I II y III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3202,
+   "key": "MZP2HC42",
+   "campos": {
+    "title": [
+     "Microeconomía avanzada ii",
+     "Microeconomía avanzada II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3254,
+   "key": "QJWHPBK5",
+   "campos": {
+    "title": [
+     "El modelo neoclásico de solow y swan ii",
+     "El modelo neoclásico de solow y swan II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3285,
+   "key": "TQZBCEKN",
+   "campos": {
+    "title": [
+     "Identificación y formulación de proyectos formulación de proyectos ii",
+     "Identificación y formulación de proyectos formulación de proyectos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3287,
+   "key": "WUK5YLS2",
+   "campos": {
+    "title": [
+     "Identificación y formulación de proyectos identificación de proyectos ii",
+     "Identificación y formulación de proyectos identificación de proyectos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3288,
+   "key": "U8JBV7SA",
+   "campos": {
+    "title": [
+     "Introducción a la esp la inversión publica en América latina",
+     "Introducción a la esp la inversión pública en América latina"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3311,
+   "key": "GGBRB6CU",
+   "campos": {
+    "title": [
+     "Historia del pensamiento económico, vol. ii",
+     "Historia del pensamiento económico, vol. II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3340,
+   "key": "LR3YMZG4",
+   "campos": {
+    "title": [
+     "Notes on microeconomics theory ii",
+     "Notes on microeconomics theory II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3349,
+   "key": "D8SDJKVR",
+   "campos": {
+    "title": [
+     "Análisis de las medidas estadisticas en las variables de investigacion cualitativa",
+     "Análisis de las medidas estadísticas en las variables de investigación cualitativa"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3358,
+   "key": "WICYYFQB",
+   "campos": {
+    "title": [
+     "Rethinking macro policy ii: getting granular",
+     "Rethinking macro policy II: getting granular"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3375,
+   "key": "AQDMGMT7",
+   "campos": {
+    "title": [
+     "Organizacion de la informacion",
+     "Organización de la información"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3383,
+   "key": "ZHXJTUQG",
+   "campos": {
+    "title": [
+     "Resumen ii crisis tercera generación",
+     "Resumen II crisis tercera generación"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3432,
+   "key": "GJQCA2PG",
+   "campos": {
+    "title": [
+     "Economía del comportamiento y política publica",
+     "Economía del comportamiento y política pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3448,
+   "key": "PWDDQXTQ",
+   "campos": {
+    "title": [
+     "El gasto publico estructura y crecimiento ii",
+     "El gasto publico estructura y crecimiento II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3450,
+   "key": "U9NYVYQC",
+   "campos": {
+    "title": [
+     "Federalismo fiscal y competencia fiscal ii",
+     "Federalismo fiscal y competencia fiscal II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3452,
+   "key": "V477YTMB",
+   "campos": {
+    "title": [
+     "Información asimétrica e intervención gubernamental ii",
+     "Información asimétrica e intervención gubernamental II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3458,
+   "key": "6EKWMF2T",
+   "campos": {
+    "title": [
+     "Los ingresos públicos ii",
+     "Los ingresos públicos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3534,
+   "key": "IUTUNZNK",
+   "campos": {
+    "title": [
+     "Programa ec431 semestre ii 2020",
+     "Programa ec431 semestre II 2020"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3555,
+   "key": "Y9975QJY",
+   "campos": {
+    "title": [
+     "Programa ec4300 2023 ii",
+     "Programa ec4300 2023 II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3588,
+   "key": "UN3WV7XJ",
+   "campos": {
+    "title": [
+     "Gestión publica con enfoque macroeconómico",
+     "Gestión pública con enfoque macroeconómico"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3594,
+   "key": "T48LXEL8",
+   "campos": {
+    "title": [
+     "Discriminación de precios de segundo grado ii",
+     "Discriminación de precios de segundo grado II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3782,
+   "key": "LHMHHC3B",
+   "campos": {
+    "title": [
+     "Apuntes n 5 - teoría macroeconómica ii - teoría q",
+     "Apuntes n 5 - teoría macroeconómica II - teoría q"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3807,
+   "key": "EKN9WVXP",
+   "campos": {
+    "title": [
+     "Me003 economía publica",
+     "Me003 economía pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3890,
+   "key": "DCD4UECM",
+   "campos": {
+    "title": [
+     "Obras completas tomo ii",
+     "Obras completas tomo II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3891,
+   "key": "HFDM2UXB",
+   "campos": {
+    "title": [
+     "Obras completas tomo iii",
+     "Obras completas tomo III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3903,
+   "key": "SZL2B9L9",
+   "campos": {
+    "title": [
+     "El arte de la guerra ii",
+     "El arte de la guerra II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3958,
+   "key": "AXSZKGFT",
+   "campos": {
+    "title": [
+     "Criterio de evaluación ii",
+     "Criterio de evaluación II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3973,
+   "key": "NGFDE76Q",
+   "campos": {
+    "title": [
+     "Habilidades gerenciales iii",
+     "Habilidades gerenciales III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3974,
+   "key": "S8SVIV6K",
+   "campos": {
+    "title": [
+     "Habilidades gerenciales ii",
+     "Habilidades gerenciales II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3978,
+   "key": "R4ZT2UGK",
+   "campos": {
+    "title": [
+     "Inversiones del proyecto ii",
+     "Inversiones del proyecto II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 3984,
+   "key": "ZVXAD66G",
+   "campos": {
+    "title": [
+     "Modelo empresarial ii",
+     "Modelo empresarial II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4034,
+   "key": "QGJYTBTT",
+   "campos": {
+    "title": [
+     "Tema 01 teoría del consumo implicaciones contrastables y extensiones ii",
+     "Tema 01 teoría del consumo implicaciones contrastables y extensiones II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4036,
+   "key": "DTR2DGU5",
+   "campos": {
+    "title": [
+     "Tema 01 teoría del consumo modelo básico ii",
+     "Tema 01 teoría del consumo modelo básico II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4040,
+   "key": "IXK9QAX6",
+   "campos": {
+    "title": [
+     "Tema 03 el gobierno deuda publica y modelos de equilibrio general aplicados",
+     "Tema 03 el gobierno deuda pública y modelos de equilibrio general aplicados"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4129,
+   "key": "D8RLVCKP",
+   "campos": {
+    "title": [
+     "Crecimiento económico ii",
+     "Crecimiento económico II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4141,
+   "key": "WAMEG5LK",
+   "campos": {
+    "title": [
+     "Teoría de la inversión ii",
+     "Teoría de la inversión II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4143,
+   "key": "5URFC5EJ",
+   "campos": {
+    "title": [
+     "Teoría del consumo ii",
+     "Teoría del consumo II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4144,
+   "key": "2BE362J2",
+   "campos": {
+    "title": [
+     "Teoría del consumo iii",
+     "Teoría del consumo III"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4195,
+   "key": "9CWJ8TZC",
+   "campos": {
+    "title": [
+     "Diálogos iv república",
+     "Diálogos IV república"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4196,
+   "key": "8E94LB5F",
+   "campos": {
+    "title": [
+     "República libro iv",
+     "República libro IV"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4302,
+   "key": "B35C9I5S",
+   "campos": {
+    "title": [
+     "Modernización gestión publica",
+     "Modernización gestión pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4332,
+   "key": "WHB2IEE5",
+   "campos": {
+    "title": [
+     "Gestión publica",
+     "Gestión pública"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4445,
+   "key": "UJ96VTUF",
+   "campos": {
+    "title": [
+     "Manual de contabilidad básica ii",
+     "Manual de contabilidad básica II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 4453,
+   "key": "RZVS9D5T",
+   "campos": {
+    "title": [
+     "Diálogos ii",
+     "Diálogos II"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 9893,
+   "key": "SAMZDETK",
+   "campos": {
+    "nameOfAct": [
+     "Decreto Legislativo N.° 1280. Ley marco gestion servicios saneamiento",
+     "Decreto Legislativo N.° 1280. Ley marco gestión servicios saneamiento"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10118,
+   "key": "8LVRKRBU",
+   "campos": {
+    "nameOfAct": [
+     "Decreto Supremo N.° 011-2012-ED. Reglamento ley general de educacion",
+     "Decreto Supremo N.° 011-2012-ED. Reglamento ley general de educación"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10122,
+   "key": "9YI6ZRAR",
+   "campos": {
+    "nameOfAct": [
+     "Ley N.° 30512. Institutos escuelas educacion superior",
+     "Ley N.° 30512. Institutos escuelas educación superior"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10134,
+   "key": "6LHZBFGP",
+   "campos": {
+    "nameOfAct": [
+     "Ley N.° 28044. General de educacion",
+     "Ley N.° 28044. General de educación"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10179,
+   "key": "Z4Q39HFQ",
+   "campos": {
+    "nameOfAct": [
+     "Ley N.° 27815. Código etica funcion pública y reglamento",
+     "Ley N.° 27815. Código etica función pública y reglamento"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 10596,
+   "key": "HNGN85ZB",
+   "campos": {
+    "nameOfAct": [
+     "Directiva N.° 0005-2025-EF. Bases estandar procedimientos seleccion",
+     "Directiva N.° 0005-2025-EF. Bases estandar procedimientos selección"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 11488,
+   "key": "J445VCQQ",
+   "campos": {
+    "title": [
+     "Exposición de motivos del Proyecto de Ley N.° 00098/2026-CD de delegación de facultades legislativas (Oficio N.° 245-2026-PR), 436 pp.",
+     "Exposición de motivos del Proyecto de Ley N.° 00098/2026-CD de delegación de facultades legislativas (Oficio N.° 245-2026-PR), 436 pp"
+    ]
+   },
+   "etiquetas": null
+  },
+  {
+   "itemID": 13372,
+   "key": "F5EX8LXY",
+   "campos": {
+    "title": [
+     "Ley N.° 29394. Ley de institutos y escuelas de educacion superior",
+     "Ley N.° 29394. Ley de institutos y escuelas de educación superior"
+    ],
+    "nameOfAct": [
+     "Ley N.° 29394. Ley de institutos y escuelas de educacion superior",
+     "Ley N.° 29394. Ley de institutos y escuelas de educación superior"
+    ]
+   },
+   "etiquetas": null
+  }
+ ],
+ "revisar": []
+}
