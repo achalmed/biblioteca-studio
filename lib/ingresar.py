@@ -388,7 +388,7 @@ def plan(obras: list[dict], ex: dict, esquema: dict, etiqueta: str, coleccion: s
              "calibre": {"title": o.get("titulo", ""), "authors": _autores_calibre(o.get("autores") or []),
                          "publisher": o.get("revista") or o.get("editorial") or "",
                          "pubdate": str((o.get("fecha") if o.get("expediente") else "") or o.get("anio") or ""),
-                         "identifiers": ",".join(x for x in ids if x), "tags": ", ".join(materias + [etiqueta]),
+                         "identifiers": ",".join(x for x in ids if x), "tags": _cargar("biblioteca_escribir", RAIZ / "lib" / "escribir.py").etiquetas_vigentes(materias + [etiqueta]),
                          "languages": IDIOMAS.get(str(o.get("idioma") or "en")[:2], "eng"), "#item_type": item_type,
                          "#clasificador": clasificador},
              "zotero": {"tipo": tipo, "campos": campos_zotero(o, tipo, esquema, clave, hoy), "creadores": creadores,

@@ -178,3 +178,16 @@ def test_ningun_escritor_de_la_ingesta_escribe_el_genero_en_la_unidad_docente():
             if "#clasificador:" in linea and not linea.lstrip().startswith(("#", "|")):
                 culpables.append(f"{ruta.relative_to(REPO)}:{n}")
     assert not culpables, culpables
+
+
+def test_un_escritor_no_vuelve_a_poner_una_etiqueta_obsoleta():
+    """§2.27: la etiqueta que se fue a otra columna se quita; la que tiene otra por destino pasa a ella."""
+    voc = escribir._vocabulario().cargar()["etiquetas"]
+    obsoletas = {n: str(f.get("destino") or "") for n, f in voc.items() if (f or {}).get("estado") == "obsoleta"}
+    vigente = next(n for n, f in voc.items() if (f or {}).get("estado") == "vigente")
+    a_columna = [n for n, d in obsoletas.items() if not d or d.startswith("#")]
+    assert a_columna and escribir.etiquetas_vigentes(f"{vigente}, " + ", ".join(a_columna) + f", {vigente}") == vigente
+    for n, d in obsoletas.items():
+        if d and not d.startswith("#"):
+            assert escribir.etiquetas_vigentes([n]) == d
+    assert escribir.etiquetas_vigentes([]) == ""

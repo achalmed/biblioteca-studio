@@ -71,6 +71,24 @@ def campos_de_tipo(rotulo, defecto: str | None = None) -> list[str]:
     return [x for k, valor in campos.items() for x in ("--field", f"{k}:{valor}")]
 
 
+def etiquetas_vigentes(etiquetas) -> str:
+    """Las etiquetas que un escritor va a poner, sin las obsoletas (§2.27): la que tiene otra etiqueta por destino pasa a
+    ella; la que se fue a otra columna (`#sub_tipo:…`) o no tiene destino se quita. Admite lista o texto con comas y
+    devuelve el texto que espera `calibredb`. Así una ficha vieja o un catalogador no reabren una campaña cerrada."""
+    fichas = _vocabulario().cargar()["etiquetas"]
+    if isinstance(etiquetas, str):
+        etiquetas = [t.strip() for t in etiquetas.split(",")]
+    salida = []
+    for t in etiquetas:
+        ficha = fichas.get(t) or {}
+        if ficha.get("estado") == "obsoleta":
+            destino = str(ficha.get("destino") or "")
+            t = "" if (not destino or destino.startswith("#")) else destino
+        if t and t not in salida:
+            salida.append(t)
+    return ", ".join(salida)
+
+
 def rotulo_conocido(rotulo) -> bool:
     return _vocabulario().tipo_documental(rotulo) is not None
 

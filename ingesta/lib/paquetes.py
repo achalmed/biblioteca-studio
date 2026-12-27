@@ -65,7 +65,7 @@ def libro_sin_principal(fam, carpeta, adjuntos, aplicar):
     m = re.search(r"(?:Added book ids?|ID de libros? a[ñn]adidos?|ids?)\s*:\s*([0-9]+)", out.stdout + out.stderr, re.I)
     if not m: print(f"  [ERROR] add falló: {(out.stdout + out.stderr)[:160]}"); return None
     bid = m.group(1)
-    run("set_metadata", bid, "--field", f"series:{sp['serie']}", "--field", f"series_index:{anio}", "--field", f"tags:{sp['tags']}", *E.campos_de_tipo(sp["clasificador"]),
+    run("set_metadata", bid, "--field", f"series:{sp['serie']}", "--field", f"series_index:{anio}", "--field", f"tags:{E.etiquetas_vigentes(sp['tags'])}", *E.campos_de_tipo(sp["clasificador"]),
         "--field", f"#item_type:{sp['item_type']}", "--field", f"identifiers:norma:ley_{sp['leyes'][anio]}", "--field", f"pubdate:{int(anio) - 1}-01-01 05:00:00+00:00", "--field", "publisher:Diario Oficial El Peruano")
     lst = run("list", "--search", f"id:{bid}", "--fields", "formats", "--for-machine")
     ruta = json.loads(lst.stdout)[0]["formats"][0]

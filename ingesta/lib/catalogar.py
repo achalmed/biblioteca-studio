@@ -106,7 +106,7 @@ def main():
         if bid:
             print(f"  [=] ya en Calibre (id {bid}): se completan columnas y registro sin duplicar")
         else:
-            out = run("add", "--title", r["titulo"], "--authors", r["autores"], "--tags", r["tags"], "--languages", "spa", "--automerge", "ignore", str(src))
+            out = run("add", "--title", r["titulo"], "--authors", r["autores"], "--tags", E.etiquetas_vigentes(r["tags"]), "--languages", "spa", "--automerge", "ignore", str(src))
             m = re.search(r"(?:Added book ids?|ID de libros? a[ñn]adidos?|ids?)\s*:\s*([0-9]+)", out.stdout + out.stderr, re.I)
             if not m:
                 print(f"  [ERROR] add falló: {r['origen']} → {(out.stdout + out.stderr).strip()[:160]}"); continue
@@ -116,7 +116,7 @@ def main():
         if r.get("editorial"): campos += ["--field", f"publisher:{r['editorial']}"]
         if r.get("fecha"): campos += ["--field", f"pubdate:{fecha_calibre(r['fecha'])}"]
         if r.get("identificador"): campos += ["--field", f"identifiers:{r['identificador']}"]
-        if r.get("tags"): campos += ["--field", f"tags:{r['tags']}"]
+        if E.etiquetas_vigentes(r.get("tags") or ""): campos += ["--field", f"tags:{E.etiquetas_vigentes(r['tags'])}"]
         if r.get("serie"): campos += ["--field", f"series:{r['serie']}", "--field", f"series_index:{r.get('serie_index') or 1}"]
         sm = run("set_metadata", bid, *campos)
         if sm.returncode: print(f"  [WARN] set_metadata {bid}: {(sm.stdout + sm.stderr).strip()[:160]}")
