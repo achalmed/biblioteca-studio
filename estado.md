@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M3 local aplicada** (§2.24; aprobada por el autor): 1 269 vacíos de Calibre rellenados sin salir a la red (páginas 1 066, ISBN 173, clave de norma 16, resumen 7, DOI 4, editorial 3); línea base rehecha | `migraciones/m3-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3_2026-12-27/` |
 | 2026-12-27 | **M2 aplicada: el tipo documental en su columna** (§2.20 a §2.22; aprobada por el autor): 435 ítems en Zotero y 4 024 valores en Calibre por la puerta; `#clasificador` no docente de 2 380 libros a 45; `#sub_tipo` con el vocabulario (1 203 libros); la ingesta traduce el género al escribir (`vocabulario/generos.yml`); filas obsoletas sin uso borradas del vocabulario; línea base rehecha | `migraciones/m2-2026-12-27/`, `migraciones/zotero-m2-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M2_2026-12-27/` y `…/puerta/migraciones/zotero/`; `python3 auditoria/main.py` |
 | 2026-12-27 | **M1 aplicada: la higiene en Calibre y en Zotero con las mismas reglas** (§2.19, con las seis decisiones del autor; aprobada por el autor y aplicada el mismo día por la puerta: 99 valores en Calibre y 68 ítems en Zotero, leídos de vuelta; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M1_2026-12-27/` y `…/puerta/migraciones/zotero/`; línea base de la auditoría rehecha): `migraciones/higiene.py`, `pasos/m1.py` y `zotero_higiene.py`; criterio único para la forma de una editorial | `migraciones/m1-2026-12-27/` y `migraciones/zotero-higiene-2026-12-27/` (plan, propuesta, resumen); `tests/calibre/test_higiene.py` |
 | 2026-12-27 | **El vocabulario cerrado y su guarda en la puerta** (§2.18; paso M0 del programa de metadatos, `meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`; fusionado en `main` el mismo día, sin empujar): `vocabulario/` (412 etiquetas, 88 con concepto UNESCO; unidad docente, subtipos, idiomas, editoriales); `lib/vocabulario.py` niega en la puerta el valor que no esté (salida 65) y avisa del obsoleto; la suite `auditoria` (solo lee) con su línea base. Ningún dato cambió | `python3 lib/vocabulario.py verificar --biblioteca "$CALIBRE_DB"`; `python3 auditoria/main.py`; `tests/calibre/test_vocabulario.py`, `tests/auditoria` |
@@ -97,8 +98,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
-- 2026-12-27 · dueño: director · **M3 local está simulada y no se aplica** (§2.24; rama `wip/2026-12-27-m3`, sin
-  confirmar): aplicarla pide el sí del autor, Calibre cerrado y el SSD. Después, M3 con fuentes abiertas (red).
+- 2026-12-27 · dueño: director · **M3 con fuentes abiertas** (Crossref, OpenLibrary; sale a la red, §2.24): escribirla y
+  simularla; es la que puede traer resúmenes, editoriales y fechas. Y 73 libros con ISBN ambiguo, a mano.
 - 2026-12-27 · dueño: director · **342 ítems de Zotero con la fecha `0101-01-01`** (la fecha vacía de Calibre): vaciarla
   por la puerta de Zotero y hallar qué la publicó, para que no vuelva.
 - 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,

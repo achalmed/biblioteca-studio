@@ -437,7 +437,7 @@ es, y eso ya lo dice la editorial. La regla entró en `migraciones/pasos/m2.py` 
   al aplicado) como `zotero-m2-2026-12-27-deshacer.json`; desde entonces el nombre lleva la hora. Para deshacer las
   dos, primero la segunda (`…-b-deshacer.json`).
 
-### §2.24 M3 rellena solo vacíos, primero con lo que ya está en la máquina (2026-12-27; simulada, no aplicada)
+### §2.24 M3 rellena solo vacíos, primero con lo que ya está en la máquina (2026-12-27; aplicada)
 
 M3 se parte en dos. **M3 local** (`migraciones/pasos/m3.py`) no sale a la red y nunca cambia un valor que el libro ya
 tiene: páginas del PDF (`pdfinfo`), el ISBN de un libro o el DOI de un artículo cuando las primeras páginas lo rotulan y
@@ -452,7 +452,8 @@ local le prepara el terreno, porque sin identificador no hay cotejo.
 - **A mano**: el libro cuyo texto da varios ISBN (impreso, electrónico, obra completa) y el ISBN que saldría para dos
   libros o que otro ya lleva.
 - Simulación del 2026-12-27 (`migraciones/m3-2026-12-27/`): 1 269 valores; páginas 1 066, ISBN 173, clave de norma 16,
-  resumen 7, DOI 4, editorial 3. Sin páginas quedarían 259 (243 no tienen archivo).
+  resumen 7, DOI 4, editorial 3. **Aplicada el mismo día** con el sí del autor («Aplica M3»), leída de vuelta sin
+  diferencias; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3_2026-12-27/`. Sin páginas quedan 259.
 
 ## 3. KOReader
 
