@@ -517,6 +517,16 @@ Medido antes de escribir nada, y sin aplicar ninguna campaña:
 - **Variantes**: quedan 5 grupos (p. ej. «Jeffrey M| Wooldridge» y «Jeffrey M.| Wooldridge»); se unen a mano en Calibre
   en dos minutos, y moverían tres carpetas.
 
+### §2.30 M6: los huecos se cierran solos; los duplicados los decide el autor con la evidencia (2026-12-27)
+
+- **Huecos**: los 59 libros sin ítem eran leyes y sentencias del 22 y 23 de diciembre que esperaban en la cola;
+  `lib/importar_zotero.py --aplicar` los creó por la puerta (59 nuevos, 0 dudosos) y ya ningún libro está sin
+  `#zotero_key`. Los 98 ítems de Zotero sin libro se aceptan (decisión 6 de §2.19).
+- **Duplicados**: `migraciones/m6_informe.py` (solo lee) agrupa por identificador y por título y autor y calcula la suma
+  de cada PDF. De 44 grupos, **ninguno es el mismo archivo byte a byte**: son ediciones, traducciones, versiones de una
+  norma o sesiones de un curso con el mismo título. Fundir borra un registro y no se hace sin leer: el informe queda en
+  `migraciones/m6-2026-12-27/duplicados.tsv` y la orden es `lib/ingresar.py fundir <lista.json> --aplicar`.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

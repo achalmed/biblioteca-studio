@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M6** (§2.30): 59 leyes y sentencias de la cola ya tienen ítem en Zotero (ningún libro sin `#zotero_key`); informe de 44 grupos de candidatos a duplicado con la suma de cada archivo, ninguno idéntico | `migraciones/m6-2026-12-27/duplicados.tsv`; `python3 migraciones/m6_informe.py` |
 | 2026-12-27 | **M5 mecánica aplicada: los títulos** (§2.28): 140 en Calibre y 146 en Zotero (romanos, tildes de lista cerrada, punto final); mueve carpetas, y ningún archivo ni adjunto quedó suelto. **M4 medido** (§2.29): nada de los autores se corrige sin leer o sin mover 1 416 carpetas | `migraciones/m5-2026-12-27/` (con `plan-inverso.json`), `migraciones/zotero-m5-2026-12-27*/` |
 | 2026-12-27 | **La fecha vacía de Calibre fuera de Zotero** (§2.26): 342 ítems con «0101-01-01» quedan sin fecha; la causa ya no existe en el sincronizador | `migraciones/zotero-fecha-vacia-2026-12-27*/` |
 | 2026-12-27 | **M3R aplicada: el cotejo con Crossref y Open Library** (§2.25; aprobada por el autor): 238 vacíos de Calibre (resumen 136, editorial 41, páginas 37, fecha 24), solo de quien tiene DOI o ISBN y con el título cotejado; línea base rehecha | `migraciones/m3r-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3R_2026-12-27/` |
@@ -109,9 +110,9 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M3R** (`migraciones/m3r-2026-12-27/propuesta.tsv`): 10
   libros cuyo ISBN o DOI devuelve otro título (varios son identificadores equivocados: Calibre 755, 1067, 10093, 11142),
   43 editoriales que la biblioteca no conoce (decidir su forma) y 73 libros con ISBN ambiguo de M3.
-- 2026-12-27 · dueño: director · **Dos pares que M3 dejó a la vista** (mismo identificador, 20 → 22 grupos): Calibre 145 y
-  2017 (el mismo artículo, en inglés y en español, un DOI) y 10883 y 11591 (la Ley 26300 y su texto con modificatorias).
-  Decidir si son duplicados o versiones (M5).
+- 2026-12-27 · dueño: **el autor** (decidir) · **44 grupos de candidatos a duplicado** (§2.30): ninguno es el mismo
+  archivo; decidir cuáles se funden con `migraciones/m6-2026-12-27/duplicados.tsv` a la vista (entre ellos Calibre 145 y
+  2017, el mismo artículo en dos idiomas, y 10883 y 11591, la Ley 26300 y su texto con modificatorias).
 - 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
   que M2 llevó a `#sub_tipo`. Les falta materia (M3). Y decidir si `#sub_tipo` se publica a Zotero (hoy no cruza).
 - 2026-12-27 · dueño: director · **4 libros con `documento_oficial` y sin editorial** (§2.23) y 2 con la etiqueta
