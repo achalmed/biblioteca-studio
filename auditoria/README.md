@@ -3,7 +3,7 @@ tipo: readme
 estado: activo
 creado: 2026-12-27
 ---
-# auditoria
+# auditoria/ — las cifras de los metadatos de la biblioteca, en solo lectura
 
 <!-- suite:inicio -->
 **Suite `auditoria`** · objetivo *biblioteca* · estado *activo* · python · interfaz cli

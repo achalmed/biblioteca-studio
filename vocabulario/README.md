@@ -3,7 +3,7 @@ tipo: readme
 estado: activo
 creado: 2026-12-27
 ---
-# vocabulario
+# vocabulario/ — el vocabulario cerrado que la puerta de escritura exige
 
 El vocabulario cerrado de la biblioteca (`docs/decisiones.md` §2.18; modelo de metadatos §4.4). Es dato, no una
 suite: lo lee `lib/vocabulario.py`, que la puerta de escritura llama antes de cada escritura en Calibre.
