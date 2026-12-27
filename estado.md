@@ -116,7 +116,7 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 - 2026-12-27 · dueño: **el autor** (decidir) · **44 grupos de candidatos a duplicado** (§2.30): ninguno es el mismo
   archivo; decidir cuáles se funden con `migraciones/m6-2026-12-27/duplicados.tsv` a la vista (entre ellos Calibre 145 y
   2017, el mismo artículo en dos idiomas, y 10883 y 11591, la Ley 26300 y su texto con modificatorias).
-- 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
+- 2026-12-27 · dueño: director · **387 libros sin ninguna etiqueta** (eran 195): 192 tenían solo una etiqueta de tipo,
   que M2 llevó a `#sub_tipo`. Les falta materia (M3). Y decidir si `#sub_tipo` se publica a Zotero (hoy no cruza).
 - 2026-12-27 · dueño: director · **4 libros con `documento_oficial` y sin editorial** (§2.23) y 2 con la etiqueta
   `informe_tecnico` y otro subtipo: ponerles editorial o revisarlos a mano; son las últimas etiquetas de tipo.
