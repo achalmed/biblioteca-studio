@@ -1,0 +1,18 @@
+# vocabulario/idiomas.yml — el idioma de una obra y su forma en cada sistema (modelo de metadatos §2.1 y §6.3).
+# La clave es ISO 639-2, lo que guarda Calibre; `iso639_1` va a Zotero, Quarto y el frontmatter; `babel`, a `langid`
+# de biblatex; `variantes`, lo que aparece escrito de otro modo y debe leerse como esta clave.
+esquema: 1
+idiomas:
+  spa: {rotulo: "español", iso639_1: es, babel: spanish, variantes: [SPA, es-ES, es-PE, Spanish, "Español", espanol]}
+  eng: {rotulo: "inglés", iso639_1: en, babel: english, variantes: [ENG, en-US, en-GB, English]}
+  por: {rotulo: "portugués", iso639_1: pt, babel: portuguese, variantes: [pt-BR, Portuguese]}
+  fra: {rotulo: "francés", iso639_1: fr, babel: french, variantes: [fre, French]}
+  deu: {rotulo: "alemán", iso639_1: de, babel: ngerman, variantes: [ger, German]}
+  ita: {rotulo: "italiano", iso639_1: it, babel: italian, variantes: [Italian]}
+  rus: {rotulo: "ruso", iso639_1: ru, babel: russian, variantes: [Russian]}
+  ara: {rotulo: "árabe", iso639_1: ar, babel: arabic, variantes: [Arabic]}
+  cat: {rotulo: "catalán", iso639_1: ca, babel: catalan, variantes: []}
+  pol: {rotulo: "polaco", iso639_1: pl, babel: polish, variantes: []}
+  lat: {rotulo: "latín", iso639_1: la, babel: latin, variantes: []}
+  que: {rotulo: "quechua", iso639_1: qu, babel: "", variantes: []}
+  aym: {rotulo: "aimara", iso639_1: ay, babel: "", variantes: []}

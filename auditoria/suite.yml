@@ -1,0 +1,23 @@
+# auditoria/suite.yml — suite auditoria: las cifras de los metadatos de Calibre y Zotero, en solo lectura.
+# Contrato: core/suite.schema.yml; core/suites.py validar lo comprueba y generar escribe los índices y README.
+id: auditoria
+objetivo: biblioteca
+resumen: 'Cuenta en solo lectura los vacíos, las formas fuera de norma, los valores fuera del vocabulario, los duplicados probables y las diferencias entre Calibre y Zotero, y dice si alguna cifra empeoró.'
+escribe_en:
+- ninguno
+simula_por_defecto: true
+comandos:
+- 'python3 main.py                       # la tabla de cifras'
+- 'python3 main.py --json                # cifras y ejemplos (calibre_id) en JSON'
+- 'python3 main.py --guardar             # además deja auditoria.json en el estado de usuario'
+- 'python3 main.py --linea-base linea-base.json   # sale 1 si alguna cifra empeoró'
+estado: activo
+creado: 2026-12-27
+entrada: metadata.db y zotero.sqlite (mode=ro)
+lee_de:
+- biblioteca
+- zotero
+depende_de:
+- lib/vocabulario.py
+pruebas: python3 -m pytest tests/auditoria
+nota: 'toda cifra es «cuanto menos, mejor»; lo que cuenta lo resuelven las campañas de migraciones/. La línea base versionada (linea-base.json) se rehace al cerrar cada campaña.'

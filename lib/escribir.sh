@@ -61,6 +61,12 @@ _puerta_raiz() {
 : "${PUERTA_CONSERVAR_CALIBRE:=5}"
 : "${PUERTA_CONSERVAR_ZOTERO:=3}"
 PUERTA_PY="$_PUERTA_LIB/escribir.py"
+PUERTA_VOCABULARIO_PY="$_PUERTA_LIB/vocabulario.py"
+
+# _puerta_vocabulario SUBCOMANDO ARGS… — niega (65) el calibredb que escribiría un valor fuera de vocabulario/ (M0).
+_puerta_vocabulario() {
+    "${CORE_PYTHON:-/usr/bin/python3}" "$PUERTA_VOCABULARIO_PY" validar-args "$@"
+}
 
 # puerta_candado_calibre — toma el candado de Calibre una sola vez por proceso (ocupado: sale 75).
 puerta_candado_calibre() {
@@ -147,12 +153,14 @@ calibredb_escribe() {
         return 1
     fi
     local sub="${1:?calibredb_escribe: falta el subcomando}"; shift
+    _puerta_vocabulario "$sub" "$@" || return 65
     "${CALIBREDB:-calibredb}" "$sub" --with-library "$PUERTA_BIBLIOTECA" "$@"
 }
 
 # calibredb_escribir ARGS… — lo mismo, estricto: con la puerta cerrada corta el proceso con 70 (lo usa ingesta).
 calibredb_escribir() {
     [ "${PUERTA_CALIBRE:-}" = abierta ] || _puerta_falla 70 "calibredb $1 con la puerta cerrada (abra antes la puerta)"
+    _puerta_vocabulario "$@" || _puerta_falla 65 "calibredb $1 con un valor fuera del vocabulario"
     "${CALIBREDB:-calibredb}" --with-library "$PUERTA_BIBLIOTECA" "$@"
 }
 

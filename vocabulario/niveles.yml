@@ -1,0 +1,10 @@
+# vocabulario/niveles.yml — nivel de formación al que se dirige una obra (`dcterms:educationLevel`).
+# PROPUESTA: la columna `#nivel` aún no existe (decisión 4 de la propuesta del 2026-12-27); hasta que el autor la
+# apruebe, la puerta no valida nada contra este archivo.
+esquema: 1
+niveles:
+  preuniversitario: {rotulo: "Preuniversitario", estado: propuesta}
+  pregrado: {rotulo: "Pregrado", estado: propuesta}
+  posgrado: {rotulo: "Posgrado", estado: propuesta}
+  profesional: {rotulo: "Profesional", estado: propuesta}
+  divulgacion: {rotulo: "Divulgación", estado: propuesta}

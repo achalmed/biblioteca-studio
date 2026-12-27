@@ -28,7 +28,7 @@ las suites de fuentes) y el README de la suite que se toque. Concreta `~/Documen
 - **Los relojes de lectura no se copian entre sí**: `#ko_tiempo`, `#zot_tiempo`; `#tiempo_estudio` los suma.
 - **Una sola biblioteca y subir no es catalogar**: ningún proyecto guarda copias ni enlaces a PDF (referencia por
   `calibre_id`, `zotero_key`, `clave_bibtex`; la ruta la da `core/py-common/biblioteca.py`); antes de `calibredb add`
-  se deduplica por huella y título; no se inventan grafías de autor ni etiquetas fuera del vocabulario cerrado.
+  se deduplica por huella y título; no se inventan grafías de autor ni valores fuera de `vocabulario/` (la puerta los niega, §2.18).
 - **La ficha canónica vive en `catalogacion/fichas/`** (D12): `ingesta/fichas/` es borrador temporal fuera de git.
 - **Lo que otros repos usan es contrato**: `manifiesto/` (módulo cargado por ruta, `main.py bib`), los nombres que
   escriben `fichas` y `lecturas`, `bibliografia:` del `curso.yml` (`docs/consumidores.md`, `docs/arquitectura.md` §6).

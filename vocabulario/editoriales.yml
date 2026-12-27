@@ -1,0 +1,30 @@
+# vocabulario/editoriales.yml — una forma por editorial (modelo de metadatos §2, `publisher`).
+# La clave es la forma única; `variantes`, las grafías que la puerta avisa y la campaña M1 reemplaza. Una editorial
+# que no aparece aquí se admite: esto no es una lista cerrada, es la lista de las que tienen más de una grafía.
+# Sembrado el 2026-12-27 con los grupos que solo difieren en tildes, mayúsculas, artículo inicial o razón social.
+esquema: 1
+editoriales:
+  "Alianza Editorial":
+    variantes: ["Alianza Editorial, S. A."]
+  "American Economic Review":
+    variantes: ["The American Economic Review"]
+  "Econométrica":
+    variantes: ["Econometrica"]
+  "Editorial Gedisa, S.A.":
+    variantes: ["Editorial Gedisa"]
+  "Editorial Limusa, S.A. de C.V.":
+    variantes: ["Editorial Limusa, S. A. de C. V."]
+  "Editorial Reverté, S.A.":
+    variantes: ["Editorial Reverté"]
+  "The Journal of Human Resources":
+    variantes: ["Journal of Human Resources"]
+  "McGraw-Hill":
+    variantes: ["McGraw-Hill, LLC", "McGraw-Hill, Inc."]
+  "The McGraw-Hill Companies, Inc.":
+    variantes: ["The McGraw-Hill Companies Inc."]
+  "Pearson Education":
+    variantes: ["Pearson Education, Inc."]
+  "Unión Editorial":
+    variantes: ["Unión Editorial, S.A."]
+  "University of Chicago Press":
+    variantes: ["The University of Chicago Press"]

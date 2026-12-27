@@ -1,0 +1,23 @@
+# vocabulario/subtipos.yml — los valores de `#sub_tipo` (modelo de metadatos §3.2): el refinamiento del tipo que
+# Zotero guarda en su campo base `type` (reportType, thesisType, presentationType…) y biblatex en `type`.
+# Solo cuando `#item_type` no basta para citar o buscar.
+esquema: 1
+subtipos:
+  documento_de_trabajo: {rotulo: "Documento de trabajo", estado: vigente}
+  guia: {rotulo: "Guía", estado: vigente}
+  documento_oficial: {rotulo: "Documento oficial", estado: vigente}
+  monografia: {rotulo: "Monografía", estado: vigente}
+  informe_tecnico: {rotulo: "Informe técnico", estado: vigente}
+  diapositivas: {rotulo: "Diapositivas", estado: vigente}
+  tutorial: {rotulo: "Tutorial", estado: vigente}
+  lineamientos: {rotulo: "Lineamientos", estado: vigente}
+  compendio: {rotulo: "Compendio", estado: vigente}
+  folleto: {rotulo: "Folleto", estado: vigente}
+  resumen_ejecutivo: {rotulo: "Resumen ejecutivo", estado: vigente}
+  organigrama: {rotulo: "Organigrama", estado: vigente}
+  tesis_licenciatura: {rotulo: "Tesis de licenciatura", estado: vigente}
+  tesis_maestria: {rotulo: "Tesis de maestría", estado: vigente}
+  tesis_doctoral: {rotulo: "Tesis doctoral", estado: vigente}
+  estandar: {rotulo: "Estándar", estado: vigente}
+  "Institutional report": {estado: obsoleta, destino: informe_tecnico}
+  "Keynote speech": {estado: obsoleta, destino: diapositivas}

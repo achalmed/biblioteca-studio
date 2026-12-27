@@ -1,0 +1,423 @@
+# vocabulario/etiquetas.yml — el vocabulario cerrado de las etiquetas de la biblioteca (modelo de metadatos §4.4).
+# Una fila por etiqueta; la clave es el valor que se escribe en Calibre. La puerta (lib/vocabulario.py) niega
+# la que no esté aquí. Añadir un término es añadir una fila; nunca una etiqueta suelta en la ventana de Calibre.
+#   rotulo  cómo se muestra            faceta  materia | metodo | enfoque | fuente_datos | tipo | nivel | proyecto
+#   estado  vigente | revisar (espera una decisión; se admite) | obsoleta (se admite con aviso hasta su campaña)
+#   destino a qué pasa una obsoleta (otra etiqueta, o «#columna:valor»)        padre  la etiqueta más amplia
+#   fuente  unesco (con su uri) | local
+# Sembrado el 2026-12-27 desde las etiquetas vivas y el tesauro UNESCO (calibre_id 10508); la faceta y el padre de
+# las locales se completan en la campaña M1.
+esquema: 1
+etiquetas:
+  "47": {rotulo: "47", faceta: materia, estado: vigente, fuente: local}
+  "Constitución económica": {rotulo: "Constitución económica", faceta: materia, estado: obsoleta, destino: constitucion_economica, fuente: local}
+  "Derecho constitucional": {rotulo: "Derecho constitucional", faceta: materia, estado: obsoleta, destino: derecho_constitucional, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5311"}
+  "Economía": {rotulo: "Economía", faceta: materia, estado: obsoleta, destino: economia, fuente: local}
+  "Historia constitucional del Perú": {rotulo: "Historia constitucional del Perú", faceta: materia, estado: obsoleta, destino: historia_constitucional_del_peru, fuente: local}
+  ICF: {rotulo: ICF, faceta: materia, estado: obsoleta, destino: icf, fuente: local}
+  Keynesianismo: {rotulo: Keynesianismo, faceta: materia, estado: obsoleta, destino: keynesianismo, fuente: local}
+  Monetarismo: {rotulo: Monetarismo, faceta: materia, estado: obsoleta, destino: monetarismo, fuente: local}
+  "Perú": {rotulo: "Perú", faceta: materia, estado: obsoleta, destino: peru, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept794"}
+  "Proyecto Genoma Humano": {rotulo: "Proyecto Genoma Humano", faceta: materia, estado: obsoleta, destino: proyecto_genoma_humano, fuente: local}
+  USAID: {rotulo: USAID, faceta: materia, estado: obsoleta, destino: usaid, fuente: local}
+  XXY: {rotulo: XXY, faceta: materia, estado: obsoleta, destino: xxy, fuente: local}
+  administracion: {rotulo: "Administración", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept668"}
+  aeronautica: {rotulo: aeronautica, faceta: materia, estado: vigente, fuente: local}
+  albinismo: {rotulo: Albinismo, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept17146"}
+  algebra: {rotulo: "Álgebra", faceta: materia, estado: vigente, padre: matematicas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2018"}
+  algebra_lineal: {rotulo: "algebra lineal", faceta: materia, estado: vigente, fuente: local}
+  algoritmos: {rotulo: algoritmos, faceta: materia, estado: vigente, fuente: local}
+  "alteraciones genéticas": {rotulo: "alteraciones genéticas", faceta: materia, estado: obsoleta, destino: alteraciones_geneticas, fuente: local}
+  alteraciones_geneticas: {rotulo: "alteraciones genéticas", faceta: materia, estado: vigente, fuente: local}
+  analisis_financiero: {rotulo: "analisis financiero", faceta: materia, estado: vigente, fuente: local}
+  analisis_matematico: {rotulo: "Análisis matemático", faceta: materia, estado: vigente, padre: matematicas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2246"}
+  analisis_numerico: {rotulo: "Análisis numérico", faceta: materia, estado: vigente, padre: analisis_matematico, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2250"}
+  analisis_real: {rotulo: "analisis real", faceta: materia, estado: vigente, fuente: local}
+  "anemia falciforme": {rotulo: "anemia falciforme", faceta: materia, estado: obsoleta, destino: anemia_falciforme, fuente: local}
+  anemia_falciforme: {rotulo: "anemia falciforme", faceta: materia, estado: vigente, fuente: local}
+  "anomalias-geneticas": {rotulo: "anomalias geneticas", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  anomalias_congenitas: {rotulo: "anomalías congénitas", faceta: materia, estado: vigente, fuente: local}
+  anomalias_cromosomicas: {rotulo: "anomalías cromosómicas", faceta: materia, estado: vigente, fuente: local}
+  "anomalías congénitas": {rotulo: "anomalías congénitas", faceta: materia, estado: obsoleta, destino: anomalias_congenitas, fuente: local}
+  "anomalías cromosómicas": {rotulo: "anomalías cromosómicas", faceta: materia, estado: obsoleta, destino: anomalias_cromosomicas, fuente: local}
+  anthropology: {rotulo: anthropology, faceta: materia, estado: vigente, fuente: local}
+  apa: {rotulo: apa, faceta: materia, estado: vigente, fuente: local}
+  aprendizaje: {rotulo: Aprendizaje, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5"}
+  aprendizaje_automatico: {rotulo: "aprendizaje automatico", faceta: materia, estado: vigente, fuente: local}
+  aproximacion_numerica: {rotulo: "aproximacion numerica", faceta: materia, estado: vigente, fuente: local}
+  argumentacion: {rotulo: argumentacion, faceta: materia, estado: vigente, fuente: local}
+  aritmetica: {rotulo: "Aritmética", faceta: materia, estado: vigente, padre: matematicas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2860"}
+  auditoria: {rotulo: auditoria, faceta: materia, estado: vigente, fuente: local}
+  autoritarismo: {rotulo: autoritarismo, faceta: materia, estado: vigente, fuente: local}
+  balanza_pagos: {rotulo: "balanza pagos", faceta: materia, estado: vigente, fuente: local}
+  banca: {rotulo: banca, faceta: materia, estado: vigente, fuente: local}
+  barreras_burocraticas: {rotulo: "barreras burocraticas", faceta: materia, estado: vigente, fuente: local}
+  "beneficios-tributarios": {rotulo: "beneficios tributarios", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  bicameralidad: {rotulo: bicameralidad, faceta: materia, estado: vigente, fuente: local}
+  bootstrap: {rotulo: bootstrap, faceta: materia, estado: vigente, fuente: local}
+  c_plus_plus: {rotulo: "c plus plus", faceta: materia, estado: vigente, fuente: local}
+  calculo: {rotulo: "Cálculo", faceta: materia, estado: vigente, padre: analisis_matematico, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4510"}
+  calculo_diferencial: {rotulo: "calculo diferencial", faceta: materia, estado: vigente, fuente: local}
+  calculo_integral: {rotulo: "calculo integral", faceta: materia, estado: vigente, fuente: local}
+  canon_estudio: {rotulo: "canon estudio", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  canon_miradas: {rotulo: "canon miradas", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  capacitacion: {rotulo: capacitacion, faceta: materia, estado: vigente, fuente: local}
+  cariotipo: {rotulo: cariotipo, faceta: materia, estado: vigente, fuente: local}
+  ciberseguridad: {rotulo: ciberseguridad, faceta: materia, estado: vigente, fuente: local}
+  ciclo_economico: {rotulo: "Ciclo económico", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept580"}
+  ciclos_economicos: {rotulo: "ciclos economicos", faceta: materia, estado: vigente, fuente: local}
+  ciencia_de_datos: {rotulo: "ciencia de datos", faceta: materia, estado: vigente, fuente: local}
+  ciencia_politica: {rotulo: "Ciencia política", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept568"}
+  ciencias_naturales: {rotulo: "Ciencias naturales", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept233"}
+  ciencias_sociales: {rotulo: "Ciencias sociales", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept380"}
+  cinematica: {rotulo: cinematica, faceta: materia, estado: vigente, fuente: local}
+  citogenetica: {rotulo: "citogenética", faceta: materia, estado: vigente, fuente: local}
+  "citogenética": {rotulo: "citogenética", faceta: materia, estado: obsoleta, destino: citogenetica, fuente: local}
+  combinatoria: {rotulo: combinatoria, faceta: materia, estado: vigente, fuente: local}
+  comercio_internacional: {rotulo: "Comercio internacional", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept3534"}
+  comunicaciones: {rotulo: comunicaciones, faceta: materia, estado: vigente, fuente: local}
+  congreso: {rotulo: congreso, faceta: materia, estado: revisar, fuente: local, nota: "¿materia o tipo documental? (modelo §3.5)"}
+  conicas: {rotulo: conicas, faceta: materia, estado: vigente, fuente: local}
+  "consejo genético": {rotulo: "consejo genético", faceta: materia, estado: obsoleta, destino: consejo_genetico, fuente: local}
+  consejo_genetico: {rotulo: "consejo genético", faceta: materia, estado: vigente, fuente: local}
+  constitucion_economica: {rotulo: "Constitución económica", faceta: materia, estado: vigente, fuente: local}
+  contabilidad: {rotulo: Contabilidad, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept1183"}
+  contabilidad_costos: {rotulo: "contabilidad costos", faceta: materia, estado: vigente, fuente: local}
+  contabilidad_financiera: {rotulo: "contabilidad financiera", faceta: materia, estado: vigente, fuente: local}
+  contabilidad_publica: {rotulo: "contabilidad publica", faceta: materia, estado: vigente, fuente: local}
+  contraloria: {rotulo: contraloria, faceta: materia, estado: vigente, fuente: local}
+  control_optimo: {rotulo: "control optimo", faceta: materia, estado: vigente, fuente: local}
+  crecimiento_economico: {rotulo: "Crecimiento económico", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept6828"}
+  criptografia: {rotulo: criptografia, faceta: materia, estado: vigente, fuente: local}
+  crisis_economica: {rotulo: "crisis economica", faceta: materia, estado: vigente, fuente: local}
+  cuenta_general: {rotulo: "cuenta general", faceta: materia, estado: vigente, fuente: local}
+  cuentas_nacionales: {rotulo: "cuentas nacionales", faceta: materia, estado: vigente, fuente: local}
+  cultura_popular: {rotulo: "cultura popular", faceta: materia, estado: vigente, fuente: local}
+  curiosidades: {rotulo: curiosidades, faceta: materia, estado: vigente, fuente: local}
+  "datafw-metodos": {rotulo: "datafw metodos", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  datos_abiertos: {rotulo: "Datos abiertos", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept17128"}
+  datos_panel: {rotulo: "datos panel", faceta: materia, estado: vigente, fuente: local}
+  "defectos congénitos": {rotulo: "defectos congénitos", faceta: materia, estado: obsoleta, destino: defectos_congenitos, fuente: local}
+  defectos_congenitos: {rotulo: "defectos congénitos", faceta: materia, estado: vigente, fuente: local}
+  deficit_habitacional: {rotulo: "deficit habitacional", faceta: materia, estado: vigente, fuente: local}
+  delegacion_facultades_2026: {rotulo: "delegacion facultades 2026", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  derecho: {rotulo: Derecho, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept546"}
+  derecho_constitucional: {rotulo: "Derecho constitucional", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5311"}
+  derecho_economico: {rotulo: "derecho economico", faceta: materia, estado: vigente, fuente: local}
+  derecho_internacional: {rotulo: "Derecho internacional", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept545"}
+  derecho_laboral: {rotulo: "Derecho laboral", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7719"}
+  derechos_humanos: {rotulo: "Derechos humanos", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept557"}
+  derivados_financieros: {rotulo: "derivados financieros", faceta: materia, estado: vigente, fuente: local}
+  desarrollo_productivo: {rotulo: "desarrollo productivo", faceta: materia, estado: vigente, fuente: local}
+  desarrollo_web: {rotulo: "desarrollo web", faceta: materia, estado: vigente, fuente: local}
+  desempleo: {rotulo: Desempleo, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4467"}
+  desestacionalizacion: {rotulo: desestacionalizacion, faceta: materia, estado: vigente, fuente: local}
+  desigualdad: {rotulo: desigualdad, faceta: materia, estado: vigente, fuente: local}
+  diagnostico_precoz: {rotulo: "diagnóstico precoz", faceta: materia, estado: vigente, fuente: local}
+  diagnostico_prenatal: {rotulo: "diagnóstico prenatal", faceta: materia, estado: vigente, fuente: local}
+  "diagnóstico precoz": {rotulo: "diagnóstico precoz", faceta: materia, estado: obsoleta, destino: diagnostico_precoz, fuente: local}
+  "diagnóstico prenatal": {rotulo: "diagnóstico prenatal", faceta: materia, estado: obsoleta, destino: diagnostico_prenatal, fuente: local}
+  diccionario: {rotulo: Diccionario, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7974"}
+  dictamen: {rotulo: dictamen, faceta: materia, estado: vigente, fuente: local}
+  didactica: {rotulo: didactica, faceta: materia, estado: vigente, fuente: local}
+  discapacidad: {rotulo: discapacidad, faceta: materia, estado: vigente, fuente: local}
+  "discapacidad intelectual": {rotulo: "discapacidad intelectual", faceta: materia, estado: obsoleta, destino: discapacidad_intelectual, fuente: local}
+  discapacidad_intelectual: {rotulo: "discapacidad intelectual", faceta: materia, estado: vigente, fuente: local}
+  discurso: {rotulo: Discurso, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8165"}
+  diseno_investigacion: {rotulo: "diseno investigacion", faceta: materia, estado: vigente, fuente: local}
+  "disgenesia gonadal": {rotulo: "disgenesia gonadal", faceta: materia, estado: obsoleta, destino: disgenesia_gonadal, fuente: local}
+  disgenesia_gonadal: {rotulo: "disgenesia gonadal", faceta: materia, estado: vigente, fuente: local}
+  distribuciones_muestrales: {rotulo: "distribuciones muestrales", faceta: materia, estado: vigente, fuente: local}
+  divulgacion_cientifica: {rotulo: "Divulgación científica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8279"}
+  documento_oficial: {rotulo: "documento oficial", faceta: tipo, estado: obsoleta, destino: "#sub_tipo:documento_oficial", fuente: local}
+  drepanocitos: {rotulo: drepanocitos, faceta: materia, estado: vigente, fuente: local}
+  econometria: {rotulo: "Econometría", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7867"}
+  econometria_bayesiana: {rotulo: "econometria bayesiana", faceta: materia, estado: vigente, fuente: local}
+  econometria_financiera: {rotulo: "econometria financiera", faceta: materia, estado: vigente, fuente: local}
+  economia: {rotulo: economia, faceta: materia, estado: vigente, fuente: local}
+  economia_ambiental: {rotulo: "economia ambiental", faceta: materia, estado: vigente, fuente: local}
+  economia_asiatica: {rotulo: "economia asiatica", faceta: materia, estado: vigente, fuente: local}
+  economia_computacional: {rotulo: "economia computacional", faceta: materia, estado: vigente, fuente: local}
+  economia_desarrollo: {rotulo: "economia desarrollo", faceta: materia, estado: vigente, fuente: local}
+  economia_descriptiva: {rotulo: "economia descriptiva", faceta: materia, estado: vigente, fuente: local}
+  economia_financiera: {rotulo: "economia financiera", faceta: materia, estado: vigente, fuente: local}
+  economia_general: {rotulo: "economia general", faceta: materia, estado: vigente, fuente: local}
+  economia_heterodoxa: {rotulo: "economia heterodoxa", faceta: materia, estado: vigente, fuente: local}
+  economia_internacional: {rotulo: "economia internacional", faceta: materia, estado: vigente, fuente: local}
+  economia_laboral: {rotulo: "economia laboral", faceta: materia, estado: vigente, fuente: local}
+  economia_marxista: {rotulo: "economia marxista", faceta: materia, estado: vigente, fuente: local}
+  economia_politica: {rotulo: "economia politica", faceta: materia, estado: vigente, fuente: local}
+  economia_regional: {rotulo: "Economía regional", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8751"}
+  ecuaciones_diferenciales: {rotulo: "ecuaciones diferenciales", faceta: materia, estado: vigente, fuente: local}
+  ecuaciones_diferenciales_parciales: {rotulo: "ecuaciones diferenciales parciales", faceta: materia, estado: vigente, fuente: local}
+  "edad materna": {rotulo: "edad materna", faceta: materia, estado: obsoleta, destino: edad_materna, fuente: local}
+  edad_materna: {rotulo: "edad materna", faceta: materia, estado: vigente, fuente: local}
+  edicion_superada: {rotulo: "edicion superada", faceta: materia, estado: vigente, fuente: local}
+  edicion_vigente: {rotulo: "edicion vigente", faceta: materia, estado: vigente, fuente: local}
+  educacion: {rotulo: "Educación", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2"}
+  educacion_secundaria: {rotulo: "educacion secundaria", faceta: materia, estado: vigente, fuente: local}
+  educacion_superior: {rotulo: "educacion superior", faceta: materia, estado: vigente, fuente: local}
+  electromagnetismo: {rotulo: Electromagnetismo, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept9529"}
+  empalme: {rotulo: empalme, faceta: materia, estado: vigente, fuente: local}
+  enaho: {rotulo: enaho, faceta: materia, estado: vigente, fuente: local}
+  encuestas_hogares: {rotulo: "encuestas hogares", faceta: materia, estado: vigente, fuente: local}
+  "enfermedad de células falciformes": {rotulo: "enfermedad de células falciformes", faceta: materia, estado: obsoleta, destino: enfermedad_de_celulas_falciformes, fuente: local}
+  enfermedad_de_celulas_falciformes: {rotulo: "enfermedad de células falciformes", faceta: materia, estado: vigente, fuente: local}
+  "enfermedades raras": {rotulo: "enfermedades raras", faceta: materia, estado: obsoleta, destino: enfermedades_raras, fuente: local}
+  enfermedades_raras: {rotulo: "enfermedades raras", faceta: materia, estado: vigente, fuente: local}
+  ensayos: {rotulo: ensayos, faceta: materia, estado: revisar, fuente: local, nota: "¿materia o tipo documental? (modelo §3.5)"}
+  epistemologia: {rotulo: "Epistemología", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept282"}
+  escritura: {rotulo: Escritura, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5829"}
+  estadistica: {rotulo: "Estadística", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept119"}
+  estadistica_bayesiana: {rotulo: "estadistica bayesiana", faceta: materia, estado: vigente, fuente: local}
+  estilo_editorial: {rotulo: "estilo editorial", faceta: materia, estado: vigente, fuente: local}
+  estrogenos: {rotulo: "estrógenos", faceta: materia, estado: vigente, fuente: local}
+  "estrógenos": {rotulo: "estrógenos", faceta: materia, estado: obsoleta, destino: estrogenos, fuente: local}
+  etica: {rotulo: "Ética", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept283"}
+  evaluacion_comparativa: {rotulo: "Evaluación comparativa", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept17012"}
+  evaluacion_impacto: {rotulo: "evaluacion impacto", faceta: materia, estado: vigente, fuente: local}
+  evaluacion_privada: {rotulo: "evaluacion privada", faceta: materia, estado: vigente, fuente: local}
+  evaluacion_social: {rotulo: "evaluacion social", faceta: materia, estado: vigente, fuente: local}
+  eviews: {rotulo: eviews, faceta: materia, estado: vigente, fuente: local}
+  "fibrosis quística": {rotulo: "fibrosis quística", faceta: materia, estado: obsoleta, destino: fibrosis_quistica, fuente: local}
+  fibrosis_quistica: {rotulo: "fibrosis quística", faceta: materia, estado: vigente, fuente: local}
+  filosofia: {rotulo: "Filosofía", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept286"}
+  filtro_hodrick_prescott: {rotulo: "filtro hodrick prescott", faceta: materia, estado: vigente, fuente: local}
+  finanzas: {rotulo: Finanzas, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept663"}
+  finanzas_corporativas: {rotulo: "finanzas corporativas", faceta: materia, estado: vigente, fuente: local}
+  finanzas_internacionales: {rotulo: "finanzas internacionales", faceta: materia, estado: vigente, fuente: local}
+  finanzas_publicas: {rotulo: "finanzas publicas", faceta: materia, estado: vigente, fuente: local}
+  fisica: {rotulo: "Física", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept132"}
+  fisica_matematica: {rotulo: "fisica matematica", faceta: materia, estado: vigente, fuente: local}
+  "flujo-de-conocimiento": {rotulo: "flujo de conocimiento", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  formulacion_proyectos: {rotulo: "formulacion proyectos", faceta: materia, estado: vigente, fuente: local}
+  fujimorismo: {rotulo: fujimorismo, faceta: materia, estado: vigente, fuente: local}
+  funciones: {rotulo: funciones, faceta: materia, estado: vigente, fuente: local}
+  funciones_analiticas: {rotulo: "funciones analiticas", faceta: materia, estado: vigente, fuente: local}
+  fundamento_programacion: {rotulo: "fundamento programacion", faceta: materia, estado: vigente, fuente: local}
+  fundamentos_econometria: {rotulo: "fundamentos econometria", faceta: materia, estado: vigente, fuente: local}
+  fundamentos_matematicas: {rotulo: "fundamentos matematicas", faceta: materia, estado: vigente, fuente: local}
+  "gen CFTR": {rotulo: "gen CFTR", faceta: materia, estado: obsoleta, destino: gen_cftr, fuente: local}
+  gen_cftr: {rotulo: "gen CFTR", faceta: materia, estado: vigente, fuente: local}
+  genomica: {rotulo: "genómica", faceta: materia, estado: vigente, fuente: local}
+  "genómica": {rotulo: "genómica", faceta: materia, estado: obsoleta, destino: genomica, fuente: local}
+  geometria: {rotulo: "Geometría", faceta: materia, estado: vigente, padre: matematicas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept11451"}
+  geometria_analitica: {rotulo: "geometria analitica", faceta: materia, estado: vigente, fuente: local}
+  gerencia_social: {rotulo: "gerencia social", faceta: materia, estado: vigente, fuente: local}
+  gestion_documental: {rotulo: "gestion documental", faceta: materia, estado: vigente, fuente: local}
+  gestion_procesos: {rotulo: "gestion procesos", faceta: materia, estado: vigente, fuente: local}
+  gestion_proyectos: {rotulo: "gestion proyectos", faceta: materia, estado: vigente, fuente: local}
+  gestion_publica: {rotulo: "gestion publica", faceta: materia, estado: vigente, fuente: local}
+  gestion_riesgos: {rotulo: "gestion riesgos", faceta: materia, estado: vigente, fuente: local}
+  guia: {rotulo: "Guía", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4224"}
+  "hemoglobina S": {rotulo: "hemoglobina S", faceta: materia, estado: obsoleta, destino: hemoglobina_s, fuente: local}
+  hemoglobina_s: {rotulo: "hemoglobina S", faceta: materia, estado: vigente, fuente: local}
+  herencia: {rotulo: Herencia, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept11366"}
+  "herencia autosómica recesiva": {rotulo: "herencia autosómica recesiva", faceta: materia, estado: obsoleta, destino: herencia_autosomica_recesiva, fuente: local}
+  herencia_autosomica_recesiva: {rotulo: "herencia autosómica recesiva", faceta: materia, estado: vigente, fuente: local}
+  hipogonadismo: {rotulo: hipogonadismo, faceta: materia, estado: vigente, fuente: local}
+  historia: {rotulo: Historia, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept302"}
+  historia_constitucional_del_peru: {rotulo: "Historia constitucional del Perú", faceta: materia, estado: vigente, fuente: local}
+  historia_economica: {rotulo: "Historia económica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8790"}
+  historia_matematicas: {rotulo: "historia matematicas", faceta: materia, estado: vigente, fuente: local}
+  historia_pensamiento_economico: {rotulo: "historia pensamiento economico", faceta: materia, estado: vigente, fuente: local}
+  historia_peru: {rotulo: "historia peru", faceta: materia, estado: vigente, fuente: local}
+  humor: {rotulo: humor, faceta: materia, estado: vigente, fuente: local}
+  icf: {rotulo: ICF, faceta: materia, estado: vigente, fuente: local}
+  identidad_visual: {rotulo: "identidad visual", faceta: materia, estado: vigente, fuente: local}
+  inclusion: {rotulo: "inclusión", faceta: materia, estado: vigente, fuente: local}
+  "inclusión": {rotulo: "inclusión", faceta: materia, estado: obsoleta, destino: inclusion, fuente: local}
+  indice_precios: {rotulo: "indice precios", faceta: materia, estado: vigente, fuente: local}
+  inferencia_estadistica: {rotulo: "Inferencia estadística", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept10682"}
+  infertilidad: {rotulo: infertilidad, faceta: materia, estado: vigente, fuente: local}
+  inflacion: {rotulo: "Inflación", faceta: materia, estado: vigente, padre: ciclo_economico, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4464"}
+  informacion_asimetrica: {rotulo: "informacion asimetrica", faceta: materia, estado: vigente, fuente: local}
+  informatica: {rotulo: "Informática", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept450"}
+  informe_tecnico: {rotulo: "informe tecnico", faceta: tipo, estado: obsoleta, destino: "#sub_tipo:informe_tecnico", fuente: local}
+  informes: {rotulo: informes, faceta: materia, estado: vigente, fuente: local}
+  ingenieria: {rotulo: "Ingeniería", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept623"}
+  ingenieria_software: {rotulo: "ingenieria software", faceta: materia, estado: vigente, fuente: local}
+  inspeccion_del_trabajo: {rotulo: "inspeccion del trabajo", faceta: materia, estado: vigente, fuente: local}
+  integracion: {rotulo: integracion, faceta: materia, estado: vigente, fuente: local}
+  inteligencia_artificial: {rotulo: "Inteligencia artificial", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept3052"}
+  introduccion_algoritmos: {rotulo: "introduccion algoritmos", faceta: materia, estado: vigente, fuente: local}
+  inversion: {rotulo: "Inversión", faceta: materia, estado: vigente, padre: finanzas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4619"}
+  inversion_publica: {rotulo: "inversion publica", faceta: materia, estado: vigente, fuente: local}
+  investigacion_mercados: {rotulo: "investigacion mercados", faceta: materia, estado: vigente, fuente: local}
+  investigacion_operativa: {rotulo: "Investigación operativa", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept2567"}
+  investigacion_reproducible: {rotulo: "investigacion reproducible", faceta: materia, estado: vigente, fuente: local}
+  investigacion_social: {rotulo: "Investigación social", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept378"}
+  keynesianismo: {rotulo: Keynesianismo, faceta: materia, estado: vigente, fuente: local}
+  latex: {rotulo: latex, faceta: materia, estado: vigente, fuente: local}
+  legislacion: {rotulo: "Legislación", faceta: materia, estado: vigente, padre: derecho, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept13273"}
+  lenguaje_r: {rotulo: "lenguaje r", faceta: materia, estado: vigente, fuente: local}
+  linea_pobreza: {rotulo: "linea pobreza", faceta: materia, estado: vigente, fuente: local}
+  linealizacion: {rotulo: linealizacion, faceta: materia, estado: vigente, fuente: local}
+  linguistica: {rotulo: "Lingüística", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept310"}
+  literatura: {rotulo: Literatura, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept328"}
+  logaritmos: {rotulo: logaritmos, faceta: materia, estado: vigente, fuente: local}
+  logica: {rotulo: "Lógica", faceta: materia, estado: vigente, padre: filosofia, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept3059"}
+  logica_matematica: {rotulo: "Lógica matemática", faceta: materia, estado: vigente, padre: matematicas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept13559"}
+  macroeconometria: {rotulo: macroeconometria, faceta: materia, estado: vigente, fuente: local}
+  macroeconomia: {rotulo: "Macroeconomía", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8755"}
+  macroeconomia_avanzada: {rotulo: "macroeconomia avanzada", faceta: materia, estado: vigente, fuente: local}
+  macroeconomia_dinamica: {rotulo: "macroeconomia dinamica", faceta: materia, estado: vigente, fuente: local}
+  manual: {rotulo: manual, faceta: materia, estado: vigente, fuente: local}
+  matematica_discreta: {rotulo: "matematica discreta", faceta: materia, estado: vigente, fuente: local}
+  matematica_economistas: {rotulo: "matematica economistas", faceta: materia, estado: vigente, fuente: local}
+  matematicas: {rotulo: "Matemáticas", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept118"}
+  matematicas_aplicadas: {rotulo: "matematicas aplicadas", faceta: materia, estado: vigente, fuente: local}
+  matematicas_financieras: {rotulo: "matematicas financieras", faceta: materia, estado: vigente, fuente: local}
+  matematicas_i: {rotulo: "matematicas i", faceta: materia, estado: vigente, fuente: local}
+  matematicas_ii: {rotulo: "matematicas ii", faceta: materia, estado: vigente, fuente: local}
+  matematicas_iii: {rotulo: "matematicas iii", faceta: materia, estado: vigente, fuente: local}
+  matlab: {rotulo: matlab, faceta: materia, estado: vigente, fuente: local}
+  mecanica: {rotulo: "Mecánica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept126"}
+  mecanica_cuantica: {rotulo: "mecanica cuantica", faceta: materia, estado: vigente, fuente: local}
+  medicina: {rotulo: medicina, faceta: materia, estado: vigente, fuente: local}
+  meiosis: {rotulo: meiosis, faceta: materia, estado: vigente, fuente: local}
+  mercados_financieros: {rotulo: "mercados financieros", faceta: materia, estado: vigente, fuente: local}
+  metodologia: {rotulo: "Metodología", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept9615"}
+  metodologia_investigacion: {rotulo: "metodologia investigacion", faceta: materia, estado: vigente, fuente: local}
+  metodos_numericos: {rotulo: "metodos numericos", faceta: materia, estado: vigente, fuente: local}
+  microeconometria: {rotulo: microeconometria, faceta: materia, estado: vigente, fuente: local}
+  microeconomia: {rotulo: "Microeconomía", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4477"}
+  mineria: {rotulo: "Minería", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept614"}
+  mineria_de_datos: {rotulo: "mineria de datos", faceta: materia, estado: vigente, fuente: local}
+  modelamiento_economico: {rotulo: "modelamiento economico", faceta: materia, estado: vigente, fuente: local}
+  moneda: {rotulo: Moneda, faceta: materia, estado: vigente, padre: finanzas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7246"}
+  monetarismo: {rotulo: Monetarismo, faceta: materia, estado: vigente, fuente: local}
+  muestreo: {rotulo: Muestreo, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept8654"}
+  muestreo_complejo: {rotulo: "muestreo complejo", faceta: materia, estado: vigente, fuente: local}
+  musica: {rotulo: "Música", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept353"}
+  mutaciones: {rotulo: mutaciones, faceta: materia, estado: vigente, fuente: local}
+  nistagmo: {rotulo: nistagmo, faceta: materia, estado: vigente, fuente: local}
+  "no discriminación": {rotulo: "no discriminación", faceta: materia, estado: obsoleta, destino: no_discriminacion, fuente: local}
+  no_discriminacion: {rotulo: "no discriminación", faceta: materia, estado: vigente, fuente: local}
+  norma: {rotulo: Norma, faceta: materia, estado: revisar, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept14595", nota: "¿materia o tipo documental? (modelo §3.5)"}
+  numeros_complejos: {rotulo: "numeros complejos", faceta: materia, estado: vigente, fuente: local}
+  numeros_enteros: {rotulo: "numeros enteros", faceta: materia, estado: vigente, fuente: local}
+  numeros_reales: {rotulo: "numeros reales", faceta: materia, estado: vigente, fuente: local}
+  obra_coordinada: {rotulo: "obra coordinada", faceta: materia, estado: vigente, fuente: local}
+  obras_publicas: {rotulo: "Obras públicas", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5319"}
+  ocr_pendiente: {rotulo: "ocr pendiente", faceta: materia, estado: vigente, fuente: local}
+  ofimatica: {rotulo: "Ofimática", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4455"}
+  olimpiadas_matematicas: {rotulo: "olimpiadas matematicas", faceta: materia, estado: vigente, fuente: local}
+  ontology: {rotulo: ontology, faceta: materia, estado: vigente, fuente: local}
+  opciones_reales: {rotulo: "opciones reales", faceta: materia, estado: vigente, fuente: local}
+  optimizacion: {rotulo: "Optimización", faceta: materia, estado: vigente, padre: investigacion_operativa, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept6659"}
+  optimizacion_dinamica: {rotulo: "optimizacion dinamica", faceta: materia, estado: vigente, fuente: local}
+  organigrama: {rotulo: organigrama, faceta: tipo, estado: obsoleta, destino: "#sub_tipo:organigrama", fuente: local}
+  organizacion_industrial: {rotulo: "organizacion industrial", faceta: materia, estado: vigente, fuente: local}
+  participacion_ciudadana: {rotulo: "participacion ciudadana", faceta: materia, estado: vigente, fuente: local}
+  pbi_trimestral: {rotulo: "pbi trimestral", faceta: materia, estado: vigente, fuente: local}
+  pcm: {rotulo: pcm, faceta: materia, estado: vigente, fuente: local}
+  pedagogia: {rotulo: pedagogia, faceta: materia, estado: vigente, fuente: local}
+  pensamiento_logico: {rotulo: "pensamiento logico", faceta: materia, estado: vigente, fuente: local}
+  peru: {rotulo: "Perú", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept794"}
+  pisa: {rotulo: pisa, faceta: materia, estado: vigente, fuente: local}
+  pobreza: {rotulo: Pobreza, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7235"}
+  pobreza_monetaria: {rotulo: "pobreza monetaria", faceta: materia, estado: vigente, fuente: local}
+  politica_economica: {rotulo: "Política económica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept582"}
+  politica_fiscal: {rotulo: "Política fiscal", faceta: materia, estado: vigente, padre: finanzas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept10862"}
+  politica_general_de_gobierno: {rotulo: "politica general de gobierno", faceta: materia, estado: vigente, fuente: local}
+  politica_monetaria: {rotulo: "Política monetaria", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept7249"}
+  politica_publica: {rotulo: "politica publica", faceta: materia, estado: vigente, fuente: local}
+  politica_y_gobierno: {rotulo: "politica y gobierno", faceta: materia, estado: vigente, fuente: local}
+  power_bi: {rotulo: "power bi", faceta: materia, estado: vigente, fuente: local}
+  precalculo: {rotulo: precalculo, faceta: materia, estado: vigente, fuente: local}
+  preservacion_digital: {rotulo: "Preservación digital", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept17157"}
+  presupuesto: {rotulo: Presupuesto, faceta: materia, estado: vigente, padre: finanzas, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept1187"}
+  "presupuesto-2027": {rotulo: "presupuesto 2027", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  presupuesto_publico: {rotulo: "presupuesto publico", faceta: materia, estado: vigente, fuente: local}
+  preuniversitario: {rotulo: preuniversitario, faceta: nivel, estado: revisar, fuente: local, nota: "nivel de formación: decisión 4 (#nivel)"}
+  prevalencia: {rotulo: prevalencia, faceta: materia, estado: vigente, fuente: local}
+  prevencion: {rotulo: "prevención", faceta: materia, estado: vigente, fuente: local}
+  "prevención": {rotulo: "prevención", faceta: materia, estado: obsoleta, destino: prevencion, fuente: local}
+  probabilidad_estadistica: {rotulo: "probabilidad estadistica", faceta: materia, estado: vigente, fuente: local}
+  probability: {rotulo: probability, faceta: materia, estado: vigente, fuente: local}
+  problemas: {rotulo: problemas, faceta: materia, estado: vigente, fuente: local}
+  problemas_resueltos: {rotulo: "problemas resueltos", faceta: materia, estado: vigente, fuente: local}
+  "programa-2026": {rotulo: "programa 2026", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  programacion: {rotulo: programacion, faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  programacion_numerica: {rotulo: "programacion numerica", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  prompting: {rotulo: prompting, faceta: materia, estado: vigente, fuente: local}
+  proyecto_de_ley: {rotulo: "proyecto de ley", faceta: materia, estado: vigente, fuente: local}
+  proyecto_genoma_humano: {rotulo: "Proyecto Genoma Humano", faceta: materia, estado: vigente, fuente: local}
+  proyectos_inversion: {rotulo: "proyectos inversion", faceta: materia, estado: vigente, fuente: local}
+  psicoanalisis: {rotulo: "Psicoanálisis", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept5460"}
+  psicologia: {rotulo: "Psicología", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept392"}
+  python: {rotulo: python, faceta: materia, estado: vigente, fuente: local}
+  razonamiento_matematico: {rotulo: "razonamiento matematico", faceta: materia, estado: vigente, fuente: local}
+  recursos_educativos: {rotulo: "recursos educativos", faceta: materia, estado: vigente, fuente: local}
+  recursos_humanos: {rotulo: "Recursos humanos", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept4299"}
+  recursos_naturales: {rotulo: "Recursos naturales", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept213"}
+  redaccion: {rotulo: "Redacción", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept10651"}
+  redaccion_academica: {rotulo: "redaccion academica", faceta: materia, estado: vigente, fuente: local}
+  referencia: {rotulo: referencia, faceta: materia, estado: vigente, fuente: local}
+  "regimen-economico-constitucional": {rotulo: "regimen economico constitucional", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  reglamento_congreso: {rotulo: "reglamento congreso", faceta: materia, estado: vigente, fuente: local}
+  "reglamentos-2026": {rotulo: "reglamentos 2026", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  regresion: {rotulo: regresion, faceta: materia, estado: vigente, fuente: local}
+  reinfo: {rotulo: reinfo, faceta: materia, estado: vigente, fuente: local}
+  religion: {rotulo: "Religión", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept289"}
+  renta_fija: {rotulo: "renta fija", faceta: materia, estado: vigente, fuente: local}
+  renta_variable: {rotulo: "renta variable", faceta: materia, estado: vigente, fuente: local}
+  resolucion_problemas: {rotulo: "resolucion problemas", faceta: materia, estado: vigente, fuente: local}
+  salud: {rotulo: Salud, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept238"}
+  seguridad_ayacucho_2026: {rotulo: "seguridad ayacucho 2026", faceta: proyecto, estado: revisar, fuente: local, nota: "proyecto o campaña, no materia: decisión 2 (mesa de trabajo o colección)"}
+  seguridad_ciudadana: {rotulo: "seguridad ciudadana", faceta: materia, estado: vigente, fuente: local}
+  series_fourier: {rotulo: "series fourier", faceta: materia, estado: vigente, fuente: local}
+  series_tiempo: {rotulo: "series tiempo", faceta: materia, estado: vigente, fuente: local}
+  servicio_parlamentario: {rotulo: "servicio parlamentario", faceta: materia, estado: vigente, fuente: local}
+  siga_siaf: {rotulo: "siga siaf", faceta: materia, estado: vigente, fuente: local}
+  simplificacion_administrativa: {rotulo: "simplificacion administrativa", faceta: materia, estado: vigente, fuente: local}
+  simulacion: {rotulo: simulacion, faceta: materia, estado: vigente, fuente: local}
+  sindrome_de_down: {rotulo: "síndrome de Down", faceta: materia, estado: vigente, fuente: local}
+  sindrome_de_klinefelter: {rotulo: "síndrome de Klinefelter", faceta: materia, estado: vigente, fuente: local}
+  sindrome_de_turner: {rotulo: "síndrome de Turner", faceta: materia, estado: vigente, fuente: local}
+  sistema_financiero: {rotulo: "sistema financiero", faceta: materia, estado: vigente, fuente: local}
+  socioeconomia: {rotulo: socioeconomia, faceta: materia, estado: vigente, fuente: local}
+  sociologia: {rotulo: "Sociología", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept382"}
+  solucionario: {rotulo: solucionario, faceta: materia, estado: vigente, fuente: local}
+  stata: {rotulo: stata, faceta: materia, estado: vigente, fuente: local}
+  superficies: {rotulo: superficies, faceta: materia, estado: vigente, fuente: local}
+  "síndrome de Down": {rotulo: "síndrome de Down", faceta: materia, estado: obsoleta, destino: sindrome_de_down, fuente: local}
+  "síndrome de Klinefelter": {rotulo: "síndrome de Klinefelter", faceta: materia, estado: obsoleta, destino: sindrome_de_klinefelter, fuente: local}
+  "síndrome de Turner": {rotulo: "síndrome de Turner", faceta: materia, estado: obsoleta, destino: sindrome_de_turner, fuente: local}
+  talon_aquiles: {rotulo: "talon aquiles", faceta: materia, estado: vigente, fuente: local}
+  tamizaje: {rotulo: tamizaje, faceta: materia, estado: vigente, fuente: local}
+  "tamizaje neonatal": {rotulo: "tamizaje neonatal", faceta: materia, estado: obsoleta, destino: tamizaje_neonatal, fuente: local}
+  "tamizaje prenatal": {rotulo: "tamizaje prenatal", faceta: materia, estado: obsoleta, destino: tamizaje_prenatal, fuente: local}
+  tamizaje_neonatal: {rotulo: "tamizaje neonatal", faceta: materia, estado: vigente, fuente: local}
+  tamizaje_prenatal: {rotulo: "tamizaje prenatal", faceta: materia, estado: vigente, fuente: local}
+  tasas_de_interes: {rotulo: "tasas de interes", faceta: materia, estado: vigente, fuente: local}
+  tecnica_legislativa: {rotulo: "tecnica legislativa", faceta: materia, estado: vigente, fuente: local}
+  tema_plasma: {rotulo: "tema plasma", faceta: materia, estado: vigente, fuente: local}
+  teoria_conjuntos: {rotulo: "teoria conjuntos", faceta: materia, estado: vigente, fuente: local}
+  teoria_economica: {rotulo: "Teoría económica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept584"}
+  teoria_juegos: {rotulo: "teoria juegos", faceta: materia, estado: vigente, fuente: local}
+  teoria_macroeconomica: {rotulo: "teoria macroeconomica", faceta: materia, estado: vigente, fuente: local}
+  teoria_numeros: {rotulo: "teoria numeros", faceta: materia, estado: vigente, fuente: local}
+  teoria_portafolio: {rotulo: "teoria portafolio", faceta: materia, estado: vigente, fuente: local}
+  teoria_regulacion: {rotulo: "teoria regulacion", faceta: materia, estado: vigente, fuente: local}
+  teoria_residuos: {rotulo: "teoria residuos", faceta: materia, estado: vigente, fuente: local}
+  termodinamica: {rotulo: "Termodinámica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept134"}
+  tesis: {rotulo: tesis, faceta: tipo, estado: obsoleta, destino: "#item_type:Thesis", fuente: local}
+  tesis_inversion_empleo_ayacucho: {rotulo: "tesis inversion empleo ayacucho", faceta: materia, estado: vigente, fuente: local}
+  tramite: {rotulo: tramite, faceta: materia, estado: vigente, fuente: local}
+  transformaciones_conformes: {rotulo: "transformaciones conformes", faceta: materia, estado: vigente, fuente: local}
+  trigonometria: {rotulo: trigonometria, faceta: materia, estado: vigente, fuente: local}
+  trisomia_21: {rotulo: "trisomía 21", faceta: materia, estado: vigente, fuente: local}
+  "trisomía 21": {rotulo: "trisomía 21", faceta: materia, estado: obsoleta, destino: trisomia_21, fuente: local}
+  unidad_monetaria: {rotulo: "unidad monetaria", faceta: materia, estado: vigente, fuente: local}
+  urbanismo: {rotulo: urbanismo, faceta: materia, estado: vigente, fuente: local}
+  usaid: {rotulo: USAID, faceta: materia, estado: vigente, fuente: local}
+  vancouver: {rotulo: vancouver, faceta: materia, estado: vigente, fuente: local}
+  variable_compleja: {rotulo: "variable compleja", faceta: materia, estado: vigente, fuente: local}
+  varianza: {rotulo: varianza, faceta: materia, estado: vigente, fuente: local}
+  varias_variables: {rotulo: "varias variables", faceta: materia, estado: vigente, fuente: local}
+  vectores: {rotulo: vectores, faceta: materia, estado: vigente, fuente: local}
+  visual_basic: {rotulo: "visual basic", faceta: materia, estado: vigente, fuente: local}
+  vivienda: {rotulo: Vivienda, faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept440"}
+  xxy: {rotulo: XXY, faceta: materia, estado: vigente, fuente: local}

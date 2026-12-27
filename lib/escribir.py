@@ -9,6 +9,8 @@ Método:
     de Calibre (title_sort) y deja los OPF rancios;
   - Zotero se escribe por SQL (no hay otra vía con la app cerrada) con las primitivas `z_*` de
     lib/escribir_zotero.py, que marcan cada ítem tocado como no sincronizado para que la cuenta lo suba;
+  - ningún valor fuera de `vocabulario/` entra (etiquetas, unidad docente, subtipo, idioma): `lib/vocabulario.py`
+    lo niega antes de escribir, en `set_campos`, en las campañas y en `calibredb` (M0, 2026-12-27);
   - toda escritura exige la puerta abierta: PUERTA_CALIBRE / PUERTA_ZOTERO = «abierta», que pone
     lib/escribir.sh tras comprobar la app cerrada, tomar el candado y respaldar verificado, o el gestor
     `puerta()` de aquí para las herramientas que son solo Python.
@@ -35,6 +37,27 @@ from pathlib import Path
 LIB = Path(__file__).resolve().parent
 CORE = LIB.parent.parent / "core"
 ABIERTA = "abierta"
+
+
+def _vocabulario():
+    """`lib/vocabulario.py` cargado por ruta: este archivo también se carga así (ingesta) y no tiene `lib/` en el camino."""
+    m = sys.modules.get("vocabulario_puerta")
+    if m is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("vocabulario_puerta", LIB / "vocabulario.py")
+        m = importlib.util.module_from_spec(spec)
+        sys.modules["vocabulario_puerta"] = m
+        spec.loader.exec_module(m)
+    return m
+
+
+def exigir_vocabulario(valores_por_campo: dict, quien: str) -> None:
+    """Niega la escritura (PuertaCerrada) si algún valor gobernado no está en `vocabulario/` (M0, 2026-12-27)."""
+    v = _vocabulario()
+    try:
+        v.exigir(valores_por_campo, quien)
+    except v.FueraDeVocabulario as e:
+        raise PuertaCerrada(str(e)) from None
 
 
 class PuertaCerrada(RuntimeError):
@@ -191,6 +214,7 @@ def copia_de_trabajo(origen, destino) -> Path:
 def set_campos(api, cambios: dict) -> int:
     """{campo: {libro: valor}} → `api.set_field` por campo; devuelve cuántos valores pidió escribir."""
     exigir("calibre", api.backend.library_path)
+    exigir_vocabulario(_vocabulario().de_plan(cambios), "set_campos")
     n = 0
     for campo, valores in cambios.items():
         if valores:
@@ -231,6 +255,7 @@ def aplicar_campana(biblioteca, plan_json) -> int:
     from calibre.library import db as calibre_db
     exigir("calibre", biblioteca)
     plan = json.loads(Path(plan_json).read_text(encoding="utf-8"))
+    exigir_vocabulario(_vocabulario().de_plan(plan), Path(plan_json).name)   # antes de tocar nada: ni las enumeraciones
 
     def enumeracion(legacy, cambios):
         mapa = legacy.custom_column_label_map
@@ -308,6 +333,8 @@ def calibredb(biblioteca, orden: str, *args, **kw) -> subprocess.CompletedProces
     """`calibredb --with-library BIBLIOTECA ORDEN ARGS…`; las órdenes que no son de lectura exigen la puerta."""
     if orden not in LECTURAS and not abierta():
         raise PuertaCerrada(f"calibredb {orden} sin la puerta abierta (lib/escribir.sh)")
+    if orden not in LECTURAS:
+        exigir_vocabulario(_vocabulario().de_args(orden, args), f"calibredb {orden}")
     entorno = dict(os.environ, **ENTORNO)
     return subprocess.run([os.environ.get("CALIBREDB", "calibredb"), "--with-library", str(biblioteca), orden,
                            *map(str, args)], capture_output=True, text=True, errors="replace", env=entorno, **kw)

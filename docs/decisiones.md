@@ -283,6 +283,41 @@ archivos sueltos derivados y `obsoletos_2026-09-30/` fueron a la papelera tras c
 el primer vaciado creó 66 ítems y enlazó 18 que ya estaban. Pruebas: `tests/calibre/test_importar_zotero.py`
 (`test_la_cola_unica_se_vacia_al_importar`).
 
+### §2.18 Ningún valor fuera del vocabulario entra por la puerta (M0, 2026-12-27)
+
+La auditoría del 2026-12-27 (`meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`) halló que lo que la
+ola 2b había limpiado volvió a crecer: `#clasificador` con un valor que no es unidad docente pasó de 1 170 libros a
+2 380, y la etiqueta `documento_oficial` de 223 a 533. La causa: el archivo de vocabulario que el modelo de metadatos
+pide (§4.4, R-M2) no existía, y «vocabulario cerrado» quería decir «lo que ya hay en la base». Edison aprobó empezar
+por aquí («Empieza M0»).
+
+- **`vocabulario/` es la única sede** de las etiquetas (`etiquetas.yml`), la unidad docente (`unidad_docente.yml`),
+  los subtipos (`subtipos.yml`), los idiomas (`idiomas.yml`) y las grafías de editorial (`editoriales.yml`).
+  `niveles.yml` es propuesta: la columna `#nivel` espera la decisión del autor y la puerta no la mira.
+- **La puerta lo exige** (`lib/vocabulario.py`, llamado por `set_campos`, `aplicar_campana` y `calibredb` de
+  `lib/escribir.py`, y por `calibredb_escribe` y `calibredb_escribir` de `lib/escribir.sh`): un valor que no está en
+  su archivo niega la escritura (salida 65) antes de tocar nada. Añadir un término es añadir una fila.
+- **Tres estados, para no romper la ingesta viva**: `vigente` pasa; `revisar` pasa (espera una decisión del autor: las
+  etiquetas de proyecto y `preuniversitario`); `obsoleta` pasa con aviso hasta que su campaña la migre (M1 las
+  etiquetas, M2 el tipo documental). Cuando una campaña cierra, sus obsoletas se borran del archivo y la puerta ya
+  las niega. Una editorial que es grafía de otra solo avisa: la lista de editoriales es abierta.
+- **`VOCABULARIO_MODO=avisar`** no niega: existe para ensayar una campaña que aún escribe valores de transición, no
+  para la ingesta. Dentro de `calibre-debug` no hay PyYAML: `cargar()` pide el vocabulario en JSON al intérprete de
+  las suites (`volcar`).
+- **La siembra**: las 374 etiquetas vivas, más 38 destinos nuevos de las que llevan espacio, tilde o mayúscula; 88 con
+  su concepto del tesauro UNESCO (calibre_id 10508, cruce por el rótulo preferido en español). La faceta y el padre de
+  las locales se completan en M1; el cruce automático solo halló padre para 15.
+- **La suite `auditoria`** (solo lee) repite la auditoría: cifras «cuanto menos, mejor», `--linea-base` sale 1 si
+  alguna empeoró. `auditoria/linea-base.json` se rehace al cerrar cada campaña.
+- **`TYPE_MAP` del sincronizador no se tocó**: le faltan `Standard`, `Preprint` y `Computer Program` (23 libros
+  quedan «sin mapeo de tipo»), pero añadirlos cambia lo que el sincronizador hace con `POLITICA=calibre` y rompe la
+  caracterización contra la referencia (se probó: tres pruebas). Va en M2, con la campaña del tipo documental y la
+  caracterización actualizada a propósito.
+
+Pruebas: `tests/calibre/test_vocabulario.py` (8) y `tests/auditoria` (4). Lo que **no** se hizo: ningún dato cambió;
+las suites que escriben (`ingresar`, `catalogar`) aún no validan en su simulación, así que un valor desconocido se
+descubre al aplicar (pendiente en `estado.md`).
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

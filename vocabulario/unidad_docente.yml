@@ -1,0 +1,40 @@
+# vocabulario/unidad_docente.yml — los valores de `#clasificador` (modelo de metadatos §3.3): qué papel juega una obra
+# dentro de un curso, no qué es. Solo en obras de una serie de curso; en el resto, vacío.
+#   estado  vigente | obsoleta (se admite con aviso hasta la campaña M2)
+#   destino a qué pasa una obsoleta: «#sub_tipo:valor», otra unidad docente, o vacío (lo dice ya `#item_type`)
+esquema: 1
+unidad_docente:
+  sesion: {rotulo: "Sesión", estado: vigente}
+  tema: {rotulo: "Tema", estado: vigente}
+  capitulo: {rotulo: "Capítulo", estado: vigente}
+  lectura: {rotulo: "Lectura", estado: vigente}
+  apuntes: {rotulo: "Apuntes", estado: vigente}
+  modulo: {rotulo: "Módulo", estado: vigente}
+  unidad: {rotulo: "Unidad", estado: vigente}
+  semana: {rotulo: "Semana", estado: vigente}
+  silabo: {rotulo: "Sílabo", estado: vigente}
+  taller: {rotulo: "Taller", estado: vigente}
+  ejercicios: {rotulo: "Ejercicios", estado: vigente}
+  evaluacion: {rotulo: "Evaluación", estado: vigente}
+  "Libro": {estado: obsoleta, destino: ""}
+  "Normativa": {estado: obsoleta, destino: ""}
+  "Informe": {estado: obsoleta, destino: ""}
+  "Artículo de revista": {estado: obsoleta, destino: ""}
+  "Capítulo de libro": {estado: obsoleta, destino: ""}
+  "Serie": {estado: obsoleta, destino: ""}
+  "Número": {estado: obsoleta, destino: ""}
+  "Estudios economicos": {estado: obsoleta, destino: ""}
+  "Informe técnico": {estado: obsoleta, destino: "#sub_tipo:informe_tecnico"}
+  "Documento oficial": {estado: obsoleta, destino: "#sub_tipo:documento_oficial"}
+  "Documento de trabajo": {estado: obsoleta, destino: "#sub_tipo:documento_de_trabajo"}
+  "Guía": {estado: obsoleta, destino: "#sub_tipo:guia"}
+  "Monografía": {estado: obsoleta, destino: "#sub_tipo:monografia"}
+  "Lineamientos": {estado: obsoleta, destino: "#sub_tipo:lineamientos"}
+  "Diapositiva": {estado: obsoleta, destino: "#sub_tipo:diapositivas"}
+  "Slide": {estado: obsoleta, destino: "#sub_tipo:diapositivas"}
+  "Presentación": {estado: obsoleta, destino: "#sub_tipo:diapositivas"}
+  "Tutorial": {estado: obsoleta, destino: "#sub_tipo:tutorial"}
+  "Compendio": {estado: obsoleta, destino: "#sub_tipo:compendio"}
+  "Folleto": {estado: obsoleta, destino: "#sub_tipo:folleto"}
+  "Resumen": {estado: obsoleta, destino: "#sub_tipo:resumen_ejecutivo"}
+  "Extracto": {estado: obsoleta, destino: "#sub_tipo:resumen_ejecutivo"}
