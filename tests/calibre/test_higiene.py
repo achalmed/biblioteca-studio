@@ -28,7 +28,7 @@ def reglas(tmp_path, monkeypatch):
     (tmp_path / "editoriales.yml").write_text('esquema: 1\neditoriales:\n  "Alianza Editorial": {variantes: ["Alianza"]}\n', encoding="utf-8")
     (tmp_path / "idiomas.yml").write_text(
         'esquema: 1\nidiomas:\n  spa: {rotulo: "español", iso639_1: es, variantes: [SPA, Spanish]}\n', encoding="utf-8")
-    for n in ("unidad_docente", "subtipos", "niveles"):
+    for n in ("unidad_docente", "subtipos", "niveles", "generos"):
         (tmp_path / f"{n}.yml").write_text(f"esquema: 1\n{n}: {{}}\n", encoding="utf-8")
     monkeypatch.setenv("VOCABULARIO_DIR", str(tmp_path))
     sys.path.insert(0, str(REPO / "lib"))
@@ -72,3 +72,16 @@ def test_plan_de_zotero_es_puro_y_no_toca_lo_que_ya_esta_bien(reglas):
     assert a["etiquetas"] == [["Derecho civil", "economia", "⭐⭐"], ["derecho_civil", "economia", "⭐⭐"]]
     assert por_clave["CCCCCCCC"]["campos"] == {"institution": ["Alianza", "Alianza Editorial"]}
     assert {(r["key"], r["campo"]) for r in p["revisar"]} == {("CCCCCCCC", "ISBN"), ("CCCCCCCC", "language")}
+
+
+def test_el_lado_de_zotero_de_m2_quita_solo_lo_que_calibre_quita(reglas):
+    """`zotero_m2.plan` es puro: al ítem enlazado le quita las etiquetas que M2 quita a su libro, y ninguna más."""
+    zm = _modulo("zotero_m2", REPO / "migraciones" / "zotero_m2.py")
+    items = {
+        1: {"key": "AAAAAAAA", "campos": {}, "etiquetas": ["documento_oficial", "economia", "⭐⭐"]},
+        2: {"key": "BBBBBBBB", "campos": {}, "etiquetas": ["documento_oficial"]},      # su libro no pierde nada: se queda
+        3: {"key": "CCCCCCCC", "campos": {}, "etiquetas": ["economia"]},               # ya no la tiene: sin cambio
+    }
+    p = zm.plan(items, {"AAAAAAAA": ["documento_oficial"], "CCCCCCCC": ["tesis"], "ZZZZZZZZ": ["organigrama"]})
+    assert [(c["key"], c["etiquetas"]) for c in p["cambios"]] == [("AAAAAAAA", [["documento_oficial", "economia", "⭐⭐"], ["economia", "⭐⭐"]])]
+    assert [r["key"] for r in p["revisar"]] == ["ZZZZZZZZ"]

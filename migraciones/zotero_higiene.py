@@ -184,7 +184,7 @@ def resumen(p: dict) -> str:
             f"{n['language']}; a revisar a mano: {len(p['revisar'])}")
 
 
-def registrar(p: dict, carpeta: Path) -> None:
+def registrar(p: dict, carpeta: Path, titulo: str = "el lado de Zotero de M1") -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
     (carpeta / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(carpeta / "propuesta.tsv", "w", newline="", encoding="utf-8") as f:
@@ -199,20 +199,22 @@ def registrar(p: dict, carpeta: Path) -> None:
         for r in p["revisar"]:
             w.writerow([r["key"], f"{r['campo']} (revisar a mano)", r["valor"], r["motivo"]])
     (carpeta / "resumen.md").write_text(
-        f"---\ntipo: registro\ntitulo: \"Campaña ZOTERO-HIGIENE ({p['fecha']})\"\ncreado: {p['fecha']}\n---\n"
-        f"# {carpeta.name}/ — el lado de Zotero de M1\n\n- {resumen(p)}\n"
+        f"---\ntipo: registro\ntitulo: \"Campaña {p['campana'].upper()} ({p['fecha']})\"\ncreado: {p['fecha']}\n---\n"
+        f"# {carpeta.name}/ — {titulo}\n\n- {resumen(p)}\n"
         "- ensayo sobre copia: cada valor leído de vuelta y deshecho; ítems, etiquetas automáticas, creadores, colecciones y adjuntos intactos\n",
         encoding="utf-8")
 
 
 # ------------------------------------------------------------------ principal
-def main(argv=None) -> int:
-    a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+def campana(nombre: str, titulo: str, hacer_plan, descripcion: str, argv=None) -> int:
+    """El ciclo de una campaña de Zotero: plan (`hacer_plan(items)`), registro, ensayo sobre copia con su deshacer y,
+    con `--aplicar`, la escritura por la puerta. Lo usan esta campaña y `zotero_m2.py`."""
+    a = argparse.ArgumentParser(description=descripcion)
     a.add_argument("--aplicar", action="store_true", help="escribir en la base real por la puerta")
     a.add_argument("--deshacer", metavar="JSON", help="volver atrás una aplicación (el deshacer.json que dejó)")
     args = a.parse_args(argv)
     real = Path(env.ZOTERO_DB)
-    trabajo = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "migraciones" / CAMPANA
+    trabajo = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "migraciones" / nombre
 
     if args.deshacer:
         p = json.loads(Path(args.deshacer).read_text(encoding="utf-8"))
@@ -226,15 +228,15 @@ def main(argv=None) -> int:
         return 1 if mal else 0
 
     copia = E.copia_de_trabajo(real, trabajo / "plan.sqlite")
-    p = plan(leer(copia))
+    p = hacer_plan(leer(copia))
     # Una pasada nueva el mismo día no pisa el registro de la anterior (puede estar ya aplicada): «-b», «-c»…
-    destino = AQUI / f"{CAMPANA}-{p['fecha']}"
+    destino = AQUI / f"{nombre}-{p['fecha']}"
     for letra in "bcdefgh":
         if not destino.exists() or not p["cambios"]:
             break
-        destino = AQUI / f"{CAMPANA}-{p['fecha']}-{letra}"
+        destino = AQUI / f"{nombre}-{p['fecha']}-{letra}"
     if p["cambios"] or not destino.exists():
-        registrar(p, destino)
+        registrar(p, destino, titulo)
     print(resumen(p))
     problemas = ensayar(E.copia_de_trabajo(real, trabajo / "ensayo.sqlite"), p)
     if problemas:
@@ -246,7 +248,7 @@ def main(argv=None) -> int:
         return 0
     try:
         with E.puerta("migraciones", zotero=real):
-            p = plan(leer(real))   # lo que se deshace es lo que había al abrir la puerta, no en la copia del plan
+            p = hacer_plan(leer(real))   # lo que se deshace es lo que había al abrir la puerta, no en la copia del plan
             deshacer = E.raiz_respaldos() / "migraciones" / "zotero" / f"{destino.name}-deshacer.json"
             deshacer.parent.mkdir(parents=True, exist_ok=True)
             deshacer.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -260,6 +262,10 @@ def main(argv=None) -> int:
     mal = verificar(real, p, 1)
     print(f"aplicado: {n} valores en {len(p['cambios'])} ítems; deshacer: {deshacer}" + ("" if not mal else "\n" + "\n".join(mal)))
     return 1 if mal else 0
+
+
+def main(argv=None) -> int:
+    return campana(CAMPANA, "el lado de Zotero de M1", plan, __doc__.split("\n\n")[0], argv)
 
 
 if __name__ == "__main__":

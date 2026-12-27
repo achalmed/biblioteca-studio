@@ -31,7 +31,7 @@ from pathlib import Path
 
 LIB = Path(__file__).resolve().parent
 SALIDA_FUERA = 65          # EX_DATAERR: el dato no es válido
-ARCHIVOS = ("etiquetas", "unidad_docente", "subtipos", "idiomas", "editoriales", "niveles")
+ARCHIVOS = ("etiquetas", "unidad_docente", "subtipos", "idiomas", "editoriales", "niveles", "generos")
 # campo de Calibre → (archivo, clave raíz); `publisher` va aparte (lista abierta con variantes)
 GOBERNADOS = {"tags": "etiquetas", "#clasificador": "unidad_docente", "#sub_tipo": "subtipos", "languages": "idiomas"}
 ADMITIDOS = {"vigente", "revisar"}
@@ -70,6 +70,24 @@ def cargar(fresco: bool = False) -> dict:
         v[nombre] = (yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get(nombre) or {}
     _cache = v
     return v
+
+
+def tipo_documental(rotulo) -> dict | None:
+    """Dónde va en Calibre el rótulo de género de la catalogación (§2.21): {"#clasificador": v} si es una unidad docente
+    vigente, {"#sub_tipo": x} o {} (lo dice `#item_type`) si es un género de `generos.yml`; None si no se conoce."""
+    v, rotulo = cargar(), str(rotulo or "").strip()
+    if (v["unidad_docente"].get(rotulo) or {}).get("estado") == "vigente":
+        return {"#clasificador": rotulo}
+    if rotulo in v["generos"]:
+        sub = (v["generos"][rotulo] or {}).get("sub_tipo")
+        return {"#sub_tipo": sub} if sub else {}
+    return None
+
+
+def rotulos() -> list[str]:
+    """Los rótulos que la catalogación puede usar: las unidades docentes vigentes y los géneros."""
+    v = cargar()
+    return [k for k, f in v["unidad_docente"].items() if (f or {}).get("estado") == "vigente"] + list(v["generos"])
 
 
 def _campo(nombre: str) -> str:
@@ -228,6 +246,12 @@ def verificar(biblioteca: str | None = None) -> tuple[list[str], list[str]]:
                     p = (et.get(p) or {}).get("padre")
         if f.get("fuente") == "unesco" and not str(f.get("uri", "")).startswith("http://vocabularies.unesco.org/"):
             fallos.append(f"etiquetas «{nombre}»: fuente unesco sin su uri")
+    for nombre, f in v["generos"].items():
+        sub = (f or {}).get("sub_tipo")
+        if sub and (v["subtipos"].get(sub) or {}).get("estado") != "vigente":
+            fallos.append(f"generos «{nombre}»: su subtipo «{sub}» no es un subtipo vigente")
+        if (v["unidad_docente"].get(nombre) or {}).get("estado") == "vigente":
+            fallos.append(f"generos «{nombre}»: es también una unidad docente vigente")
     for nombre, f in v["unidad_docente"].items():
         d = (f or {}).get("destino") or ""
         if d.startswith("#sub_tipo:") and d.split(":", 1)[1] not in v["subtipos"]:
@@ -299,6 +323,15 @@ def main(argv) -> int:
             return 0
         if orden == "validar-plan":
             exigir(de_plan(json.loads(Path(args[0]).read_text(encoding="utf-8"))), Path(args[0]).name)
+            return 0
+        if orden == "tipo-documental":      # para Bash: un «campo:valor» por línea; 1 si el rótulo no se conoce
+            campos = tipo_documental(args[0] if args else "")
+            if campos is None:
+                return 1
+            print("\n".join(f"{k}:{x}" for k, x in campos.items()), end="\n" if campos else "")
+            return 0
+        if orden == "rotulos":
+            print("\n".join(rotulos()))
             return 0
         if orden == "verificar":
             biblioteca = args[args.index("--biblioteca") + 1] if "--biblioteca" in args else None

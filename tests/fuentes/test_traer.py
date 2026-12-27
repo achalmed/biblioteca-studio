@@ -88,7 +88,7 @@ def test_aplicada_en_la_copia_queda_como_norma_con_su_ris(caja, sin_calibre_abie
     d = _libro(caja, nuevo)
     assert d["titulo"].startswith("Ley N.° 99977. Ley que modifica")
     assert d["ids"].get("norma") == "ley_99977" and d["ids"].get("url", "").endswith("99977.pdf")
-    assert (d["item_type"], d["clasificador"]) == ("Statute", "Normativa")
+    assert (d["item_type"], d["clasificador"]) == ("Statute", "")
     assert d["serie"] == "Marco legal 06 - Presupuesto" and d["pubdate"].startswith("2003-09-04")
     # el RIS es el único de lo pendiente (ingesta/salida_ris/pendientes.ris): se mira la entrada de este libro
     assert p["ris"].endswith("salida_ris/pendientes.ris")
@@ -231,7 +231,7 @@ def test_una_sentencia_aplicada_en_las_copias_queda_en_calibre_y_en_zotero(caja,
     assert p["estado"] == "catalogada" and p["calibre_id"] == nuevo and p["zotero_key"] and p["pdf"] is True
     d = _libro(caja, nuevo)
     assert d["titulo"] == "Sentencia del Tribunal Constitucional. Expediente N.° 09998-2003-AI/TC (Ciudadanos; prueba)"
-    assert (d["item_type"], d["clasificador"]) == ("Case", "Normativa") and d["pubdate"].startswith("2003-11-11")
+    assert (d["item_type"], d["clasificador"]) == ("Case", "") and d["pubdate"].startswith("2003-11-11")
     assert d["ids"].get("norma") == "stc_09998-2003-ai" and d["ids"].get("url", "").endswith("09998-2003-AI.pdf")
     z = sqlite3.connect(f"file:{zdb}?mode=ro", uri=True)
     item, tipo = z.execute("select i.itemID, t.typeName from items i join itemTypes t on t.itemTypeID=i.itemTypeID where i.key=?", (p["zotero_key"],)).fetchone()

@@ -59,11 +59,15 @@ build_field_arguments() {
 #   $1 - Book id
 #   $2 - Raw classifier value
 append_clasificador_argument() {
-    local id=$1 raw=$2 normalized
+    local id=$1 raw=$2 normalized campos campo
     [[ -n "$raw" ]] || return 0
     normalized=$(normalize_clasificador "$raw")
-    if is_valid_clasificador "$normalized"; then
-        FIELD_ARGS+=(-f "#clasificador:$normalized")
+    # El rótulo de género va a su columna (#sub_tipo, o ninguna si #item_type ya lo dice); solo una unidad docente
+    # va a #clasificador. Lo decide vocabulario/ (docs/decisiones.md §2.21), no la enumeración de Calibre.
+    if campos=$("${CORE_PYTHON:-/usr/bin/python3}" "$PUERTA_VOCABULARIO_PY" tipo-documental "$normalized"); then
+        while IFS= read -r campo; do
+            [[ -n "$campo" ]] && FIELD_ARGS+=(-f "$campo")
+        done <<< "$campos"
     else
         OMITTED_CLASIFICADORES+=("$id: $raw")
     fi

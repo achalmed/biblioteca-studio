@@ -60,6 +60,21 @@ def exigir_vocabulario(valores_por_campo: dict, quien: str) -> None:
         raise PuertaCerrada(str(e)) from None
 
 
+def campos_de_tipo(rotulo, defecto: str | None = None) -> list[str]:
+    """Los `--field` de `calibredb set_metadata` para el rótulo de género de la catalogación (§2.21): `#clasificador` si
+    es una unidad docente, `#sub_tipo` si es un género, nada si `#item_type` ya lo dice. Un rótulo desconocido usa
+    `defecto`, y sin él no escribe nada."""
+    v = _vocabulario()
+    campos = v.tipo_documental(rotulo)
+    if campos is None:
+        campos = (v.tipo_documental(defecto) if defecto else None) or {}
+    return [x for k, valor in campos.items() for x in ("--field", f"{k}:{valor}")]
+
+
+def rotulo_conocido(rotulo) -> bool:
+    return _vocabulario().tipo_documental(rotulo) is not None
+
+
 class PuertaCerrada(RuntimeError):
     """Se intentó escribir sin abrir la puerta."""
 

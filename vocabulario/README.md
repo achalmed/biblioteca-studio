@@ -16,6 +16,7 @@ suite: lo lee `lib/vocabulario.py`, que la puerta de escritura llama antes de ca
 | `idiomas.yml` | `languages` | solo las claves ISO 639-2; da la forma de Zotero y de biblatex |
 | `editoriales.yml` | `publisher` | lista abierta: solo avisa de una grafía variante |
 | `niveles.yml` | `#nivel` (propuesta) | ninguna, hasta que la columna exista |
+| `generos.yml` | ninguno: traduce | el rótulo de género de la catalogación va a `#sub_tipo` o a ninguna columna (§2.21) |
 
 ## Añadir un término
 

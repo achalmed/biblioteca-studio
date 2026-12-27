@@ -150,6 +150,15 @@ def vocabularios() -> dict:
                     v[etiqueta] = list(json.loads(r[0]).get("enum_values") or [])
                 except ValueError:
                     pass
+        # «clasificador» es el rótulo de género de la catalogación: lo dice vocabulario/ (unidades docentes y géneros,
+        # §2.21), no la enumeración de la columna, que desde M2 solo tiene las unidades docentes.
+        try:
+            spec = importlib.util.spec_from_file_location("vocabulario_puerta", Path(__file__).resolve().parent / "vocabulario.py")
+            voc = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(voc)
+            v["clasificador"] = voc.rotulos()
+        except Exception:   # sin vocabulario legible se queda con la enumeración leída
+            pass
         v["etiquetas"] = [t for (t,) in con.execute(
             "select t.name from tags t left join books_tags_link l on l.tag=t.id group by t.id order by count(l.book) desc, t.name")]
         v["autores"] = [a.replace("|", ",") for (a,) in con.execute("select name from authors")]

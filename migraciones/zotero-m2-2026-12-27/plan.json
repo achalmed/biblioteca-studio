@@ -1,0 +1,6437 @@
+{
+ "_": "plan de la campaña ZOTERO-M2 (generado por migraciones/zotero_m2.py)",
+ "campana": "zotero-m2",
+ "fecha": "2026-12-27",
+ "cambios": [
+  {
+   "itemID": 10608,
+   "key": "22JXCGG3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12564,
+   "key": "2982RP8A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "economia_desarrollo",
+     "gestion_publica",
+     "informe_tecnico"
+    ],
+    [
+     "economia_desarrollo",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12546,
+   "key": "2AEVCP2E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "informe_tecnico",
+     "presupuesto_publico"
+    ],
+    [
+     "documento_oficial",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12416,
+   "key": "2AFSMDNE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10630,
+   "key": "2FJCX4Z5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10522,
+   "key": "2GX258X3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 14949,
+   "key": "2LU6BSIS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "derecho",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 12156,
+   "key": "2PJG5DST",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "derecho_internacional",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "canon_miradas",
+     "derecho_internacional",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 11323,
+   "key": "2R77LLTD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13543,
+   "key": "2RELLFAM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ]
+   ]
+  },
+  {
+   "itemID": 13571,
+   "key": "2SPM53DK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "inversion_publica",
+     "legislacion",
+     "norma",
+     "proyectos_inversion"
+    ],
+    [
+     "inversion_publica",
+     "legislacion",
+     "norma",
+     "proyectos_inversion"
+    ]
+   ]
+  },
+  {
+   "itemID": 9986,
+   "key": "2UR9CZRC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "deficit_habitacional",
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "vivienda"
+    ],
+    [
+     "deficit_habitacional",
+     "delegacion_facultades_2026",
+     "vivienda"
+    ]
+   ]
+  },
+  {
+   "itemID": 10247,
+   "key": "2URWHMSM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10835,
+   "key": "2XGK487L",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10231,
+   "key": "2ZHN8KT7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13030,
+   "key": "34W9QIBG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10612,
+   "key": "36I65HZP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12498,
+   "key": "3AY7SWN5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10742,
+   "key": "3FF8XBI3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10472,
+   "key": "3GPGQ86R",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12566,
+   "key": "3GPS4S3E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12560,
+   "key": "3NU3WZVN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_desarrollo",
+     "economia_regional",
+     "gestion_publica"
+    ],
+    [
+     "economia_desarrollo",
+     "economia_regional",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13553,
+   "key": "3UBI8FLQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12110,
+   "key": "3UGRXW3Y",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "derecho",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "canon_miradas",
+     "derecho",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 13565,
+   "key": "3ZYTSSFH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "politica_y_gobierno"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "politica_y_gobierno"
+    ]
+   ]
+  },
+  {
+   "itemID": 12472,
+   "key": "432ANU5U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13024,
+   "key": "43NLZQR2",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10644,
+   "key": "45XL2DQC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11209,
+   "key": "46LT5BM7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "crecimiento_economico",
+     "inversion_publica",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "crecimiento_economico",
+     "inversion_publica",
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 11221,
+   "key": "47G46EIN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "inversion_publica",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "inversion_publica",
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 13050,
+   "key": "4B2XNUK9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10458,
+   "key": "4BQZ4PFA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10270,
+   "key": "4CMAMV62",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9950,
+   "key": "4DWN7R3S",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 12576,
+   "key": "4FVN4SHT",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13537,
+   "key": "4JLQHAZQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13575,
+   "key": "4PJ7H47A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "politica_fiscal"
+    ],
+    [
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 14945,
+   "key": "4PP7GEN8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "derecho",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 12544,
+   "key": "4QJQBENJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "informe_tecnico",
+     "politica_fiscal"
+    ],
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12436,
+   "key": "4R2SVRZ3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 9645,
+   "key": "4RCE726X",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 13939,
+   "key": "4SCXAFTQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12504,
+   "key": "4VH7RZAZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13006,
+   "key": "4W2MQV83",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12526,
+   "key": "523L5RMK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13637,
+   "key": "55XDKAY8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12524,
+   "key": "5BQ89P7T",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10526,
+   "key": "5CXHIJKA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11622,
+   "key": "5FU3C2VN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10815,
+   "key": "5P8FVPNP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11187,
+   "key": "5QGKZYPF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 13545,
+   "key": "5TBUITJ8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ]
+   ]
+  },
+  {
+   "itemID": 12540,
+   "key": "5TTAPQZM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_desarrollo",
+     "gestion_publica"
+    ],
+    [
+     "economia_desarrollo",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10873,
+   "key": "5USN4ZUH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10461,
+   "key": "5UYGWY2N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13062,
+   "key": "5W9JLQ9Y",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10480,
+   "key": "5YW6YQ4M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12440,
+   "key": "5Z48DDAP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10660,
+   "key": "63DCYXTL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10845,
+   "key": "64CV7BYD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13547,
+   "key": "64TTZSVL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10454,
+   "key": "692GQWAX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13042,
+   "key": "69QELEUV",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13605,
+   "key": "6BUXZFNY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho_internacional",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "derecho_internacional",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 13008,
+   "key": "6FDZ96CF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11430,
+   "key": "6JC8DER3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "bicameralidad",
+     "documento_oficial",
+     "norma",
+     "reglamento_congreso"
+    ],
+    [
+     "bicameralidad",
+     "norma",
+     "reglamento_congreso"
+    ]
+   ]
+  },
+  {
+   "itemID": 13368,
+   "key": "6LC9U7PD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10134,
+   "key": "6LHZBFGP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9652,
+   "key": "6MQVKTPM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 11070,
+   "key": "6MRMLJC6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10500,
+   "key": "6QWUNJ4U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12108,
+   "key": "6VY298P7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "derecho",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "canon_miradas",
+     "derecho",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 11174,
+   "key": "6W2E56VA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 12578,
+   "key": "6X4NE57H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11079,
+   "key": "6ZBSSNDA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13563,
+   "key": "743IJL8X",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10538,
+   "key": "75K85BYP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13066,
+   "key": "76MYQSNP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13515,
+   "key": "77KXSGAZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "cuenta_general",
+     "dictamen",
+     "documento_oficial"
+    ],
+    [
+     "congreso",
+     "cuenta_general",
+     "dictamen"
+    ]
+   ]
+  },
+  {
+   "itemID": 12496,
+   "key": "79FCVE8T",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13533,
+   "key": "7ERX4YCF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10220,
+   "key": "7GUZA2VC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11436,
+   "key": "7KNSNMSC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "bicameralidad",
+     "documento_oficial",
+     "norma",
+     "reglamento_congreso"
+    ],
+    [
+     "bicameralidad",
+     "norma",
+     "reglamento_congreso"
+    ]
+   ]
+  },
+  {
+   "itemID": 10562,
+   "key": "7KW7RYUJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13595,
+   "key": "7LXBRL8N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13036,
+   "key": "7MNSB9XS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 9982,
+   "key": "7SHCIUXZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "sistema_financiero"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "sistema_financiero"
+    ]
+   ]
+  },
+  {
+   "itemID": 12444,
+   "key": "7SIYDUND",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11452,
+   "key": "836U3KD3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "documento_oficial",
+     "proyecto_de_ley"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "proyecto_de_ley"
+    ]
+   ]
+  },
+  {
+   "itemID": 13589,
+   "key": "85WB8GJC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gerencia_social",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gerencia_social",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10414,
+   "key": "86LHDTHS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13070,
+   "key": "86M4AE58",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10382,
+   "key": "8BBPFB4N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13000,
+   "key": "8E4GFFCR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13529,
+   "key": "8I5DTJ7G",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "inversion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "inversion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13583,
+   "key": "8JDWRCC3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10118,
+   "key": "8LVRKRBU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12406,
+   "key": "8M35XGTZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10242,
+   "key": "8SYF6Q83",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11014,
+   "key": "8YBQH4MC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12476,
+   "key": "938FENS9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13541,
+   "key": "96R4IW4Z",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "economia_regional",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "congreso",
+     "economia_regional",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13931,
+   "key": "994PU2UA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11395,
+   "key": "9DSTRV89",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10762,
+   "key": "9HH9ZC8K",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11440,
+   "key": "9HR4UBFJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "norma",
+     "servicio_parlamentario"
+    ],
+    [
+     "norma",
+     "servicio_parlamentario"
+    ]
+   ]
+  },
+  {
+   "itemID": 12340,
+   "key": "9K5CCT3N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 9990,
+   "key": "9SKX5PSW",
+   "campos": {},
+   "etiquetas": [
+    [
+     "barreras_burocraticas",
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "simplificacion_administrativa"
+    ],
+    [
+     "barreras_burocraticas",
+     "delegacion_facultades_2026",
+     "simplificacion_administrativa"
+    ]
+   ]
+  },
+  {
+   "itemID": 10258,
+   "key": "9XD5DHQX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11154,
+   "key": "9XLQ6K8V",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 10122,
+   "key": "9YI6ZRAR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11291,
+   "key": "9YNM3S3T",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12404,
+   "key": "A59UJY7U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10513,
+   "key": "A7HIYSGD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12550,
+   "key": "A7JF84DA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "informe_tecnico",
+     "macroeconomia",
+     "politica_fiscal"
+    ],
+    [
+     "documento_oficial",
+     "macroeconomia",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 10210,
+   "key": "A7MI6BVS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13078,
+   "key": "AD2XDWIH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 9954,
+   "key": "AFNI9J48",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 10779,
+   "key": "AHP7AD2T",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12368,
+   "key": "AM64UQ9K",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10395,
+   "key": "AM9MPCK9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10584,
+   "key": "AU6R6C9U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12508,
+   "key": "AUS4BP5A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10437,
+   "key": "AV67VVVA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10429,
+   "key": "AVTNVZXN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12574,
+   "key": "AZ2PEA2M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13018,
+   "key": "B35EGPC4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10718,
+   "key": "BDI86NUK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11057,
+   "key": "BG6SKCS6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11377,
+   "key": "BLK9DI8H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12838,
+   "key": "BLRRUATH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13535,
+   "key": "BMIUPYQL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12408,
+   "key": "BMV3W34Q",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12488,
+   "key": "BP43ZMNV",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10387,
+   "key": "BQUQBKA4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12374,
+   "key": "BQV2JZAI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10443,
+   "key": "BRSGHY7H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10803,
+   "key": "BSNEPBJX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 10811,
+   "key": "BTLVSK3X",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10410,
+   "key": "BWQ3WENI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10419,
+   "key": "BZ7HZDGK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 12402,
+   "key": "BZPTPBLG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11287,
+   "key": "BZV2NP6A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10550,
+   "key": "C2AKDXWI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13016,
+   "key": "C3Q6P743",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12554,
+   "key": "CBPJ6C5H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "contraloria",
+     "documento_oficial",
+     "gestion_publica",
+     "informe_tecnico"
+    ],
+    [
+     "contraloria",
+     "documento_oficial",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12338,
+   "key": "CC9ZVIM3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10823,
+   "key": "CD2YSPXP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10010,
+   "key": "CF69QVRT",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "documento_oficial",
+     "presupuesto",
+     "vivienda"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "presupuesto",
+     "vivienda"
+    ]
+   ]
+  },
+  {
+   "itemID": 13521,
+   "key": "CK6ASGVW",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 12446,
+   "key": "CWWZZX6C",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13559,
+   "key": "CXG43EN5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_desarrollo",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "economia_desarrollo",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13927,
+   "key": "D5Y72PEL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9649,
+   "key": "DAPGBMI5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 10439,
+   "key": "DC9B3G5H",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10449,
+   "key": "DDW4DFZQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 10628,
+   "key": "DGNMU77C",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13074,
+   "key": "DGSHBTYY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11357,
+   "key": "DHIXW4RJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12490,
+   "key": "DHP7T2LF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10206,
+   "key": "DJWQ27AJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10600,
+   "key": "DK7HKFMG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13056,
+   "key": "DN4CTW9B",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12556,
+   "key": "DPTL8FCW",
+   "campos": {},
+   "etiquetas": [
+    [
+     "economia_laboral",
+     "economia_regional",
+     "estadistica",
+     "informe_tecnico"
+    ],
+    [
+     "economia_laboral",
+     "economia_regional",
+     "estadistica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13945,
+   "key": "DSQQKJVS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10827,
+   "key": "DT8DP2ER",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11630,
+   "key": "DW7Y8MD3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10274,
+   "key": "DZAZD5EL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11626,
+   "key": "E23WRW6G",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9962,
+   "key": "E3QNKUHR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 12538,
+   "key": "E43HWL2L",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derechos_humanos",
+     "documento_oficial",
+     "economia_laboral",
+     "norma"
+    ],
+    [
+     "derechos_humanos",
+     "economia_laboral",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10849,
+   "key": "E5CNWB84",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12434,
+   "key": "E5UF6W8N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13068,
+   "key": "E74FK6XI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10998,
+   "key": "EDRBS9U8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13527,
+   "key": "EQE9XEXZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12450,
+   "key": "EQWLSGFY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 9946,
+   "key": "ERPTAKQP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 10767,
+   "key": "ES6Y6II5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10566,
+   "key": "EUINFEPQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12366,
+   "key": "F28BLV6L",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13026,
+   "key": "F6KVX8DY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11166,
+   "key": "FGQMVAFY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 10758,
+   "key": "FHZ29X76",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13012,
+   "key": "FK7JHKTN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11345,
+   "key": "FM4MB6E6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12558,
+   "key": "FMKG6TMG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "economia_descriptiva",
+     "economia_regional",
+     "estadistica",
+     "informe_tecnico"
+    ],
+    [
+     "economia_descriptiva",
+     "economia_regional",
+     "estadistica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10734,
+   "key": "FMQF6DCQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11337,
+   "key": "FR658VNS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11624,
+   "key": "FR9ZAJYU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11353,
+   "key": "FTKQTR42",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 14953,
+   "key": "FU5R8GCS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "derecho",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 13549,
+   "key": "FU94RLER",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10726,
+   "key": "FUJY27XD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13587,
+   "key": "FY4MK4FQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10266,
+   "key": "G5ENK7ZS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9998,
+   "key": "GC4D69I9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "inversion",
+     "mineria"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "inversion",
+     "mineria"
+    ]
+   ]
+  },
+  {
+   "itemID": 10616,
+   "key": "GH6QIL7K",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10002,
+   "key": "GHWHZFTN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "economia_laboral",
+     "informe_tecnico",
+     "inspeccion_del_trabajo"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "economia_laboral",
+     "inspeccion_del_trabajo"
+    ]
+   ]
+  },
+  {
+   "itemID": 13048,
+   "key": "GIYW7976",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12516,
+   "key": "GK4GLEYR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11317,
+   "key": "GL2H6BHC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11500,
+   "key": "GL5GZWUG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico",
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ],
+    [
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ]
+   ]
+  },
+  {
+   "itemID": 10799,
+   "key": "GMX4NBCF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10652,
+   "key": "GPHVH9KX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11335,
+   "key": "GRAHMHTT",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13020,
+   "key": "GUW8WA9P",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10656,
+   "key": "GV7HU32W",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12512,
+   "key": "GXP5M2CF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13531,
+   "key": "H2GZR6NE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "politica_fiscal"
+    ],
+    [
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12570,
+   "key": "H2P6695Y",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12500,
+   "key": "H7V674P3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12492,
+   "key": "H7YMJY44",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13943,
+   "key": "H9QBUP9V",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10580,
+   "key": "HBHUKZZ7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9942,
+   "key": "HJ52KFQK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 10596,
+   "key": "HNGN85ZB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13591,
+   "key": "HQY4X5X5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_naturales"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_naturales"
+    ]
+   ]
+  },
+  {
+   "itemID": 12432,
+   "key": "HS3F9UJS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 14951,
+   "key": "HSP3NGN6",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "derecho",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 10831,
+   "key": "HUSS88CJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13032,
+   "key": "I2BDD8MM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13597,
+   "key": "I3HSM2BU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10640,
+   "key": "I3V4ZY3A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10226,
+   "key": "I4UVNCXU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13058,
+   "key": "I5LEUR57",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10746,
+   "key": "I755GBHN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11550,
+   "key": "IFF32NYG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "seguridad_ciudadana"
+    ],
+    [
+     "derecho",
+     "seguridad_ciudadana"
+    ]
+   ]
+  },
+  {
+   "itemID": 13551,
+   "key": "IHFIP4GS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 11047,
+   "key": "IKLM94UF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13935,
+   "key": "ILCAI99I",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10861,
+   "key": "ILSMFV62",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10518,
+   "key": "IPUAWCMZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10425,
+   "key": "IYVJ2MFF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11488,
+   "key": "J445VCQQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "documento_oficial",
+     "ocr_pendiente",
+     "proyecto_de_ley"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "ocr_pendiente",
+     "proyecto_de_ley"
+    ]
+   ]
+  },
+  {
+   "itemID": 13014,
+   "key": "J59HC4I9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13609,
+   "key": "J5RT67Z4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "edicion_vigente",
+     "guia",
+     "tecnica_legislativa"
+    ],
+    [
+     "edicion_vigente",
+     "guia",
+     "tecnica_legislativa"
+    ]
+   ]
+  },
+  {
+   "itemID": 11319,
+   "key": "J68RXFAR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10877,
+   "key": "J7KXC7MI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10546,
+   "key": "JA64UJBA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12528,
+   "key": "JBVCH98U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 9970,
+   "key": "JMSQAT5P",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "derechos_humanos",
+     "documento_oficial",
+     "fujimorismo",
+     "historia_peru"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "derechos_humanos",
+     "fujimorismo",
+     "historia_peru"
+    ]
+   ]
+  },
+  {
+   "itemID": 10558,
+   "key": "JN7754GL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12836,
+   "key": "JPZRL8SQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12572,
+   "key": "JWAY6PXI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10750,
+   "key": "JWDMT3X8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10604,
+   "key": "K5ABWRWJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10554,
+   "key": "K8AST98W",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9974,
+   "key": "KAFUBQK5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "sistema_financiero",
+     "tasas_de_interes"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "sistema_financiero",
+     "tasas_de_interes"
+    ]
+   ]
+  },
+  {
+   "itemID": 13933,
+   "key": "KB9NM4A9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13080,
+   "key": "KGH4WXJD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11389,
+   "key": "KL6S3LNM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12112,
+   "key": "KLYF9Z6U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12510,
+   "key": "KM7BWNYF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10391,
+   "key": "KN6LGM23",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10787,
+   "key": "KQEYMX9T",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11327,
+   "key": "KS8CMZTX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11179,
+   "key": "KTLRDAID",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 13513,
+   "key": "KTQIHF2K",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "contraloria",
+     "cuenta_general",
+     "documento_oficial"
+    ],
+    [
+     "auditoria",
+     "contraloria",
+     "cuenta_general"
+    ]
+   ]
+  },
+  {
+   "itemID": 10432,
+   "key": "KXIBB9FZ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12548,
+   "key": "L2LJDX5D",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "informe_tecnico",
+     "politica_fiscal"
+    ],
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 12518,
+   "key": "L5LGRITB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10664,
+   "key": "L5MJBGP5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13937,
+   "key": "L7LD5HKE",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12474,
+   "key": "L7VY374A",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10476,
+   "key": "LAMRPBU8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11369,
+   "key": "LDWW3VKC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12372,
+   "key": "LEVKBSYI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12502,
+   "key": "LF2LQ8T3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12410,
+   "key": "LF4CU3DI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12534,
+   "key": "LFND74IP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "proyecto_de_ley",
+     "recursos_humanos",
+     "salud"
+    ],
+    [
+     "congreso",
+     "proyecto_de_ley",
+     "recursos_humanos",
+     "salud"
+    ]
+   ]
+  },
+  {
+   "itemID": 11391,
+   "key": "LJFTHDXC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10130,
+   "key": "LNBSWWWS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12506,
+   "key": "LNQTZFMD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13072,
+   "key": "LNVGMYME",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13561,
+   "key": "LQF8MWPD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "inversion_publica",
+     "norma",
+     "proyectos_inversion"
+    ],
+    [
+     "inversion_publica",
+     "norma",
+     "proyectos_inversion"
+    ]
+   ]
+  },
+  {
+   "itemID": 10624,
+   "key": "LRZ68RRC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13370,
+   "key": "LS5DY56E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10648,
+   "key": "LU26H56W",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10620,
+   "key": "LYLWSG2M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12414,
+   "key": "LZ6HTN72",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10592,
+   "key": "LZH2LYWG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11305,
+   "key": "M3JJ6RN5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13941,
+   "key": "M5A87VSB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10126,
+   "key": "M6268IK2",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10468,
+   "key": "MPLP6D69",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13002,
+   "key": "MRBS3DYH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12344,
+   "key": "MUPG6TNP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10262,
+   "key": "MXBV26W9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11170,
+   "key": "MZPS6CYD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 12346,
+   "key": "N2KE2TK7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10869,
+   "key": "N75Q5VAJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10406,
+   "key": "N7MFGCYH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13028,
+   "key": "NCC86C2Z",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12522,
+   "key": "NEPU52MC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13038,
+   "key": "NIKRWCUC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13599,
+   "key": "NJ6GR8AN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gerencia_social",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ],
+    [
+     "gerencia_social",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12542,
+   "key": "NKZPNEHU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "informe_tecnico",
+     "macroeconomia",
+     "politica_fiscal"
+    ],
+    [
+     "documento_oficial",
+     "macroeconomia",
+     "politica_fiscal"
+    ]
+   ]
+  },
+  {
+   "itemID": 11297,
+   "key": "NN2VAV6M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10853,
+   "key": "NP6IC7XY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12342,
+   "key": "NTW5C3G4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 9647,
+   "key": "NUKKXR9X",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 13040,
+   "key": "P2NW2VTR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10378,
+   "key": "P4LNZ5H4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12552,
+   "key": "P8X84SQK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "contraloria",
+     "documento_oficial",
+     "informe_tecnico",
+     "inversion_publica"
+    ],
+    [
+     "contraloria",
+     "documento_oficial",
+     "inversion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10399,
+   "key": "PFQ22D72",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 13046,
+   "key": "PG2I37IB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12378,
+   "key": "PG6JBNSI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13929,
+   "key": "PGJBAPAY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13569,
+   "key": "PHBSQ2TC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10530,
+   "key": "PHK7T64J",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12530,
+   "key": "PHPLPLUF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13573,
+   "key": "PJRHG56Y",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "presupuesto_publico",
+     "recursos_naturales"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "presupuesto_publico",
+     "recursos_naturales"
+    ]
+   ]
+  },
+  {
+   "itemID": 12562,
+   "key": "PM3NTN97",
+   "campos": {},
+   "etiquetas": [
+    [
+     "economia_regional",
+     "gestion_publica",
+     "informe_tecnico"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 9958,
+   "key": "PMVU62GT",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 10819,
+   "key": "PZX7NSY3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11022,
+   "key": "Q7IRUN9M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12336,
+   "key": "QCBK773M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12998,
+   "key": "QH8PEGUA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13366,
+   "key": "QH9FDMJ4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11361,
+   "key": "QK7AY2WN",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10447,
+   "key": "QKDHDAFG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11387,
+   "key": "QLHD2Q4E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13557,
+   "key": "QMX3A3YH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_desarrollo",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "economia_desarrollo",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12536,
+   "key": "QNRS7GIB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derechos_humanos",
+     "documento_oficial",
+     "economia_laboral",
+     "norma"
+    ],
+    [
+     "derechos_humanos",
+     "economia_laboral",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 11062,
+   "key": "QSAREI9M",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13034,
+   "key": "QUVHN5WL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12448,
+   "key": "QZWCSUGG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12348,
+   "key": "R23MZ6YA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11456,
+   "key": "R25E5W9C",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11468,
+   "key": "R3R2GA8C",
+   "campos": {},
+   "etiquetas": [
+    [
+     "discurso",
+     "documento_oficial",
+     "pcm",
+     "politica_general_de_gobierno"
+    ],
+    [
+     "discurso",
+     "pcm",
+     "politica_general_de_gobierno"
+    ]
+   ]
+  },
+  {
+   "itemID": 10504,
+   "key": "R8PXMQF7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10572,
+   "key": "RBG9I2XI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 9978,
+   "key": "RC7UJUDL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "sistema_financiero"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "sistema_financiero"
+    ]
+   ]
+  },
+  {
+   "itemID": 11504,
+   "key": "RDQS2TR3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico",
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ],
+    [
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ]
+   ]
+  },
+  {
+   "itemID": 10730,
+   "key": "RECZA6ZI",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10588,
+   "key": "RF5QHFTX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13635,
+   "key": "RF7GGXSX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10775,
+   "key": "RGDZA84R",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10738,
+   "key": "RHEVIABR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10236,
+   "key": "RLLLKYXG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11397,
+   "key": "RUPWYPVR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13567,
+   "key": "RVLKNRFU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10201,
+   "key": "RWI7VYXD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10636,
+   "key": "RY4NBKG4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10508,
+   "key": "S3Q82ECQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11301,
+   "key": "S73ILLIU",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11162,
+   "key": "S7T7BSKF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 12486,
+   "key": "SEMZB7AP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13022,
+   "key": "SHIAS469",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13601,
+   "key": "SL97ZM9N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13054,
+   "key": "SLG8D9BH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 9938,
+   "key": "SLNSHWQQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico"
+    ],
+    [
+     "delegacion_facultades_2026"
+    ]
+   ]
+  },
+  {
+   "itemID": 9994,
+   "key": "SLP4WD8N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "deficit_habitacional",
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "vivienda"
+    ],
+    [
+     "deficit_habitacional",
+     "delegacion_facultades_2026",
+     "vivienda"
+    ]
+   ]
+  },
+  {
+   "itemID": 10791,
+   "key": "SQAQ29LY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10282,
+   "key": "SQK7JZA9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10466,
+   "key": "SR43QZM7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13523,
+   "key": "SRQ3R98L",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ],
+    [
+     "finanzas_publicas",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 11434,
+   "key": "SSQQ3LLM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "norma",
+     "servicio_parlamentario"
+    ],
+    [
+     "norma",
+     "servicio_parlamentario"
+    ]
+   ]
+  },
+  {
+   "itemID": 10278,
+   "key": "T4V57CEM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12466,
+   "key": "TCBW2G4G",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12398,
+   "key": "TCHDKL6S",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10286,
+   "key": "TE2BWA2B",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10014,
+   "key": "TKBS2R78",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "informe_tecnico",
+     "urbanismo",
+     "vivienda"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "urbanismo",
+     "vivienda"
+    ]
+   ]
+  },
+  {
+   "itemID": 13577,
+   "key": "TKFN9R3C",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "gestion_riesgos",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "gestion_publica",
+     "gestion_riesgos",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 9650,
+   "key": "TL8BM6US",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 11482,
+   "key": "TPIB9LGW",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10138,
+   "key": "TZ65T5B3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11313,
+   "key": "U274TNDX",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11373,
+   "key": "U49DZKP3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12114,
+   "key": "U4GI7DZG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "auditoria",
+     "canon_miradas",
+     "documento_oficial",
+     "gestion_publica",
+     "norma"
+    ],
+    [
+     "auditoria",
+     "canon_miradas",
+     "gestion_publica",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13593,
+   "key": "U9CDB8LS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "banca",
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "politica_monetaria"
+    ],
+    [
+     "banca",
+     "legislacion",
+     "norma",
+     "politica_monetaria"
+    ]
+   ]
+  },
+  {
+   "itemID": 11341,
+   "key": "UBTJEK3F",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13004,
+   "key": "UCGS4I6G",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10018,
+   "key": "UEUK3GSF",
+   "campos": {},
+   "etiquetas": [
+    [
+     "delegacion_facultades_2026",
+     "documento_oficial",
+     "politica_publica",
+     "urbanismo",
+     "vivienda"
+    ],
+    [
+     "delegacion_facultades_2026",
+     "politica_publica",
+     "urbanismo",
+     "vivienda"
+    ]
+   ]
+  },
+  {
+   "itemID": 11485,
+   "key": "UG9H9AET",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "guia",
+     "tecnica_legislativa"
+    ],
+    [
+     "guia",
+     "tecnica_legislativa"
+    ]
+   ]
+  },
+  {
+   "itemID": 11349,
+   "key": "UNVTXH7N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13060,
+   "key": "UPX25CM2",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12370,
+   "key": "UQKY2VXL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11183,
+   "key": "UTAU2JJ7",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 10568,
+   "key": "UWAX9GGA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11150,
+   "key": "UZHQJMW5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 11628,
+   "key": "V2DQI2WL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10404,
+   "key": "V9JCMCXD",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13519,
+   "key": "VA5CED3S",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 13585,
+   "key": "VJYVMY52",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12376,
+   "key": "VKQ59GRC",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11074,
+   "key": "VLBWNS96",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 10722,
+   "key": "VMHPL97W",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12468,
+   "key": "VPMZS2GS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12138,
+   "key": "VQ9GEZ96",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "documento_oficial",
+     "etica",
+     "gestion_publica"
+    ],
+    [
+     "canon_miradas",
+     "etica",
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 10783,
+   "key": "VVDITM5N",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12520,
+   "key": "VVDVC7SS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 13525,
+   "key": "VW4CZZW8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ],
+    [
+     "legislacion",
+     "norma",
+     "recursos_humanos",
+     "salud"
+    ]
+   ]
+  },
+  {
+   "itemID": 10215,
+   "key": "VW7YBJMB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13052,
+   "key": "VZPZ8WQQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11084,
+   "key": "W2SQLQT8",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13607,
+   "key": "W7AN73VB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho_internacional",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "derecho_internacional",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 11309,
+   "key": "W7MXA4FK",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11052,
+   "key": "WGDTZPFM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12442,
+   "key": "WLLE6NLP",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12532,
+   "key": "WMGVBGY9",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11331,
+   "key": "WNZGQ4J4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12514,
+   "key": "WQLXPXPQ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12568,
+   "key": "WRDB39D5",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13539,
+   "key": "WRRS65FM",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "economia_regional",
+     "gestion_publica",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 10795,
+   "key": "WW9DNT9R",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12400,
+   "key": "WXJE74GG",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 12994,
+   "key": "X29JSM8P",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12412,
+   "key": "X7GMWT9U",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10771,
+   "key": "XGGBWXTJ",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 14979,
+   "key": "XGMXWL5E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "norma",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "norma",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 12438,
+   "key": "XGUCFRHR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11464,
+   "key": "XI3VB5IL",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "salud",
+     "servicio_parlamentario"
+    ],
+    [
+     "salud",
+     "servicio_parlamentario"
+    ]
+   ]
+  },
+  {
+   "itemID": 13853,
+   "key": "XIDPCK49",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derecho",
+     "documento_oficial",
+     "regimen-economico-constitucional"
+    ],
+    [
+     "derecho",
+     "regimen-economico-constitucional"
+    ]
+   ]
+  },
+  {
+   "itemID": 11002,
+   "key": "XU7K8VY2",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13579,
+   "key": "XUC374PY",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derechos_humanos",
+     "documento_oficial",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "derechos_humanos",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12452,
+   "key": "XY5R4K4S",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11365,
+   "key": "Y2S8WM3Y",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 13555,
+   "key": "Y3AEEA2E",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "educacion",
+     "gerencia_social",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 13581,
+   "key": "YBXW4XHB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "derechos_humanos",
+     "documento_oficial",
+     "legislacion",
+     "norma"
+    ],
+    [
+     "derechos_humanos",
+     "legislacion",
+     "norma"
+    ]
+   ]
+  },
+  {
+   "itemID": 12470,
+   "key": "YF88MT75",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 10534,
+   "key": "YJIA4L5B",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13154,
+   "key": "YJPTGHFR",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 13517,
+   "key": "YLLNFEN3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ],
+    [
+     "gestion_publica",
+     "legislacion",
+     "norma",
+     "recursos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 13010,
+   "key": "YMLDH8RH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11295,
+   "key": "YT2FVGS3",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 12494,
+   "key": "Z3LKBCVS",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "dictamen",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "dictamen",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  },
+  {
+   "itemID": 11472,
+   "key": "Z5MHFZDA",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "gestion_publica",
+     "organigrama"
+    ],
+    [
+     "gestion_publica"
+    ]
+   ]
+  },
+  {
+   "itemID": 11496,
+   "key": "ZC7M9V4R",
+   "campos": {},
+   "etiquetas": [
+    [
+     "informe_tecnico",
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ],
+    [
+     "seguridad_ayacucho_2026",
+     "seguridad_ciudadana"
+    ]
+   ]
+  },
+  {
+   "itemID": 12158,
+   "key": "ZH6NSTH4",
+   "campos": {},
+   "etiquetas": [
+    [
+     "canon_miradas",
+     "derecho_internacional",
+     "derechos_humanos",
+     "documento_oficial"
+    ],
+    [
+     "canon_miradas",
+     "derecho_internacional",
+     "derechos_humanos"
+    ]
+   ]
+  },
+  {
+   "itemID": 10576,
+   "key": "ZRCTLWME",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 11158,
+   "key": "ZU7PS8AB",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial",
+     "tesis_inversion_empleo_ayacucho"
+    ],
+    [
+     "tesis_inversion_empleo_ayacucho"
+    ]
+   ]
+  },
+  {
+   "itemID": 10542,
+   "key": "ZZ8VB59B",
+   "campos": {},
+   "etiquetas": [
+    [
+     "documento_oficial"
+    ],
+    []
+   ]
+  },
+  {
+   "itemID": 12364,
+   "key": "ZZKS89RH",
+   "campos": {},
+   "etiquetas": [
+    [
+     "congreso",
+     "documento_oficial",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ],
+    [
+     "congreso",
+     "politica_fiscal",
+     "presupuesto_publico"
+    ]
+   ]
+  }
+ ],
+ "revisar": []
+}

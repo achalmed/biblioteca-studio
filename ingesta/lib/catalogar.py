@@ -84,7 +84,7 @@ def main():
         E.exigir_puerta()
     led_rows = list(csv.DictReader(open(LED, encoding="utf-8"), delimiter="\t")) if LED.exists() else []
     hechos = {r["sha256"] for r in led_rows}; led_por_sha = {r["sha256"]: r for r in led_rows}; origenes = {r["origen"] for r in led_rows}
-    ENUM_CLASIF, ENUM_ITEM = enum(43), enum(39)
+    ENUM_ITEM = enum(39)
     n = om = 0; filas_led, filas_cat = [], []
     for r in csv.DictReader(open(PEND, encoding="utf-8"), delimiter="\t"):
         if solo and not solo.search(r["origen"]): continue
@@ -97,7 +97,8 @@ def main():
         if ORDEN.get(r["confianza"], 1) < MINIMO:
             om += 1; print(f"  omitido (confianza {r['confianza']}): {r['titulo'][:70]}"); continue
         src = R.resolver(r["origen"], CIL)
-        clasif = r["clasificador"] if r["clasificador"] in ENUM_CLASIF or not ENUM_CLASIF else cfg.get("CLASIFICADOR_DEFECTO", "Informe")
+        # el rótulo de género de la catalogación: lo conoce el vocabulario (unidad docente o género), no la enumeración de Calibre
+        clasif = r["clasificador"] if E.rotulo_conocido(r["clasificador"]) else cfg.get("CLASIFICADOR_DEFECTO", "Informe")
         item = next((e for e in (r["tipo_zotero"], r["item_type"].title(), r["item_type"]) if e in ENUM_ITEM), "Report" if "Report" in ENUM_ITEM else r["item_type"])
         bid, ruta = buscar_existente(r["titulo"], src)
         if not aplicar:
@@ -111,7 +112,7 @@ def main():
                 print(f"  [ERROR] add falló: {r['origen']} → {(out.stdout + out.stderr).strip()[:160]}"); continue
             bid = m.group(1); ruta = ruta_formato(bid)
         # una sola llamada con todos los campos (7 llamadas por libro eran ~40 min para 200 documentos)
-        campos = ["--field", f"#clasificador:{clasif}", "--field", f"#item_type:{item}", "--field", f"title:{r['titulo']}", "--field", f"authors:{r['autores']}"]
+        campos = [*E.campos_de_tipo(clasif), "--field", f"#item_type:{item}", "--field", f"title:{r['titulo']}", "--field", f"authors:{r['autores']}"]
         if r.get("editorial"): campos += ["--field", f"publisher:{r['editorial']}"]
         if r.get("fecha"): campos += ["--field", f"pubdate:{fecha_calibre(r['fecha'])}"]
         if r.get("identificador"): campos += ["--field", f"identifiers:{r['identificador']}"]

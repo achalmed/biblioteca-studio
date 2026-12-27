@@ -63,7 +63,7 @@ por aquí. Cuántas fichas y filas hay: `ls fichas | wc -l` y `wc -l < resumen_c
 | `resumen_catalogacion.tsv` | registro y entrada de `main.sh`: una fila por libro | ídem; se corrige aquí cuando una ficha cambia |
 | `main.sh` · `config.sh` | orquestación; ruta de la biblioteca, TSV y enum de respaldo | a mano |
 | `lib/cli.sh` · `lib/validator.sh` | opciones (`--aplicar` y `--dry-run` son incompatibles: salida 2); dependencias, TSV y la puerta | a mano |
-| `lib/clasificador.sh` · `lib/metadata.sh` | enum `#clasificador` leído en vivo, tildes y validación; fila → `calibredb set_metadata` | a mano |
+| `lib/clasificador.sh` · `lib/metadata.sh` | tildes del rótulo `clasificador` y su traducción a `#sub_tipo` o `#clasificador` por `vocabulario/` (§2.21); fila → `calibredb set_metadata` | a mano |
 
 El nombre de la ficha, su frontmatter y las columnas del TSV son contrato con `scripts_for_fuentes`:
 `../docs/consumidores.md`.

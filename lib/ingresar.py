@@ -476,7 +476,8 @@ def calibre_anadir(E, biblioteca: Path, p: dict, archivo: Path | None) -> str:
     bid = _id_anadido(r.stdout + r.stderr)
     if not bid:
         raise RuntimeError(f"la orden add de Calibre no devolvió id: {(r.stdout + r.stderr).strip()[:200]}")
-    campos = ["--field", f"#item_type:{c['#item_type']}", "--field", f"#clasificador:{c['#clasificador']}"]
+    # `#clasificador` del plan es el rótulo de género de la catalogación: la puerta lo lleva a su columna (§2.21)
+    campos = ["--field", f"#item_type:{c['#item_type']}", *E.campos_de_tipo(c["#clasificador"])]
     if c["publisher"]:
         campos += ["--field", f"publisher:{c['publisher']}"]
     if _fecha_calibre(c["pubdate"]):

@@ -1,0 +1,2879 @@
+libro	campo	antes	después
+1	#clasificador	Libro	(vacío: lo dice #item_type Book)
+19	#clasificador	Libro	(vacío: lo dice #item_type Book)
+31	#clasificador	Libro	(vacío: lo dice #item_type Book)
+43	#clasificador	Libro	(vacío: lo dice #item_type Book)
+48	#clasificador	Artículo de revista	(vacío: lo dice #item_type Magazine Article)
+49	#clasificador	Número	(vacío: lo dice la serie)
+50	#clasificador	Número	(vacío: lo dice la serie)
+51	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+61	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+62	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+68	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+71	#clasificador	Libro	(vacío: lo dice #item_type Book)
+77	#clasificador	Número	(vacío: lo dice la serie)
+78	#clasificador	Informe	(vacío: lo dice #item_type Report)
+81	#clasificador	Informe	(vacío: lo dice #item_type Report)
+83	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+92	#clasificador	Libro	(vacío: lo dice #item_type Book)
+96	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+103	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+107	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+110	#clasificador	Libro	(vacío: lo dice #item_type Book)
+111	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+112	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+114	#clasificador	Libro	(vacío: lo dice #item_type Book)
+116	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+118	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+120	#clasificador	Serie	(vacío: lo dice la serie)
+125	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+126	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+127	#clasificador	Libro	(vacío: lo dice #item_type Book)
+133	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+135	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+136	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+138	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+144	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+145	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+149	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+153	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+156	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+159	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+161	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+162	#clasificador	Libro	(vacío: lo dice #item_type Book)
+164	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+167	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+168	#clasificador	Libro	(vacío: lo dice #item_type Book)
+169	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+173	#clasificador	Informe	(vacío: lo dice #item_type Report)
+175	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+176	#clasificador	Informe	(vacío: lo dice #item_type Report)
+181	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+186	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+187	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+190	#clasificador	Número	(vacío: lo dice la serie)
+191	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+192	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+197	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+205	#clasificador	Número	(vacío: lo dice la serie)
+207	#clasificador → #sub_tipo	Monografía	monografia
+210	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+211	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+213	#clasificador	Serie	(vacío: lo dice la serie)
+214	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+217	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+222	#clasificador	Número	(vacío: lo dice la serie)
+225	#clasificador	Informe	(vacío: lo dice #item_type Report)
+227	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+228	#clasificador → #sub_tipo	Guía	guia
+231	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+234	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+235	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+238	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+240	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+242	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+245	#clasificador	Libro	(vacío: lo dice #item_type Book)
+248	#clasificador	Libro	(vacío: lo dice #item_type Book)
+249	#clasificador	Libro	(vacío: lo dice #item_type Book)
+250	#clasificador	Libro	(vacío: lo dice #item_type Book)
+254	#clasificador	Libro	(vacío: lo dice #item_type Book)
+255	#clasificador	Libro	(vacío: lo dice #item_type Book)
+257	#clasificador	Libro	(vacío: lo dice #item_type Book)
+258	#clasificador	Libro	(vacío: lo dice #item_type Book)
+266	#clasificador	Libro	(vacío: lo dice #item_type Book)
+276	#clasificador	Libro	(vacío: lo dice #item_type Book)
+278	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+279	#clasificador	Informe	(vacío: lo dice #item_type Report)
+284	#clasificador	Libro	(vacío: lo dice #item_type Book)
+289	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+296	#clasificador	Libro	(vacío: lo dice #item_type Book)
+306	#clasificador	Libro	(vacío: lo dice #item_type Book)
+308	#clasificador	Libro	(vacío: lo dice #item_type Book)
+309	#clasificador	Libro	(vacío: lo dice #item_type Book)
+313	#clasificador	Libro	(vacío: lo dice #item_type Book)
+314	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+321	#clasificador	Libro	(vacío: lo dice #item_type Book)
+323	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+327	#clasificador	Libro	(vacío: lo dice #item_type Book)
+329	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+339	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+341	#clasificador	Libro	(vacío: lo dice #item_type Book)
+342	#clasificador	Libro	(vacío: lo dice #item_type Book)
+343	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+344	#clasificador	Libro	(vacío: lo dice #item_type Book)
+349	#clasificador	Libro	(vacío: lo dice #item_type Book)
+350	#clasificador	Libro	(vacío: lo dice #item_type Book)
+354	#clasificador	Libro	(vacío: lo dice #item_type Book)
+361	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+362	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+365	#clasificador	Libro	(vacío: lo dice #item_type Book)
+368	#clasificador	Libro	(vacío: lo dice #item_type Book)
+373	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+375	#clasificador	Libro	(vacío: lo dice #item_type Book)
+376	#clasificador	Libro	(vacío: lo dice #item_type Book)
+380	#clasificador	Libro	(vacío: lo dice #item_type Book)
+382	#clasificador → #sub_tipo	Guía	guia
+383	#clasificador	Libro	(vacío: lo dice #item_type Book)
+384	#clasificador	Libro	(vacío: lo dice #item_type Book)
+385	#clasificador	Libro	(vacío: lo dice #item_type Book)
+386	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+388	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+390	#clasificador	Número	(vacío: lo dice la serie)
+391	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+394	#clasificador	Informe	(vacío: lo dice #item_type Report)
+396	#clasificador	Libro	(vacío: lo dice #item_type Book)
+397	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+398	#clasificador	Libro	(vacío: lo dice #item_type Book)
+400	#clasificador	Informe	(vacío: lo dice #item_type Report)
+405	#clasificador	Informe	(vacío: lo dice #item_type Report)
+406	#clasificador → #sub_tipo	Monografía	monografia
+409	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+411	#clasificador	Libro	(vacío: lo dice #item_type Book)
+417	#clasificador	Libro	(vacío: lo dice #item_type Book)
+428	#clasificador	Libro	(vacío: lo dice #item_type Book)
+430	#clasificador	Libro	(vacío: lo dice #item_type Book)
+447	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+448	#clasificador	Libro	(vacío: lo dice #item_type Book)
+452	#clasificador	Libro	(vacío: lo dice #item_type Book)
+453	#clasificador	Libro	(vacío: lo dice #item_type Book)
+454	#clasificador	Libro	(vacío: lo dice #item_type Book)
+456	#clasificador	Libro	(vacío: lo dice #item_type Book)
+460	#clasificador	Libro	(vacío: lo dice #item_type Book)
+464	#clasificador	Libro	(vacío: lo dice #item_type Book)
+467	#clasificador	Libro	(vacío: lo dice #item_type Book)
+470	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+471	#clasificador	Número	(vacío: lo dice la serie)
+472	#clasificador	Libro	(vacío: lo dice #item_type Book)
+478	#clasificador → #sub_tipo	Resumen	resumen_ejecutivo
+488	#clasificador	Libro	(vacío: lo dice #item_type Book)
+498	#clasificador	Libro	(vacío: lo dice #item_type Book)
+499	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+500	#clasificador	Libro	(vacío: lo dice #item_type Book)
+502	#clasificador → #sub_tipo	Guía	guia
+507	#clasificador → #sub_tipo	Monografía	monografia
+509	#clasificador	Libro	(vacío: lo dice #item_type Book)
+510	#clasificador → #sub_tipo	Guía	guia
+512	#clasificador	Libro	(vacío: lo dice #item_type Book)
+517	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+518	#clasificador → #sub_tipo	Compendio	compendio
+519	#clasificador → #sub_tipo	Compendio	compendio
+521	#clasificador	Libro	(vacío: lo dice #item_type Book)
+525	#clasificador → #sub_tipo	Compendio	compendio
+527	#clasificador → #sub_tipo	Monografía	monografia
+533	#clasificador	Libro	(vacío: lo dice #item_type Book)
+534	#clasificador	Libro	(vacío: lo dice #item_type Book)
+538	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+542	#clasificador	Libro	(vacío: lo dice #item_type Book)
+551	#clasificador	Libro	(vacío: lo dice #item_type Book)
+552	#clasificador	Informe	(vacío: lo dice #item_type Report)
+553	#clasificador	Libro	(vacío: lo dice #item_type Book)
+554	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+561	#clasificador	Libro	(vacío: lo dice #item_type Book)
+563	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+567	#clasificador	Libro	(vacío: lo dice #item_type Book)
+575	#clasificador	Libro	(vacío: lo dice #item_type Book)
+580	#clasificador → #sub_tipo	Monografía	monografia
+584	#clasificador	Informe	(vacío: lo dice #item_type Report)
+590	#clasificador	Libro	(vacío: lo dice #item_type Book)
+601	#clasificador	Libro	(vacío: lo dice #item_type Book)
+604	#clasificador → #sub_tipo	Monografía	monografia
+606	#clasificador	Libro	(vacío: lo dice #item_type Book)
+607	#clasificador	Informe	(vacío: lo dice #item_type Report)
+609	#clasificador	Número	(vacío: lo dice la serie)
+610	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+613	#clasificador	Libro	(vacío: lo dice #item_type Book)
+615	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+616	#clasificador	Libro	(vacío: lo dice #item_type Book)
+619	#clasificador → #sub_tipo	Compendio	compendio
+623	#clasificador	Libro	(vacío: lo dice #item_type Book)
+624	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+625	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+626	#clasificador	Libro	(vacío: lo dice #item_type Book)
+627	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+630	#clasificador	Libro	(vacío: lo dice #item_type Book)
+631	#clasificador	Libro	(vacío: lo dice #item_type Book)
+635	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+636	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+637	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+638	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+639	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+640	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+641	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+642	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+645	#clasificador	Serie	(vacío: lo dice la serie)
+646	#clasificador	Serie	(vacío: lo dice la serie)
+647	#clasificador	Serie	(vacío: lo dice la serie)
+648	#clasificador	Informe	(vacío: lo dice #item_type Report)
+649	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+651	#clasificador	Serie	(vacío: lo dice la serie)
+652	#clasificador	Serie	(vacío: lo dice la serie)
+653	#clasificador	Serie	(vacío: lo dice la serie)
+655	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+656	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+657	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+658	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+659	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+660	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+661	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+662	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+665	#clasificador	Libro	(vacío: lo dice #item_type Book)
+666	#clasificador	Libro	(vacío: lo dice #item_type Book)
+667	#clasificador	Libro	(vacío: lo dice #item_type Book)
+670	#clasificador → #sub_tipo	Monografía	monografia
+679	#clasificador	Libro	(vacío: lo dice #item_type Book)
+680	#clasificador	Libro	(vacío: lo dice #item_type Book)
+681	#clasificador	Libro	(vacío: lo dice #item_type Book)
+682	#clasificador	Libro	(vacío: lo dice #item_type Book)
+683	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+685	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+688	#clasificador	Informe	(vacío: lo dice #item_type Report)
+691	#clasificador	Libro	(vacío: lo dice #item_type Book)
+695	#clasificador	Libro	(vacío: lo dice #item_type Book)
+698	#clasificador	Libro	(vacío: lo dice #item_type Book)
+701	#clasificador → #sub_tipo	Guía	guia
+705	#clasificador	Libro	(vacío: lo dice #item_type Book)
+706	#clasificador	Libro	(vacío: lo dice #item_type Book)
+708	#clasificador	Libro	(vacío: lo dice #item_type Book)
+711	#clasificador	Libro	(vacío: lo dice #item_type Book)
+712	#clasificador	Libro	(vacío: lo dice #item_type Book)
+718	#clasificador	Libro	(vacío: lo dice #item_type Book)
+729	#clasificador	Libro	(vacío: lo dice #item_type Book)
+730	#clasificador → #sub_tipo	Guía	guia
+733	#clasificador	Libro	(vacío: lo dice #item_type Book)
+734	#clasificador	Libro	(vacío: lo dice #item_type Book)
+736	#clasificador	Libro	(vacío: lo dice #item_type Book)
+738	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+741	#clasificador	Libro	(vacío: lo dice #item_type Book)
+746	#clasificador	Libro	(vacío: lo dice #item_type Book)
+747	#clasificador	Libro	(vacío: lo dice #item_type Book)
+757	#clasificador	Libro	(vacío: lo dice #item_type Book)
+758	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+764	#clasificador	Libro	(vacío: lo dice #item_type Book)
+772	#clasificador	Libro	(vacío: lo dice #item_type Book)
+773	#clasificador	Libro	(vacío: lo dice #item_type Book)
+775	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+777	#clasificador	Libro	(vacío: lo dice #item_type Book)
+779	#clasificador	Libro	(vacío: lo dice #item_type Book)
+788	#clasificador (revisar a mano)	Artículo de revista	no se vacía: el tipo es Book
+789	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+790	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+791	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+793	#clasificador	Libro	(vacío: lo dice #item_type Book)
+798	#clasificador	Libro	(vacío: lo dice #item_type Book)
+799	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+800	#clasificador	Libro	(vacío: lo dice #item_type Book)
+802	#clasificador	Libro	(vacío: lo dice #item_type Book)
+803	#clasificador	Libro	(vacío: lo dice #item_type Book)
+809	#clasificador → #sub_tipo	Guía	guia
+833	#clasificador	Libro	(vacío: lo dice #item_type Book)
+837	#clasificador	Libro	(vacío: lo dice #item_type Book)
+838	#clasificador	Libro	(vacío: lo dice #item_type Book)
+844	#clasificador	Libro	(vacío: lo dice #item_type Book)
+845	#clasificador	Libro	(vacío: lo dice #item_type Book)
+846	#clasificador	Libro	(vacío: lo dice #item_type Book)
+847	#clasificador	Libro	(vacío: lo dice #item_type Book)
+849	#clasificador	Libro	(vacío: lo dice #item_type Book)
+850	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+851	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+852	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+853	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+854	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+855	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+856	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+857	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+858	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+859	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+861	#clasificador	Libro	(vacío: lo dice #item_type Book)
+867	#clasificador	Libro	(vacío: lo dice #item_type Book)
+869	#clasificador	Libro	(vacío: lo dice #item_type Book)
+899	#clasificador	Libro	(vacío: lo dice #item_type Book)
+900	#clasificador → #sub_tipo	Presentación	diapositivas
+901	#clasificador	Libro	(vacío: lo dice #item_type Book)
+902	#clasificador	Libro	(vacío: lo dice #item_type Book)
+943	#clasificador	Libro	(vacío: lo dice #item_type Book)
+990	#clasificador	Informe	(vacío: lo dice #item_type Report)
+993	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+994	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+995	#clasificador	Libro	(vacío: lo dice #item_type Book)
+996	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+997	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+998	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1001	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1002	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1004	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1005	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1006	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1007	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1008	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1015	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1023	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1026	#clasificador → #sub_tipo	Guía	guia
+1051	#clasificador	Informe	(vacío: lo dice #item_type Report)
+1053	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1054	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1055	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1102	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1111	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1114	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1115	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1116	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1117	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1133	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1135	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1136	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1137	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1143	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1144	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1145	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1146	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1147	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1148	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1149	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1150	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1151	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1152	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1153	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1154	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1155	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1156	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1157	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1158	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1159	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1160	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1161	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1162	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1163	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1164	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1165	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1166	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1167	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1322	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1323	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1333	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1334	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1335	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1376	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1378	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1430	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1434	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1435	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+1477	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1523	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1524	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1528	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1529	#clasificador → #sub_tipo	Monografía	monografia
+1533	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1534	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+1535	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1537	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1539	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1543	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1548	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1549	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1566	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1570	#clasificador → #sub_tipo	Monografía	monografia
+1593	#clasificador → #sub_tipo	Monografía	monografia
+1596	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1597	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1598	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1600	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1604	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1609	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1610	#clasificador → #sub_tipo	Monografía	monografia
+1612	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1617	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1618	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1620	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1622	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1631	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1632	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1633	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1637	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1638	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1639	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1642	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1650	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1652	#clasificador → #sub_tipo	Monografía	monografia
+1661	#clasificador → #sub_tipo	Guía	guia
+1663	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1665	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1666	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1673	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1677	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1680	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1687	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1709	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1712	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1713	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1714	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1715	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1718	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1719	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1726	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1728	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1729	#clasificador → #sub_tipo	Guía	guia
+1735	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1736	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1738	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1741	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1749	#clasificador	Informe	(vacío: lo dice #item_type Report)
+1756	#clasificador → #sub_tipo	Guía	guia
+1758	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1759	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1760	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1762	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1772	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1776	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1786	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1787	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1789	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1791	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1792	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1793	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1920	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1935	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1937	#clasificador	Estudios economicos	(vacío: lo dice la serie)
+1938	#clasificador	Informe	(vacío: lo dice #item_type Report)
+1939	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1946	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1951	#clasificador → #sub_tipo	Guía	guia
+1967	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1968	#clasificador → #sub_tipo	Guía	guia
+1973	#clasificador → #sub_tipo	Guía	guia
+1975	#clasificador → #sub_tipo	Guía	guia
+1988	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+1989	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1990	#clasificador	Serie	(vacío: lo dice la serie)
+1991	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+1993	#clasificador	Libro	(vacío: lo dice #item_type Book)
+1994	#clasificador	Informe	(vacío: lo dice #item_type Report)
+1995	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+1997	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2005	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+2006	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+2007	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+2008	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2009	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2011	#clasificador → #sub_tipo	Guía	guia
+2016	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2017	#clasificador (revisar a mano)	Documento de trabajo	no pasa a «documento_de_trabajo»: el tipo es Journal Article
+2019	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+2022	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+2029	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2030	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2038	#clasificador	Serie	(vacío: lo dice la serie)
+2039	#clasificador	Serie	(vacío: lo dice la serie)
+2041	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2042	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2043	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+2045	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2048	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2059	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2061	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2070	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2074	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2076	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2077	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2078	#clasificador	Informe	(vacío: lo dice #item_type Report)
+2082	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2107	#clasificador	Libro	(vacío: lo dice #item_type Book)
+2110	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+2525	#clasificador → #sub_tipo	Folleto	folleto
+2526	#clasificador → #sub_tipo	Folleto	folleto
+2606	#clasificador → #sub_tipo	Folleto	folleto
+3103	#clasificador → #sub_tipo	Guía	guia
+3104	#clasificador → #sub_tipo	Guía	guia
+3115	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3172	#clasificador → #sub_tipo	Presentación	diapositivas
+3182	#clasificador → #sub_tipo	Compendio	compendio
+3255	#clasificador → #sub_tipo	Slide	diapositivas
+3256	#clasificador → #sub_tipo	Slide	diapositivas
+3257	#clasificador → #sub_tipo	Slide	diapositivas
+3258	#clasificador → #sub_tipo	Slide	diapositivas
+3267	#clasificador → #sub_tipo	Monografía	monografia
+3268	#clasificador → #sub_tipo	Monografía	monografia
+3269	#clasificador → #sub_tipo	Monografía	monografia
+3270	#clasificador → #sub_tipo	Monografía	monografia
+3271	#clasificador → #sub_tipo	Monografía	monografia
+3272	#clasificador → #sub_tipo	Monografía	monografia
+3273	#clasificador → #sub_tipo	Monografía	monografia
+3274	#clasificador → #sub_tipo	Monografía	monografia
+3275	#clasificador → #sub_tipo	Monografía	monografia
+3276	#clasificador → #sub_tipo	Monografía	monografia
+3277	#clasificador → #sub_tipo	Monografía	monografia
+3278	#clasificador → #sub_tipo	Monografía	monografia
+3279	#clasificador → #sub_tipo	Monografía	monografia
+3280	#clasificador → #sub_tipo	Monografía	monografia
+3281	#clasificador → #sub_tipo	Monografía	monografia
+3282	#clasificador → #sub_tipo	Monografía	monografia
+3283	#clasificador → #sub_tipo	Monografía	monografia
+3284	#clasificador → #sub_tipo	Monografía	monografia
+3285	#clasificador → #sub_tipo	Monografía	monografia
+3286	#clasificador → #sub_tipo	Monografía	monografia
+3287	#clasificador → #sub_tipo	Monografía	monografia
+3288	#clasificador → #sub_tipo	Monografía	monografia
+3289	#clasificador → #sub_tipo	Monografía	monografia
+3290	#clasificador → #sub_tipo	Monografía	monografia
+3291	#clasificador → #sub_tipo	Monografía	monografia
+3292	#clasificador → #sub_tipo	Monografía	monografia
+3293	#clasificador → #sub_tipo	Monografía	monografia
+3294	#clasificador → #sub_tipo	Monografía	monografia
+3295	#clasificador → #sub_tipo	Monografía	monografia
+3296	#clasificador → #sub_tipo	Monografía	monografia
+3297	#clasificador → #sub_tipo	Monografía	monografia
+3298	#clasificador → #sub_tipo	Monografía	monografia
+3299	#clasificador → #sub_tipo	Monografía	monografia
+3300	#clasificador → #sub_tipo	Monografía	monografia
+3301	#clasificador → #sub_tipo	Monografía	monografia
+3302	#clasificador → #sub_tipo	Monografía	monografia
+3303	#clasificador → #sub_tipo	Monografía	monografia
+3304	#clasificador → #sub_tipo	Monografía	monografia
+3305	#clasificador → #sub_tipo	Monografía	monografia
+3306	#clasificador → #sub_tipo	Monografía	monografia
+3307	#clasificador → #sub_tipo	Monografía	monografia
+3308	#clasificador → #sub_tipo	Monografía	monografia
+3309	#clasificador → #sub_tipo	Monografía	monografia
+3331	#clasificador → #sub_tipo	Diapositiva	diapositivas
+3333	#clasificador → #sub_tipo	Slide	diapositivas
+3334	#clasificador → #sub_tipo	Slide	diapositivas
+3335	#clasificador → #sub_tipo	Slide	diapositivas
+3336	#clasificador → #sub_tipo	Slide	diapositivas
+3637	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3638	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3641	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3642	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3643	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3644	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3655	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3656	#clasificador	Libro	(vacío: lo dice #item_type Book)
+3751	#clasificador → #sub_tipo	Diapositiva	diapositivas
+3904	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Report
+3912	#clasificador → #sub_tipo	Presentación	diapositivas
+3949	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+3989	#clasificador → #sub_tipo	Diapositiva	diapositivas
+4016	#clasificador → #sub_tipo	Diapositiva	diapositivas
+4263	#clasificador	Libro	(vacío: lo dice #item_type Book)
+4389	#clasificador → #sub_tipo	Diapositiva	diapositivas
+4392	#clasificador → #sub_tipo	Diapositiva	diapositivas
+4463	#clasificador → #sub_tipo	Monografía	monografia
+8511	#clasificador	Libro	(vacío: lo dice #item_type Book)
+8513	#clasificador	Libro	(vacío: lo dice #item_type Book)
+8515	#clasificador	Libro	(vacío: lo dice #item_type Book)
+8527	#clasificador → #sub_tipo	Guía	guia
+8623	#clasificador	Libro	(vacío: lo dice #item_type Book)
+8690	#clasificador → #sub_tipo	Tutorial	tutorial
+8691	#clasificador → #sub_tipo	Tutorial	tutorial
+8692	#clasificador → #sub_tipo	Tutorial	tutorial
+8693	#clasificador → #sub_tipo	Tutorial	tutorial
+8694	#clasificador → #sub_tipo	Tutorial	tutorial
+8695	#clasificador → #sub_tipo	Tutorial	tutorial
+8696	#clasificador → #sub_tipo	Tutorial	tutorial
+8697	#clasificador → #sub_tipo	Tutorial	tutorial
+8698	#clasificador → #sub_tipo	Tutorial	tutorial
+8699	#clasificador → #sub_tipo	Tutorial	tutorial
+8700	#clasificador → #sub_tipo	Tutorial	tutorial
+8701	#clasificador → #sub_tipo	Tutorial	tutorial
+8702	#clasificador → #sub_tipo	Tutorial	tutorial
+8703	#clasificador → #sub_tipo	Tutorial	tutorial
+8704	#clasificador → #sub_tipo	Tutorial	tutorial
+8757	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8758	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8759	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8762	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8769	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8770	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8771	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8772	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8773	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8774	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8775	#clasificador → #sub_tipo	Lineamientos	lineamientos
+8793	#clasificador → #sub_tipo	Guía	guia
+8845	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+8856	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+8865	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8872	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8873	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8874	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8875	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8876	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8877	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8881	#clasificador → #sub_tipo	Diapositiva	diapositivas
+8953	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+8968	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+8970	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+9131	#clasificador → #sub_tipo	Diapositiva	diapositivas
+9146	#clasificador	Serie	(vacío: lo dice la serie)
+9209	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9271	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9582	#clasificador → #sub_tipo	Diapositiva	diapositivas
+9590	#clasificador → #sub_tipo	Diapositiva	diapositivas
+9594	#clasificador → #sub_tipo	Diapositiva	diapositivas
+9599	#clasificador → #sub_tipo	Resumen	resumen_ejecutivo
+9693	#clasificador → #sub_tipo	Guía	guia
+9709	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9710	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9712	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9713	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9714	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9716	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9717	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9719	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9721	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9722	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9723	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9724	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9725	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9726	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9727	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9730	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9731	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9732	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9733	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9734	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9735	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9736	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9737	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9780	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9781	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9782	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9783	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9784	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9785	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9786	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9787	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9788	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9789	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9790	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9791	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9792	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+9835	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9836	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9843	#clasificador → #sub_tipo	Guía	guia
+9877	#clasificador → #sub_tipo	Guía	guia
+9878	#clasificador → #sub_tipo	Guía	guia
+9879	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9880	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9881	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9882	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+9883	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9884	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9885	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9887	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9888	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9889	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+9890	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9892	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9894	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9895	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9896	#clasificador (revisar a mano)	Extracto	no pasa a «resumen_ejecutivo»: el tipo es Book
+9897	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9898	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9899	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9903	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9904	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9905	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9906	#clasificador → #sub_tipo	Guía	guia
+9907	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9908	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9909	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9910	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9911	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9912	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9913	#clasificador → #sub_tipo	Presentación	diapositivas
+9914	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9915	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9916	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9917	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9918	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9919	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9920	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9921	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9922	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9923	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9924	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+9924	etiqueta (revisar a mano)	informe_tecnico	se queda: el libro ya es documento_oficial
+9925	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9926	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9927	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9928	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9929	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9930	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+9931	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9931	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9932	#clasificador	Libro	(vacío: lo dice #item_type Book)
+9933	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9933	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+9934	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9934	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9935	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9935	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9936	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9936	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9937	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9937	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9938	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9938	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9939	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9939	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9940	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9940	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9941	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9941	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9942	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9943	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9943	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+9944	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9944	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+9945	#clasificador	Informe	(vacío: lo dice #item_type Report)
+9945	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+9946	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+9993	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+9994	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+9995	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10011	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10012	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10013	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10014	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10015	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10016	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10017	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10018	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10019	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10020	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10021	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10022	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10023	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10024	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10024	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10025	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10025	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10026	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10026	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10027	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10027	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10028	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10028	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10029	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10029	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10030	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10031	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10032	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10033	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10034	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10035	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10036	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10037	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10038	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10039	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10040	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10041	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10042	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10043	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10044	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10044	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10045	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10045	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10046	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10046	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10047	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10047	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10048	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10048	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10049	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10049	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10050	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10050	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10051	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10051	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10052	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10052	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10053	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10053	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10054	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10055	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10055	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10056	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10056	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10057	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10057	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10058	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10058	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10059	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10059	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10060	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10060	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10061	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10061	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10062	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10062	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10063	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10064	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10065	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10066	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10067	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10068	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10069	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10070	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10071	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10072	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10073	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10074	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10075	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10076	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10077	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10078	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10079	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10080	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10081	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10082	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10083	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10084	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10085	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10085	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10086	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10086	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10087	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10087	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10088	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10088	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10089	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10089	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10090	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10090	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10091	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10091	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10092	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10092	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10093	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10093	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10094	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10094	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10095	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10095	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10096	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10096	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10097	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10097	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10098	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10098	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10099	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10099	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10100	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10100	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10101	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10101	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10102	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10102	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10103	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10103	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10104	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10104	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10105	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10105	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10106	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10107	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10107	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10108	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10108	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10109	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10109	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10110	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10110	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10111	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10111	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10112	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10113	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10114	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10115	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10116	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10116	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10117	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10117	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10118	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10118	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10119	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10119	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10120	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10120	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10121	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10121	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10122	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10122	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10123	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10123	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10124	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10124	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10125	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10125	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10126	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10126	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10127	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10127	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10128	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10128	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10129	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10129	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10130	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10130	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10131	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10131	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10132	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10132	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10133	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10133	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10134	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10134	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10135	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10135	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10136	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10136	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10137	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10137	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10138	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10138	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10139	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10139	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10140	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10140	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10141	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10141	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10142	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10142	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10143	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10143	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10144	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10144	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10145	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10145	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10146	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10146	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10147	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10147	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10148	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10148	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10149	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10149	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10150	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10150	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10151	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10151	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10152	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10153	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10153	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10154	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10154	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10155	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10155	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10156	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10156	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10157	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10157	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10158	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10159	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10160	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10161	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10162	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10163	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10164	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10165	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10166	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10167	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10168	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10169	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10170	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10171	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10171	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10172	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10172	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10173	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10174	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10174	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10175	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10175	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10176	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10176	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10177	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10178	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10178	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10179	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10179	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10181	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10181	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10182	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10182	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10183	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10183	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10184	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10184	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10185	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10185	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10186	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10186	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10187	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10187	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10188	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10188	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10189	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10189	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10190	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10190	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10191	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10191	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10192	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10193	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10193	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10194	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10194	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10195	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10195	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10196	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10196	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10197	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10197	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10198	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10198	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10199	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10199	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10200	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10200	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10201	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10201	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10202	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10202	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10203	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10203	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10204	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10204	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10205	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10205	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10206	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10206	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10207	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10207	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10208	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10208	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10209	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10210	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10210	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10211	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10211	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10212	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10213	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10214	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10215	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10216	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10217	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10218	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10219	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10220	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10221	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10222	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10223	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10224	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10225	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10226	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10227	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10228	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10229	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10230	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10231	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10232	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10233	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10234	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10235	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10236	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10237	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10237	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10238	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10238	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10239	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10239	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10240	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10240	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10241	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10241	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10242	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10242	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10243	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10243	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10244	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10244	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10245	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10245	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10246	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10246	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10247	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10247	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10248	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10248	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10249	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10249	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10250	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10250	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10251	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10251	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10252	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10252	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10253	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10253	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10254	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10254	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10255	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10255	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10256	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10256	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10257	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10257	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10258	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10258	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10259	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10259	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10260	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10260	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10262	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10262	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10263	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10264	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10265	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10266	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10267	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10268	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10269	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10270	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10271	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10272	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10273	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10274	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10275	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10276	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10277	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10277	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10278	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10278	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10279	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10279	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10279	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10280	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10280	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10281	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10281	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10282	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10282	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10283	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10283	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10284	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10284	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10285	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10285	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10285	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10286	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10286	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10286	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10287	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10287	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10287	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10288	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10288	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10288	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10289	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10289	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10289	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10290	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10290	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10291	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10291	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10291	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10292	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10292	etiqueta (revisar a mano)	informe_tecnico	se queda: el libro ya es lineamientos
+10293	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10294	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10295	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10296	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10296	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10297	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10298	#clasificador → #sub_tipo	Resumen	resumen_ejecutivo
+10299	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10300	#clasificador (revisar a mano)	Monografía	no pasa a «monografia»: el tipo es Thesis
+10300	etiqueta	tesis	(se quita: #item_type ya es Thesis)
+10301	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10302	#clasificador → #sub_tipo	Guía	guia
+10303	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10304	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10305	#clasificador (revisar a mano)	Extracto	no pasa a «resumen_ejecutivo»: el tipo es Book
+10307	#clasificador → #sub_tipo	Diapositiva	diapositivas
+10308	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10309	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10310	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10311	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10312	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10313	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10314	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10314	etiqueta → #sub_tipo	organigrama	organigrama
+10314	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10315	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10315	etiqueta → #sub_tipo	organigrama	organigrama
+10315	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10316	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10316	etiqueta → #sub_tipo	organigrama	organigrama
+10316	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10317	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10317	etiqueta → #sub_tipo	organigrama	organigrama
+10317	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10318	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10318	etiqueta → #sub_tipo	organigrama	organigrama
+10318	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10319	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10319	etiqueta → #sub_tipo	organigrama	organigrama
+10319	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10320	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10320	etiqueta → #sub_tipo	organigrama	organigrama
+10320	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10321	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10321	etiqueta → #sub_tipo	organigrama	organigrama
+10321	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10322	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10322	etiqueta → #sub_tipo	organigrama	organigrama
+10322	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10323	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10323	etiqueta → #sub_tipo	organigrama	organigrama
+10323	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10324	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10324	etiqueta → #sub_tipo	organigrama	organigrama
+10324	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10325	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10325	etiqueta → #sub_tipo	organigrama	organigrama
+10325	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10326	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10326	etiqueta → #sub_tipo	organigrama	organigrama
+10326	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10327	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10327	etiqueta → #sub_tipo	organigrama	organigrama
+10327	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10328	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10328	etiqueta → #sub_tipo	organigrama	organigrama
+10328	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10329	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10329	etiqueta → #sub_tipo	organigrama	organigrama
+10329	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10330	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10330	etiqueta → #sub_tipo	organigrama	organigrama
+10330	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10331	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10331	etiqueta → #sub_tipo	organigrama	organigrama
+10331	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10332	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10332	etiqueta → #sub_tipo	organigrama	organigrama
+10332	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10333	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10333	etiqueta → #sub_tipo	organigrama	organigrama
+10333	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10334	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10334	etiqueta → #sub_tipo	organigrama	organigrama
+10334	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10335	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10335	etiqueta → #sub_tipo	organigrama	organigrama
+10335	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10336	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10336	etiqueta → #sub_tipo	organigrama	organigrama
+10336	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10337	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10337	etiqueta → #sub_tipo	organigrama	organigrama
+10337	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10338	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10338	etiqueta → #sub_tipo	organigrama	organigrama
+10338	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10339	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10339	etiqueta → #sub_tipo	organigrama	organigrama
+10339	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10340	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10340	etiqueta → #sub_tipo	organigrama	organigrama
+10340	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10341	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10341	etiqueta → #sub_tipo	organigrama	organigrama
+10341	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10342	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10342	etiqueta → #sub_tipo	organigrama	organigrama
+10342	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10343	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10343	etiqueta → #sub_tipo	organigrama	organigrama
+10343	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10344	#clasificador → #sub_tipo	Guía	guia
+10344	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10345	#clasificador → #sub_tipo	Guía	guia
+10345	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10346	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10346	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10347	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10347	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10348	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10348	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10349	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10349	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10350	#clasificador → #sub_tipo	Guía	guia
+10350	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10351	#clasificador → #sub_tipo	Guía	guia
+10351	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10352	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10353	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10353	etiqueta → #sub_tipo	organigrama	organigrama
+10353	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10354	#clasificador → #sub_tipo	Guía	guia
+10354	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10355	#clasificador (revisar a mano)	Documento oficial	no pasa a «documento_oficial»: el tipo es Statute
+10355	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10356	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10357	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10357	etiqueta → #sub_tipo	organigrama	organigrama
+10357	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10358	#clasificador → #sub_tipo	Guía	guia
+10358	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10359	#clasificador → #sub_tipo	Guía	guia
+10359	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+10360	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10361	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10362	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10363	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10364	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10365	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10366	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10367	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10368	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10369	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10370	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10371	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10372	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10373	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10374	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10375	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10379	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10387	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10390	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10391	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10392	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10393	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10394	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10395	#clasificador → #sub_tipo	Guía	guia
+10396	#clasificador → #sub_tipo	Guía	guia
+10397	#clasificador → #sub_tipo	Guía	guia
+10398	#clasificador → #sub_tipo	Guía	guia
+10399	#clasificador → #sub_tipo	Guía	guia
+10400	#clasificador → #sub_tipo	Guía	guia
+10401	#clasificador → #sub_tipo	Guía	guia
+10402	#clasificador → #sub_tipo	Guía	guia
+10403	#clasificador → #sub_tipo	Guía	guia
+10404	#clasificador → #sub_tipo	Guía	guia
+10405	#clasificador → #sub_tipo	Guía	guia
+10406	#clasificador → #sub_tipo	Guía	guia
+10416	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10417	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10417	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10418	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10418	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10419	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10420	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10420	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10421	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10422	#clasificador (revisar a mano)	Informe	no se vacía: el tipo es Book Section
+10423	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10424	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10425	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10426	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10426	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10427	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10427	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10428	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10428	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10429	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10429	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10430	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10430	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10431	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10432	#clasificador → #sub_tipo	Guía	guia
+10433	#clasificador → #sub_tipo	Guía	guia
+10434	#clasificador → #sub_tipo	Guía	guia
+10435	#clasificador → #sub_tipo	Guía	guia
+10436	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10437	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+10438	#clasificador	Normativa	(vacío: lo dice #item_type Standard)
+10439	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10440	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10441	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10442	#clasificador → #sub_tipo	Guía	guia
+10443	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10444	#clasificador → #sub_tipo	Folleto	folleto
+10445	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10446	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10447	#clasificador	Normativa	(vacío: lo dice #item_type Standard)
+10448	#clasificador → #sub_tipo	Tutorial	tutorial
+10449	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10450	#clasificador	Artículo de revista	(vacío: lo dice #item_type Conference Paper)
+10451	#clasificador	Normativa	(vacío: lo dice #item_type Standard)
+10452	#clasificador	Normativa	(vacío: lo dice #item_type Standard)
+10453	#clasificador → #sub_tipo	Guía	guia
+10454	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10455	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10456	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10457	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10458	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10459	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10460	#clasificador → #sub_tipo	Guía	guia
+10461	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10462	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10463	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10464	#clasificador → #sub_tipo	Guía	guia
+10465	#clasificador → #sub_tipo	Guía	guia
+10466	#clasificador	Artículo de revista	(vacío: lo dice #item_type Conference Paper)
+10467	#clasificador → #sub_tipo	Guía	guia
+10468	#clasificador → #sub_tipo	Guía	guia
+10469	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10470	#clasificador → #sub_tipo	Guía	guia
+10471	#clasificador → #sub_tipo	Guía	guia
+10472	#clasificador → #sub_tipo	Guía	guia
+10473	#clasificador → #sub_tipo	Guía	guia
+10474	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+10475	#clasificador → #sub_tipo	Guía	guia
+10476	#clasificador → #sub_tipo	Guía	guia
+10477	#clasificador → #sub_tipo	Guía	guia
+10478	#clasificador → #sub_tipo	Guía	guia
+10479	#clasificador → #sub_tipo	Guía	guia
+10480	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+10481	#clasificador → #sub_tipo	Guía	guia
+10482	#clasificador → #sub_tipo	Guía	guia
+10483	#clasificador → #sub_tipo	Guía	guia
+10484	#clasificador → #sub_tipo	Guía	guia
+10485	#clasificador → #sub_tipo	Guía	guia
+10486	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10487	#clasificador → #sub_tipo	Guía	guia
+10488	#clasificador → #sub_tipo	Guía	guia
+10489	#clasificador → #sub_tipo	Guía	guia
+10490	#clasificador → #sub_tipo	Guía	guia
+10491	#clasificador → #sub_tipo	Guía	guia
+10492	#clasificador → #sub_tipo	Guía	guia
+10493	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10494	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10495	#clasificador → #sub_tipo	Guía	guia
+10496	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10497	#clasificador → #sub_tipo	Guía	guia
+10498	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10499	#clasificador → #sub_tipo	Guía	guia
+10500	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10501	#clasificador → #sub_tipo	Guía	guia
+10502	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10503	#clasificador → #sub_tipo	Guía	guia
+10504	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10505	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10506	#clasificador → #sub_tipo	Compendio	compendio
+10507	#clasificador → #sub_tipo	Guía	guia
+10508	#clasificador → #sub_tipo	Compendio	compendio
+10509	#clasificador → #sub_tipo	Guía	guia
+10510	#clasificador → #sub_tipo	Lineamientos	lineamientos
+10511	#clasificador → #sub_tipo	Guía	guia
+10512	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10513	#clasificador → #sub_tipo	Guía	guia
+10514	#clasificador → #sub_tipo	Guía	guia
+10515	#clasificador (revisar a mano)	Normativa	no se vacía: el tipo es Document
+10516	#clasificador → #sub_tipo	Guía	guia
+10517	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10518	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10518	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10519	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10519	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10520	#clasificador → #sub_tipo	Guía	guia
+10521	#clasificador → #sub_tipo	Guía	guia
+10522	#clasificador → #sub_tipo	Guía	guia
+10523	#clasificador → #sub_tipo	Guía	guia
+10524	#clasificador → #sub_tipo	Guía	guia
+10525	#clasificador → #sub_tipo	Guía	guia
+10526	#clasificador → #sub_tipo	Guía	guia
+10527	#clasificador → #sub_tipo	Guía	guia
+10528	#clasificador → #sub_tipo	Guía	guia
+10529	#clasificador → #sub_tipo	Guía	guia
+10530	#clasificador → #sub_tipo	Guía	guia
+10531	#clasificador → #sub_tipo	Guía	guia
+10532	#clasificador → #sub_tipo	Guía	guia
+10533	#clasificador → #sub_tipo	Guía	guia
+10534	#clasificador → #sub_tipo	Guía	guia
+10535	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10535	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10536	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10536	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10537	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10537	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10538	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10538	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10539	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10539	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10540	#clasificador	Libro	(vacío: lo dice #item_type Book)
+10540	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10541	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10541	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10542	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10542	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10543	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10543	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10544	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10544	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10545	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10546	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10547	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10548	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10549	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10550	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10551	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10552	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10553	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10554	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10555	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10556	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10557	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10558	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10559	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10560	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10561	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10562	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10563	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10564	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10565	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10566	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10567	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10568	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10569	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10570	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10571	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10572	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10573	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10574	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10575	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10576	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10577	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10578	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10579	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10580	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10581	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10582	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10583	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10584	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10585	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10586	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10587	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10588	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10589	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10590	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10591	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10592	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10593	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10594	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10595	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10596	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10597	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10598	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10599	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10600	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10601	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10602	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10603	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10604	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10605	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10606	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10607	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10608	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10609	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10610	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10611	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10612	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10613	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10614	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10615	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10616	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10617	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10618	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10619	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10620	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10621	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10622	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10623	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10624	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10625	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10626	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10627	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10628	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10629	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10630	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10631	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10632	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10633	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10634	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10635	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10636	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10637	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10638	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10671	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10672	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+10673	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10674	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+10675	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+10676	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10677	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10678	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10679	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+10680	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+10681	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10682	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10683	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10684	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10685	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10686	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10687	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10688	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10689	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10690	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10691	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10692	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10693	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10694	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10695	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10696	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10697	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10698	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10699	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10700	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10701	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10702	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10703	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10704	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10716	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10716	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10717	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10717	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10718	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10719	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10720	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10721	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10722	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10723	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10724	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10725	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10726	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10727	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10728	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10729	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10730	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10731	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10732	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10733	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10734	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10735	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10736	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10737	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10738	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10739	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10740	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10741	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10742	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10743	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10744	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10745	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10746	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10747	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10748	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10749	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10750	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10751	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10752	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10753	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10754	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10755	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10756	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10757	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10758	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10759	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10760	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10761	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10762	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10763	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10764	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10765	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10766	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10767	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10768	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10769	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10770	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10771	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10772	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10773	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10774	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10775	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10776	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10777	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10778	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10779	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10780	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10781	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10782	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10783	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10784	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10785	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10786	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10787	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10788	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10789	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10790	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10791	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10792	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10793	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10794	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10795	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10795	etiqueta → #sub_tipo	organigrama	organigrama
+10795	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10796	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10796	etiqueta → #sub_tipo	organigrama	organigrama
+10796	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10797	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10797	etiqueta → #sub_tipo	organigrama	organigrama
+10797	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10798	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10798	etiqueta → #sub_tipo	organigrama	organigrama
+10798	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10799	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10799	etiqueta → #sub_tipo	organigrama	organigrama
+10799	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10800	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10800	etiqueta → #sub_tipo	organigrama	organigrama
+10800	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10801	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10801	etiqueta → #sub_tipo	organigrama	organigrama
+10801	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10802	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10802	etiqueta → #sub_tipo	organigrama	organigrama
+10802	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10803	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10803	etiqueta → #sub_tipo	organigrama	organigrama
+10803	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10804	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10804	etiqueta → #sub_tipo	organigrama	organigrama
+10804	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10805	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10805	etiqueta → #sub_tipo	organigrama	organigrama
+10805	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10806	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10806	etiqueta → #sub_tipo	organigrama	organigrama
+10806	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10807	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10807	etiqueta → #sub_tipo	organigrama	organigrama
+10807	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10808	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10808	etiqueta → #sub_tipo	organigrama	organigrama
+10808	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10809	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10809	etiqueta → #sub_tipo	organigrama	organigrama
+10809	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10810	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10810	etiqueta → #sub_tipo	organigrama	organigrama
+10810	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10811	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10811	etiqueta → #sub_tipo	organigrama	organigrama
+10811	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10812	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10812	etiqueta → #sub_tipo	organigrama	organigrama
+10812	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10813	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10813	etiqueta → #sub_tipo	organigrama	organigrama
+10813	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10814	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10814	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10815	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10816	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10817	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10818	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10818	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10819	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10820	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10820	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10821	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10822	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10823	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10824	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10825	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10826	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10827	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10828	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10828	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10829	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10830	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10831	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10832	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10832	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+10833	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10834	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10834	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10835	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10836	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10837	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10837	etiqueta → #sub_tipo	organigrama	organigrama
+10837	etiqueta	documento_oficial	(se quita: un organigrama es oficial por lo que es)
+10838	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10839	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10839	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10840	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10840	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10841	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10842	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10842	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+10843	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10844	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10845	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10846	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10847	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10848	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10849	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10850	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10851	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10852	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10853	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10854	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10855	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10856	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10857	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10858	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10859	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10860	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10861	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10862	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10863	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10864	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10865	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10866	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10867	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10868	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10869	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10870	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10870	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10870	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10871	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10871	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10871	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10872	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10872	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10872	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10873	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10873	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10873	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10874	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10874	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10874	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10875	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10875	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10875	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10876	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10876	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10876	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10877	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10877	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10878	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10878	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10879	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10880	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10880	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10881	#clasificador	Informe	(vacío: lo dice #item_type Report)
+10881	etiqueta → #sub_tipo	informe_tecnico	informe_tecnico
+10882	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10883	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10884	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10885	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10886	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10887	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10888	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10889	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10890	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10891	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10892	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10893	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10894	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10895	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10896	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10897	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10898	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10899	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10900	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10901	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10902	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10903	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10904	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10905	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10906	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10907	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10907	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10908	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10909	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10910	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10911	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10912	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10913	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10914	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10914	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10915	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10915	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10916	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10916	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10917	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10917	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10918	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10918	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10919	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10919	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10920	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10920	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10921	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10921	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10922	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10923	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10924	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10925	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10926	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10926	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10927	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10928	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10929	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10929	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10930	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10930	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10931	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10931	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10932	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10932	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10933	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10933	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10934	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10934	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10935	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10935	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10936	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10936	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10937	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10937	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10938	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10938	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10939	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10940	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10941	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10942	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10942	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10943	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10944	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10945	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10945	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10946	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10947	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10948	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10948	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10949	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10949	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10950	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10950	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10951	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10951	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10952	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10952	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10953	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10953	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10954	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10954	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10955	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10956	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10957	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10958	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10958	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10959	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10960	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10961	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10962	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10962	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10963	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10964	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10965	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10966	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10966	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10967	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10967	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10968	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10968	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10969	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10969	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10970	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10970	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10971	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+10971	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+10972	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10972	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10973	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10974	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10974	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10975	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10976	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10976	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10977	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10978	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10979	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10980	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10981	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+10982	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10982	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10983	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10984	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10985	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10986	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10987	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10988	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10989	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10989	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10990	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10991	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10992	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10992	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10993	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10994	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10994	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10995	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10996	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10996	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+10997	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10998	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10999	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+10999	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+11000	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11001	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11002	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11003	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11004	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11004	etiqueta	documento_oficial	(se quita: un Bill es oficial por lo que es)
+11005	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11006	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11007	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11008	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11009	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11010	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11011	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11012	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11013	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11014	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11015	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11016	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11017	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11018	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11019	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11020	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11021	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11022	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11023	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11023	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11024	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11024	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11025	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11025	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11026	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11026	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11027	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11027	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+11028	#clasificador → #sub_tipo	Guía	guia
+11028	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+11029	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11029	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11030	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11030	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11031	#clasificador	Artículo de revista	(vacío: lo dice #item_type Magazine Article)
+11032	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11032	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+11033	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11033	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11034	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11034	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11035	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11035	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11036	#clasificador → #sub_tipo	Guía	guia
+11036	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+11037	#clasificador → #sub_tipo	Guía	guia
+11037	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+11038	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11038	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11039	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11039	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11040	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11040	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11041	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11041	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11042	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11042	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11043	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11043	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es lineamientos
+11044	#clasificador → #sub_tipo	Guía	guia
+11045	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11046	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11047	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11048	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11049	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11050	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11051	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11052	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11053	#clasificador	Serie	(vacío: lo dice la serie)
+11054	#clasificador	Serie	(vacío: lo dice la serie)
+11055	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11056	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11057	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11058	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11059	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11060	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11061	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11062	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11063	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11064	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11065	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11066	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11067	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11068	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11069	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11070	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11071	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11072	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11073	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11074	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11075	#clasificador → #sub_tipo	Guía	guia
+11076	#clasificador → #sub_tipo	Guía	guia
+11077	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11078	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11079	#clasificador → #sub_tipo	Guía	guia
+11080	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11081	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11082	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11083	#clasificador → #sub_tipo	Guía	guia
+11084	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11085	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11086	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11087	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11088	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11089	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11090	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11091	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11092	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Encyclopedia Article)
+11093	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11094	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11095	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11096	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11097	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11098	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11099	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11100	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11101	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11102	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11103	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11104	#clasificador → #sub_tipo	Guía	guia
+11104	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es guia
+11105	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11106	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11107	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11108	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11109	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11110	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11111	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11112	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11113	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11114	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11115	#clasificador → #sub_tipo	Lineamientos	lineamientos
+11116	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11117	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11118	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11119	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11120	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11121	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11122	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11123	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11124	#clasificador	Artículo de revista	(vacío: lo dice #item_type Magazine Article)
+11125	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11126	#clasificador → #sub_tipo	Guía	guia
+11127	#clasificador → #sub_tipo	Guía	guia
+11128	#clasificador → #sub_tipo	Guía	guia
+11129	#clasificador → #sub_tipo	Guía	guia
+11130	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11131	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11132	#clasificador → #sub_tipo	Guía	guia
+11133	#clasificador → #sub_tipo	Guía	guia
+11134	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11135	#clasificador → #sub_tipo	Diapositiva	diapositivas
+11136	#clasificador → #sub_tipo	Diapositiva	diapositivas
+11137	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11138	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11139	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11140	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11141	#clasificador → #sub_tipo	Guía	guia
+11142	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11143	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11144	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11145	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11146	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11147	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11148	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11149	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11150	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11151	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11152	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11153	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11154	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11155	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11156	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11157	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11158	#clasificador → #sub_tipo	Documento de trabajo	documento_de_trabajo
+11159	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11160	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11161	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11162	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11163	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11164	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11165	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11166	#clasificador → #sub_tipo	Guía	guia
+11167	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11168	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11169	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11170	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11171	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11172	#clasificador → #sub_tipo	Guía	guia
+11173	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11174	#clasificador → #sub_tipo	Guía	guia
+11175	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11176	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11177	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11178	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11179	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11180	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11181	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11182	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11183	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11184	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11185	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11186	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11187	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11188	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11189	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11190	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11191	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11192	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11193	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11194	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11195	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11196	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11197	#clasificador → #sub_tipo	Guía	guia
+11198	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11199	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11200	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11201	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11202	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11203	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11204	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11205	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11206	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11207	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11208	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11209	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11210	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11211	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11212	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11213	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11214	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11215	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11216	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11217	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11218	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11219	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11220	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11221	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11222	#clasificador → #sub_tipo	Guía	guia
+11223	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11224	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11225	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11226	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11227	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11228	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11229	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11230	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11231	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11232	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11233	#clasificador → #sub_tipo	Guía	guia
+11234	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11235	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11236	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11237	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11238	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11239	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11240	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11241	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11242	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11243	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11244	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11245	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11246	#clasificador → #sub_tipo	Guía	guia
+11247	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11248	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11249	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11250	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11251	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11252	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11253	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11254	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11255	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11256	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11257	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11258	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11259	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11260	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11261	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11262	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+11263	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11264	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11265	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11266	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11267	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11268	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11269	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11270	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11271	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11272	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11273	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11274	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11275	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11276	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11277	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11278	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11279	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11280	#clasificador → #sub_tipo	Guía	guia
+11281	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11282	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11283	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11284	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11284	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11285	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11285	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11286	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11286	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11287	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11287	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11288	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11289	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11290	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11291	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11292	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11293	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11294	#clasificador → #sub_tipo	Guía	guia
+11295	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11296	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11297	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11298	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11299	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11300	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11301	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11302	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11303	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11304	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11305	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11306	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11307	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11308	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11309	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11309	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11310	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11310	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11311	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11311	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11312	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11313	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11314	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11315	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+11316	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11317	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11318	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11319	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11320	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11321	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11321	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+11322	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11323	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11324	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11325	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11326	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11327	#clasificador → #sub_tipo	Documento oficial	documento_oficial
+11328	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11328	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11329	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11329	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11330	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11330	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+11331	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11332	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11333	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11334	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11335	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11336	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11337	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11338	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11339	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11340	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11341	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11342	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11343	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11344	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11345	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11346	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11347	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11348	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11349	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11350	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11351	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11352	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11353	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11354	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11355	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11356	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11357	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11358	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11359	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11360	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11361	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11362	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11363	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11364	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11365	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11366	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11367	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11368	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11369	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11370	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11371	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11372	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11373	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11374	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+11375	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11376	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11377	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11378	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11379	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11380	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11381	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11382	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11383	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11384	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11385	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11386	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11387	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11388	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11389	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11390	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11391	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11392	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11393	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11394	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11395	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11396	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11397	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11398	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11399	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11400	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11401	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11402	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11403	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11404	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11405	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11406	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11407	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11408	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11409	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11410	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11411	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11412	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11413	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11414	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11415	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11416	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11417	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11418	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11419	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11420	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11421	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11422	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11423	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11424	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11425	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11426	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11427	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11428	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11429	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11430	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11431	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11432	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11433	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11434	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11435	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11436	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11437	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11438	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11439	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11440	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11441	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11442	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11443	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11444	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11445	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11446	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11447	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11448	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11449	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11450	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11451	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11452	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11453	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11454	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11455	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11456	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11457	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11458	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11459	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11460	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11461	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11462	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11463	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11464	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11465	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11466	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11467	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11468	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11469	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11470	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11471	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11472	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11473	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11474	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11475	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11476	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11477	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11478	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11479	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11480	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11481	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11482	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11483	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11484	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11485	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11486	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11487	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11488	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11489	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11490	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11490	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11491	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11492	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11493	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11494	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11495	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11496	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11497	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11498	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11499	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11500	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11501	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11502	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11503	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11504	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11505	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11506	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11507	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11508	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11509	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11510	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11511	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11512	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+11513	#clasificador	Capítulo de libro	(vacío: lo dice #item_type Book Section)
+11514	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11515	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11516	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11517	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11518	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11519	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11520	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11521	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11522	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11523	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11524	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11525	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11526	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11527	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11528	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11529	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11530	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11531	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11532	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11532	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11533	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11533	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11534	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11534	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11535	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11536	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11536	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11537	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11537	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11538	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11538	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11539	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11539	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11540	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11540	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11541	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11541	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11542	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11542	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11543	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11543	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11544	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11544	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11545	#clasificador	Informe	(vacío: lo dice #item_type Report)
+11545	etiqueta → #sub_tipo	documento_oficial	documento_oficial
+11546	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11547	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11548	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11549	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11554	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11555	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11556	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11557	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11558	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11559	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11560	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11561	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11562	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11563	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11564	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11565	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11566	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11567	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11568	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11569	#clasificador → #sub_tipo	Guía	guia
+11570	#clasificador → #sub_tipo	Guía	guia
+11571	#clasificador → #sub_tipo	Guía	guia
+11572	#clasificador → #sub_tipo	Guía	guia
+11573	#clasificador → #sub_tipo	Guía	guia
+11574	#clasificador → #sub_tipo	Guía	guia
+11575	#clasificador → #sub_tipo	Guía	guia
+11576	#clasificador → #sub_tipo	Guía	guia
+11577	#clasificador → #sub_tipo	Guía	guia
+11578	#clasificador → #sub_tipo	Guía	guia
+11579	#clasificador → #sub_tipo	Guía	guia
+11580	#clasificador → #sub_tipo	Guía	guia
+11581	#clasificador → #sub_tipo	Guía	guia
+11582	#clasificador → #sub_tipo	Guía	guia
+11583	#clasificador → #sub_tipo	Guía	guia
+11584	#clasificador → #sub_tipo	Guía	guia
+11585	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11586	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11587	#clasificador → #sub_tipo	Guía	guia
+11588	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11589	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11589	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11590	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11591	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11592	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11592	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11593	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11593	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11594	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11594	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11595	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11595	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11596	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11596	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11597	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11597	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11598	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11598	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11599	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11599	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11600	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11600	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11601	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11601	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11602	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11602	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11603	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11603	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11604	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11604	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11605	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11605	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11606	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11607	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11608	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11609	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11610	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11611	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11612	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11613	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11614	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11615	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11616	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11617	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11618	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11618	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11619	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11619	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico
+11620	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11621	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11622	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11623	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11624	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11625	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11626	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11627	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11628	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11629	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11630	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11631	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11632	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11633	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11634	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11635	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11636	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11637	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11638	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11639	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11640	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11641	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11642	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11643	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11644	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11645	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11646	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11647	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11648	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11649	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11650	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11651	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11652	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11653	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11654	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11655	#clasificador → #sub_tipo	Guía	guia
+11656	#clasificador → #sub_tipo	Guía	guia
+11657	#clasificador → #sub_tipo	Guía	guia
+11658	#clasificador → #sub_tipo	Guía	guia
+11659	#clasificador → #sub_tipo	Guía	guia
+11660	#clasificador → #sub_tipo	Guía	guia
+11661	#clasificador → #sub_tipo	Guía	guia
+11662	#clasificador → #sub_tipo	Guía	guia
+11663	#clasificador → #sub_tipo	Guía	guia
+11664	#clasificador → #sub_tipo	Guía	guia
+11665	#clasificador → #sub_tipo	Guía	guia
+11666	#clasificador → #sub_tipo	Guía	guia
+11667	#clasificador → #sub_tipo	Guía	guia
+11668	#clasificador → #sub_tipo	Guía	guia
+11669	#clasificador → #sub_tipo	Guía	guia
+11670	#clasificador → #sub_tipo	Guía	guia
+11671	#clasificador → #sub_tipo	Guía	guia
+11672	#clasificador → #sub_tipo	Guía	guia
+11673	#clasificador → #sub_tipo	Guía	guia
+11674	#clasificador → #sub_tipo	Guía	guia
+11675	#clasificador → #sub_tipo	Guía	guia
+11676	#clasificador → #sub_tipo	Guía	guia
+11677	#clasificador → #sub_tipo	Guía	guia
+11678	#clasificador → #sub_tipo	Guía	guia
+11679	#clasificador → #sub_tipo	Guía	guia
+11680	#clasificador → #sub_tipo	Guía	guia
+11681	#clasificador → #sub_tipo	Guía	guia
+11682	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11683	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11684	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11685	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11686	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11687	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11688	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11689	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11690	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11691	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11692	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11693	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11693	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11694	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11694	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11695	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11695	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11696	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11696	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11697	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11697	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11698	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11698	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11699	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11699	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11700	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11700	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11701	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11701	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11702	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11702	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11703	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11703	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11704	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11704	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11705	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11705	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11706	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11706	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11707	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11707	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11708	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11708	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11709	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11709	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11710	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11710	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11711	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11711	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11712	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11712	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11713	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11713	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11714	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11714	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11715	#clasificador	Normativa	(vacío: lo dice #item_type Case)
+11715	etiqueta	documento_oficial	(se quita: un Case es oficial por lo que es)
+11716	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11716	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11718	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11719	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11720	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11721	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11722	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11723	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11724	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11725	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11725	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11726	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11726	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11727	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11727	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11728	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11728	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11729	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11729	etiqueta	documento_oficial	(se quita: un Statute es oficial por lo que es)
+11730	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11731	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11732	#clasificador	Libro	(vacío: lo dice #item_type Book)
+11733	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11734	#clasificador → #sub_tipo	Guía	guia
+11735	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11736	#clasificador	Artículo de revista	(vacío: lo dice #item_type Journal Article)
+11737	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11738	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11739	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11740	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11741	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11742	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11743	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11744	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11745	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11746	#clasificador	Normativa	(vacío: lo dice #item_type Statute)
+11747	#clasificador → #sub_tipo	Informe técnico	informe_tecnico
+11747	etiqueta (revisar a mano)	documento_oficial	se queda: el libro ya es informe_tecnico

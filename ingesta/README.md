@@ -93,7 +93,7 @@ metadatos de normas: `../manifiestos/marco_legal/manifiesto.tsv`.
 | **Título** | normas: `Ley N.° 28587. Proteccion al consumidor…`, `Decreto Supremo N.° 040-2014-PCM. Reglamento…`, `Texto Único Ordenado de la Ley N.° 27444. …`; documentos: `Directiva N.° 02-2023-DGP/CR. Gestión documental`, `Código civil D.Leg. 295 16a edición oficial`; informes: descripción del archivo en frase (sin la sigla: ya es el autor) o el `Title` del PDF si es real (los EN MAYÚSCULAS pasan a frase). Nunca `SIGLA — …` |
 | **Fecha** | año del nombre de archivo (`_2019_`, `_2026_t1`), luego `CreationDate`, luego el texto; se ignoran años futuros (`PEN 2036`) |
 | **Etiquetas** | solo del vocabulario cerrado, por carpeta (`TAGS_POR_CARPETA_JSON`) |
-| `#clasificador` / `#item_type` | Normativa/Statute, Documento oficial/Document, Informe técnico/Report, Informe/Report, Libro/Book |
+| rótulo `clasificador` / `#item_type` | Normativa/Statute, Documento oficial/Document, Informe técnico/Report, Informe/Report, Libro/Book; el rótulo se escribe en `#sub_tipo` o en ninguna columna (`vocabulario/generos.yml`, §2.21) |
 | Variantes | `X_ocr_buscable.pdf`, `X_texto.pdf`, `X.ocr.pdf` no son libros: son el formato con texto del libro de `X.pdf` (`main.sh ocr`); `X_escaneado.pdf` se retira al manifiesto |
 
 Todo se escribe en **una** llamada `set_metadata` por libro y `backup_metadata` solo regenera los

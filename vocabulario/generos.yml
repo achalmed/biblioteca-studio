@@ -1,0 +1,30 @@
+# vocabulario/generos.yml — el rótulo de género de la catalogación y su sitio en Calibre (`docs/decisiones.md` §2.21).
+# La ingesta y el TSV de catalogación nombran el género de un documento con un rótulo («Informe técnico»,
+# «Normativa»). Ese rótulo NO se escribe en `#clasificador`, que es la unidad docente: al escribir se traduce aquí.
+#   sub_tipo  el valor de `#sub_tipo` (de `subtipos.yml`) que recibe el libro
+#   (vacío)   no se escribe nada: `#item_type` ya lo dice (un «Libro» es un Book, una «Normativa» es un Statute)
+# Un rótulo que no está aquí ni es una unidad docente vigente no se conoce: la ingesta usa su valor por defecto.
+esquema: 1
+generos:
+  "Libro": {}
+  "Normativa": {}
+  "Informe": {}
+  "Artículo de revista": {}
+  "Capítulo de libro": {}
+  "Serie": {}
+  "Número": {}
+  "Estudios economicos": {}
+  "Extracto": {}
+  "Informe técnico": {sub_tipo: informe_tecnico}
+  "Documento oficial": {sub_tipo: documento_oficial}
+  "Documento de trabajo": {sub_tipo: documento_de_trabajo}
+  "Guía": {sub_tipo: guia}
+  "Monografía": {sub_tipo: monografia}
+  "Lineamientos": {sub_tipo: lineamientos}
+  "Diapositiva": {sub_tipo: diapositivas}
+  "Slide": {sub_tipo: diapositivas}
+  "Presentación": {sub_tipo: diapositivas}
+  "Tutorial": {sub_tipo: tutorial}
+  "Compendio": {sub_tipo: compendio}
+  "Folleto": {sub_tipo: folleto}
+  "Resumen": {sub_tipo: resumen_ejecutivo}

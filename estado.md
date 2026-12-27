@@ -96,6 +96,18 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
+- 2026-12-27 · dueño: director · **M2 está simulada y no se aplica todavía** (§2.20; rama `wip/2026-12-27-m2`,
+  `migraciones/m2-2026-12-27/`): la ingesta ya traduce el género al escribir (§2.21, misma rama: entra a `main` junto con la
+  aplicación de M2, porque Calibre no admite los subtipos nuevos hasta que la campaña cambie la enumeración). El lado de Zotero está escrito y
+  simulado (§2.22, `migraciones/zotero-m2-2026-12-27/`). Para aplicar, con Calibre y Zotero cerrados y en este orden:
+  `python3 migraciones/zotero_m2.py --aplicar`, `python3 migraciones/main.py M2 --aplicar`, fusionar la rama y rehacer
+  la línea base de la auditoría. Lo aprueba el autor. Aparte: publicar `#sub_tipo` a Zotero si se quiere en las citas.
+- 2026-12-27 · dueño: **el autor** (decidir) · **`documento_oficial` en un libro que ya tiene otro subtipo** (90
+  libros: 69 informes técnicos, 11 guías, 10 lineamientos): quitar la etiqueta (la editorial ya dice quién lo emite) o
+  conservarla como materia.
+- 2026-12-27 · dueño: director · **A mano, de la propuesta de M2**: 45 valores de `#clasificador` que el tipo
+  contradice (16 «Documento de trabajo» en Journal Article, 14 «Normativa» en Document, 9 «Monografía» en Thesis).
+
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M1**: 10 ISBN inválidos en Calibre (2 en Zotero) y 125
   pares (serie, índice) repetidos. Y completar `vocabulario/editoriales.yml`: la auditoría halló 20 grupos de grafías
   y solo 11 están sembrados.

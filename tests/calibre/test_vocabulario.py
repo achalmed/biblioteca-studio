@@ -35,6 +35,7 @@ JUGUETE = {
     "idiomas": "esquema: 1\nidiomas:\n  spa: {rotulo: español, iso639_1: es, babel: spanish, variantes: [es-ES]}\n",
     "editoriales": "esquema: 1\neditoriales:\n  \"Unión Editorial\":\n    variantes: [\"Unión Editorial, S.A.\"]\n",
     "niveles": "esquema: 1\nniveles:\n  pregrado: {rotulo: Pregrado, estado: propuesta}\n",
+    "generos": "esquema: 1\ngeneros:\n  \"Informe técnico\": {sub_tipo: informe_tecnico}\n  \"Normativa\": {}\n",
 }
 
 
@@ -150,3 +151,30 @@ def test_volcar_sirve_a_quien_no_tiene_yaml(juguete):
     r = subprocess.run([sys.executable, str(REPO / "lib" / "vocabulario.py"), "volcar"], capture_output=True, text=True,
                        env=dict(os.environ, VOCABULARIO_DIR=str(juguete)))
     assert r.returncode == 0 and "economia" in json.loads(r.stdout)["etiquetas"]
+
+
+def test_el_rotulo_de_genero_va_a_su_columna_y_no_a_la_unidad_docente(juguete):
+    """§2.21: la ingesta nombra el género con un rótulo; al escribir va a `#sub_tipo`, o a ninguna columna si
+    `#item_type` ya lo dice. Solo una unidad docente llega a `#clasificador`."""
+    assert vocabulario.tipo_documental("Informe técnico") == {"#sub_tipo": "informe_tecnico"}
+    assert vocabulario.tipo_documental("Normativa") == {}
+    assert vocabulario.tipo_documental("sesion") == {"#clasificador": "sesion"}
+    assert vocabulario.tipo_documental("Cosa rara") is None
+    assert vocabulario.rotulos() == ["sesion", "Informe técnico", "Normativa"]
+    assert escribir.campos_de_tipo("Informe técnico") == ["--field", "#sub_tipo:informe_tecnico"]
+    assert escribir.campos_de_tipo("Normativa") == []
+    assert escribir.campos_de_tipo("Cosa rara", "Informe técnico") == ["--field", "#sub_tipo:informe_tecnico"]
+    assert escribir.campos_de_tipo("Cosa rara") == []
+    assert escribir.rotulo_conocido("sesion") and not escribir.rotulo_conocido("Cosa rara")
+
+
+def test_ningun_escritor_de_la_ingesta_escribe_el_genero_en_la_unidad_docente():
+    """Lo que hizo que P3b se deshiciera: un `#clasificador:` literal en un escritor. Solo la puerta lo arma."""
+    culpables = []
+    for ruta in [*(REPO / "ingesta").rglob("*.py"), *(REPO / "lib").glob("*.py"), *(REPO / "catalogacion").rglob("*.sh")]:
+        if ruta.name in ("vocabulario.py", "escribir.py"):
+            continue
+        for n, linea in enumerate(ruta.read_text(encoding="utf-8").splitlines(), 1):
+            if "#clasificador:" in linea and not linea.lstrip().startswith(("#", "|")):
+                culpables.append(f"{ruta.relative_to(REPO)}:{n}")
+    assert not culpables, culpables

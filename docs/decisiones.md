@@ -356,6 +356,69 @@ Pruebas: `tests/calibre/test_higiene.py` (4). Simulado el 2026-12-27 (`migracion
 `migraciones/zotero-higiene-2026-12-27/`) y **aplicado el mismo día** con el sí del autor («Aplica M1»): 99 valores en
 Calibre y 68 ítems en Zotero, leídos de vuelta sin diferencias; una segunda pasada ya no propone nada.
 
+### §2.20 El tipo documental en su columna: M2 reubica, no vuelve a juzgar (simulada, 2026-12-27)
+
+`#clasificador` es la unidad docente; el género de un documento va en `#sub_tipo` y el tipo en `#item_type`. La
+medición del 2026-12-27 explica por qué P3b «se deshizo solo»: **toda la ingesta escribe el género en
+`#clasificador`** (`TIPOS` de `lib/ingresar.py`, `ingesta/lib/identificar.py` y `catalogar.py`, `lib/traer.py`,
+`ingesta/lib/paquetes.py`, `CLASIFICADOR_DEFECTO`), y casi todos los valores no docentes entraron por ahí desde
+septiembre de 2026.
+
+- **`migraciones/pasos/m2.py` reubica el dato y no juzga de nuevo ningún libro**: el valor con destino `#sub_tipo:x`
+  pasa a `#sub_tipo`; el que no tiene destino («Libro», «Normativa», «Informe») se vacía solo si `#item_type` ya lo
+  dice, o la serie en «Serie», «Número» y «Estudios economicos»; las etiquetas de tipo pasan a `#sub_tipo` si el libro
+  no tiene otro; `#sub_tipo` cambia su enumeración heredada (84 valores en inglés, dos en uso) por los 16 del vocabulario.
+- **Precedencia**: el subtipo que el libro ya tiene; después el de `#clasificador`; después las etiquetas, de la más
+  específica a la menos (`organigrama` gana a `documento_oficial`, que lo incluye).
+- **Lo que se contradice no se toca** y sale como «revisar a mano»: una «Monografía» que es Thesis, un «Documento de
+  trabajo» que es Journal Article, una «Normativa» que es Document.
+- **Queda una decisión del autor**: `documento_oficial` en un libro que ya tiene otro subtipo (un informe técnico de
+  un ministerio). «Oficial» dice quién lo emite, no qué género es; `#sub_tipo` admite un solo valor. La simulación deja
+  la etiqueta donde está.
+
+**No se aplica hasta que** (1) la ingesta escriba `#sub_tipo` y deje `#clasificador` para lo docente (si no, vuelve a
+crecer, y al borrar las filas obsoletas de `vocabulario/unidad_docente.yml` la puerta negaría cada alta); (2) exista el
+lado de Zotero, que quite las mismas etiquetas (con «Zotero manda» el sincronizador no las quita); y (3) el autor
+decida lo anterior. Fuera de este paso: la columna `#nivel` (pide juicio libro por libro) y los 23 tipos sin mapeo.
+
+### §2.21 El rótulo de género de la catalogación se traduce al escribir (2026-12-27)
+
+Condición (1) de §2.20, con el sí de Edison («Cambia la ingesta»). La ingesta y el TSV de catalogación nombran el
+género con un rótulo («Informe técnico», «Normativa», «Guía») en su columna `clasificador`. Ese rótulo ya no se
+escribe en `#clasificador`:
+
+- **`vocabulario/generos.yml`** dice a dónde va cada rótulo: a un valor de `#sub_tipo`, o a ninguna columna cuando
+  `#item_type` ya lo dice (un «Libro» es un Book). Es un archivo propio porque debe sobrevivir a M2: las filas
+  «obsoletas» de `unidad_docente.yml` se borran al cerrar la campaña.
+- **Un solo traductor**: `vocabulario.tipo_documental(rótulo)`, que la puerta ofrece como `campos_de_tipo()`
+  (`lib/escribir.py`) y como `vocabulario.py tipo-documental` para Bash. Lo usan los cuatro escritores:
+  `ingesta/lib/catalogar.py`, `lib/ingresar.py`, `ingesta/lib/paquetes.py` y `catalogacion/lib/metadata.sh`.
+  Solo una unidad docente vigente llega a `#clasificador`.
+- **La columna `clasificador` del TSV, del ledger y de las fichas no cambia**: es el rótulo con que se catalogó, y los
+  registros ya escritos siguen leyéndose. Un rótulo válido es el que conoce el vocabulario (`rotulos()`), no la
+  enumeración de Calibre; así lo validan `catalogar.py` y `lib/catalogar_ia.py`.
+- **Guarda**: `tests/calibre/test_vocabulario.py` falla si un escritor de `ingesta/`, `lib/` o `catalogacion/` vuelve
+  a llevar un `#clasificador:` literal.
+
+**Va junto con M2**: hasta que la campaña cambie la enumeración de `#sub_tipo`, Calibre no admite los valores nuevos.
+Este cambio y `migraciones/main.py M2 --aplicar` entran a `main` en la misma operación.
+
+### §2.22 El lado de Zotero de M2 y el orden de aplicación (2026-12-27)
+
+Condición (2) de §2.20. `migraciones/zotero_m2.py` quita del ítem de cada libro las mismas etiquetas de tipo que
+`pasos/m2.py` le quita en Calibre, y ninguna más: calcula el plan de Calibre sobre una copia y lo traduce por
+`#zotero_key`. No decide nada por su cuenta, así los dos lados no pueden divergir.
+
+- **El ciclo de una campaña de Zotero es uno solo**: `zotero_higiene.campana()` (plan, registro, ensayo sobre copia con
+  lectura de vuelta y deshacer, y la puerta con `--aplicar`). M1 y M2 lo comparten; una campaña nueva aporta solo su plan.
+- **Orden de aplicación de M2**, con Calibre y Zotero cerrados: (1) `zotero_m2.py --aplicar`; (2) `main.py M2
+  --aplicar`; (3) fusionar la rama (la ingesta de §2.21). Zotero va primero porque su plan se deduce del de Calibre:
+  aplicado Calibre, ya no hay de dónde deducirlo.
+- **El subtipo no se escribe en Zotero**: hoy no cruza. Llevarlo a `reportType`, `manuscriptType` o `genre` es una
+  decisión aparte.
+
+Simulado el 2026-12-27 (`migraciones/zotero-m2-2026-12-27/`); no aplicado.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
