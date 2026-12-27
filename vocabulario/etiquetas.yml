@@ -307,7 +307,6 @@ etiquetas:
   opciones_reales: {rotulo: "opciones reales", faceta: materia, estado: vigente, fuente: local}
   optimizacion: {rotulo: "Optimización", faceta: materia, estado: vigente, padre: investigacion_operativa, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept6659"}
   optimizacion_dinamica: {rotulo: "optimizacion dinamica", faceta: materia, estado: vigente, fuente: local}
-  organigrama: {rotulo: organigrama, faceta: tipo, estado: obsoleta, destino: "#sub_tipo:organigrama", fuente: local}
   organizacion_industrial: {rotulo: "organizacion industrial", faceta: materia, estado: vigente, fuente: local}
   participacion_ciudadana: {rotulo: "participacion ciudadana", faceta: materia, estado: vigente, fuente: local}
   pbi_trimestral: {rotulo: "pbi trimestral", faceta: materia, estado: vigente, fuente: local}
@@ -403,7 +402,6 @@ etiquetas:
   teoria_regulacion: {rotulo: "teoria regulacion", faceta: materia, estado: vigente, fuente: local}
   teoria_residuos: {rotulo: "teoria residuos", faceta: materia, estado: vigente, fuente: local}
   termodinamica: {rotulo: "Termodinámica", faceta: materia, estado: vigente, fuente: unesco, uri: "http://vocabularies.unesco.org/thesaurus/concept134"}
-  tesis: {rotulo: tesis, faceta: tipo, estado: obsoleta, destino: "#item_type:Thesis", fuente: local}
   tesis_inversion_empleo_ayacucho: {rotulo: "tesis inversion empleo ayacucho", faceta: materia, estado: vigente, fuente: local}
   tramite: {rotulo: tramite, faceta: materia, estado: vigente, fuente: local}
   transformaciones_conformes: {rotulo: "transformaciones conformes", faceta: materia, estado: vigente, fuente: local}

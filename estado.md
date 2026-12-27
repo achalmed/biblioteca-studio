@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **M2 aplicada: el tipo documental en su columna** (§2.20 a §2.22; aprobada por el autor): 435 ítems en Zotero y 4 024 valores en Calibre por la puerta; `#clasificador` no docente de 2 380 libros a 45; `#sub_tipo` con el vocabulario (1 203 libros); la ingesta traduce el género al escribir (`vocabulario/generos.yml`); filas obsoletas sin uso borradas del vocabulario; línea base rehecha | `migraciones/m2-2026-12-27/`, `migraciones/zotero-m2-2026-12-27/`; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M2_2026-12-27/` y `…/puerta/migraciones/zotero/`; `python3 auditoria/main.py` |
 | 2026-12-27 | **M1 aplicada: la higiene en Calibre y en Zotero con las mismas reglas** (§2.19, con las seis decisiones del autor; aprobada por el autor y aplicada el mismo día por la puerta: 99 valores en Calibre y 68 ítems en Zotero, leídos de vuelta; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M1_2026-12-27/` y `…/puerta/migraciones/zotero/`; línea base de la auditoría rehecha): `migraciones/higiene.py`, `pasos/m1.py` y `zotero_higiene.py`; criterio único para la forma de una editorial | `migraciones/m1-2026-12-27/` y `migraciones/zotero-higiene-2026-12-27/` (plan, propuesta, resumen); `tests/calibre/test_higiene.py` |
 | 2026-12-27 | **El vocabulario cerrado y su guarda en la puerta** (§2.18; paso M0 del programa de metadatos, `meta/programa/08-mantenimiento/metadatos-biblioteca-2026-12-27.md`; fusionado en `main` el mismo día, sin empujar): `vocabulario/` (412 etiquetas, 88 con concepto UNESCO; unidad docente, subtipos, idiomas, editoriales); `lib/vocabulario.py` niega en la puerta el valor que no esté (salida 65) y avisa del obsoleto; la suite `auditoria` (solo lee) con su línea base. Ningún dato cambió | `python3 lib/vocabulario.py verificar --biblioteca "$CALIBRE_DB"`; `python3 auditoria/main.py`; `tests/calibre/test_vocabulario.py`, `tests/auditoria` |
 | 2026-12-24 | **Menos letras en la ventana y lo pendiente de la modernización** (§9.36; segunda ronda, misma rama `claude/modernizacion-1ade68`, sin fusionar ni empujar): fuera los párrafos, las pistas fijas y las notas entre paréntesis de las vistas y los diálogos (lo necesario pasó a globos y a la descripción accesible), con una prueba que pone tope al texto visible; los tipos en español sin cambiar la búsqueda `tipo:`; `Cifra.qml` retirado; «Mesa…» (Ctrl+Mayús+M) guarda lo elegido como mesa de trabajo; el nombre de un tema del Mapa abre el catálogo con su etiqueta; pruebas que pulsan teclas en la lista de etapas y en el grafo; la figura clara del Mapa vuelve a `docs/figuras/` | `docs/decisiones.md` §9.36; `tests/studio/test_modernizacion.py`; `studio/biblioteca_app/qml/componentes/DialogoMesa.qml` |
@@ -96,12 +97,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
-- 2026-12-27 · dueño: director · **M2 está simulada y no se aplica todavía** (§2.20; rama `wip/2026-12-27-m2`,
-  `migraciones/m2-2026-12-27/`): la ingesta ya traduce el género al escribir (§2.21, misma rama: entra a `main` junto con la
-  aplicación de M2, porque Calibre no admite los subtipos nuevos hasta que la campaña cambie la enumeración). El lado de Zotero está escrito y
-  simulado (§2.22, `migraciones/zotero-m2-2026-12-27/`). Para aplicar, con Calibre y Zotero cerrados y en este orden:
-  `python3 migraciones/zotero_m2.py --aplicar`, `python3 migraciones/main.py M2 --aplicar`, fusionar la rama y rehacer
-  la línea base de la auditoría. Lo aprueba el autor. Aparte: publicar `#sub_tipo` a Zotero si se quiere en las citas.
+- 2026-12-27 · dueño: director · **365 libros sin ninguna etiqueta** (eran 195): 170 tenían solo una etiqueta de tipo,
+  que M2 llevó a `#sub_tipo`. Les falta materia (M3). Y decidir si `#sub_tipo` se publica a Zotero (hoy no cruza).
 - 2026-12-27 · dueño: **el autor** (decidir) · **`documento_oficial` en un libro que ya tiene otro subtipo** (90
   libros: 69 informes técnicos, 11 guías, 10 lineamientos): quitar la etiqueta (la editorial ya dice quién lo emite) o
   conservarla como materia.

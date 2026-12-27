@@ -19,5 +19,3 @@ subtipos:
   tesis_maestria: {rotulo: "Tesis de maestría", estado: vigente}
   tesis_doctoral: {rotulo: "Tesis doctoral", estado: vigente}
   estandar: {rotulo: "Estándar", estado: vigente}
-  "Institutional report": {estado: obsoleta, destino: informe_tecnico}
-  "Keynote speech": {estado: obsoleta, destino: diapositivas}

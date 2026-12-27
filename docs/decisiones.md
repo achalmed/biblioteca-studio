@@ -417,7 +417,12 @@ Condición (2) de §2.20. `migraciones/zotero_m2.py` quita del ítem de cada lib
 - **El subtipo no se escribe en Zotero**: hoy no cruza. Llevarlo a `reportType`, `manuscriptType` o `genre` es una
   decisión aparte.
 
-Simulado el 2026-12-27 (`migraciones/zotero-m2-2026-12-27/`); no aplicado.
+Simulado y **aplicado el 2026-12-27** con el sí del autor («Aplica M2»), en ese orden: 435 ítems en Zotero y 4 024
+valores en Calibre, leídos de vuelta sin diferencias. Quedó `#sub_tipo` en 1 203 libros con 12 de sus 16 valores en uso,
+y `#clasificador` no docente bajó de 2 380 libros a 45 (los que el tipo contradice). Al cerrar se borraron del
+vocabulario las filas obsoletas que ya nadie usa (15 de la unidad docente, 2 subtipos, 2 etiquetas): desde ahora la
+puerta niega un género en `#clasificador`. **Efecto que la campaña dejó a la vista**: 170 libros tenían una etiqueta de
+tipo como única etiqueta y quedaron sin ninguna (de 195 a 365 sin etiquetas); les falta materia, que es trabajo de M3.
 
 ## 3. KOReader
 
