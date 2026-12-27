@@ -455,6 +455,23 @@ local le prepara el terreno, porque sin identificador no hay cotejo.
   resumen 7, DOI 4, editorial 3. **Aplicada el mismo día** con el sí del autor («Aplica M3»), leída de vuelta sin
   diferencias; deshacer en `$RESPALDOS_DIR/biblioteca/migraciones/M3_2026-12-27/`. Sin páginas quedan 259.
 
+### §2.25 M3R: el cotejo con fuentes abiertas toma solo lo que no puede ser de otra obra (2026-12-27; simulada)
+
+`migraciones/pasos/m3r.py` pregunta a Crossref por cada DOI y a Open Library por cada ISBN (envía el identificador y
+nada más) y rellena vacíos de editorial, fecha, páginas y resumen. Tres guardas, las tres salidas del ensayo:
+
+- **El título de la agencia debe ser el de la biblioteca** (`verificar_ids.mismo_titulo`). Si no, nada se toma: 10
+  libros, entre ellos identificadores que son de otra obra (hallazgo para corregir a mano) y traducciones.
+- **La editorial se toma solo si la biblioteca ya la conoce con esa grafía**, tras quitarle «The» y la razón social.
+  Las agencias escriben «The MIT Press», «MIT Press Ltd», «JSTOR» o «Independently Published»: tomarlas desharía M1.
+  Las 43 que no se conocen quedan en la propuesta para decidir su forma en `vocabulario/editoriales.yml`.
+- **El resumen en inglés de un libro en español no se toma** (4), ni el de menos de 120 caracteres.
+
+Las respuestas quedan en caché (`$XDG_CACHE_HOME/migraciones/m3r-fuentes.json`): aplicar usa lo que la simulación trajo.
+Simulación (`migraciones/m3r-2026-12-27/`): 551 libros con identificador y algún vacío; 238 valores (resumen 136,
+editorial 41, páginas 37, fecha 24). Open Library no tiene 98 de los ISBN. **Límite**: el cotejo solo alcanza a quien
+tiene DOI o ISBN (713 de 5 255 libros); para el resto no hay fuente abierta que consultar sin adivinar.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)

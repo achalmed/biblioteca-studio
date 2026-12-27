@@ -98,3 +98,23 @@ def test_m3_no_toma_la_fecha_vacia_de_calibre_ni_la_ley_que_cita_una_sentencia()
     assert not m3.ES_NORMA.match("Sentencia del Tribunal Constitucional. Expediente N.° 0001-2005, Ley N.° 27181")
     assert not m3.ES_NORMA.match("Proyecto de Ley 12256/2025-PE, Ley de equilibrio financiero")
     assert m3.ISBN_TEXTO.findall("ISBN: 978-607-15-0308-4") and not m3.ISBN_TEXTO.findall("9786071503084 sin rótulo")
+
+
+def test_el_cotejo_con_agencias_solo_rellena_vacios_y_no_toma_otra_obra_ni_una_grafia_nueva():
+    """M3R (§2.25): la parte pura, con respuestas de juguete; no sale a la red."""
+    spec = importlib.util.spec_from_file_location("m3r", Path(__file__).resolve().parents[2] / "migraciones" / "pasos" / "m3r.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    largo = "Este libro estudia la teoría macroeconómica recursiva con métodos de programación dinámica. " * 2
+    ficha = lambda titulo, ed: {"titulo": titulo, "editorial": ed, "fecha": "2004-01-01T00:00:00+00:00", "resumen": largo, "paginas": 1082}
+    libros = [{"id": 1, "titulo": "Recursive macroeconomic theory", "idioma": "eng", "doi": "", "isbn": "9780262122740", "sin": {"publisher", "comments"}},
+              {"id": 2, "titulo": "Manual del proceso legislativo", "idioma": "spa", "doi": "", "isbn": "9780000000002", "sin": {"publisher", "pubdate"}},
+              {"id": 3, "titulo": "Economic growth", "idioma": "eng", "doi": "", "isbn": "9780000000003", "sin": {"publisher"}}]
+    fichas = {"isbn:9780262122740": ficha("Recursive Macroeconomic Theory", "The MIT Press"),
+              "isbn:9780000000002": ficha("The three voices of poetry", "Faber"), "isbn:9780000000003": ficha("Economic Growth", "Editorial Ignota")}
+    campos, propuesta, n = m.proponer(libros, fichas, {}, {"MIT Press"})
+    assert campos["publisher"] == {"1": "MIT Press"} and set(campos["comments"]) == {"1"}
+    assert "pubdate" not in campos and "#pages" not in campos          # lo que el libro ya tiene no se toca
+    assert n["título distinto en openlibrary"] == 1 and any("editorial nueva" in f[1] for f in propuesta)
+    assert m.limpio("<jats:title>Abstract</jats:title><jats:p>Uno &amp; dos.</jats:p>") == "Uno & dos."
+    assert m.fecha_de_texto("March 2004").startswith("2004-03-01") and m.fecha_de_texto("s. f.") is None

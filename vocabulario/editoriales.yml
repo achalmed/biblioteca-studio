@@ -7,7 +7,7 @@
 esquema: 1
 editoriales:
   "Alianza Editorial":
-    variantes: ["Alianza Editorial, S. A."]
+    variantes: ["Alianza Editorial, S. A.", "Alianza"]
   "American Economic Review":
     variantes: ["The American Economic Review"]
   "Econometrica":
@@ -28,3 +28,10 @@ editoriales:
     variantes: ["Unión Editorial, S.A."]
   "University of Chicago Press":
     variantes: ["The University of Chicago Press"]
+  # grafías con que las agencias (Crossref, Open Library) nombran a la editorial; entran con el cotejo M3R
+  "Elsevier":
+    variantes: ["Elsevier BV"]
+  "Oxford University Press":
+    variantes: ["Oxford University PressOxford"]
+  "Springer":
+    variantes: ["Springer Science and Business Media LLC", "Springer New York"]
