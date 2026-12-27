@@ -90,6 +90,23 @@ main() {
     # (the classic layout when running from inside an author folder).
     LIBRARY_PATH="${LIBRARY_PATH:-}"
 
+    # Los originales de la biblioteca no se modifican (decisiones §2.19, decisión 3; §2.31): el metadato a nivel de
+    # archivo es el metadata.opf que Calibre escribe junto a cada libro. `embed --aplicar` sirve sobre una copia.
+    if [[ "${APPLY:-false}" == true && ( "$ACTION" == embed || "$ACTION" == all ) ]]; then
+        local raiz_real biblioteca_real
+        raiz_real="$(realpath -m -- "$ROOT_DIR")"
+        biblioteca_real="$(realpath -m -- "$BIBLIOTECA_DIR")"
+        if [[ "$raiz_real" == "$biblioteca_real" || "$raiz_real" == "$biblioteca_real"/* ]]; then
+            if [[ "$ACTION" == all ]]; then
+                log_warn "embed no escribe en los originales de la biblioteca: se hace solo register"
+                ACTION="register"
+            else
+                log_error "embed --aplicar no escribe en los originales de la biblioteca: copia los PDF a otra carpeta y úsalo allí con --root"
+                exit 64
+            fi
+        fi
+    fi
+
     # ------------------------------------------------------------------
     # Phase 3: Dispatch
     # ------------------------------------------------------------------

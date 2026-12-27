@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **`embed` no escribe en los originales** (§2.31) y **cierre de la jornada del programa de metadatos** (§2.32: qué quedó fuera y por qué) | `metadatos-pdf/main.sh`; `docs/decisiones.md` |
 | 2026-12-27 | **M6** (§2.30): 59 leyes y sentencias de la cola ya tienen ítem en Zotero (ningún libro sin `#zotero_key`); informe de 44 grupos de candidatos a duplicado con la suma de cada archivo, ninguno idéntico | `migraciones/m6-2026-12-27/duplicados.tsv`; `python3 migraciones/m6_informe.py` |
 | 2026-12-27 | **M5 mecánica aplicada: los títulos** (§2.28): 140 en Calibre y 146 en Zotero (romanos, tildes de lista cerrada, punto final); mueve carpetas, y ningún archivo ni adjunto quedó suelto. **M4 medido** (§2.29): nada de los autores se corrige sin leer o sin mover 1 416 carpetas | `migraciones/m5-2026-12-27/` (con `plan-inverso.json`), `migraciones/zotero-m5-2026-12-27*/` |
 | 2026-12-27 | **La fecha vacía de Calibre fuera de Zotero** (§2.26): 342 ítems con «0101-01-01» quedan sin fecha; la causa ya no existe en el sincronizador | `migraciones/zotero-fecha-vacia-2026-12-27*/` |
@@ -107,6 +108,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
   PDF), 5 grupos de variantes de autor.
 - 2026-12-27 · dueño: **el autor** · **Títulos que piden leer cada caso** (§2.28): 386 en inglés con mayúscula en cada
   palabra, y edición (21), tomo (45) y año (21) dentro del título.
+- 2026-12-27 · dueño: director · **Lo que sigue del programa de metadatos** (§2.32): `TYPE_MAP`, las columnas nuevas, M7 y
+  M8; y, con el autor, a qué colección o mesa va cada etiqueta de proyecto.
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M3R** (`migraciones/m3r-2026-12-27/propuesta.tsv`): 10
   libros cuyo ISBN o DOI devuelve otro título (varios son identificadores equivocados: Calibre 755, 1067, 10093, 11142),
   43 editoriales que la biblioteca no conoce (decidir su forma) y 73 libros con ISBN ambiguo de M3.

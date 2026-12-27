@@ -527,6 +527,30 @@ Medido antes de escribir nada, y sin aplicar ninguna campaña:
   norma o sesiones de un curso con el mismo título. Fundir borra un registro y no se hace sin leer: el informe queda en
   `migraciones/m6-2026-12-27/duplicados.tsv` y la orden es `lib/ingresar.py fundir <lista.json> --aplicar`.
 
+### §2.31 `embed` no escribe en los originales (2026-12-27; decisión 3 de §2.19)
+
+`metadatos-pdf/main.sh embed --aplicar` sale con 64 si `--root` está dentro de `$BIBLIOTECA_DIR` (`all` hace solo
+`register`). No corría en ningún timer: era una orden a mano que reescribía los PDF. El metadato a nivel de archivo es
+el `metadata.opf` de Calibre; un PDF con metadatos incrustados, para compartir, se genera sobre una copia. Probado con
+una biblioteca de juguete (dentro, 64; fuera, sigue su curso), nunca contra la real.
+
+### §2.32 Lo que el programa de metadatos deja sin hacer, y por qué (2026-12-27)
+
+El autor pidió seguir solo con todas las fases. Se hizo lo que una regla decide sin leer y se puede deshacer; quedó
+fuera lo que pide juicio, borra registros o cambia a otros repos en producción:
+
+- **M4** (autores) y lo no mecánico de **M5** (títulos): §2.28 y §2.29.
+- **Fundir duplicados** (M6): borra un registro; el informe está listo (§2.30).
+- **Etiquetas de proyecto a colecciones** (decisión 2): 18 etiquetas en unos 1 170 libros. Cuatro no son de proyecto
+  («congreso», «ensayos», «norma», «preuniversitario») y para las demás hay que decir qué colección o mesa las recibe;
+  quitarlas antes deja al autor sin su forma de reunir cada trabajo.
+- **`TYPE_MAP`** (23 libros «sin mapeo de tipo»): añadir `Standard`, `Preprint` y `Computer Program` cambia la
+  conducta que fijan las pruebas de caracterización del sincronizador; va con una sesión que rehaga su referencia.
+- **Columnas nuevas** (`#nivel`, `#titulo_original`, `#editores`, `#traductores`; decisión 4): crear una columna cambia
+  el esquema que leen siete programas; va con M7.
+- **M7** (registro bibliográfico único y migración de `core`, Yachay, Qillqa y datafw) y **M8** (libro de sincronía,
+  bandeja de conflictos): son desarrollo en varios repos, uno de ellos en producción, y no una campaña de datos.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
