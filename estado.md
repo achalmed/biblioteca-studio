@@ -109,7 +109,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
   grupos de variantes. La coma literal de 828 autores no se cambia (decidido el 2026-12-27).
 - 2026-12-27 · dueño: **el autor** · **Títulos que piden leer cada caso** (§2.28): 386 en inglés con mayúscula en cada
   palabra, y edición (21), tomo (45) y año (21) dentro del título.
-- 2026-12-27 · dueño: director · **M7, lo que sigue** (§2.33; el registro ya se publica desde el timer): migrar
+- 2026-12-27 · dueño: director · **M7, lo que sigue** (§2.33; el registro ya se publica desde el timer y `core` lo
+  sirve con `biblioteca.obra`; `datos` y `existe` siguen en la base viva, a propósito): migrar
   a los lectores uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw); un solo generador de `.bib`.
 - 2026-12-27 · dueño: director · **Lo que sigue del programa de metadatos** (§2.32): `TYPE_MAP`, las columnas nuevas, M7 y
   M8; y, con el autor, a qué colección o mesa va cada etiqueta de proyecto.
