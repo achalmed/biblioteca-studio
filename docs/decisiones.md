@@ -568,7 +568,8 @@ por obra en **CSL-JSON** más un bloque `ecosistema`. Es aditivo: `indice.json` 
 - Simula por omisión y dice qué cambiaría frente a lo publicado; `--aplicar` publica de forma atómica.
 
 Medido el 2026-12-27: 5 353 obras (5 255 con libro, 98 solo en Zotero), todas con clave para citar y ninguna
-repetida; 5 MiB; un segundo. **Falta** (M7, pasos siguientes): publicarlo desde el timer junto al índice, y migrar a
+repetida; 5 MiB; un segundo. Desde el mismo día lo publica `koreader-calibre-sync` cada 30 minutos, después del índice
+(`ExecStartPost` con «-»: si falla no marca fallida la sincronización). **Falta** (M7, pasos siguientes): migrar a
 los lectores uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw) y el generador único de `.bib`.
 
 ## 3. KOReader
