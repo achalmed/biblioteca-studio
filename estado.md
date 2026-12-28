@@ -103,9 +103,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
 
 ## Por hacer
 
-- 2026-12-27 · dueño: **el autor** (decidir) · **La coma literal de 828 autores** (§2.29): cambiarla a `|` mueve 1 416
-  carpetas y no cambia nada visible; se propone no hacerlo. Y a mano: 78 libros de autor desconocido (hay que leer el
-  PDF), 5 grupos de variantes de autor.
+- 2026-12-27 · dueño: el autor · **Autores, a mano** (§2.29): 78 libros de autor desconocido (hay que leer el PDF) y 5
+  grupos de variantes. La coma literal de 828 autores no se cambia (decidido el 2026-12-27).
 - 2026-12-27 · dueño: **el autor** · **Títulos que piden leer cada caso** (§2.28): 386 en inglés con mayúscula en cada
   palabra, y edición (21), tomo (45) y año (21) dentro del título.
 - 2026-12-27 · dueño: director · **Lo que sigue del programa de metadatos** (§2.32): `TYPE_MAP`, las columnas nuevas, M7 y

@@ -509,8 +509,8 @@ Zotero (`zotero_m5.py`), revisados uno por uno antes de aplicar, con la autoriza
 Medido antes de escribir nada, y sin aplicar ninguna campaña:
 
 - **La coma literal de 828 autores no se cambia a `|`.** El nombre visible es el mismo; el ensayo de `migraciones/pasos/p2.py`
-  mueve 1 416 carpetas de libro (y las deja como «Jean_ Tirole»). Es un cambio estructural sin beneficio visible: se
-  propone cerrarlo como «no se hace», salvo que el autor diga otra cosa.
+  mueve 1 416 carpetas de libro (y las deja como «Jean_ Tirole»). Es un cambio estructural sin beneficio visible.
+  **Decidido por el autor el 2026-12-27 («Ciérralo»): no se hace.** `migraciones/pasos/p2.py` queda como registro.
 - **Los 78 de autor desconocido no tienen fuente local**: en Zotero el creador también es «Unknown». La cifra «47 los
   tiene Zotero» de la propuesta contaba ese creador. Hay que leer cada PDF.
 - **Los 71 de un solo token son casi todos corporativos** (KDE, NASA, StataCorp) y están bien.
