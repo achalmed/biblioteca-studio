@@ -65,9 +65,9 @@ Solo lectura sobre Calibre (`core/py-common/biblioteca.py`); nunca toca `metadat
 ## Estructura
 
 `main.py` (orquestación) · `config.py` (nombre del manifiesto, `REGLAS_RAIZ`, `RAICES_VIGILADAS`, orden de claves, claves
-manuales, `SIGLAS` de autores corporativos) · `lib/manifiesto.py` (leer, generar, verificar, resolver) · `lib/bibtex.py`
-(BibLaTeX desde Calibre: tipo por `#item_type`/`#clasificador`, `shortauthor` con la sigla, `shorttitle` con el número
-de la norma).
+manuales) · `lib/manifiesto.py` (leer, generar, verificar, resolver) · `lib/bibtex.py`
+(qué obras van al `.bib` y con qué clave; la entrada la escribe `core/py-common/biblatex.py`, el generador único:
+decisiones §2.34).
 
 ## Límite honesto
 

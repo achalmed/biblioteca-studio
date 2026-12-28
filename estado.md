@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-28 | **Un solo generador de `.bib`** (§2.34; M7): el manifiesto y Yachay escriben con `core/py-common/biblatex.py`; los artículos llevan su revista, volumen, número y páginas, del registro bibliográfico | `manifiesto/lib/bibtex.py`; `core/tests/test_biblatex.py` |
 | 2026-12-27 | **La catalogación ya no se corta en un rótulo sin columna** (defecto de M2: un `[[ … ]] &&` vacío al final de una función, con `set -e`) y las seis pruebas de `tests/calibre` que el día dejó rotas: la de importar crea en la copia sus libros sin ítem; la de los escritores fija su carpeta de respaldos y declara la diferencia de §2.21 | `catalogacion/lib/metadata.sh`; `tests/calibre/test_importar_zotero.py`, `test_escritores_k5.py` |
 | 2026-12-27 | **El registro bibliográfico** (§2.33; M7, primer paso): una obra, un registro en CSL-JSON con su huella, leído de las dos bases en solo lectura; aditivo | `lib/registro.py`; `tests/calibre/test_registro.py` |
 | 2026-12-27 | **`embed` no escribe en los originales** (§2.31) y **cierre de la jornada del programa de metadatos** (§2.32: qué quedó fuera y por qué) | `metadatos-pdf/main.sh`; `docs/decisiones.md` |
@@ -111,7 +112,8 @@ nada en curso. La 2a de la ola 2 cerró con la fusión (fase E); sigue la 2b (mi
   palabra, y edición (21), tomo (45) y año (21) dentro del título.
 - 2026-12-27 · dueño: director · **M7, lo que sigue** (§2.33; el registro ya se publica desde el timer y `core` lo
   sirve con `biblioteca.obra`; `datos` y `existe` siguen en la base viva, a propósito; Yachay ya cita desde el registro): migrar
-  a los lectores que faltan uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw); un solo generador de `.bib`.
+  a los lectores que faltan (Qillqa, datafw). El generador único de `.bib` ya está (§2.34).
+- 2026-12-28 · dueño: director · **`note = {Perú}` en normas extranjeras** (§2.34): el generador la pone a toda `@legislation`.
 - 2026-12-27 · dueño: director · **Lo que sigue del programa de metadatos** (§2.32): `TYPE_MAP`, las columnas nuevas, M7 y
   M8; y, con el autor, a qué colección o mesa va cada etiqueta de proyecto.
 - 2026-12-27 · dueño: director · **A mano, de la propuesta de M3R** (`migraciones/m3r-2026-12-27/propuesta.tsv`): 10

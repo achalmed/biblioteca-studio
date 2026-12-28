@@ -178,9 +178,8 @@ def test_bibtex_titulo_corto_conserva_el_numero():
     """`N.°` lleva un punto: el título corto se corta en el punto que cierra el número, no en ese (antes daba «Ley N»)."""
     r = _en_suite("manifiesto", """
         from lib import bibtex as B
-        e = {"origen": "x", "titulo": "Ley N.° 29230. Obras por impuestos", "clave_bibtex": "x"}
         d = {"titulo": "Ley N.° 29230. Obras por impuestos", "authors": ["Congreso"], "#item_type": "Statute", "pubdate": "2008-05-20", "id": 1}
-        print(B.entrada(e, d, "x"))
+        print(B.X.entrada(d, "x"))
         print(B._norma("Decreto Ley N.° 26123. Orgánica"))
     """)
     assert r.returncode == 0, r.stderr

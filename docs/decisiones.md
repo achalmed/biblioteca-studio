@@ -570,7 +570,27 @@ por obra en **CSL-JSON** más un bloque `ecosistema`. Es aditivo: `indice.json` 
 Medido el 2026-12-27: 5 353 obras (5 255 con libro, 98 solo en Zotero), todas con clave para citar y ninguna
 repetida; 5 MiB; un segundo. Desde el mismo día lo publica `koreader-calibre-sync` cada 30 minutos, después del índice
 (`ExecStartPost` con «-»: si falla no marca fallida la sincronización). **Falta** (M7, pasos siguientes): migrar a
-los lectores uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw) y el generador único de `.bib`.
+los lectores uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw) y el generador único de `.bib` (§2.34).
+
+### §2.34 Un solo generador de entradas BibLaTeX (M7; 2026-12-28)
+
+El manifiesto de este repo y Yachay escribían el mismo bloque de `references.bib` con reglas distintas, y ganaba el
+último: sobre los 5 255 libros, 2 933 entradas no coincidían. Ninguno era el bueno. El manifiesto no reconocía «Journal
+Article» (con espacio) y daba los artículos como `@misc`; Yachay no escribía la edición, la sigla ni «Diapositivas», y
+recortaba el número de algunas normas («Decreto Supremo 017-93-»). La revista no la escribía ninguno.
+
+- **El generador es `core/py-common/biblatex.py`** (`entrada(libro, clave, ficha)`, pura): `core` es lo único que cargan
+  los dos. El manifiesto decide qué obras van y con qué clave; Yachay le pasa además las fuentes que no son de la biblioteca.
+- **El libro sale de Calibre en vivo; la ficha, del registro** (§2.33), y solo aporta la revista o el libro que contiene la
+  obra, con volumen, número y páginas. Sin registro la entrada sale igual, con menos datos.
+- Un artículo cuya revista no se conoce sigue como `@misc` con su institución: un `@article` no la imprimiría.
+- «Unknown» no se escribe como autor. `doi` y `url` van literales: escapar el «_» rompía el enlace.
+- Una fuente nueva sin clave toma la de Zotero antes que una derivada. **Las claves ya escritas no cambian.**
+
+Frente al manifiesto anterior cambian 293 entradas, casi todas artículos que ganan su revista. Los `.bib` existentes no
+se tocaron: cada uno cambia cuando se regenere. No cubre la exportación de listas de Biblioteca Studio
+(`studio/biblioteca_app/servicios/bibliografia.py`), que no escribe en ningún escrito. Queda sin resolver, de antes: toda
+norma lleva `note = {Perú}`, también una constitución extranjera.
 
 ## 3. KOReader
 
