@@ -28,8 +28,35 @@ def _correr(c, *args):
                           capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
 
 
+def _soltar(c, n) -> None:
+    """Deja en la COPIA n libros sin ítem: desde el 2026-12-27 (M6) la biblioteca real no tiene ninguno, y la prueba
+    no puede depender de que los haya. Quita su `#zotero_key` y borra de la copia su ítem y su adjunto (en la papelera contarían como dudosos)."""
+    k = sqlite3.connect(c.calibre)
+    col = k.execute("select id from custom_columns where label='zotero_key'").fetchone()[0]
+    filas = k.execute(f"select b.id, z.value from books b join data d on d.book=b.id and d.format='PDF' "
+                      f"join custom_column_{col} z on z.book=b.id order by b.id desc limit ?", (n,)).fetchall()
+    k.executemany(f"delete from custom_column_{col} where book=?", [(b,) for b, _ in filas])
+    k.commit()
+    k.close()
+    z = sqlite3.connect(c.zotero)
+    z.execute("pragma foreign_keys=off")
+    for _, clave in filas:
+        fila = z.execute("select itemID from items where key=?", (clave.strip(),)).fetchone()
+        if not fila:
+            continue
+        ids = [fila[0], *(h for (h,) in z.execute("select itemID from itemAttachments where parentItemID=?", fila))]
+        marcas = ",".join("?" * len(ids))
+        for tabla in ("itemAttachments", "itemData", "itemCreators", "itemTags", "collectionItems", "deletedItems", "items"):
+            z.execute(f"delete from {tabla} where itemID in ({marcas})", ids)
+    z.commit()
+    z.close()
+
+
 def _sin_zotero(c, n=2) -> list[tuple[int, str]]:
     """Libros de la copia con PDF, sin #zotero_key y cuya carpeta no enlaza ningún adjunto de Zotero."""
+    if not getattr(c, "_suelta", False):
+        _soltar(c, n)
+        object.__setattr__(c, "_suelta", True)
     z = _ro(c.zotero)
     carpetas = {p[len("attachments:"):].rsplit("/", 1)[0] for (p,) in z.execute("select path from itemAttachments where path like 'attachments:%'")}
     z.close()

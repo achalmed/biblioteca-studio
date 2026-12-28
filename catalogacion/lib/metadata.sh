@@ -66,7 +66,8 @@ append_clasificador_argument() {
     # va a #clasificador. Lo decide vocabulario/ (docs/decisiones.md §2.21), no la enumeración de Calibre.
     if campos=$("${CORE_PYTHON:-/usr/bin/python3}" "$PUERTA_VOCABULARIO_PY" tipo-documental "$normalized"); then
         while IFS= read -r campo; do
-            [[ -n "$campo" ]] && FIELD_ARGS+=(-f "$campo")
+            # con `if`: un `[[ … ]] &&` vacío devuelve 1 y, al ser lo último de la función, `set -e` cortaba la corrida
+            if [[ -n "$campo" ]]; then FIELD_ARGS+=(-f "$campo"); fi
         done <<< "$campos"
     else
         OMITTED_CLASIFICADORES+=("$id: $raw")

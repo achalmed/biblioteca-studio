@@ -10,6 +10,7 @@ Método: `register` contra una biblioteca de juguete con un `calibredb` falso qu
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
 import subprocess
 from pathlib import Path
@@ -38,7 +39,9 @@ def _juguete(tmp_path):
     for f in binf.iterdir():
         f.chmod(0o755)
     env = {"PATH": f"{binf}:{os.environ['PATH']}", "HOME": str(tmp_path / "home"),
-           "XDG_STATE_HOME": str(tmp_path / "estado"), "ARCHDISK_DIR": str(tmp_path / "sin-ssd"), "LOCK_CALIBRE": str(tmp_path / "estado" / "calibre.lock"),
+           "XDG_STATE_HOME": str(tmp_path / "estado"), "ARCHDISK_DIR": str(tmp_path / "sin-ssd"),
+           "PUERTA_RESPALDOS": str(tmp_path / "estado" / "biblioteca" / "respaldos"),   # sin SSD la puerta no abre (§2.16)
+           "LOCK_CALIBRE": str(tmp_path / "estado" / "calibre.lock"),
            "BIBLIOTECA_DIR": str(lib), "CALIBRE_DB": str(lib / "metadata.db"),
            "PS_CALIBRE": str(tmp_path / "calibre-abierto")}
     return lib, env
@@ -91,7 +94,12 @@ def test_catalogacion_simulacion_igual_a_la_referencia(arboles, corrida):
         r = ap.correr(arboles[impl], "catalogacion", ["--ids", IDS], c.env)
         assert r.returncode == 0, r.stderr
         salidas[impl] = _normalizar(r.stdout, c)
-    assert salidas["act"] == salidas["ref"] and len(salidas["act"]) == 3
+    # Diferencia declarada (decisiones §2.21, M2): el rótulo de género ya no va a #clasificador sino a #sub_tipo, o a
+    # ninguna columna si #item_type ya lo dice. Todo lo demás debe seguir igual que en la referencia.
+    sin_rotulo = lambda lineas: [re.sub(r" -f \\#(clasificador|sub_tipo):\S+", "", l) for l in lineas]   # noqa: E731
+    assert sin_rotulo(salidas["act"]) == sin_rotulo(salidas["ref"]) and len(salidas["act"]) == 3
+    assert not any("#clasificador:" in l for l in salidas["act"]), "un rótulo de género volvió a #clasificador"
+    assert sum("#sub_tipo:guia" in l for l in salidas["act"]) == 2
 
 
 def test_catalogacion_aplicar_igual_a_la_referencia(arboles, corrida):

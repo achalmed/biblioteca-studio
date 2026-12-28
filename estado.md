@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2026-12-27 | **La catalogación ya no se corta en un rótulo sin columna** (defecto de M2: un `[[ … ]] &&` vacío al final de una función, con `set -e`) y las seis pruebas de `tests/calibre` que el día dejó rotas: la de importar crea en la copia sus libros sin ítem; la de los escritores fija su carpeta de respaldos y declara la diferencia de §2.21 | `catalogacion/lib/metadata.sh`; `tests/calibre/test_importar_zotero.py`, `test_escritores_k5.py` |
 | 2026-12-27 | **El registro bibliográfico** (§2.33; M7, primer paso): una obra, un registro en CSL-JSON con su huella, leído de las dos bases en solo lectura; aditivo | `lib/registro.py`; `tests/calibre/test_registro.py` |
 | 2026-12-27 | **`embed` no escribe en los originales** (§2.31) y **cierre de la jornada del programa de metadatos** (§2.32: qué quedó fuera y por qué) | `metadatos-pdf/main.sh`; `docs/decisiones.md` |
 | 2026-12-27 | **M6** (§2.30): 59 leyes y sentencias de la cola ya tienen ítem en Zotero (ningún libro sin `#zotero_key`); informe de 44 grupos de candidatos a duplicado con la suma de cada archivo, ninguno idéntico | `migraciones/m6-2026-12-27/duplicados.tsv`; `python3 migraciones/m6_informe.py` |
