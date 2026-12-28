@@ -551,6 +551,26 @@ fuera lo que pide juicio, borra registros o cambia a otros repos en producción:
 - **M7** (registro bibliográfico único y migración de `core`, Yachay, Qillqa y datafw) y **M8** (libro de sincronía,
   bandeja de conflictos): son desarrollo en varios repos, uno de ellos en producción, y no una campaña de datos.
 
+### §2.33 El registro bibliográfico: una obra, un registro (M7, primer paso; 2026-12-27)
+
+`lib/registro.py` lee las dos bases en solo lectura y publica `$XDG_STATE_HOME/biblioteca/registro.json`: un registro
+por obra en **CSL-JSON** más un bloque `ecosistema`. Es aditivo: `indice.json` y todo lo que hoy se consume siguen igual.
+
+- **Quién manda en cada campo** (propuesta §4.2): lo bibliográfico sale de Zotero, por el campo de cada tipo (una ley,
+  `nameOfAct` y `dateEnacted`); lo que Zotero no tiene lo rellena Calibre y queda nombrado en `ecosistema.de_calibre`.
+  El archivo, los formatos, el tipo, la unidad docente, las etiquetas y la serie salen de Calibre.
+- **`id`** es la clave para citar; sin ella, `calibre-<id>` o `zotero-<clave>`. Dos obras con la misma clave no se
+  pisan: la segunda toma el nombre de su origen y la clave sale en `claves_repetidas`.
+- **`huella`** de cada obra (16 hex de la suma de su forma canónica) y del registro entero: un consumidor compara
+  huellas y refresca solo lo que cambió. `generado` no entra en la huella.
+- Un ítem de Zotero sin libro se publica igual (decisión 6); notas, adjuntos, anotaciones y la papelera, no.
+- El autor de un libro sin ítem va como `literal`: Calibre no distingue apellido de nombre y no se adivina.
+- Simula por omisión y dice qué cambiaría frente a lo publicado; `--aplicar` publica de forma atómica.
+
+Medido el 2026-12-27: 5 353 obras (5 255 con libro, 98 solo en Zotero), todas con clave para citar y ninguna
+repetida; 5 MiB; un segundo. **Falta** (M7, pasos siguientes): publicarlo desde el timer junto al índice, y migrar a
+los lectores uno por uno (`core/py-common/biblioteca.py`, Yachay, Qillqa, datafw) y el generador único de `.bib`.
+
 ## 3. KOReader
 
 ### §3.1 Sidecars por hash (2026-08-09)
