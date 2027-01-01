@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import GuiComun.Diseno
 
 Row {
     id: raiz
@@ -32,8 +33,9 @@ Row {
             }
             contentItem: QQC2.Label {                       // el signo, no el icono del tema: Breeze lo dibuja como un círculo azul
                 text: estrella.puesta ? "★" : "☆"
-                color: estrella.puesta ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.disabledTextColor
-                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.3
+                color: estrella.puesta ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
+                opacity: estrella.puesta ? 1 : 0.7
+                font.pointSize: Diseno.puntosTitular
                 horizontalAlignment: Text.AlignHCenter
                 Accessible.ignored: true
             }
