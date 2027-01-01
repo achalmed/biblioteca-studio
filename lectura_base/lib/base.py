@@ -28,6 +28,9 @@ o el texto casi igual en la misma hoja o la vecina, o los rectángulos solapados
 origen leyó entero y ya no trae queda «ausente» en ese origen; una anotación ausente en todos queda «borrada» (borrar en
 una herramienta no borra en las otras: eso lo decide el autor, §9.7).
 
+- `valoraciones` (esquema 4, 2027-01-01, decisiones §9.39): las estrellas son de Calibre (`rating`); aquí solo queda lo
+  pedido desde Qillqa, Ñawinchay o Biblioteca Studio que aún no se llevó, con el valor de Calibre al pedirlo.
+
 Quién escribe: los adaptadores de `sincronizar` (los `LEIDOS`: KOReader, Zotero, Okular y Yachay se leen desde aquí) y los
 clientes que traen su propia lectura (`CLIENTES`: Ñawinchay, el lector del ecosistema, llama a `importar` con lo de su
 diario). Todos pasan por `importar`, el único escritor; la conexión espera hasta `ESPERA_MS` si otro está escribiendo.
@@ -51,7 +54,7 @@ from pathlib import Path
 from lectura_base.lib import texto as tx
 
 REPO = Path(__file__).resolve().parents[2]
-ESQUEMA = 3          # 2 (2026-11-19): `fichas_obra`; 3 (2026-11-19): `anotaciones.posicion`. Ambas aditivas
+ESQUEMA = 4          # 2 (2026-11-19): `fichas_obra`; 3 (2026-11-19): `anotaciones.posicion`; 4 (2027-01-01): `valoraciones`. Todas aditivas
 LEIDOS = ("koreader", "zotero", "okular", "yachay")     # los que `sincronizar` lee desde aquí
 CLIENTES = ("nawinchay",)                                # los que traen su lectura y llaman a `importar` (§9.14)
 ORIGENES = LEIDOS + CLIENTES
@@ -181,6 +184,24 @@ CREATE TABLE IF NOT EXISTS fichas_obra (
     UNIQUE (origen, calibre_id)
 );
 CREATE INDEX IF NOT EXISTS fichas_obra_origen_id ON fichas_obra(origen, origen_id);
+
+CREATE TABLE IF NOT EXISTS valoraciones (
+    calibre_id INTEGER PRIMARY KEY,
+    vista INTEGER NOT NULL DEFAULT 0,
+    pedida INTEGER,
+    origen TEXT NOT NULL DEFAULT '',
+    momento TEXT NOT NULL DEFAULT '',
+    quitada TEXT
+);
+CREATE TRIGGER IF NOT EXISTS valoraciones_alta AFTER INSERT ON valoraciones BEGIN
+    INSERT INTO cambios(tabla, fila, operacion, origen, calibre_id)
+    VALUES ('valoraciones', NEW.calibre_id, 'alta', NEW.origen, NEW.calibre_id);
+END;
+CREATE TRIGGER IF NOT EXISTS valoraciones_cambio AFTER UPDATE ON valoraciones
+WHEN COALESCE(NEW.pedida, NEW.vista) IS NOT COALESCE(OLD.pedida, OLD.vista) BEGIN
+    INSERT INTO cambios(tabla, fila, operacion, origen, calibre_id)
+    VALUES ('valoraciones', NEW.calibre_id, 'cambio', NEW.origen, NEW.calibre_id);
+END;
 
 CREATE TRIGGER IF NOT EXISTS anotaciones_alta AFTER INSERT ON anotaciones BEGIN
     INSERT INTO cambios(tabla, fila, uid, operacion, origen, calibre_id)
@@ -878,6 +899,9 @@ def cambios_desde(seq: int = 0, limite: int = 500, ruta: Path | None = None) -> 
             elif f["tabla"] == "fichas_obra":
                 fila = c.execute("SELECT * FROM fichas_obra WHERE id = ?", (f["fila"],)).fetchone()
                 d["datos"] = ficha_obra_publica(fila) if fila is not None else None
+            elif f["tabla"] == "valoraciones":
+                fila = c.execute("SELECT * FROM valoraciones WHERE calibre_id = ?", (f["fila"],)).fetchone()
+                d["datos"] = dict(fila) if fila is not None else None
             salida.append(d)
     return {"cambios": salida, "hasta": salida[-1]["seq"] if salida else int(seq)}
 
@@ -912,6 +936,36 @@ def guardar_cursor(consumidor: str, seq, ruta: Path | None = None) -> None:
             c.execute("INSERT INTO cursores(consumidor, seq, momento) VALUES (?,?,?) ON CONFLICT(consumidor) "
                       "DO UPDATE SET seq = excluded.seq, momento = excluded.momento",
                       (consumidor, int(seq) if str(seq).lstrip("-").isdigit() else str(seq), ahora()))
+    finally:
+        c.close()
+
+
+# ----------------------------------------------------------------------------------------------- las estrellas (§9.39)
+CAMPOS_VALORACION = ("calibre_id", "vista", "pedida", "origen", "momento", "quitada")
+
+
+def valoraciones(ruta: Path | None = None) -> dict[int, dict]:
+    """{calibre_id: fila} de `valoraciones`; vacío si la base no existe o es de un esquema anterior. Solo lee."""
+    with lector(ruta) as c:
+        if c is None or not c.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'valoraciones'").fetchone():
+            return {}
+        return {int(f["calibre_id"]): dict(f) for f in c.execute("SELECT * FROM valoraciones")}
+
+
+def cambiar_valoraciones(cambio, ruta: Path | None = None) -> list[dict]:
+    """Lee `valoraciones` y guarda las filas que devuelva `cambio({calibre_id: fila})`, todo en una sola transacción: dos
+    estrellas puestas a la vez no se pisan. Sin respaldo, como los cursores: es la bitácora de lo pedido, y así una
+    estrella se guarda aunque el SSD no esté."""
+    c = conectar(ruta, escribir=True)
+    try:
+        with c:
+            c.execute("BEGIN IMMEDIATE")
+            filas = cambio({int(f["calibre_id"]): dict(f) for f in c.execute("SELECT * FROM valoraciones")})
+            c.executemany("INSERT INTO valoraciones(calibre_id, vista, pedida, origen, momento, quitada) VALUES (?,?,?,?,?,?) "
+                          "ON CONFLICT(calibre_id) DO UPDATE SET vista = excluded.vista, pedida = excluded.pedida, "
+                          "origen = excluded.origen, momento = excluded.momento, quitada = excluded.quitada",
+                          [tuple(f[k] for k in CAMPOS_VALORACION) for f in filas])
+        return filas
     finally:
         c.close()
 

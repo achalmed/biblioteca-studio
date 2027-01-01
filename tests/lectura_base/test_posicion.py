@@ -68,7 +68,7 @@ def test_una_base_del_esquema_2_gana_la_columna_sin_perder_nada(mundo):
         assert base.anotacion_publica(c, c.execute("SELECT * FROM anotaciones").fetchone())["posicion"] == {}
     base.conectar(ruta, escribir=True).close()
     with sqlite3.connect(ruta) as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == base.ESQUEMA == 3
+        assert c.execute("PRAGMA user_version").fetchone()[0] == base.ESQUEMA
         assert c.execute("SELECT texto, posicion FROM anotaciones").fetchone() == ("hola", "{}")
 
 

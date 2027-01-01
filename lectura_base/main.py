@@ -12,6 +12,9 @@ Simula por omisión; `--aplicar` escribe (en la base, tras su respaldo verificad
     main.py ruta                                             # dónde vive la base
     main.py ciclo [--json]                                   # lo que corre el timer: la ida y la vuelta, solo si hay algo
     main.py ficha <calibre_id> [--json]                      # la ficha de obra de Yachay que guarda la base (solo lee)
+    main.py estrellas [<calibre_id> N] [--origen yachay|nawinchay|base] [--sin-llevar] [--aplicar] [--json]
+                                                             # las estrellas de Calibre (§9.39): verlas, o poner N (0 las quita)
+    main.py estrellas --llevar [--aplicar] [--json]          # lo pedido → Calibre, por la puerta (abierto: sale 75)
     main.py ficha-a-yachay <calibre_id> '<json>' [--leida] [--sobre N] [--aplicar] [--json]
                                                              # la vuelta de la ficha de obra (§9.13): simula; un 409 no pisa
 """
@@ -25,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lectura_base import config  # noqa: E402
 
 config.cargar_entorno()
-from lectura_base.lib import base, consulta, exportar, sincronizar  # noqa: E402
+from lectura_base.lib import base, consulta, exportar, sincronizar, valoracion  # noqa: E402
 
 
 def _ids(texto: str | None) -> set[int] | None:
@@ -141,7 +144,7 @@ def cmd_ciclo(a, log) -> int:
             return 75
         cliente = ad_yachay.cargar_cliente()
         origenes = base.LEIDOS if cliente is not None else tuple(o for o in base.LEIDOS if o != "yachay")
-        informe = {"ida": [], "vuelta": {}, "saltados": []}
+        informe = {"ida": [], "vuelta": {}, "estrellas": 0, "saltados": []}
         if cliente is None:
             informe["saltados"].append("yachay: sin cliente o sin token en el llavero")
         planes = sincronizar.sincronizar(origenes, cliente=cliente)
@@ -158,6 +161,14 @@ def cmd_ciclo(a, log) -> int:
                 continue
             if r["hechas"]:
                 informe["vuelta"][destino] = len(r["hechas"])
+        try:
+            valoracion.observar()
+            e = valoracion.llevar(aplicar=True)
+            informe["estrellas"] = len(e["llevadas"])
+            if e["motivo"]:
+                informe["saltados"].append(f"estrellas ({len(e['pendientes'])}): {e['motivo']}")
+        except Exception as e:  # noqa: BLE001 — sin Calibre a la vista no hay estrellas que llevar
+            informe["saltados"].append(f"estrellas: {e}")
     if a.json:
         print(consulta.a_json(informe))
     else:
@@ -168,9 +179,11 @@ def cmd_ciclo(a, log) -> int:
                   + (f" · fichas de obra +{fo.get('altas', 0)}/~{fo.get('cambios', 0)}" if any(fo.values()) else ""))
         for d, n in informe["vuelta"].items():
             print(f"← {base.NOMBRES.get(d, d)}: {n} anotaciones")
+        if informe["estrellas"]:
+            print(f"← Calibre: las estrellas de {informe['estrellas']} libros")
         for s in informe["saltados"]:
             print(f"· se reintenta luego: {s}")
-        if not informe["ida"] and not informe["vuelta"]:
+        if not informe["ida"] and not informe["vuelta"] and not informe["estrellas"]:
             print("= Nada nuevo: la base y las herramientas ya coinciden.")
     return 75 if informe["saltados"] else 0
 
@@ -223,6 +236,45 @@ def cmd_ficha_a_yachay(a, log) -> int:
         for linea in ficha_obra.texto(r):
             print(linea)
     return 4 if r.get("codigo") == "lectura_modificada" else 0
+
+
+def cmd_estrellas(a, log) -> int:
+    """Ver, poner o llevar las estrellas. Ponerlas con Calibre abierto sale 0: quedaron apuntadas y todas las ven."""
+    if a.calibre_id is not None and a.estrellas is None and not a.llevar:
+        log.error("falta cuántas estrellas (0 a 5)")
+        return 2
+    if a.calibre_id is None and not a.llevar:
+        r = valoracion.leer()
+        if a.json:
+            print(consulta.a_json(r))
+        else:
+            for libro, v in sorted(r.items(), key=lambda x: (-x[1]["puntos"], x[0])):
+                print(f"{libro:>6}  {'★' * v['estrellas']:<5}{'  por llevar a Calibre' if v['pendiente'] else ''}")
+        return 0
+    r, motivo = {}, ""
+    if a.calibre_id is not None:
+        try:
+            r = valoracion.pedir(a.calibre_id, a.estrellas, origen=a.origen, aplicar=a.aplicar)
+        except (ValueError, valoracion.SinLibro) as e:
+            log.error("%s", e)
+            return 2
+    if a.llevar or not a.sin_llevar:
+        e = valoracion.llevar(aplicar=a.aplicar)
+        motivo = e["motivo"]
+        if r:
+            r["pendiente"] = a.calibre_id in e["pendientes"] if a.aplicar else r["pendiente"]
+        else:
+            r = {"llevadas": e["llevadas"], "pendientes": e["pendientes"]}
+    r["motivo"] = motivo
+    if a.json:
+        print(consulta.a_json(r))
+    elif a.calibre_id is not None:
+        print(f"{'' if a.aplicar else '[simulación] '}libro {r['calibre_id']}: {r['antes']} → {r['estrellas']} estrellas"
+              + (f" (por llevar a Calibre{': ' + motivo if motivo else ''})" if r["pendiente"] and a.aplicar else ""))
+    else:
+        print(f"{'' if a.aplicar else '[simulación] '}{len(r['llevadas'])} llevadas a Calibre · {len(r['pendientes'])} por llevar"
+              + (f": {motivo}" if motivo else ""))
+    return 75 if a.llevar and a.aplicar and r.get("pendientes") else 0
 
 
 def cmd_libro(a, log) -> int:
@@ -297,6 +349,14 @@ def main(argv=None) -> int:
     fy.add_argument("--sobre", type=int, help="tras un conflicto: llevar la tuya sobre esta versión de Yachay")
     fy.add_argument("--aplicar", action="store_true")
     fy.add_argument("--json", action="store_true")
+    es = sub.add_parser("estrellas", help="las estrellas de Calibre: verlas, ponerlas (simula; --aplicar) o llevar lo pedido")
+    es.add_argument("calibre_id", type=int, nargs="?")
+    es.add_argument("estrellas", type=int, nargs="?", help="de 0 (las quita) a 5")
+    es.add_argument("--origen", default="base", choices=valoracion.ORIGENES, help="la ventana desde donde se ponen")
+    es.add_argument("--sin-llevar", action="store_true", help="solo apuntarlas; quien llama las lleva después con --llevar")
+    es.add_argument("--llevar", action="store_true", help="llevar a Calibre todo lo pedido")
+    es.add_argument("--aplicar", action="store_true")
+    es.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     log = config.logger(a.verbose)
     if a.orden in (None, "estado"):
@@ -307,6 +367,7 @@ def main(argv=None) -> int:
         print(base.ruta_base())
         return 0
     return {"sincronizar": cmd_sincronizar, "exportar": cmd_exportar, "libro": cmd_libro, "cambios": cmd_cambios, "ciclo": cmd_ciclo,
+            "estrellas": cmd_estrellas,
             "ficha": cmd_ficha, "ficha-a-yachay": cmd_ficha_a_yachay}[a.orden](a, log)
 
 

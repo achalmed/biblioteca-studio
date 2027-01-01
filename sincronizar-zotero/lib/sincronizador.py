@@ -27,7 +27,9 @@ Reglas duras implementadas (no configurables):
     codigo ISO 639-1 normalizado.
   - Valoracion: estrellas. Calibre rating (2-10) <-> tag de estrellas de
     Zotero (⭐..⭐⭐⭐⭐⭐). Calibre manda en conflicto; si Calibre no tiene
-    valoracion y Zotero si, se rellena Calibre (2 puntos por estrella).
+    valoracion y Zotero si, se rellena Calibre (2 puntos por estrella), salvo
+    que se haya quitado en Calibre (base de lectura, decisiones §9.39): ahi se
+    quita en Zotero. Vale tambien con POLITICA=zotero: la estrella es de Calibre.
   - Etiquetas personales de Zotero (emoji no-estrella, #hashtags) se
     preservan; variantes obsoletas de vocabulario se reemplazan.
   - Campo Extra de Zotero: se edita linea a linea; solo se actualiza la
@@ -258,6 +260,29 @@ def cal_stars(rating):
     if not rating:
         return 0
     return min(5, int(rating / 2 + 0.5))
+
+
+def z_set_estrellas(cur, item_id, etiqueta):
+    """La etiqueta de estrellas de un ítem (ninguna si viene vacía), sin tocar sus demás etiquetas."""
+    actuales = {t for (t,) in cur.execute("SELECT t.name FROM itemTags it JOIN tags t ON t.tagID=it.tagID "
+                                          "WHERE it.itemID=? AND it.type=0", (item_id,))}
+    nuevas = {t for t in actuales if not STAR_RE.match(t)} | ({etiqueta} if etiqueta else set())
+    if nuevas != actuales:
+        ez.z_set_manual_tags(cur, item_id, nuevas)
+
+
+def quitadas_en_calibre():
+    """Los libros a los que se les quitó la valoración en Calibre y aún la tienen en Zotero (base de lectura)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from lectura_base.lib import valoracion
+        return valoracion.quitadas()
+    except (ImportError, sqlite3.Error, OSError) as e:
+        print(f"valoraciones quitadas: no se pudieron leer ({e})", file=sys.stderr)
+        return set()
+
+
+QUITADAS = set()   # lo llena main()
 
 
 class Plan:
@@ -566,10 +591,12 @@ def plan_pair(plan, bid, cal, zot):
     if stars_c:
         star_tag = "⭐" * stars_c
         if zot_star and zot_star != star_tag:
-            plan.add(bid, zkey, "valoracion", "calibre->zotero (conflicto)",
+            plan.add(bid, zkey, "valoracion", "estrellas de calibre a zotero (conflicto)",
                      zot_star, star_tag)
         elif not zot_star:
             plan.add(bid, zkey, "valoracion", "calibre->zotero (vacio)", "", star_tag)
+    elif zot_star and bid in QUITADAS:
+        plan.add(bid, zkey, "valoracion", "quitar en zotero (quitada en calibre)", zot_star, "")
     elif zot_star:
         star_tag = zot_star  # se conserva en Zotero
         if DO_BACKFILL:
@@ -589,6 +616,9 @@ def plan_pair(plan, bid, cal, zot):
                      "; ".join(sorted(zt_set)), "; ".join(sorted(destino)))
             plan.zot_writes.append(
                 lambda c, i=iid, t=frozenset(destino): z_set_manual_tags(c, i, t))
+
+    if star_tag != zot_star:   # después de las etiquetas: la política «zotero» no las toca si ya hay alguna
+        plan.zot_writes.append(lambda c, i=iid, t=star_tag: z_set_estrellas(c, i, t))
 
     # --- abstract: comments (sin HTML) -> abstractNote solo si vacio ---
     ca = strip_html(cal.get("comments", ""))
@@ -710,6 +740,7 @@ def main():
     else:
         zot = sqlite3.connect(f"file:{ZOT_DB}?mode=ro", uri=True)
     columnas(cal)
+    QUITADAS.update(quitadas_en_calibre())
     load_zotero_schema(zot)
     cal_books = read_calibre(cal)
     zot_items = read_zotero(zot)
