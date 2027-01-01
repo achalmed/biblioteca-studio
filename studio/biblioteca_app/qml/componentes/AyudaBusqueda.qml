@@ -24,6 +24,7 @@ QQC2.Popup {
             { ejemplo: "falta:portada", que: "lo mismo, al revés" }] },
         { titulo: "Con medida", filas: [
             { ejemplo: "paginas:>300", que: "más de trescientas páginas" },
+            { ejemplo: "estrellas:>=4", que: "con cuatro o cinco estrellas de Calibre" },
             { ejemplo: "leido:50-99", que: "leído entre el 50 y el 99 %" },
             { ejemplo: "añadido:2026-11", que: "añadido ese mes" }] },
         { titulo: "Combinar", filas: [

@@ -30,7 +30,7 @@ CAMPOS = {"titulo": "titulo", "título": "titulo", "autor": "autor", "autores": 
           "serie": "serie", "coleccion": "serie", "colección": "serie", "etiqueta": "etiqueta", "etiquetas": "etiqueta", "tag": "etiqueta",
           "id": "id", "isbn": "id", "doi": "id", "clave": "clave", "tipo": "tipo",
           "editorial": "editorial", "idioma": "idioma", "formato": "formato", "descripcion": "descripcion", "resumen": "descripcion",
-          "paginas": "paginas", "leido": "leido", "añadido": "añadido", "estado": "estado", "tiene": "tiene", "falta": "falta"}
+          "paginas": "paginas", "leido": "leido", "añadido": "añadido", "estado": "estado", "estrellas": "estrellas", "tiene": "tiene", "falta": "falta"}
 ESTADOS_KO = {"leyendo": "reading", "terminado": "complete", "abandonado": "abandoned"}
 # lo que miran `tiene:` y `falta:`; la clave, sin tildes ni mayúsculas
 PRESENCIAS = {
@@ -38,12 +38,13 @@ PRESENCIAS = {
     "ficha": lambda l: l["fichas"], "nota": lambda l: l["nota"], "serie": lambda l: l["serie"], "coleccion": lambda l: l["serie"],
     "etiqueta": lambda l: l["etiquetas"], "etiquetas": lambda l: l["etiquetas"], "tipo": lambda l: l["tipo"], "ano": lambda l: l["año"],
     "autor": lambda l: l["autores"], "editorial": lambda l: l["editorial"], "idioma": lambda l: l["idiomas"],
-    "descripcion": lambda l: l["descripcion"], "paginas": lambda l: l["paginas"], "archivo": lambda l: l["formatos"],
+    "descripcion": lambda l: l["descripcion"], "paginas": lambda l: l["paginas"], "estrellas": lambda l: l.get("estrellas"), "archivo": lambda l: l["formatos"],
     "lectura": lambda l: l["ko_progreso"] or l["ko_estado"], "isbn": lambda l: l["identificadores"].get("isbn"),
     "doi": lambda l: l["identificadores"].get("doi"), "pdf": lambda l: _con_formato(l, "pdf"), "epub": lambda l: _con_formato(l, "epub"),
 }
 ORDENES = (("titulo", "Título"), ("autor", "Autor"), ("año", "Año"), ("añadido", "Recién añadidos"),
-           ("serie", "Colección (índice)"), ("lectura", "Última lectura"), ("progreso", "Avance de lectura"), ("paginas", "Páginas"))
+           ("serie", "Colección (índice)"), ("lectura", "Última lectura"), ("progreso", "Avance de lectura"), ("paginas", "Páginas"),
+           ("estrellas", "Más estrellas"))
 AGRUPAR = (("", "Sin agrupar"), ("coleccion", "Colección"), ("autor", "Autor"), ("tipo", "Tipo"), ("decada", "Año (década)"))
 ORDENES_FACETA = (("n", "Más libros primero"), ("nombre", "Por nombre"), ("reciente", "Recién añadidos primero"))
 # Los tipos llegan de Zotero y de Calibre en inglés (`book`, `statute`): así se buscan (`tipo:book`) y así se filtran; en
@@ -133,6 +134,20 @@ def _numero(v, tipo=float):
         return None
 
 
+def estrellas_pedidas(puntos: dict[int, int]) -> dict[int, int]:
+    """{libro: estrellas} a partir de los puntos de Calibre, con lo pedido desde otra ventana que aún no entró (§9.39)."""
+    import sys
+    repo = str(Path(__file__).resolve().parents[3])
+    if repo not in sys.path:
+        sys.path.insert(0, repo)
+    from lectura_base.lib import base, valoracion
+    try:
+        filas = base.valoraciones()
+    except Exception:       # noqa: BLE001 — sin la base de lectura valen las de Calibre
+        filas = {}
+    return {b: valoracion.estrellas(valoracion.vigente(p, filas.get(b))) for b, p in puntos.items()}
+
+
 def leer(calibre_db: Path, indice: dict | None = None, biblioteca: Path | None = None) -> dict:
     """{libros: [ … ], inmutable: bool}: cada libro con lo que la ficha editorial y los filtros necesitan
     (`lib/indice.editorial`, en solo lectura) unido al índice."""
@@ -140,6 +155,7 @@ def leer(calibre_db: Path, indice: dict | None = None, biblioteca: Path | None =
     biblioteca = Path(biblioteca) if biblioteca else Path(calibre_db).parent
     crudo = _indice_lib().editorial(Path(calibre_db))
     del_indice = indice.get("libros", {})
+    estrellas = estrellas_pedidas({int(b): d["rating"] for b, d in crudo["libros"].items()})
     libros = []
     for b, d in crudo["libros"].items():
         i = del_indice.get(str(b), {})
@@ -154,6 +170,7 @@ def leer(calibre_db: Path, indice: dict | None = None, biblioteca: Path | None =
             "etiquetas": d["etiquetas"], "editorial": d["editorial"], "idiomas": d["idiomas"], "identificadores": d["identificadores"],
             "descripcion": _texto_html(d["descripcion"]), "tipo": str(d.get("item_type") or d.get("clasificador") or ""),
             "clasificador": str(d.get("clasificador") or ""), "paginas": paginas or None,
+            "estrellas": estrellas[int(b)],
             "formatos": d["formatos"], "portada": hay_portada, "ruta_portada": str(portada) if portada else "",
             "orden_titulo": d["orden_titulo"] or d["titulo"], "orden_autor": d["orden_autor"] or " & ".join(d["autores"]),
             "añadido": _fecha(d["añadido"]),
@@ -287,6 +304,8 @@ def _cumple_uno(libro: dict, campo: str, valor, p: dict) -> bool:
         return _en_texto(valor, _plano(libro["descripcion"]))
     if campo == "paginas":
         return _compara(libro["paginas"], valor)
+    if campo == "estrellas":
+        return _compara(libro.get("estrellas") or 0, valor)
     if campo == "leido":
         return _compara(None if libro["ko_progreso"] is None else round(libro["ko_progreso"] * 100), valor.rstrip("%"))
     if campo == "añadido":
@@ -313,11 +332,11 @@ def decada(año: int | None) -> str:
 
 
 def facetas(libros: list[dict], tope: int = 400, ordenes: dict[str, str] | None = None) -> dict[str, list[dict]]:
-    """{coleccion, autor, decada, tipo: [{valor, n}]}: por cuenta descendente (las décadas, en orden); a lo sumo `tope`.
+    """{estrellas, coleccion, autor, decada, tipo: [{valor, n}]}: por cuenta descendente (las décadas, en orden); a lo sumo `tope`.
     `ordenes` cambia el de un grupo (`ORDENES_FACETA`): «nombre» en orden natural o «reciente» (el libro añadido más
     tarde); el tope se aplica después de ordenar."""
     ordenes = ordenes or {}
-    cuentas: dict[str, dict[str, int]] = {"coleccion": {}, "autor": {}, "decada": {}, "tipo": {}}
+    cuentas: dict[str, dict[str, int]] = {"estrellas": {}, "coleccion": {}, "autor": {}, "decada": {}, "tipo": {}}
     recientes: dict[str, dict[str, str]] = {k: {} for k in cuentas}
 
     def contar(grupo, valor, añadido):
@@ -327,6 +346,8 @@ def facetas(libros: list[dict], tope: int = 400, ordenes: dict[str, str] | None 
 
     for l in libros:
         añadido = l.get("añadido") or ""
+        if l.get("estrellas"):
+            contar("estrellas", str(l["estrellas"]), añadido)
         if l["serie"]:
             contar("coleccion", l["serie"], añadido)
         for a in l["autores"]:
@@ -340,16 +361,21 @@ def facetas(libros: list[dict], tope: int = 400, ordenes: dict[str, str] | None 
             orden = sorted(v.items(), key=lambda kv: natural(kv[0]))
         elif modo == "reciente":
             orden = sorted(sorted(v.items(), key=lambda kv: natural(kv[0])), key=lambda kv: recientes[k].get(kv[0], ""), reverse=True)
+        elif k == "estrellas":               # de cinco a una
+            orden = sorted(v.items(), reverse=True)
         elif k == "decada":                  # de la más reciente a la más antigua; «sin año» al final
             orden = sorted((x for x in v.items() if x[0] != "sin año"), reverse=True) + [x for x in v.items() if x[0] == "sin año"]
         else:
             orden = sorted(v.items(), key=lambda kv: (-kv[1], natural(kv[0])))
-        salida[k] = [{"valor": a, "n": n, "texto": nombre_tipo(a)} if k == "tipo" else {"valor": a, "n": n} for a, n in orden[:tope]]
+        texto = {"tipo": nombre_tipo, "estrellas": lambda a: "★" * int(a)}.get(k)
+        salida[k] = [{"valor": a, "n": n, "texto": texto(a)} if texto else {"valor": a, "n": n} for a, n in orden[:tope]]
     return salida
 
 
 def cumple_filtros(libro: dict, filtros: dict[str, str]) -> bool:
-    """Los filtros de la izquierda: colección (serie), autor, década y tipo; vacío = todos."""
+    """Los filtros de la izquierda: estrellas, colección (serie), autor, década y tipo; vacío = todos."""
+    if filtros.get("estrellas") and str(libro.get("estrellas") or 0) != filtros["estrellas"]:
+        return False
     if filtros.get("coleccion") and libro["serie"] != filtros["coleccion"]:
         return False
     if filtros.get("autor") and filtros["autor"] not in libro["autores"]:
@@ -378,6 +404,8 @@ def clave_orden(orden: str):
         return lambda l: (-(l["ko_progreso"] or 0.0), _plano(l["orden_titulo"]))
     if orden == "paginas":
         return lambda l: (not l["paginas"], l["paginas"] or 0, _plano(l["orden_titulo"]))
+    if orden == "estrellas":
+        return lambda l: (-(l.get("estrellas") or 0), _plano(l["orden_titulo"]))
     return lambda l: _plano(l["orden_titulo"])
 
 

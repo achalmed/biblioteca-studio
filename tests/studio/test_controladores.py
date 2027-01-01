@@ -554,3 +554,39 @@ def test_catalogar_con_un_chat_desde_la_etapa(piezas, app):
     assert despues != antes and "Rosa, Quispe Huamán" in despues
     assert len(despues.splitlines()) == len(antes.splitlines())
     assert ops_.actual == "catalogacion"                                       # queda elegida la operación que lo aplica
+
+
+@requiere_binding
+def test_las_estrellas_desde_la_ficha(piezas, app, monkeypatch):
+    """§9.39: se ven al momento en la ficha, la fila y los filtros; si la orden falla, vuelven a como estaban."""
+    from lectura_base.lib import valoracion
+    l = piezas["libros"]
+    pedidas, respuesta = [], {"estrellas": 4, "pendiente": False}
+
+    def orden(libro, cuantas, origen):
+        pedidas.append((libro, cuantas, origen))
+        if respuesta is None:
+            raise RuntimeError("sin la base")
+        return respuesta
+    monkeypatch.setattr(valoracion, "desde_ventana", orden)
+
+    def esperar(condicion):
+        fin = time.monotonic() + 10
+        while not condicion() and time.monotonic() < fin:
+            app.processEvents()
+            time.sleep(0.02)
+        assert condicion()
+    l.ponerEstrellas(3)
+    assert pedidas == []                                    # sin un libro en la ficha no hay a quién
+    libro = l._libros[0]["id"]
+    l._fijar(l._por_id[libro])
+    l.ponerEstrellas(4)
+    assert l.ficha["estrellas"] == 4 and l.facetas["estrellas"] == [{"valor": "4", "n": 1, "texto": "★★★★"}]
+    esperar(lambda: pedidas == [(int(libro), 4, "base")])
+    l.fijarFiltro("estrellas", "4")
+    assert l.modelo.rowCount() == 1 and _visible(l, 0)["estrellas"] == 4
+    l.limpiarFiltros()
+    respuesta = None
+    l.ponerEstrellas(0)
+    assert l.ficha["estrellas"] == 0
+    esperar(lambda: l.ficha["estrellas"] == 4)

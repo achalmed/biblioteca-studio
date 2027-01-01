@@ -367,3 +367,12 @@ def test_orden_natural_por_indice_de_serie_y_grupos():
     grupos = [cat.grupo_de(l, "coleccion") for l in sorted(sueltos, key=cat.clave_grupo("coleccion"))]
     assert grupos == ["CAF 2"] + ["CAF 18"] * 7 + ["Sin colección"]
     assert cat.grupo_de(libros[0], "decada") == "2020–2029" and cat.grupo_de(libros[0], "") == ""
+
+
+def test_las_estrellas_se_filtran_se_buscan_y_ordenan():
+    """§9.39: las de Calibre, de cinco a una; sin estrellas no entra en la faceta."""
+    libros = [dict(_libro(i, f"T{i}", ["Ana, Ríos"]), estrellas=n) for i, n in ((1, 0), (2, 5), (3, 3), (4, 5))]
+    assert cat.facetas(libros)["estrellas"] == [{"valor": "5", "n": 2, "texto": "★★★★★"}, {"valor": "3", "n": 1, "texto": "★★★"}]
+    assert [l["id"] for l in libros if cat.cumple_filtros(l, {"estrellas": "5"})] == [libros[1]["id"], libros[3]["id"]]
+    assert [l["estrellas"] for l in sorted(libros, key=cat.clave_orden("estrellas"))] == [5, 5, 3, 0]
+    assert [cat.cumple(l, cat.consulta("estrellas:>=4")) for l in libros] == [False, True, False, True]

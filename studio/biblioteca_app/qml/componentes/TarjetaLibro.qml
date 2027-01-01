@@ -103,6 +103,13 @@ QQC2.ItemDelegate {
                 font: Kirigami.Theme.smallFont
                 color: Kirigami.Theme.disabledTextColor
             }
+            QQC2.Label {
+                visible: (tarjeta.model.estrellas || 0) > 0
+                text: (tarjeta.model.estrellas || 0) + " ★"
+                font: Kirigami.Theme.smallFont
+                color: Kirigami.Theme.disabledTextColor
+                Accessible.name: tarjeta.model.estrellas + " de 5 estrellas"
+            }
             Kirigami.Icon {
                 visible: tarjeta.model.clave !== ""
                 source: "tag"

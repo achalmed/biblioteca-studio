@@ -158,6 +158,7 @@ QQC2.Control {
                             }
                             BotonAccion { accion: raiz.accion("libro.copiar_clave"); conTexto: false; flat: true; visible: !!raiz.f.clave }
                         }
+                        Estrellas { valor: raiz.f.estrellas || 0; onPoner: cuantas => raiz.l.ponerEstrellas(cuantas) }
                         Tenue {
                             visible: text !== ""
                             text: [raiz.f.imprenta || "", (raiz.f.serie || "") !== "" ? "Colección: " + raiz.f.serie : ""].filter(x => x).join(" · ")

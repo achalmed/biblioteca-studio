@@ -88,6 +88,13 @@ QQC2.ItemDelegate {
             }
         }
         QQC2.Label {
+            visible: (fila.model.estrellas || 0) > 0
+            text: "★".repeat(fila.model.estrellas || 0)
+            font: Kirigami.Theme.smallFont
+            color: fila.secundario
+            Accessible.name: fila.model.estrellas + " de 5 estrellas"
+        }
+        QQC2.Label {
             readonly property string leido: fila.model.otro ? "" : (studio.lectura.version, studio.lectura.cifraDe(fila.model.id))
             visible: text !== ""
             text: leido !== "" ? leido : (fila.model.paginas > 0 ? fila.model.paginas + " págs." : "")

@@ -104,7 +104,7 @@ def test_otra_estrella_mientras_se_lleva_no_se_pierde(mundo, puerta):
     valoracion.pedir(1, 5, aplicar=True)
     puerta.durante = lambda: valoracion.pedir(1, 2, aplicar=True)
     valoracion.llevar(aplicar=True)
-    assert valoracion.leer()[1]["estrellas"] == 2 and valoracion.pendientes() == {1: 4}
+    assert valoracion.leer()[1] == {"estrellas": 2, "puntos": 4, "pendiente": False} and puerta.veces == 2     # y se lleva en la misma orden
 
 
 def test_pedir_lo_que_ya_tiene_deshace_lo_pendiente(mundo, puerta):
@@ -260,3 +260,19 @@ def test_de_punta_a_punta_con_calibre(mundo, tmp_path, monkeypatch):
         r = valoracion.llevar(aplicar=True)
         assert r["motivo"] == "" and valoracion.de_calibre() == {1: n * 2}, r
     assert list((Path(os.environ["PUERTA_RESPALDOS"]) / "estrellas" / "calibre").iterdir())
+
+
+def test_lo_que_pide_una_ventana_pasa_por_la_orden(mundo, monkeypatch):
+    """Biblioteca Studio y Ñawinchay corren la misma orden de terminal que Qillqa, en otro proceso y con su origen."""
+    orden = {}
+
+    def correr(args, **_):
+        orden["args"] = args[2:]
+        return subprocess.CompletedProcess(args, orden["codigo"], '{"estrellas": 4, "pendiente": true, "motivo": "abierto"}', "x\nno existe")
+    monkeypatch.setattr(valoracion.subprocess, "run", correr)
+    orden["codigo"] = 0
+    assert valoracion.desde_ventana(7, 4, "nawinchay")["pendiente"] is True
+    assert orden["args"] == ["estrellas", "7", "4", "--origen", "nawinchay", "--aplicar", "--json"]
+    orden["codigo"] = 2
+    with pytest.raises(RuntimeError, match="no existe"):
+        valoracion.desde_ventana(7, 4, "base")

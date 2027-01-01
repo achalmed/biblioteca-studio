@@ -1,4 +1,4 @@
-// PanelFiltros — los filtros del catálogo (reingeniería B6): colección (la serie de Calibre), autor, año (por décadas) y
+// PanelFiltros — los filtros del catálogo (reingeniería B6): estrellas (las de Calibre, §9.39), colección (la serie de Calibre), autor, año (por décadas) y
 // tipo, cada uno con sus valores y cuántos libros da cada uno dentro de la búsqueda actual; un clic filtra, otro lo
 // quita. La sintaxis de la búsqueda por campo ya no va aquí (se cortaba al pie): está en `AyudaBusqueda`, junto al campo.
 // Cada grupo se pliega con un clic en su título (y se recuerda); «Ver los N» muestra todos sus valores, y en un grupo largo
@@ -16,7 +16,7 @@ import GuiComun
 QQC2.Control {
     id: raiz
     readonly property var l: studio.libros
-    readonly property var claves: ({ coleccion: "coleccion", autor: "autor", decada: "decada", tipo: "tipo" })
+    readonly property var claves: ({ estrellas: "estrellas", coleccion: "coleccion", autor: "autor", decada: "decada", tipo: "tipo" })
 
     padding: 0
     Accessible.name: "Filtros del catálogo"
@@ -125,7 +125,7 @@ QQC2.Control {
                     readonly property bool plegado: !!(recuerdo.plegados || {})[modelData.clave]
                     readonly property var hallados: busca.text === "" ? grupo.valores
                                                     : grupo.valores.filter(v => String(v.texto || v.valor).toLowerCase().indexOf(busca.text.toLowerCase()) >= 0)
-                    readonly property bool ordenable: modelData.clave !== "decada"
+                    readonly property bool ordenable: modelData.clave !== "decada" && modelData.clave !== "estrellas"
                     readonly property string ordenElegido: (raiz.l.ordenFacetas || {})[modelData.clave] || "n"
                     // cuánto baja la cabecera para quedarse arriba mientras se recorre el grupo (sin salirse de él)
                     readonly property real fija: Math.max(0, Math.min(desplazable.flick.contentY - grupo.y - encabezado.y,

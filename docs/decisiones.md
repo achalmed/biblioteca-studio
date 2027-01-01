@@ -1937,6 +1937,24 @@ que es el contrato, pero el mensaje trata de usted («ciérrelo y reintente lueg
 pida. Lección de método: **una prueba que se salta no es una prueba verde**, y un entorno que la salta por falta de
 disco la convierte en un rojo con fecha de caducidad.
 
+### §9.39 Las estrellas, desde cualquier ventana y con un solo dueño: Calibre (2027-01-01)
+
+Edison: «esas estrellas debo poder asignar desde aquí también» y «lo mejor sería usar una misma base de datos para que
+cualquier cambio de cualquier lector modifique solo una cosa». Lo que rige:
+
+- **La valoración es la de Calibre (`rating`) y no tiene copia.** Biblioteca Studio, Ñawinchay y Qillqa la leen de
+  `metadata.db`; favorito es el libro con una estrella o más. Las horas son las de `progreso`, sumadas de todos los lectores.
+- **Ponerla es una sola orden**, `lectura_base/main.py estrellas ID N --aplicar`. La apunta en la base de lectura (tabla
+  `valoraciones`, esquema 4) y la lleva a Calibre por la puerta (§2.10). Con Calibre abierto, otra escritura en curso o sin
+  el SSD de respaldos queda pedida, las ventanas la muestran igual y la lleva la orden siguiente o el ciclo de cada hora.
+- **Si Calibre cambió después de pedirla, manda Calibre**: la fila recuerda qué estrellas se veían al pedir. Por eso la tabla
+  guarda un pedido, no otra valoración.
+- **Zotero sigue a Calibre.** La etiqueta ⭐ se escribe aunque el ítem ya tenga otras etiquetas, y quitar la estrella en
+  Calibre quita la etiqueta; antes la sincronía la devolvía a Calibre desde Zotero.
+
+Descartado: una base de favoritos aparte (sería la segunda verdad que se quería evitar) y escribir `metadata.db` por SQL con
+Calibre abierto (§2.10 y §2.12). Límite: con Calibre abierto, su ventana muestra la estrella puesta fuera solo al reabrirlo.
+
 ### §9.38 La nota de un pasaje largo llega a la base: la huella de origen, entera y con versión (2026-12-25)
 
 `huella_origen` cortaba a 160 caracteres y la nota y la intención van al final: en un pasaje largo, cambiarlas dejaba la

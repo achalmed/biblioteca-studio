@@ -28,8 +28,8 @@ from biblioteca_app.servicios import catalogo as cat
 from biblioteca_app.servicios import catalogo_epub, datos
 
 ROLES = ("id", "titulo", "autores", "año", "serie", "tipo", "portada", "fuente", "zotero", "clave", "koProgreso", "koEstado",
-         "fichas", "etiquetas", "seccion", "otro", "detalle", "nivel", "grupo", "paginas")
-FILTROS = (("coleccion", "Colección"), ("autor", "Autor"), ("decada", "Año"), ("tipo", "Tipo"))
+         "fichas", "etiquetas", "seccion", "otro", "detalle", "nivel", "grupo", "paginas", "estrellas")
+FILTROS = (("estrellas", "Estrellas"), ("coleccion", "Colección"), ("autor", "Autor"), ("decada", "Año"), ("tipo", "Tipo"))
 TEXTO_KO = {"reading": "leyendo", "complete": "terminado", "abandoned": "abandonado"}
 
 
@@ -91,7 +91,8 @@ def fila(l: dict, seccion: str = "", grupo: str = "") -> dict:
             "serie": _serie(l), "tipo": l["tipo"], "portada": bool(l["portada"]), "fuente": f"image://portadas/{l['id']}" if l["portada"] else "",
             "zotero": bool(l["zotero_key"]), "clave": l["clave"], "koProgreso": -1.0 if l["ko_progreso"] is None else float(l["ko_progreso"]),
             "koEstado": l["ko_estado"], "fichas": len(l["fichas"]), "etiquetas": ", ".join(l["etiquetas"]), "seccion": seccion,
-            "otro": False, "detalle": "", "nivel": "", "grupo": grupo, "paginas": l.get("paginas") or 0}
+            "otro": False, "detalle": "", "nivel": "", "grupo": grupo, "paginas": l.get("paginas") or 0,
+            "estrellas": l.get("estrellas") or 0}
 
 
 def copiar_archivos(elegidos: list[tuple[str, Path | None]], destino: Path) -> dict:
@@ -160,6 +161,7 @@ class Libros(QObject):
     usosCambiados = Signal()            # los escritos que usan el libro de la ficha (decisiones §9.1)
     _usosListos = Signal(str, "QVariantList")
     _leido = Signal(object)             # la relectura en segundo plano terminó (llega al hilo de la ventana)
+    _estrellasListas = Signal(str, int, int, object, str)   # libro, las que tenía, las pedidas, la respuesta y el error
     _indiceListo = Signal(int, str)     # el índice rehecho en un hilo (código, última línea)
     sincroniaCambiada = Signal()
     marcasCambiadas = Signal()          # la selección múltiple (o la copia a Descargas en curso)
@@ -183,6 +185,7 @@ class Libros(QObject):
         self._leyendo = False                   # una relectura en segundo plano en curso
         self._releer_otra = False               # y otra pedida mientras tanto
         self._leido.connect(self._aplicar)
+        self._estrellasListas.connect(self._estrellas_listas)
         self._inmutable = False
         self._error = ""
         self._usos: list = []
@@ -867,7 +870,7 @@ class Libros(QObject):
         nota = l["nota"]
         return {
             "id": l["id"], "titulo": l["titulo"], "autores": l["autores"], "año": str(l["año"] or ""), "imprenta": " · ".join(imprenta), "serie": _serie(l),
-            "tipo": l["tipo"], "etiquetas": l["etiquetas"], "identificadores": ids, "descripcion": l["descripcion"],
+            "tipo": l["tipo"], "estrellas": l.get("estrellas") or 0, "etiquetas": l["etiquetas"], "identificadores": ids, "descripcion": l["descripcion"],
             "portada": l["portada"], "fuente": f"image://portadas/{l['id']}/grande" if l["portada"] else "",
             "clave": l["clave"], "zotero": bool(l["zotero_key"]), "zoteroKey": l["zotero_key"],
             "koreader": lectura, "koProgreso": -1.0 if l["ko_progreso"] is None else float(l["ko_progreso"]), "koEstado": ko,
@@ -878,6 +881,43 @@ class Libros(QObject):
             "carpeta": l["carpeta"], "añadido": l["añadido"], "ids": texto_ids(self._indice.get("libros", {}).get(str(l["id"])) or {}),
             "porqueIds": "Una referencia inventada tiene un DOI que no existe o que es de otra obra: se resuelve antes de entregar. · ICMJE (2025); Jergas y Baethge (2015)",
         }
+
+    # ------------------------------------------------------------------ las estrellas (§9.39)
+    @Slot(int)
+    def ponerEstrellas(self, cuantas: int) -> None:
+        """Las estrellas del libro de la ficha (0 las quita). Se ven al momento; la orden `lectura_base/main.py estrellas` las
+        apunta y las lleva a Calibre por la puerta (con Calibre abierto, al cerrarlo)."""
+        if not self._actual or not 0 <= cuantas <= 5:
+            return
+        libro, antes = self._actual["id"], self._actual.get("estrellas") or 0
+        self._pintar_estrellas(libro, cuantas)
+
+        def trabajo():
+            from lectura_base.lib import valoracion
+            try:
+                self._estrellasListas.emit(libro, antes, cuantas, valoracion.desde_ventana(int(libro), cuantas, "base"), "")
+            except Exception as e:      # noqa: BLE001  se informa en la ventana
+                self._estrellasListas.emit(libro, antes, cuantas, {}, str(e))
+        threading.Thread(target=trabajo, name="estrellas", daemon=True).start()
+
+    def _pintar_estrellas(self, libro: str, cuantas: int) -> None:
+        l = self._por_id.get(libro)
+        if l is None:
+            return
+        l["estrellas"] = cuantas
+        self._pintar()
+        if self._actual.get("id") == libro:
+            self._actual["estrellas"] = cuantas
+            self.actualCambiado.emit()
+
+    def _estrellas_listas(self, libro: str, antes: int, cuantas: int, r, error: str) -> None:
+        if error:
+            self.consola.registrar("error", f"No se guardaron las estrellas del libro {libro}: {error}")
+            self.aviso.emit("No se guardaron las estrellas; el motivo está en el registro.", "error")
+            if (self._por_id.get(libro) or {}).get("estrellas") == cuantas:      # si no se tocó otra mientras tanto
+                self._pintar_estrellas(libro, antes)
+        elif r.get("pendiente"):
+            self.consola.registrar("info", f"Estrellas del libro {libro} apuntadas; entran a Calibre en cuanto se pueda ({r.get('motivo') or 'pendiente'}).")
 
     @Property("QVariantList", notify=actualCambiado)
     def parecidos(self) -> list:

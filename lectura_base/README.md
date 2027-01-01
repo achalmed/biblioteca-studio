@@ -23,6 +23,7 @@ main.py exportar zotero [--aplicar]  # la vuelta: la base → Zotero, por la pue
 main.py libro 48 --json              # subrayados, tiempo y sesiones de un libro
 main.py cambios --consumidor X       # la cola de cambios para otros programas
 main.py ciclo                        # lo que corre el timer de cada hora: la ida y la vuelta, solo si hay algo
+main.py estrellas [48 4] [--aplicar] # las estrellas de Calibre: verlas, ponerlas (0 las quita) y llevarlas (§9.39)
 main.py ficha 48                     # la ficha de obra de Yachay de un libro, como la guarda la base (solo lee)
 main.py ficha-a-yachay 48 <json> [--leida] [--sobre N] [--aplicar]   # la vuelta de la ficha de obra (§9.13)
 ```
@@ -66,6 +67,9 @@ python3 main.py exportar koreader --aplicar      # en el .lua de cada PDF que KO
 python3 main.py exportar okular --aplicar        # en el docdata de cada PDF, nunca en el PDF (Okular cerrado)
 python3 main.py libro 48                         # un libro: progreso por herramienta, subrayados, sesiones
 python3 main.py cambios --consumidor mi-studio --avanzar --aplicar   # la cola desde su cursor, y lo guarda
+python3 main.py estrellas                        # las de todos los libros, con lo pedido que aún no entró a Calibre
+python3 main.py estrellas 48 4 --aplicar         # cuatro estrellas al libro 48 y a Calibre por la puerta; 0 las quita
+python3 main.py estrellas --llevar --aplicar     # lleva lo pedido (75 si la puerta sigue ocupada)
 python3 main.py ficha 48                         # la ficha de obra de Yachay del libro 48, como la guarda la base
 python3 main.py ficha-a-yachay 48 '{"Límites": "…"}'           # SIMULA: qué iría a Yachay y sobre qué versión
 python3 main.py ficha-a-yachay 48 respuestas.json --aplicar    # la envía con version_base (un 409 sale 4 y no pisa)
@@ -92,6 +96,9 @@ Zotero», «→ KOReader» y «→ Okular»; el área **Lectura** (Ctrl+5) muest
 | `cambios`, `cursores` | la cola: cada alta, cambio o baja (disparadores), y hasta dónde leyó cada consumidor |
 | `libros`, `corridas` | título y MD5 de cada libro visto; el informe de cada conciliación |
 | `fichas_obra` | (esquema 2, §9.13) la ficha de obra de la persona en Yachay, una por libro: las seis respuestas, temas y signo (`ficha`, JSON), sus `secciones` por título, `escritas` de `total`, `leida` y `leida_en`, la `version` que viaja como `version_base`, el id de Yachay (`origen_id`) y `baja` si la quitó |
+
+Las **estrellas** no son un dato de esta base: `valoraciones` guarda lo que pidió una ventana hasta que entra a Calibre, que es
+su dueño (`docs/decisiones.md` §9.39).
 
 ## Sin duplicados al cruzar orígenes
 

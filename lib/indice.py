@@ -166,7 +166,7 @@ def editorial(db: Path) -> dict:
             libros[b] = {"titulo": titulo or "", "carpeta": carpeta or "", "pubdate": pubdate, "serie_indice": serie_indice,
                          "orden_autor": autor_orden or "", "orden_titulo": titulo_orden or "", "añadido": añadido, "has_cover": portada,
                          "autores": [], "serie": "", "etiquetas": [], "editorial": "", "idiomas": [], "identificadores": {}, "descripcion": "",
-                         "formatos": []}
+                         "formatos": [], "rating": 0}
         def poner(sql, f):
             for fila in _filas(c, sql):
                 if fila[0] in libros:
@@ -176,6 +176,7 @@ def editorial(db: Path) -> dict:
         poner("select l.book, t.name from books_tags_link l join tags t on t.id=l.tag order by t.name", lambda d, n: d["etiquetas"].append(n))
         poner("select l.book, p.name from books_publishers_link l join publishers p on p.id=l.publisher", lambda d, n: d.__setitem__("editorial", n))
         poner("select l.book, g.lang_code from books_languages_link l join languages g on g.id=l.lang_code order by l.item_order", lambda d, n: d["idiomas"].append(n))
+        poner("select l.book, r.rating from books_ratings_link l join ratings r on r.id=l.rating", lambda d, n: d.__setitem__("rating", int(n or 0)))
         poner("select book, type, val from identifiers", lambda d, t, v: d["identificadores"].__setitem__(t, v))
         poner("select book, text from comments", lambda d, t: d.__setitem__("descripcion", t or ""))
         datos = _filas(c, "select book, format, name, uncompressed_size from data") or [(b, f, n, 0) for b, f, n in _filas(c, "select book, format, name from data")]

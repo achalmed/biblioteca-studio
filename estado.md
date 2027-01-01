@@ -1,7 +1,7 @@
 ---
 tipo: estado
 estado: activo
-actualizado: 2026-12-24
+actualizado: 2027-01-01
 ---
 # estado.md — biblioteca-studio
 
@@ -13,6 +13,7 @@ fecha y dueño. Las decisiones vigentes viven en [docs/decisiones.md](docs/decis
 
 | fecha | qué | dónde se ve |
 |---|---|---|
+| 2027-01-01 | **Las estrellas desde cualquier ventana** (§9.39): orden `estrellas`, filtro, orden y control en el catálogo; las usan Ñawinchay y Qillqa; Zotero ya no devuelve las quitadas | `lectura_base/lib/valoracion.py`; `tests/lectura_base/test_valoracion.py` |
 | 2026-12-28 | **Un solo generador de `.bib`** (§2.34; M7): el manifiesto y Yachay escriben con `core/py-common/biblatex.py`; los artículos llevan su revista, volumen, número y páginas, del registro bibliográfico | `manifiesto/lib/bibtex.py`; `core/tests/test_biblatex.py` |
 | 2026-12-27 | **La catalogación ya no se corta en un rótulo sin columna** (defecto de M2: un `[[ … ]] &&` vacío al final de una función, con `set -e`) y las seis pruebas de `tests/calibre` que el día dejó rotas: la de importar crea en la copia sus libros sin ítem; la de los escritores fija su carpeta de respaldos y declara la diferencia de §2.21 | `catalogacion/lib/metadata.sh`; `tests/calibre/test_importar_zotero.py`, `test_escritores_k5.py` |
 | 2026-12-27 | **El registro bibliográfico** (§2.33; M7, primer paso): una obra, un registro en CSL-JSON con su huella, leído de las dos bases en solo lectura; aditivo | `lib/registro.py`; `tests/calibre/test_registro.py` |

@@ -78,7 +78,7 @@ Reglas duras, no configurables:
   `baseFieldMappings` de Zotero, lo que no cabe va a `Extra` como línea CSL y los creadores pasan al
   rol primario del tipo. En artículos, la serie de Calibre va a `publicationTitle` (RIS `T2`).
 - **Valoración**: `rating` de Calibre (2–10) ⇄ etiqueta de estrellas de Zotero, en ambos sentidos;
-  Calibre manda en conflicto.
+  Calibre manda en conflicto. Una estrella quitada en Calibre se quita también en Zotero (`docs/decisiones.md` §9.39).
 
 ## Escritura segura
 

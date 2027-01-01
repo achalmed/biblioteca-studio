@@ -189,9 +189,31 @@ def _escribir_en_calibre(plan: dict[int, int]) -> None:
             raise RuntimeError(f"Calibre no aceptó las estrellas: {(r.stderr or r.stdout).strip()[-400:]}")
 
 
+def desde_ventana(libro: int, cuantas: int, origen: str) -> dict:
+    """Lo que hace una ventana al tocar una estrella (en un hilo): la misma orden de terminal que usa Qillqa, en otro proceso,
+    porque la puerta cambia el entorno y la salida del proceso que la abre. {estrellas, pendiente, motivo} o RuntimeError."""
+    r = subprocess.run([sys.executable or "python3", str(base.REPO / "lectura_base" / "main.py"), "estrellas", str(int(libro)),
+                        str(int(cuantas)), "--origen", origen, "--aplicar", "--json"], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr.strip().splitlines() or ["sin respuesta"])[-1])
+    return json.loads(r.stdout)
+
+
 def llevar(aplicar: bool = False) -> dict:
     """Lo pedido → Calibre. {llevadas: {libro: puntos}, pendientes: {…}, motivo}: con Calibre abierto, otra escritura en
-    curso o sin el SSD de respaldos no se lleva nada, queda pendiente y `motivo` lo dice."""
+    curso o sin el SSD de respaldos no se lleva nada, queda pendiente y `motivo` lo dice. Lo que se pida mientras tanto (quien
+    lo pidió halló la puerta ocupada) se lleva en otra vuelta."""
+    r = _llevar_tanda(aplicar)
+    llevadas = dict(r["llevadas"])
+    for _vuelta in range(3):
+        if r["motivo"] or not r["llevadas"] or not r["pendientes"]:
+            break
+        r = _llevar_tanda(aplicar)
+        llevadas.update(r["llevadas"])
+    return {**r, "llevadas": llevadas}
+
+
+def _llevar_tanda(aplicar: bool) -> dict:
     plan = pendientes()
     if not plan or not aplicar:
         return {"llevadas": {}, "pendientes": plan, "motivo": ""}
